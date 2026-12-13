@@ -1,0 +1,330 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>有限群 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="./">全书目录</a>　/　I.2</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">置换群与凯莱定理</a><a href="#sec2">轮换与对换</a><a href="#sec3">置换的乘法规则</a><a href="#sec4">单位元的平方根</a><a href="#sec5">等价类</a><a href="#sec6">有关类的三件事</a><a href="#sec7">轮换结构与整数分拆</a><a href="#sec8">二面体群 D_n</a><a href="#sec9">四元数群 \mathcal Q</a><a href="#sec10">考克斯特群</a><a href="#sec11">正规子群</a><a href="#sec12">导出子群</a><a href="#sec13">单群不含（非平凡的）正规子群</a><a href="#sec14">正规子群、陪集与商群</a><a href="#sec15">预告</a><a href="#sec16">附录 1　合成列与极大正规子群</a><a href="#sec17">附录 2　对易子与换位子群</a><a href="#sec18">练习</a><a href="#sec19">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>I.2</b>　 原书 55–69 页</div><h1>有限群</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<!--p1-->
+<p>这是一篇有限群论入门。先让我给你画一张路线图。我们将讨论等价类、正规子群、单群、陪集、商群等种种重要概念。举例说明时，主要用置换群。这些群最容易理解，结构却足够丰富，大有文章可做。我们还会介绍二面体群和四元数群。</p>
+<h2 id="sec1">置换群与凯莱定理</h2>
+<p>置换群 \(S_n\) 和它的天然子群 \(A_n\) 堪称群论的形象代言人，既容易定义，也容易理解。置换是怎么回事，谁都知道。</p>
+<p>而且，凯莱有一条定理说，任何含 \(n\) 个元素的有限群 \(G\) 都同构于（也就是说，等同于）\(S_n\) 的某个子群。（先自己想想这是为什么，再往下读。提示：想想 \(G\) 的乘法表。）</p>
+<p>照乘法表中单位元所对应的那一行的顺序，把 \(G\) 的 \(n\) 个元素列成 \(\{g_1,g_2,\ldots,g_n\}\)。那么，在乘法表中元素 \(g_i\) 所对应的那一行，依次列着 \(\{g_i g_1,g_i g_2,\ldots,g_i g_n\}\)。由<a href="i-1.html">第 I.1 章</a>我们已熟悉的论证*，这恰好是 \(\{g_1,g_2,\ldots,g_n\}\) 的一个置换。这样，我们就能给 \(g_i\) 配上 \(S_n\) 中的一个元素。这就把 \(G\) 映到了 \(S_n\) 的一个子群上。注意，拉格朗日定理得到了满足。</p>
+<p>当 \(n\) 很大时，\(G\) 只是 \(S_n\) 的一个小得可怜的子群，后者有 \(n!\) 个元素，前者只有 \(n\) 个。可是当 \(n\) 很小时，情形就很不一样了。看看下面的例子。群 \(Z_2\) 其实就是 \(S_2\)。（核实一下，易如反掌。）但有三个元素的群 \(Z_3\) 显然不可能是有 \(3!=6\) 个元素的 \(S_3\)，它倒是和 \(A_3\) 一样。（为什么？）</p>
+<aside>* 说穿了就是“出现一次且只出现一次的规则”。</aside>
+<!--p2-->
+<h2 id="sec2">轮换与对换</h2>
+<p>在数学和物理学里，常常有了好记号就成功了一半。具体说来，考虑 \(S_5\)。一个“典型”元素可以是 \(g=\begin{pmatrix}1&2&3&4&5\\4&1&5&2&3\end{pmatrix}\)。这个置换把 \(1\to4,\ 2\to1,\ 3\to5,\ 4\to2,\ 5\to3\)，也就是说，它让 \(1\to4\to2\to1\) 循环一圈，又让 \(3\to5\to3\) 互换位置。一个更紧凑的写法自然就冒出来了，写成 \(g=(142)(35)\) 吧。依我们的约定，\((142)\) 表示 \(1\to4\to2\to1\)，\((35)\) 表示 \(3\to5\to3\)。</p>
+<p>置换 \((a_1a_2\ldots a_k)\) 称为长度为 \(k\) 的轮换，它按 \(a_1\to a_2\to a_3\to\ldots\to a_k\to a_1\) 循环置换。长度为 2 的轮换称为对换，通俗地说就是交换。上例中的 \((35)\) 就交换了 3 和 5。</p>
+<p>为简便起见，把长度为 \(k\) 的轮换简称为 \(k\) 轮换。显然，定义这个 \(k\) 轮换的 \(k\) 个数 \((a_1a_2\ldots a_k)\) 可以循环移位，结果丝毫不变。例如，\((35)\) 和 \((53)\) 相同，\((142)\)、\((421)\) 和 \((214)\) 也都相同。</p>
+<p>任何置换 \(P\) 都能写成若干个长短不一的轮换的乘积，其中包括长度为 1 的轮换（即只含一个 \(P\) 不去碰的元素），而且任意两个轮换都没有共同的数。*（\(g=(142)(35)\) 就是个例子。）要看出这一点，先从 1 到 \(n\) 中随便挑一个整数，叫它 \(a_1\)。\(P\) 把它送到某个数，叫它 \(a_2\)，\(P\) 又把这个数送到 \(a_3\)，如此继续，直到回到 \(a_1\)。这样就形成了一个轮换 \((a_1a_2\ldots a_j)\)，长度姑且说是 \(j\)。如果还有数剩下，就挑一个叫作 \(b_1\)，\(P\) 把它送到某个数，叫它 \(b_2\)，如此继续，直到回到 \(b_1\)。反复做下去，直到一个数也不剩。于是 \(P=(a_1\ldots)(b_1\ldots)\ldots(\ldots)\)，其中长度为 \(j\) 的轮换有 \(n_j\) 个（当然，\(\sum_j jn_j=n\)）。从构造就看得出，这些轮换彼此没有共同的数。例如，前面讲的 \(g=(142)(35)\) 就有 \(n_2=1,\ n_3=1\)。</p>
+<p>顺便说一句，1 轮换是平凡的，什么也不做，所以通常略去。例如，置换 \(g=\begin{pmatrix}1&2&3&4&5\\1&5&3&4&2\end{pmatrix}\) 可以写成 \(g=(25)(1)(3)(4)\)，但通常写成 \(g=(25)\)。</p>
+<h2 id="sec3">置换的乘法规则</h2>
+<p>定理：任何置换都可以写成 2 轮换（即交换或对换）的乘积。</p>
+<p>这不过是把日常生活中的直觉说了出来。一个置换可以分步完成，每次交换两个物件。从某种意义上说，交换就是构成置换的“原子”。</p>
+<p>在我们的例子里，\(g=(142)(35)\) 是一个 3 轮换和一个 2 轮换的乘积。这跟定理矛盾吗？</p>
+<aside>* 这有时叫作把 \(P\) 分解成轮换。</aside>
+<!--p3-->
+<p>不矛盾。我们马上就会看到，\((142)\) 本身就可以写成交换的乘积。我们写出</p>
+\[(14)(42)=\begin{pmatrix}1&2&4\\4&2&1\end{pmatrix}\begin{pmatrix}1&2&4\\1&4&2\end{pmatrix}=\begin{pmatrix}1&2&4\\1&4&2\\4&1&2\end{pmatrix}=(142).\tag{1}\]
+<p>第一个等号处，我们只是又用回了更明白的记号，例如 \((14)=\begin{pmatrix}1&2&4\\4&2&1\end{pmatrix}\)。（当然，3 和 5 根本没上场，所以上面一行按“标准顺序”写成 124。）第二个等号处，我们当场发明了一个三层记号。最后一个等号只是把三层记号所指明的两次操作的总效果简明地写了出来。</p>
+<p>于是 \(g=(14)(42)(35)\)，跟定理说的一样。注意，把置换分解成轮换，写成 \(g=(142)(35)\) 时，由构造可知，3 轮换 \((142)\) 和 2 轮换 \((35)\) 没有共同的整数。但定理的表述里可没有这条限制。在我们的例子里，4 就出现在两个不同的 2 轮换里。</p>
+<p>我们很容易就能给 2 轮换的乘法定出几条规则。</p>
+<ol>
+<li>如果两个 2 轮换没有共同的“数”，比如 \((12)\) 和 \((34)\)，那么它们对易，也就没什么好说的了。</li>
+<li>\((12)(23)=(123)\)。（把数换个名字就知道，这一点前面已经证明了，我们有 \((14)(42)=(142)\)。）注意，既然 \((32)=(23)\)，两个 2 轮换相乘时，就可以约定把一个的头和另一个的尾对齐。</li>
+<li>\((12)(21)=I\)，这简直不用说。</li>
+<li>\((12)(23)(34)=(12)(234)=\begin{pmatrix}1&2&3&4\\1&3&4&2\\2&3&4&1\end{pmatrix}=(1234)\)。</li>
+<li>\((123)(345)=(12)(23)(34)(45)=(12)(234)(45)=(12345)\)。</li>
+</ol>
+<p>依此类推。</p>
+<p>的确，现在回头一看，前面的定理简直是显而易见的。</p>
+<p>既然任何置换都可以分解成 2 轮换，有了这些规则，我们就能把置换乘起来了。</p>
+<p>前面提过（没有细说），置换非偶即奇。2 轮换显然是奇的。（冒着被人说成学究的风险，我还是要指出，2 轮换 \((12)\) 可以用矩阵 \(\begin{pmatrix}0&1\\1&0\end{pmatrix}\) 来表示，它的行列式等于 \(-1\)。这里用“表示”*这个词，有点超前了。）3 轮换是偶的，因为它等于两个 2 轮换的乘积。（还要指出，\((123)\) 可以用 \(\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}\) 来表示，行列式等于 \(+1\)。）一个置换若能分解成偶数个或奇数个交换（又称 2 轮换或对换）的乘积，就分别叫作偶置换或奇置换。</p>
+<aside>* <a href="ii-1.html">第 II.1 章</a>将详细讨论。</aside>
+<!--p4-->
+<h2 id="sec4">单位元的平方根</h2>
+<p>有限群论内容丰富，有许多漂亮的定理。你已经见识过拉格朗日定理。再给你一个定理练练手。</p>
+<p>当年上学时，我们许多人都吃了一惊，原来除了 1，居然还有一个数的平方也等于 1，那就是 \(-1\)。群里有没有类似的现象呢？</p>
+<p>定理：设 \(G\) 为偶数阶群，也就是说，\(G\) 有偶数个元素。那么至少存在一个异于单位元 \(I\) 的元素 \(g\)，它的平方也等于单位元<sup>1</sup>，即 \(g^2=I\)。</p>
+<p>证明留给你作练习。\(n\ge4\) 的交错群 \(A_n\) 和 \(n\ge2\) 的置换群 \(S_n\) 都是偶数阶群，定理对它们都成立。例如，在 \(A_4\) 里，\((12)(34)\) 的平方等于单位元。反观只有三个元素的 \(A_3\)，除了单位元本身，没有哪个元素的平方等于单位元。</p>
+<h2 id="sec5">等价类</h2>
+<p>给定一个群 \(G\)，不同的群元素当然各不相同，可我们总觉得，有些群元素在某种意义下说不定本质上是一样的。等价类这个概念使这种直觉有了精确的含义。</p>
+<p>在给出正式定义之前，让我先帮你对“本质上一样”可能是什么意思有点直观的感觉。考虑 \(SO(3)\)。我们觉得，转过 \(17^\circ\) 和转过 \(71^\circ\) 怎么也谈不上本质上一样，可是绕 \(z\) 轴转过 \(17^\circ\) 和绕 \(x\) 轴转过 \(17^\circ\)，本质上却是一样的。把 \(x\) 轴改叫 \(z\) 轴就是了。</p>
+<p>再举个例子，考虑 \(S_3\)。我们觉得元素 \((123)\) 和 \((132)\) 等价，因为两者干的其实是同一件事。还是老办法，把物件 2 和物件 3 的名字互换一下就行了。把这番话翻译成等式就是 \((23)^{-1}(123)(23)=(32)(12)(23)(32)=(32)(21)=(321)=(132)\)，这里用到了刚学过的规则，比如在第一个等号处，我们写了 \((123)=(12)(23)\)。注意，每一步我们都把 2 轮换调整得首尾相接。（或者干脆写 \(123\to132\to213\to312\)。）果然，用 \((23)\) 作变换，就把 \((123)\) 和 \((132)\) 互相变了过去。同样，你也会觉得 \((12)\)、\((23)\) 和 \((31)\) 本质上都一样，但跟 \((123)\) 怎么也谈不上本质上一样。</p>
+<p>在群 \(G\) 中，如果存在一个元素 \(f\)，使得</p>
+\[g'=f^{-1}gf\tag{2}\]
+<p>就说两个元素 \(g\) 和 \(g'\) 等价（\(g\sim g'\)）。变换 \(g\to g'\) 很像线性代数里的相似变换，我就叫它相似变换。</p>
+<p>等价关系具有传递性（朋友的朋友也是朋友），即由 \(g\sim g'\) 和 \(g'\sim g''\) 可推出 \(g\sim g''\)，因此可以把所有彼此等价的元素归入同一个等价类。<!--p5-->* 给定等价类 \(c\) 中的元素数目记作 \(n_c\)，它在第 II 部分要讨论的表示论里起着至关重要的作用。</p>
+<p>考虑有 \(4!=24\) 个元素的 \(S_4\)。偶置换构成子群 \(A_4\)，共有 \(4!/2=12\) 个元素。根据前面所说的，在这个子群里，偶置换分成四个等价类：</p>
+\[\begin{gathered}
+\{I\},\quad\{(12)(34),(13)(24),(14)(23)\},\\
+\{(123),(142),(134),(243)\},\quad\{(132),(124),(143),(234)\}.
+\end{gathered}\tag{3}\]
+<p>例如，\(((12)(34))^{-1}(123)(12)(34)=(43)(21)(12)(23)(12)(34)=(43)(234)(12)=(43)(34)(42)(21)=(421)=(142)\)，这里反复用了 2 轮换的各种乘法规则（例如在第三个等号处，我们写了 \((234)=(342)=(34)(42)\)）。如前所述，还有个更快的办法，只消做两次交换 \(1\leftrightarrow2\) 和 \(3\leftrightarrow4\)，就得到 \((123)\to(213)\to(214)=(142)\)。</p>
+<p>在 \(A_4\) 中添上 12 个奇置换 \((12)\)、\((13)\)、\((14)\)、\((23)\)、\((24)\)、\((34)\)、\((1234)\)、\((1342)\)、\((1423)\)、\((1324)\)、\((1243)\) 和 \((1432)\)，就得到群 \(S_4\)。注意，\((124)\) 和 \((134)\) 在 \(S_4\) 中等价，在 \(A_4\) 中却不等价，因为元素 \((23)\) 属于 \(S_4\)，却不属于 \(A_4\)。</p>
+<p>这个例子说明，同一个等价类中的置换必定有相同的轮换结构（这个概念下文还要细说），但轮换结构相同的元素却未必等价。</p>
+<h2 id="sec6">有关类的三件事</h2>
+<ol><li>在阿贝尔世界里，人人都自成一类。证明之。</li>
+<li>在任何群里，单位元总是骄傲地独占一类。证明之。</li>
+<li>设类 \(c\) 由 \(\{g_1,\ldots,g_{n_c}\}\) 组成。那么，这 \(n_c\) 个元素各自的逆元，即 \(\{g_1^{-1},\ldots,g_{n_c}^{-1}\}\)，也构成一个类，我们记作 \(\bar c\)。证明之。</li></ol>
+<h2 id="sec7">轮换结构与整数分拆</h2>
+<p>前面说过，\(S_n\) 中的任何置换都可以写成一串轮换的乘积，其中 \(j\) 轮换有 \(n_j\) 个，且 \(\sum_j jn_j=n\)。举例来说，一个置换的轮换结构若示意地写作 \((xxxxx)(xxxxx)(xxxx)(xx)(xx)(xx)(x)(x)(x)(x)\)，就有 \(n_5=2,\ n_4=1,\ n_3=0,\ n_2=3,\ n_1=4\)（所以 \(n=24\)），它是 \(S_{24}\) 的一个元素。如前所述，通常不把 1 轮换明确写出来，别处我们也都遵循这个惯例。</p>
+<p>问题：给定一组整数 \(n_j\) 所刻画的轮换结构，求 \(S_n\) 中有多少个置换具有这种结构。</p>
+<aside>* 也用“共轭”和“共轭类”这两个术语，不过物理学家大概宁愿避开它们，因为他们常常要谈复共轭和厄米共轭。</aside>
+<!--p6-->
+<figure><img loading="lazy" src="assets/c9-6-121-282.png" alt="原书第 60 页图表或公式" width="740" style="aspect-ratio:612.0/127.512"></figure>
+<p>图 1　左图中 \(n\) 为偶数，右图中 \(n\) 为奇数。</p>
+<p>练习！所求的数目是</p>
+\[\mathcal N(n_1,\ldots,n_j,\ldots)=\frac{n!}{\prod_j j^{n_j}n_j!}.\tag{4}\]
+<p>例如，对 \(A_4\)（或 \(S_4\)）来说，具有轮换结构 \((xx)(xx)\) 的元素数目为（因为 \(n_2=2\)，其余 \(n_j\) 全为 0）\(4!/(2^2 2!)=3\)，跟前面列出的一致。同样，具有轮换结构 \((xxx)\) 的元素数目为（因为 \(n_3=1\)，其余 \(n_j\) 全为 0）\(4!/(3^1 1!)=4\cdot2=8\)，也跟前面列出的一致。</p>
+<aside>译注：后一例省略了一个不动点，严格说来 \(n_1=1\)，它给分母贡献的因子为 1，结果不变。</aside>
+<p>从这些例子还可看出，置换群里的轮换结构对应于整数 \(n\) 的分拆。例如，对 \(S_4\)，有 \(1+1+1+1,\ 2+2,\ 3+1,\ 2+1+1\) 和 \(4\)。注意，前三种分拆出现在 \(A_4\) 里。</p>
+<h2 id="sec8">二面体群 \(D_n\)</h2>
+<p>除了置换群，当然还有许多别的有限群。<a href="i-1.html">第 I.1 章</a>已经提过，使正 \(n\) 边形保持不变的所有变换构成一个群，称为*二面体群<sup>2</sup> \(D_n\)。</p>
+<p>这个群由转过 \(2\pi/n\) 的旋转 \(R\) 和关于一条中线的反射 \(r\) 生成。当 \(n\) 为奇数时（想想正三角形和正五边形），中线是从一个顶点穿过多边形的中心，通向对边中点的直线。当 \(n\) 为偶数时（想想正方形和正六边形），中线有两种，都是穿过多边形中心的直线，一种从一个顶点通向另一个顶点，另一种从一条边的中点通向另一条边的中点。无论如何，总有 \(n\) 条中线（图 1）。</p>
+<p>显然，\(R^n=I\)，\(r^2=I\)。还有，† \(rRr=R^{-1}\)。验证一下！因此，\(D_n\) 有 \(2n\) 个元素，即 \(\{I,R,R^2,\ldots,R^{n-1},r,Rr,R^2r,\ldots,R^{n-1}r\}\)。（请跟<a href="i-1.html">第 I.1 章</a>正三角形的不变群 \(D_3\) 比一比。）</p>
+<aside>* 有限群的名词很容易把人弄糊涂。有些圈子里也把这个群叫作 \(C_{nv}\)。</aside>
+<aside>† 这不过是说一个日常事实，镜子里的旋转转向相反。</aside>
+<!--p7-->
+<figure><img loading="lazy" src="assets/c9-7-121-355.png" alt="原书第 61 页图表或公式" width="740" style="aspect-ratio:612.0/185.328"></figure>
+<p>图 2　邮票上的题字为“汉密尔顿于 1843 年发现四元数”。</p>
+<p>用<a href="i-1.html">第 I.1 章</a>引入的说法，\(D_n\) 的展示为</p>
+\[D_n=\langle R,r\mid R^n=I,\ r^2=I,\ Rr=rR^{-1}\rangle.\tag{5}\]
+<p>练习 11 里你会跟 \(D_n\) 打交道。</p>
+<h2 id="sec9">四元数群 \(\mathcal Q\)</h2>
+<p>有些读者也许听说过，汉密尔顿把虚数单位 \(i\) 推广了一番，又添了两个单位 \(j\) 和 \(k\)，满足下列乘法规则（见图 2）：</p>
+\[i^2=j^2=k^2=-1,\qquad ij=-ji=k,\quad jk=-kj=i,\quad ki=-ik=j.\tag{6}\]
+<p>四元数群 \(\mathcal Q\) 由八个元素 \(1,-1,i,-i,j,-j,k,-k\) 组成，群乘法由汉密尔顿的规则给出。作个练习，证明 \(\mathcal Q\) 构成一个群。</p>
+<p>我们的老朋友糊涂兄（Confusio）<sup>3</sup>看上去有点糊涂。他嘟囔道：“我在线性代数复习那一章的一条尾注里读到，四元数 \(a+bi+cj+dk\) 构成一个除代数。”</p>
+<p>不，糊涂兄，我们得告诉你，别把四元数和 \(\mathcal Q\) 混为一谈。八元素的四元数群 \(\mathcal Q\) 之于四元数，就像四元素的循环群 \(Z_4\) 之于复数。</p>
+<h2 id="sec10">考克斯特群</h2>
+<p>再举一例。考克斯特群的展示为</p>
+\[\langle a_1,a_2,\ldots,a_k\mid (a_i)^2=I,\ (a_i a_j)^{n_{ij}}=I,\ n_{ij}\ge2,\quad i,j=1,2,\ldots,k\rangle.\tag{7}\]
+<!--p8-->
+<p>换句话说，每个生成元的平方都等于单位元（注意，这可不意味着每个群元素的平方都等于单位元），而且对每一对生成元，都存在一个整数 \(n_{ij}\ge2\)，使得 \((a_i a_j)^{n_{ij}}=I\)。各个 \(a_i\) 对应于反射。你看得出来，考克斯特群的灵感来自万花筒。</p>
+<p>考克斯特群有很多有趣的性质。例如，我们很容易证明 \(n_{ij}=n_{ji}\)。证明：已知 \((ab)^n=I\)，在左右两边各乘一个 \(b\)。利用结合律，得到 \(I=b^2=b(ab)^n b=b(abab\ldots ab)b=baba\ldots ba=(ba)^n\)。证毕。</p>
+<h2 id="sec11">正规子群</h2>
+<p>我们知道什么是子群，现在来谈一种很特别的子群，叫作不变子群（正规子群）。设 \(H\) 是 \(G\) 的一个子群，由元素 \(\{h_1,h_2,\ldots\}\) 组成。任取一个不在 \(H\) 中的元素 \(g\)。那么，元素集合 \(\{g^{-1}h_1g,g^{-1}h_2g,\ldots\}\) 构成一个子群（练习！），很自然地把它记作 \(g^{-1}Hg\)。一般说来，子群 \(H\) 和 \(g^{-1}Hg\) 是不同的。</p>
+<p>但是，如果对所有 \(g\in G\)（请注意强调的是“所有”），\(H\) 和 \(g^{-1}Hg\) 都相同，就称 \(H\) 为不变子群。换句话说，如果对任意 \(g\)，\(\{h_1,h_2,\ldots\}\) 和 \(\{g^{-1}h_1g,g^{-1}h_2g,\ldots\}\) 这两张清单都一样*，那么 \(H\) 就是不变的。也就是说，由 \(G\) 的群元素产生的相似变换使 \(H\) 保持不变。（术语通告诉我们，不变子群也叫正规子群。我偏爱“不变子群”这个说法，因为它更能说明问题。）</p>
+<p>\(A_4\) 提供了一个例子。子群 \(\{I,(12)(34),(13)(24),(14)(23)\}=Z_2\otimes Z_2=V\) 是正规的。† 验证一下！</p>
+<p>再举一例，在直积群 \(G=E\otimes F\) 中，\(E\) 和 \(F\) 都是正规子群。‡ 这一点也请验证一下。</p>
+<p>还有一例，\(Z_4=\{1,-1,i,-i\}\) 有正规子群 \(Z_2=\{1,-1\}\)。有个很容易的检验，\((-i)\{1,-1\}i=\{1,-1\}\)。</p>
+<p>其实，\(Z_4\) 本身就是四元数群 \(\mathcal Q\) 的正规子群。（请务必核实它的不变性。例如，\(j^{-1}\{1,-1,i,-i\}j=\{1,-1,i,-i\}\)。）</p>
+<p>正规子群里还可以有正规子群，像俄罗斯套娃一样。</p>
+<p>要表示 \(G\) 含有正规子群 \(H\)，就用一个模样古怪的三角形符号，写作 \(G\triangleright H\)。同样，\(H\) 是 \(G\) 的正规子群记作 \(H\triangleleft G\)。显然，这两个关系比 \(G\supset H\) 和 \(H\subset G\) 要求更严。</p>
+<aside>* 当然，这两张清单里的元素不必按同样的顺序出现。\(\{h_1,h_2,\ldots\}\) 的排列顺序是任意的。</aside>
+<aside>† 还记得吧，\(V\) 代表克莱因四元群（Vierergruppe）\(Z_2\otimes Z_2\)（见<a href="i-1.html">第 I.1 章</a>）。</aside>
+<aside>‡ 更确切地说，这里的 \(E\) 指的是 \(E\otimes I_F\)。</aside>
+<h2 id="sec12">导出子群</h2>
+<p>给定一个群 \(G\)，随手抓两个元素 \(a,b\)，算一算</p>
+\[\langle a,b\rangle\equiv a^{-1}b^{-1}ab=(ba)^{-1}(ab).\tag{8}\]
+<!--p9-->
+<p>首先注意，\(\langle a,a\rangle=I\)，\(\langle a,b\rangle^{-1}=\langle b,a\rangle\)。让 \(a\) 和 \(b\) 遍取群中所有元素，把所得的 \(\langle a,b\rangle\) 记作 \(\{x_1,x_2,\ldots\}\)。把这些东西连同它们彼此相乘的积，即形如 \(x_i x_j\ldots x_k\) 的群元素，放在一起，就构成了 \(G\) 的一个子群，称为导出子群 \(D\)。</p>
+<p>注意，乘积 \(\langle a,b\rangle\langle c,d\rangle\) 未必能用某两个元素 \(e,f\) 写成 \(\langle e,f\rangle\) 的形式。导出子群 \(D\) 未必等于 \(a,b\) 遍取 \(G\) 中元素时所有形如 \(\langle a,b\rangle\) 的东西组成的集合。</p>
+<p>举个例子，\(S_n\) 的导出子群是 \(A_n\)。\(\langle a,b\rangle=a^{-1}b^{-1}ab\) 是这样四个置换的乘积，必定是偶置换。</p>
+<p>稍微复杂些的例子是 \(A_4\) 的导出子群 \(V=Z_2\otimes Z_2\)。比如，算算看，* \(\langle(12)(34),(123)\rangle=(14)(23)\)。</p>
+<p>我们的朋友直觉博士（Dr. Feeling）†溜达过来了。“注意，对阿贝尔群 \(G\)，导出子群就是只含单位元的平凡群，因为无论 \(a,b\) 是什么，都有 \(\langle a,b\rangle=I\)，”他咕哝道。“\(\langle a,b\rangle=(ba)^{-1}(ab)\) 这个东西，衡量的是 \(ab\) 跟 \(ba\) 差多少。因此，导出子群能告诉我们群 \(G\) 的非阿贝尔程度。粗略说来，\(D\) 越大，\(G\) 离阿贝尔群就越远。”</p>
+<p>拿四元数群 \(\mathcal Q\) 来试试他这番话。我们有 \(\langle i,j\rangle=(-i)(-j)ij=(-i)kj=jj=-1\)。于是 \(D=Z_2\)。反观 \(\mathcal Q\) 的阿贝尔子群 \(Z_4=\{1,-1,i,-i\}\)，它的导出子群显然只有 \(I\)。</p>
+<p>现在来证明 \(D\) 是 \(G\) 的正规子群。用个方便的记号 \(\tilde a=g^{-1}ag\)（记住，\(\tilde a\) 暗地里依赖于 \(g\)）。注意，\((g^{-1}ag)(g^{-1}a^{-1}g)=g^{-1}aa^{-1}g=I\)，可见 \(g^{-1}a^{-1}g=\tilde a^{-1}\)。现在只要算一下，\(g^{-1}\langle a,b\rangle g=g^{-1}(a^{-1}b^{-1}ab)g=\tilde a^{-1}\tilde b^{-1}\tilde a\tilde b=\langle\tilde a,\tilde b\rangle\)，就证明了导出子群是正规子群。作个练习，求出二面体群的导出子群，并证明它是正规的。</p>
+<p>在 \(\mathcal Q\) 这个例子里，它的导出子群 \(D=Z_2\) 当然是正规子群。不过我们也知道，\(\mathcal Q\) 还有一个更大的正规子群 \(Z_4\)。</p>
+<p>关于术语，我有几句话非说不可。为了不打断叙述，我把它们移到附录 2 去了。</p>
+<aside>* 我们有 \((12)(34)(213)(12)(34)(123)=(12)(34)(21)(13)(12)(34)(12)(23)=(34)(13)(34)(23)=(34)(134)(23)=(34)(341)(23)=(34)(34)(41)(23)=(41)(23)\)。用第 II 部分将引入的矩阵来算，会快得多。</aside>
+<aside>† 跟糊涂兄和术语通一样，直觉博士以前也在《G Nut》里露过面。借用美国数学会发表的一篇《QFT Nut》书评的大意，往往更重要的是感觉到一件事为什么非如此不可，证明它确实如此还在其次。说不定直觉博士真有其人，倒未必是作者小时候想象出来的玩伴。</aside>
+<h2 id="sec13">单群不含（非平凡的）正规子群</h2>
+<p>为方便起见，以下说到“正规子群”时，只指非平凡的、严格小于原群的正规子群，即既不算 \(G\) 本身，也不算仅含单位元的平凡子群。</p>
+<p>一个群若没有任何正规子群，就叫作单群。<sup>4</sup></p>
+<!--p10-->
+<p>直觉博士溜达过来，解释道：“我们想表达的是，一个群很简单，里面再也没有更小的部件。最先冒出的天真念头是，这个群不该含有任何子群。可子群这东西一毛钱能买一打。<a href="i-1.html">第 I.1 章</a>我们见过，随便拿一个元素 \(g\)，它和它的各个整数次幂就构成一个循环子群。所以，普普通通的循环子群算不得数，任何稍具规模的群里都到处是这种子群。可正规子群就有点特别了。在 \(A_4\) 里发现 \(V\)，有点像物理学家在强子里发现了夸克！”</p>
+<p>身为物理学家，我觉得他说得有点夸张。不过，不管怎么说，这倒是个好记法：没有正规子群的群就是单群。<sup>5</sup> 因此，\(Z_4\)、\(A_4\)* 和 \(\mathcal Q\) 都不是单群。</p>
+<p>顺便说一句，给定群 \(G\)，求它的导出子群有算法可循，这活儿可以打发计算机或者学生去做。要是导出子群非平凡，我们立刻就知道 \(G\) 不是单群。</p>
+<aside>译注：这里还须按上文约定排除导出子群等于 \(G\) 的情形，见附录 2 的完全群。</aside>
+<p>设 \(f\) 是群 \(G\) 到自身的一个同态<sup>6</sup>映射，也就是说，这个映射满足 \(f(g_1)f(g_2)=f(g_1g_2)\)。证明 \(f\) 的核，即所有映到单位元的元素组成的集合，是 \(G\) 的正规子群。练习！</p>
+<aside>* 一条著名的定理说，当 \(n\ge5\) 时，\(A_n\) 是单群。我们将在第 II.3 章证明 \(A_5\) 是单群。</aside>
+<h2 id="sec14">正规子群、陪集与商群</h2>
+<p>设 \(G\triangleright H\)。再说一遍，这意味着凡是与子群 \(H\) 中的元素等价的元素，也都在 \(H\) 里。这可真让 \(H\) 与众不同了，我们马上就会看到。</p>
+<p>有了正规子群，我们就有本事组成一种叫陪集的东西，并构造出另一个群，叫作商群。</p>
+<p>对元素 \(g\)，考虑元素的集合 \(\{gh_1,gh_2,\ldots\}\)，把它记作† \(gH\)。我们有一大堆这样的集合，\(g_a H,g_b H,\ldots\)。</p>
+<p>任选两个这样的集合，很自然就可以把它们乘起来。只要把集合 \(g_a H\) 里的每个群元素跟集合 \(g_b H\) 里的每个群元素逐一相乘，看看所得的集合：</p>
+\[(g_a h_i)(g_b h_j)=g_a(g_b g_b^{-1})h_i g_b h_j=g_a g_b(g_b^{-1}h_i g_b)h_j=(g_a g_b)(h_l h_j).\tag{9}\]
+<p>在第三个等号处，关键是用到了 \(H\) 是正规子群这一事实，所以 \(g_b^{-1}h_i g_b\) 是 \(H\) 的某个元素 \(h_l\)。（如果 \(H\) 只是 \(G\) 的一个普普通通的子群，这一步就行不通了。）既然 \(H\) 是群，乘积 \(h_l h_j\) 就是 \(H\) 的元素。因此，\((g_a h_i)(g_b h_j)=(g_c h_k)\)，其中 \(g_c=g_a g_b\)，而 \(h_k\) 取决于 \(g_a,g_b,h_i,h_j\)。</p>
+<p>这些 \(gH\)（我们的朋友术语通告诉我们，它们叫作左陪集）在乘法下封闭：</p>
+\[(g_a H)(g_b H)=(g_a g_b H).\tag{10}\]
+<p>很自然要问，它们构成一个群吗？</p>
+<aside>† 千万别把集合 \(gH\) 和 \(gHg^{-1}\) 弄混，后者就是 \(H\) 本身，因为 \(H\) 是正规子群。（这里 \(g\) 泛指不在 \(H\) 里的元素。）的确，除非 \(g=I\)，集合 \(gH\) 并不成群，光是 \(gH\) 不含单位元这一点就够了。</aside>
+<aside>译注：一般地，\(gH\) 成群当且仅当 \(g\in H\)，此时 \(gH=H\)。原注把 \(I\) 选作 \(H\) 这个陪集的代表元。</aside>
+<!--p11-->
+<p>当然了！事实上，式 (10) 把 \(g_a\) 和 \(g_b\) 这一对元素映到乘积 \(g_a g_b\)。</p>
+<p>于是，这个群的单位元是 \(IH=H\)，即 \(H\) 本身，因为 \((IH)(gH)=gH\)。\(gH\) 的逆元是 \(g^{-1}H\)，因为 \((g^{-1}H)(gH)=(gH)(g^{-1}H)=IH=H\)。结合律就留给你证明吧。</p>
+<p>左陪集构成一个群。</p>
+<p>因此，若群 \(G\) 有正规子群 \(H\)，我们就能构造另一个由左陪集 \(gH\) 组成的群，这个群叫作商群，写成 \(Q=G/H\)。为什么叫商呢？嗯，用 \(N(G)\) 表示 \(G\) 的元素数目，\(N(H)\) 表示 \(H\) 的元素数目，每个陪集 \(\{g_a H\}\) 都含有 \(G\) 的 \(N(H)\) 个元素。因此，陪集个数只能是 \(N(Q)=N(G)/N(H)\)。这活脱脱就是我们最初学除法的情景，比方说，把橘子分装到一个个篮子里。</p>
+<p>\(Q\) 中的元素数目为* \(N(Q)=N(G)/N(H)\)（拉格朗日定理的影子清晰可见）。一般说来，\(Q\) 并不是 \(G\) 的子群。</p>
+<p>当然，左边也没什么特别。我们同样可以拿右陪集，即集合 \(\{h_1g,h_2g,\ldots\}=Hg\) 来玩。事实上，若 \(H\triangleleft G\)，则左陪集 \(gH\) 与右陪集 \(Hg\) 显然相同。</p>
+<p>举个例子，考虑四元数群 \(\mathcal Q\)。前面已经证明，它有正规子群 \(Z_4=\{1,-1,i,-i\}\)。构造商群† \(Q=\mathcal Q/Z_4\)，它只有 \(2=8/4\) 个元素，即 \(\{1,-1,i,-i\}\) 和 \(j\{1,-1,i,-i\}=\{j,-j,k,-k\}\)。（注意，比如 \(k\{1,-1,i,-i\}=\{j,-j,k,-k\}\)，就不会给出另一个不同的左陪集。）</p>
+<p>其实，\(Q\) 就是群 \(Z_2\)。检验起来很容易：</p>
+\[(jZ_4)(jZ_4)=\{j,-j,k,-k\}\{j,-j,k,-k\}=\{1,-1,i,-i\}=Z_4,\]
+<p>这正是 \(Z_2\) 的单位元。</p>
+<p>给定群 \(G\)，由于它的导出子群 \(D\) 是正规子群，我们总能构造商群 \(Q=G/D\)。接着还可以让 \(Q\) 来扮演 \(G\) 的角色，重复这一过程。由于取商 \(G/H\) 相当于把 \(H\) 置为单位元，而 \(D\) 又衡量着 \(G\) 的非阿贝尔程度，因此这个过程叫作阿贝尔化。</p>
+<aside>* 术语通告诉我们，\(N(G)/N(H)\) 称为 \(H\) 在 \(G\) 中的指数。</aside>
+<aside>† 当然，别把商群（quotient group）的 \(Q\) 和四元数群（quaternionic group）的 \(\mathcal Q\) 弄混了。也真不巧，平常倒没那么多以字母 q 打头的词。</aside>
+<h2 id="sec15">预告</h2>
+<p>到<a href="i-3.html">第 I.3 章</a>，我们就开始讨论连续群，比如旋转群。你马上就会看到，连续群在许多方面比有限群容易对付，牛顿和莱布尼茨带着他们那绝妙的微分概念飞身赶来了！于是我们就有了一个群元素靠近另一个群元素，特别是靠近单位元的概念。</p>
+<!--p12-->
+<p>本章附录 1 让你稍稍尝一点有限群论的滋味。<sup>7</sup> 事实上，给所有有限单群分类*，是现代数学最辉煌的成就之一。<sup>8</sup></p>
+<aside>* 其中包括发现了拥有约 \(8\times10^{53}\) 个元素的魔群。参见 M. Ronan 的《对称与魔群》（Symmetry and the Monster）。</aside>
+<h2 id="sec16">附录 1　合成列与极大正规子群</h2>
+<p>初次接触群论的读者尽可放心跳过本附录。</p>
+<p>假定我们找到了 \(G\) 的一个正规子群 \(H_1\)。那就不妨再找 \(H_1\) 的一个正规子群 \(H_2\)。依此类推。序列</p>
+\[G\triangleright H_1\triangleright H_2\triangleright\ldots\triangleright H_k\triangleright I\tag{11}\]
+<p>称为合成列。按假设，各个 \(H\) 都是上一级的正规子群，所以我们有一系列商群 \(G/H_1\supset H_1/H_2\supset H_2/H_3\supset\ldots\supset H_k\)。从物理学里找个比方，或许可以说，分子里有原子，原子里有原子核，原子核里有核子，核子里又有夸克。</p>
+<aside>译注：按通常定义，式 (11) 是次正规列，若每一步都是极大正规子群，才称为合成列。原文用 \(\supset\) 串起各个商群，它们一般并无包含关系。</aside>
+<p>还拿八元素的四元数群 \(\mathcal Q\) 作例子。我们有</p>
+\[\mathcal Q\triangleright Z_4\triangleright Z_2\triangleright I,\tag{12}\]
+<p>其中 \(Z_4=\{1,i,-1,-i\}\)，\(Z_2=\{1,-1\}\)。相应的商群为 \(\mathcal Q/Z_4=Z_2\) 和 \(Z_4/Z_2=Z_2\)。</p>
+<p>我们怎么知道 \(H_1\) 是不是 \(G\) 的最大正规子群呢？</p>
+<p>直觉博士溜达过来了。“小学里我们学过，拿一个大数去除，所得的商就小。所以我们也许会想，要是商群 \(G/H\) 小得不能再小，那正规子群 \(H\) 就该大得不能再大了。”这种直觉启发我们得到下面的定理。</p>
+<p>给定群 \(G\) 及其一个正规子群 \(H\)，作商群 \(Q=G/H\)。假定 \(Q\) 没有正规子群。那么 \(H\) 就是极大正规子群。</p>
+<p>这句话的意思是，\(G\) 没有一个更大的正规子群包含 \(H\)。我们的直觉是，若 \(Q=G/H\) 小到了极点，那 \(H\) 就大到了极点，而 \(Q=G/H\) 里若连一个正规子群都没有，总算是够小了吧。</p>
+<p>证明：我们要证明 \(H\) 是极大的。反过来假定 \(H\) 并非极大正规子群。那么 \(G\) 中就存在一个包含 \(H\) 的正规子群 \(F\)，即 \(G\triangleright F\supset H\)。把这几个群的元素列出来，\(H=\{h_1,h_2,\ldots\}\)，\(F=\{f_1,f_2,\ldots,h_1,h_2,\ldots\}\)，\(G=\{g_1,g_2,\ldots,f_1,f_2,\ldots,h_1,h_2,\ldots\}\)。也就是说，\(f\) 是那些在 \(F\) 里却不在 \(H\) 里的元素，\(g\) 则是那些在 \(G\) 里却不在 \(F\) 里的元素。注意，既然 \(H\) 是群，诸 \(h\) 之中必有一个，比方说 \(h_1\)，是单位元。</p>
+<p>首先，既然 \(H\) 是 \(G\) 的正规子群，那它当然更是 \(F\) 的正规子群了。这意味着由 \(\{H,fH\}\) 组成的商群 \(K=F/H\)（记号虽简，意思不言自明†）是一个群。商群 \(Q=G/H\) 由 \(\{H,fH,gH\}\) 组成，所以显然 \(K\subset Q\)。但我们要作出更强的断言，\(K\triangleleft Q\)。只消验算一下，例如 \((g^{-1}H)(fH)(gH)=(g^{-1}H)(fgH)=(g^{-1}fg)H=f'H\)，最后一步用到了 \(F\) 是 \(G\) 的正规子群这一事实。这与 \(Q\) 没有正规子群的假设矛盾。它明明就有一个嘛，就是 \(K\)。证毕。<sup>9</sup></p>
+<p>用 \(\mathcal Q\) 来说明这个定理。它有正规子群 \(Z_2=\{1,-1\}\)，但这个子群并非极大。此时 \(\mathcal Q/Z_2\) 是一个有 \(8/2=4\) 个元素的群，元素为 \(\{Z_2,iZ_2,jZ_2,kZ_2\}\)。这是什么群？</p>
+<p>只有两种可能，\(Z_4\) 或者克莱因四元群 \(V=Z_2\otimes Z_2\)。实际上是后者。我们这就来找出 \(\mathcal Q/Z_2\) 和 \(Z_2\otimes Z_2\) 中各元素之间的对应关系。先注意到 \((iZ_2)(iZ_2)=-Z_2=Z_2\)，又有 \((iZ_2)(jZ_2)=kZ_2\)，于是可以作如下对应：\(Z_2\leftrightarrow(+,+)\)，\((iZ_2)\leftrightarrow(-,+)\)，\((jZ_2)\leftrightarrow(+,-)\)，\(kZ_2\leftrightarrow(-,-)\)。可是 \(V\) 有一个由元素 \((+,+)\) 和 \((-,-)\) 组成的正规子群（核实它确实是正规的），这两个元素构成了 \(Z_2\)。因此，刚才已证明等于 \(V\) 的 \(\mathcal Q/Z_2\) 也有一个正规子群 \(Z_2\)。（我承认，这有点绕。列个角色表也许有帮助：\(G=\mathcal Q,\ H=Z_2,\ Q=\mathcal Q/Z_2=V\)。）既然 \(V=\mathcal Q/Z_2\) 确实有正规子群，正规子群 \(Z_2\) 果然不是极大的。</p>
+<aside>† 当然，\(fH\) 指的是 \(f_1H,f_2H,\ldots\)。</aside>
+<!--p13-->
+<h2 id="sec17">附录 2　对易子与换位子群</h2>
+<p>这个附录专门来谈术语不统一这件恼人的事。我知道数学家把 \(\langle a,b\rangle\) 称作两个群元素 \(a\) 和 \(b\) 的换位子（commutator）。我想避开这个叫法，因为 commutator（对易子）这个词在量子物理里早已根深蒂固，在那里另有含义。在物理学里，\(A\) 和 \(B\) 的对易子定义为* \([A,B]=AB-BA\)，只有在减号有定义时（比如对量子力学里的矩阵或算符）这样写才有意义。等到<a href="i-3.html">第 I.3 章</a>讨论连续群时，群元素靠近单位元这个概念才有了意义。对靠近单位元的 \(a\simeq I+A,\ b\simeq I+B\)（所谓靠近，是说 \(A\) 和 \(B\) 比起 \(I\) 来很小），就有 \(\langle a,b\rangle=a^{-1}b^{-1}ab\simeq I+[A,B]\)。所以对连续群来说，\(\langle a,b\rangle\) 和 \([A,B]\) 关系密切，但概念上仍然截然不同。</p>
+<p>在正文里，我小心翼翼地避免给 \(\langle a,b\rangle\) 起任何名字。这本书是写给物理学家的。凭我的经验，把 \(\langle a,b\rangle=a^{-1}b^{-1}ab\) 叫作 commutator，总会把一部分学生弄糊涂。还有，学生的一种典型说法是，这俩其实都一样，因为 \(\langle a,b\rangle=a^{-1}b^{-1}ab=I\) 就意味着 \(ab=ba\)，于是 \(ab-ba=0\)。这么一来就更糊涂了，因为群的定义里压根儿就没有 \(-\) 和 \(0\) 这两个符号（想想置换群的例子）。学生接着就会说起环来，可我们眼下又没在谈环。</p>
+<p>有一回我跟学生讨论这件事，有人提议叫它“grommutator”（把 group 和 commutator 拼成的“群对易子”），我倒挺喜欢。<sup>10</sup></p>
+<p>这么说来，也就不奇怪了，数学家通常把导出子群叫作“\(G\) 的换位子群”，写成 \(D=[G,G]\)。许多物理学家乍看之下都觉得这写法怪怪的。</p>
+<p>把 \(G\) 记为 \(G^{(0)}\)，就可以定义序列 \(G^{(i+1)}=[G^{(i)},G^{(i)}]\)，其中 \(i=0,1,\ldots\)。由正规子群组成的这个合成列，可能以只含单位元的平凡群告终，也可能不会。若是前者，数学家就称 \(G\) 为可解群。若 \(G^{(1)}=G\)，就称 \(G\) 为完全群。<sup>11</sup></p>
+<aside>* 在线性代数复习中已经提过。</aside>
+<h2 id="sec18">练习</h2>
+<ol>
+<li>对 2 轮换，证明 \((1a)(1b)(1a)=(ab)\)。</li>
+<li>证明当 \(n\ge3\) 时，\(A_n\) 由 3 轮换生成，即任一元素都能写成 3 轮换的乘积。</li>
+<li>证明 \(S_n\) 同构于 \(A_{n+2}\) 的一个子群。明确写出 \(S_3\) 是怎样成为 \(A_5\) 的一个子群的。</li>
+<li>列出 5 的各个分拆。（以后我们会用到。）</li>
+<li>数一数具有给定轮换结构的元素有多少个。</li>
+<li>列出 \(S_5\) 中所有可能的轮换结构，并数出具有每种结构的元素个数。</li>
+<li>证明 \(\mathcal Q\) 构成一个群。</li>
+<li>证明 \(A_4\) 不是单群。†</li>
+<li>证明 \(A_4\) 是 \(S_4\) 的正规子群（事实上还是极大的）。</li>
+<li>证明群 \(G\) 到自身的同态映射的核是 \(G\) 的正规子群。</li>
+</ol>
+<aside>† 我忍不住要在这里提一句，也许跟物理有关，在所有交错群 \(A_n\) 中，唯独 \(A_4\) 不是单群。</aside>
+<!--p14-->
+<ol start="11">
+<li>计算二面体群的导出子群。</li>
+<li>给定两个群元素 \(f\) 和 \(g\)，证明尽管一般有 \(fg\ne gf\)，但 \(fg\) 与 \(gf\) 等价（即它们在同一个等价类中）。</li>
+<li>证明偶数阶群至少含有一个平方等于单位元的元素（单位元本身不算）。</li>
+<li>利用凯莱定理，把 \(V\) 映到 \(S_4\) 的一个子群上。列出 \(V\) 中每个元素对应的置换。对 \(Z_4\) 也这样做一遍。</li>
+<li>照凯莱的办法，把含 \(n\) 个元素的有限群 \(G\) 映入 \(S_n\)。这个映射从 \(n\) 个物件的 \(n!\) 种可能置换中挑出了 \(n\) 个具有种种特殊性质的置换，称为“正则置换”。
+<ol type="a">
+<li>证明除单位元外，没有一个正则置换会让任何一个物件留在原位。</li>
+<li>证明各个正则置换把物件 1（比方说）分别送到不同的物件上。</li>
+<li>证明把一个正则置换分解成轮换时，所有轮换的长度都相同。验证你在练习 14 中得到的结果确实具备这些性质。</li>
+</ol></li>
+<li>证明在考克斯特群里，如果 \(n_{ij}=2\)，那么 \(a_i\) 和 \(a_j\) 对易。</li>
+<li>证明对正规子群 \(H\)，左陪集 \(gH\) 等于右陪集 \(Hg\)。</li>
+<li>一般说来，把一个群 \(H\) 作为子群嵌入一个较大的群 \(G\)，办法不止一种。例如，沿着 \(A_4\subset S_4\subset S_5\subset S_6\) 这条路，很自然就把 \(A_4\) 嵌入了 \(S_6\)。再找一种把 \(A_4\) 嵌入 \(S_6\) 的办法。提示：想想几何！</li>
+<li>证明 \(S_n\) 的导出子群是 \(A_n\)。（正文中关于偶置换的那番话只表明它是 \(S_n\) 的一个子群。）</li>
+<li>一组实变量 \(x\) 的实值函数 \(f_i\) 也可以构成一个群，只要这样定义乘法：给定 \(f_i\) 和 \(f_j\)，把乘积 \(f_i\cdot f_j\) 定义为函数 \(f_i(f_j(x))\)。证明函数 \(I(x)=x\) 和 \(A(x)=(1-x)^{-1}\) 生成一个三元素群。<sup>12</sup> 再证明，加上函数 \(C(x)=x^{-1}\) 就生成一个六元素群。</li>
+</ol>
+<h2 id="sec19">注释</h2>
+<ol>
+<li>术语通告诉我们，这叫作对合。</li>
+<li>Dihedral 的意思是有两个面，在这里是说允许反射。词根 hedra 的意思是座位、底部、底座。比较一下 polyhedron（多面体）这个词。二面体对称在日常生活中相当常见，例如国家标志中的阿育王法轮（Ashok Chakra）。</li>
+<li>有些读者可能认识他，他是《QFT Nut》和《G Nut》中出过场的一位深受喜爱的人物。</li>
+<li>我偏爱“不变子群”这个说法，胜过“正规子群”。可惜，这就剥夺了我讲一个超级书呆子数学笑话的乐趣。笑话出自保罗·伦特尔恩和艾伦·邓德斯的《万无一失：数学民间幽默选》（Foolproof: A Sampling of Mathematical Folk Humor）。算了，照讲不误。问：什么东西是紫色的，而且子孙后代全给送进精神病院了？答：一颗单葡萄，它连一颗正常的子葡萄都没有。（英语中把 group“群”换成近音的 grape“葡萄”，而 normal 既是“正规的”又是“正常的”。）</li>
+<li>朋友术语通还是不肯罢休，又告诉我们，一个群如果没有阿贝尔正规子群，就叫作半单群。例如，\(S_3\) 不是半单群，因为它含有阿贝尔正规子群 \(A_3\)。</li>
+<li>别跟拓扑学里的同胚映射混淆了。希腊词根 homo 意为“相同”，homeo 意为“相似”。</li>
+<li>过去，有限群似乎跟粒子物理学没多大关系，不过情况或许已经变了。有趣的是，谢尔登·格拉肖在乔治的<!--p15-->《粒子物理学中的李代数》（Lie Algebras in Particle Physics）1982 年第一版的序言里，这样夸奖这本书，说它“开头七页就把有限群论给打发了”。</li>
+<li>想读入门介绍，可以看看维基百科等。魔群于 1981 年被发现，1983 年就宣告大功告成，可是整个分类直到 2004 年才真正完成。</li>
+<li>一个天真的物理学家只消把元素数目除一除，看看 \(N(Q)=N(G)/N(H)\) 是否已经是“可能有的”最小数。</li>
+<li>还有人提过 commuter（通勤者），不过听起来太像 commutator 了。它还让我想起一个老掉牙的书呆子笑话：什么东西是紫色的，还天天通勤？一颗阿贝尔葡萄。（英语 commute 既指“通勤”也指“对易”，grape 又谐音 group。）</li>
+<li>最小的完全群是 \(A_5\)。</li>
+<li>这道练习出自 G. Hall。</li>
+</ol>
+<div class="pager"><a href="i-1.html">← I.1</a><a href="./">全书目录</a><a href="i-3.html">I.3 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>I.2 Finite Groups</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('article'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ const list=h.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

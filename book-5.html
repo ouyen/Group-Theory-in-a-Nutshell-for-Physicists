@@ -1,0 +1,174 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>序言 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="./">全书目录</a>　/　序</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">相信我，没那么难</a><a href="#sec2">优美的数学与深刻的物理——珍视你的遗产</a><a href="#sec3">给读者的建议</a><a href="#sec4">这本书写给谁看</a><a href="#sec5">群论与量子力学</a><a href="#sec6">群论的应用</a><a href="#sec7">这本书的由来</a><a href="#sec8">用这本书教课和自学</a><a href="#sec9">关于记号的几点提醒</a><a href="#sec10">临别几句话——谈谈神学家和大可省去的学问</a><a href="#sec11">致谢</a><a href="#sec12">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>序</b>　 原书 xi–xviii 页</div><h1>序言</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<!--p1-->
+<h2 id="sec1">相信我，没那么难</h2>
+<p>1951年，我有幸在普林斯顿听了拉卡教授讲李群。听完这一系列讲座，我心想：“这可真是太难了。这么多东西我学不会……难得要命，又没一点物理味儿。”</p>
+<p>——A. 萨拉姆，1979年诺贝尔物理学奖得主<sup>1</sup></p>
+<p>相信我，没那么难。群论跟物理当然大有关系，萨拉姆本人获诺贝尔奖的工作就帮我们看清了这一点。如今我们知道，在我们这个世界的最底层，规范玻色子彼此穿梭交织，正随着李群和李代数的乐曲<sup>2</sup>翩翩起舞。</p>
+<p>这本书讲群论在理论物理中的应用。倘若你想找一本讲群论的数学书，里面要有严谨的证明，要有张量的抽象<sup>3</sup>现代定义<sup>4</sup>之类，那就请另觅高明吧。凡是重要的论断，我当然都会证明，不过严谨到大多数物理学家能接受的程度也就够了。我要着重讲的是直观、具体、实用的东西。</p>
+<p>我要是碰上当今的“萨拉姆”，真想让他相信，群论其实很有物理味儿。恕我对拉卡不敬，论教法，我想争取比他教得好一点。我的目标是让你看出，群论里的概念既自然又好懂。</p>
+<!--p2-->
+<h2 id="sec2">优美的数学与深刻的物理——珍视你的遗产</h2>
+<p>伟大的数学极其出人意料，却又兼具必然之美和简约之美。</p>
+<p>——G. H. 哈代<sup>5</sup></p>
+<p>哈代心目中的这种数学，群论就是个格外鲜明的例子。群论吸引我的地方之一，是那一连串的唯一性定理，登峰造极之作便是嘉当对所有李代数的分类（见第 VI 部分）。从定义群的几条听来平淡无奇的公理出发，一座优美的数学大厦便拔地而起，其中有许许多多意想不到的定理。</p>
+<p>同事格雷格·休伯提醒我，把 group theory（群论）的字母重新排排，就成了 rough poetry（粗糙的诗）。粗糙？我可一直觉得它简直就是纯诗。</p>
+<p>群论跟十九世纪的物理学当然也有关系，但真正开始大显身手，还要从洛伦兹和庞加莱的工作算起。到了量子力学问世，群论就不可或缺了。海森堡构想出一种内部对称性，由此开辟了一个全新的世界。直到今天，人们仍在以这样或那样的方式探索这个世界。从二十世纪五十年代起，群论在好几个物理领域逐渐占据了中心地位，要说哪里最突出，恐怕要数我所谓的基础物理了。本书第 V、VII、VIII 和 IX 部分会让我们看到这一点。当然，物理学也有些领域<sup>6</sup>，至少到目前为止，似乎还不<sup>7</sup>大用得着群论。</p>
+<p>据我所知，群论在数学的许多领域，譬如代数拓扑，也起了至关重要的作用，不过那就远远超出本书的范围了。我当年学的是数学，后来才幡然醒悟。数学家对群究竟知道些什么，我虽说不清，可我知道的也足够让我明白，我在这里讲的不过是他们所知的九牛一毛。</p>
+<p>这是一本由物理学家写给物理学家看的书，讲的是数学的一个分支。迎面碰上的一个难题就是书名。得加上“写给物理学家”（for physicists）这句免责声明，跟普林斯顿大学出版社签的合同又规定我得加上“简明扼要”（in a nutshell，字面意思是“在果壳里”）。如果叫 <i>Group Theory for Physicists in a Nutshell</i>（写给果壳里的物理学家看的群论），那就成了个挺蹩脚的笑话。这样一来，实际采用的书名差不多也就唯一确定了。</p>
+<p>这是我写的第三本“果壳”丛书。至于我为什么又要写一本教科书，爱因斯坦说得比我好：“请记住，你们在学校里学到的那些奇妙的东西，是多少代人的心血结晶。如今这一切都作为遗产交到了你们手里，为的是让你们继承它，珍视它，充实它，有朝一日再忠实地把它传给自己的孩子。”<sup>8</sup></p>
+<h2 id="sec3">给读者的建议</h2>
+<p>这里给读者几条建议，尤其是给那些自学物理中的群论的读者。头一条当然是“多练习！”我强烈建议大家边读边做习题，<!--p3-->别等读到章末才动手，尤其是开头几章。据我所知，还没有谁是靠看体育频道打进 NBA 的。与其坐等群论一点点渗进脑子里，不如时常动动脑筋，相当于拿起球来投上几个篮。见到一个定理，就该拿出那位多疑的使徒多马的精神来，试着找找反例。</p>
+<p>我尤其惦记那些线性代数基础不牢的读者。这毕竟不是一本线性代数教科书，所以讲线性代数的部分（见下文），我没配多少习题。这些读者应该自己给自己出点题，哪怕很简单也好。找几个具体的数值矩阵，乘一乘，求求逆，哪怕只是为了摸摸矩阵的脾气也值得。</p>
+<h2 id="sec4">这本书写给谁看</h2>
+<p>说到这里，该谈谈需要哪些预备知识了。只要你懂线性代数，就能读这本书。为了方便读者，我原想写个简短的附录，复习一下线性代数。谁知它越长越大，到后来差不多自成一体，吵着要搬到书前头来。结果，至少就群论要用到的那部分线性代数而言，我讲得已经相当齐全了。所以，没错，就算你不懂线性代数，也大可以来啃啃这本书。</p>
+<p>有几位给我的《简明量子场论》（<i>Quantum Field Theory in a Nutshell</i>）<sup>9</sup>写推荐语或书评的人都说过类似的话：“我当学生的时候，要是有这么一本书就好了。”<sup>10</sup>这大致就是我这次给自己定的标准。我写了一本我当学生时巴不得能有的群论书。<sup>11</sup></p>
+<p>我的教学策略是让你尽快亲眼看看几个实实在在的群是怎么起作用的，有限群和连续群都得看看。比方说，到第三章你就会接触李代数了。为实施这一策略，我有一招，就是一上来就揪住旋转群往死里打。到后来，“往死里打旋转！”这句话听在我耳朵里，简直成了战斗口号。</p>
+<h2 id="sec5">群论与量子力学</h2>
+<p>刚才说“只要你懂线性代数，就能读这本书”，我没把实情全说出来。你还得懂一点量子力学。群论在量子力学中所起的作用远比在经典力学中大，原因留到第 III.1 章再讲。因此，讲到许多应用时，我都免不了要请出量子力学来。不过别怕！读这本书要用到的，与其说是量子力学本身，不如说是量子力学的语言。我希望读者听说过态、概率振幅之类的东西。用不着你蒙着眼睛也能解薛定谔方程，至于量子测量牵扯到的那些说不清道不明的哲学问题，这里当然压根儿就不会碰。</p>
+<p>第 V、VII 和 IX 部分有几章还要用到一点最初步的量子场论知识。有些读者也许索性就想跳过这几章。胆子大些的，我会尽量领着你慢慢往里走，先在第 III.3 章和第 IV.9 章复习一下拉格朗日量和哈密顿量。我们关注的当然是<!--p4-->量子场论里的群论问题，动力学问题就不多谈了。我相信，肯下功夫读通这几章的读者会有所收获，对宇宙会有更深一层的了解。万一碰上困难，我的建议是先糊里糊涂地往下读，有些论断姑且照单全收。当然，我也希望有些读者会接着学下去，把量子场论学到家（笑）。</p>
+<h2 id="sec6">群论的应用</h2>
+<p>我的想法是让读者对群论有足够的了解，碰到具体问题知道怎么下手，并无意编一部应用大全。看看我挑的应用，显然就知道我的兴趣在哪儿了，譬如洛伦兹群以及由它引出的许许多多结果，像外尔方程、狄拉克方程和马约拉纳方程。我觉得这样挺好。打个比方说，结晶学和材料科学这类学问，我骨子里对它们就没什么感觉，硬从几本教科书里把计算搬过来，有什么意思呢？（倒是有几位同事劝我这么干，好“拓宽销路”。）同样，我也不指望市面上那些讲固体物理中群论的书会讲到马约拉纳费米子。诚然，有些常规内容我也讲了，譬如为什么不存在具有五重对称性的晶体。不过，从凝聚态理论前沿近来的进展看，有些研究者也许更需要好好认识一下外尔和马约拉纳，掌握能带结构的计算倒在其次。</p>
+<p>我还想东挑一点，西拣一点，让读者尝尝各门学问的滋味，譬如数论里的欧拉函数和威尔逊定理。选题时，我偏爱大多数标准教科书里找不到的题目，譬如宇宙膨胀背后的群论。选些什么，反映了我个人的好恶。<sup>12</sup>场论、粒子物理和相对论都是群论大放异彩的舞台，所以这本书跟我之前写的两本教科书有些重叠，既自然又在所难免。</p>
+<h2 id="sec7">这本书的由来</h2>
+<p>写这本书的念头，已经在我脑海深处静静地待了好多年。我一直想写教科书，不过我很感激史蒂夫·温伯格当初建议我先写物理科普书。这两样他都写过，我觉得写其中一种，正好可以为写另一种练练手。我写的第一本科普书是《可畏的对称》（<i>Fearful Symmetry</i>）<sup>13</sup>，很高兴地告诉大家，眼看就要出版三十周年了，它的行情还挺好，新版和译本还在陆续问世。想读眼前这本书的人都知道，要谈物理学中的对称性，我很难绕得开群论，可当时我的编辑<sup>14</sup>执意要我删掉那段试着把群论讲给聪明的普通读者听的文字。我写的东西一再掺水冲淡，剩下那一点还被打发到附录里去了。因此，在某种意义上，这本书是《可畏》的续篇，写给那些已经有本事跳出科普书天地的读者。</p>
+<p>我们加州大学圣塔芭芭拉分校的物理系学生早就嚷着想多学点群论。有一学年，我的教学经历颇为有趣。<sup>15</sup>我给非物理专业的学生开了一门“给诗人的物理课”，<!--p5-->花了整整一个学季讨论《可畏》。接下来的一个学季，我又开了一门群论专题课，听课的是自称懂线性代数的高年级本科生和研究生。</p>
+<h2 id="sec8">用这本书教课和自学</h2>
+<p>如上所述，我在加州大学圣塔芭芭拉分校开过一学季的课来讲这些内容（还不止开过一次），共十周，每周讲两个半小时。要讲完整本书，时间太短了，不过这里跳一点，那里跳一点，我还是讲完了其中很大一部分。下面就是我实际用过的教学大纲。</p>
+<p>第 1 周　群的定义和实例，拉格朗日定理，构造乘法表，直积，同态，同构。</p>
+<p>第 2 周　有限群，置换群，等价类，置换的循环结构，二面体群，四元数群，正规子群，单群。</p>
+<p>第 3 周　陪集，商群，导出子群，旋转与李的构想，李代数。</p>
+<p>第 4 周　表示论，幺正表示定理，正交性定理，特征标的正交性。</p>
+<p>第 5 周　正则表示，特征标表为什么是方表，构造特征标表。</p>
+<p>第 6 周　托盘法，实表示、伪实表示和复表示，晶体，费马小定理（只讲结论）<sup>16</sup>，群论与量子力学。</p>
+<p>第 7 周　\(SO(N)\)，为什么 \(SO(3)\) 很特殊，\(SO(3)\) 的李代数，升降算符，卡西米尔不变量，球谐函数，\(SU(N)\)。</p>
+<p>第 8 周　\(SU(2)\) 是 \(SO(3)\) 的双覆盖，\(SO(4)\)，群流形上的积分。</p>
+<p>第 9 周　\(SU(3)\)，根与权，\(SO(N)\) 的旋量表示。</p>
+<p>第 10 周　嘉当分类，邓金图。</p>
+<p>这样，一学季的课就讲到第 VI 部分结束。</p>
+<p>学生得自己读些材料，补上一些课上略过的内容。当然，任课教师尽可以对这份教学计划大加改动，多讲讲这个题目，少讲讲那个题目。要是能拿自己专长领域里的材料，譬如材料科学里的东西，来补充本书，那就再好不过了。还不妨把附录和后面几章中的某些章节布置给学得好的学生，让他们也费点劲。要是能有整整一学期的时间就理想了。</p>
+<h2 id="sec9">关于记号的几点提醒</h2>
+<p>有些书用大写字母表示李群，譬如 \(SU(2)\)，用小写字母表示相应的李代数，譬如 \(su(2)\)。群和代数有必要加以区分，这我当然明白，可大小写字母不停地换来换去，我总觉得看着挺烦琐。大多数物理学家相信，凭上下文就能看出<!--p6-->说的是群还是代数。因此我也按物理学界的惯例，群和代数都写作 \(SU(2)\)。我在物理系学生中随便调查了一下，多数人赞成我的做法。当然，该说清楚的地方我还是很留心的，譬如我会说 \(SU(2)\) 和 \(SO(3)\) 只是局部同构，前者是后者的覆盖（详见第 IV 部分）。</p>
+<p>总的说来，在清楚和繁文缛节之间，我投清楚一票。我尽量不拿过多的记号给读者添负担。</p>
+<h2 id="sec10">临别几句话——谈谈神学家和大可省去的学问</h2>
+<p>愚蠢地一味求其前后一致，是小心眼里作祟的妖魔，深受小政治家、小哲学家和小神学家的崇拜。</p>
+<p>——拉尔夫·沃尔多·爱默生</p>
+<p>为了让全书的约定前后一致，我费了九牛二虎之力，到头来还是得搬出爱默生来，但愿读者既不是小政治家，也不是神学家。举个鸡毛蒜皮的例子，同样三根笛卡儿坐标轴，我高兴了就写作“\(1,2,3\)”，高兴了又写作“\(x,y,z\)”。其实我还常常故意一会儿写上标，一会儿写下标（有时也是图记号上方便），好让大家明白，上下无所谓。不过，到头来总有那么一刻，上下就大有所谓了。那时我会详详细细地解释为什么有关系。</p>
+<p>兹维·伯恩在《今日物理》上为《量子场论小书》写的书评里，有这么一句妙语：“徐一鸿写这本书的用意不在于把学生培养成专家，而在于让他们爱上这门学问。”<sup>17</sup>我写三本教科书，抱的都是这个教学宗旨。这正应了一位圣人<sup>18</sup>的话：“知之者不如好之者，好之者不如乐之者。”</p>
+<p>我已经说过，这不是一本数学教科书，而是一本给物理学家讲数学的书。在我眼里，数学的妙处在美，不在严谨，在出人意料的曲线，不在硬邦邦的肌肉。</p>
+<p>早在十九世纪，就有些数学家对日益高涨的严谨之风忧心忡忡了。在本书中扮演重要角色的夏尔·厄米，力求让学生看到数学的朴素之美，尽量避开后来爱因斯坦所谓的“多少可以省掉的渊博学问”。<sup>19</sup>就这个意义说，我是厄米的（Hermitean），也是爱因斯坦的。</p>
+<p>的确，爱因斯坦那句“物理学应当尽可能地简单，但不能再简单了”的格言，一直回响在我的几本教科书里。我已经尽力把群论讲得尽可能简单了。<sup>20</sup></p>
+<h2 id="sec11">致谢</h2>
+<p>感谢 Dillon Allen、Yoni BenTov、Shreyashi Chakdar、Joshua Feinberg、David Gross、Christine Hartmann、Greg Huber、Boris Kayser、Choonkyu Lee、Henri Orland、Joe Polchinski、<!--p7-->Rafael Porto、Srinivas Raghu、Skyler Saleebyan、Andrew Smith、Dam Thanh Son、Arkady Vainshtein、Miles Vinikow、Brayden Ware、Jake Weeks、Alexander Wickes、Yong-Shi Wu 和 Tzu-Chiang Yuan，他们各自读了本书的一章或几章，提出了宝贵的意见。特别感谢 Alex Wickes 在本书写作初期给予的帮助，是他让整个计划运转了起来。跟前两本书一样，我要感谢 Craig Kunimoto，在驯服电脑这件事上，他帮了我大忙。</p>
+<p>这本书大部分写于加利福尼亚州圣塔芭芭拉，也有一些是在访问中华民国台北的中央研究院、中华人民共和国北京的清华大学和上海的交通大学期间写的。衷心感谢各位东道主的热情款待。跟我在普林斯顿大学出版社的编辑 Ingrid Gnerlich 交谈、共事，向来都是一件乐事。能第四次请到 Cyd Westmoreland 为我做文字编辑，我非常高兴。感谢整个制作团队的辛勤工作，其中包括 Laurel Muller、Karen Fortgang、Eric Henney、Paul Anagnostopoulos、Joe Snowden 和 MaryEllen Oliver。还要感谢 Bjorn Burkel 和 Seth Koren 协助完成最后的校对。最后，也是同样重要的，我深深感谢妻子 Janice，在本书写作的整个过程中，她始终满怀爱意地支持我、鼓励我。</p>
+<h2 id="sec12">注释</h2>
+<ol>
+<li>转引自 J-Q. Chen《物理学家的群表示论》（<i>Group Representation Theory for Physicists</i>），第 1 页。</li>
+<li>到本书最后几部分，我会讲到这支乐曲的一丝“微弱的回声”。</li>
+<li>独立提出夸克概念的乔治·茨威格，对抽象的讲法有这样一番话：“美国人教数学，非常讲究形式。我跟一位出色的代数学家杰克·麦克劳克林学代数，可用的课本却是雅各布森的两卷本《抽象代数讲义》，还真够抽象的！定义好像跟结论一样多，雅各布森先生究竟是怎么想的，根本看不出来。思考的过程藏了起来，端出来的只有打磨得光鲜漂亮的证明。”说得好，说得好！</li>
+<li>相形之下，物理学家用的是具体的“老古董”定义。</li>
+<li>G. H. 哈代，《一个数学家的辩白》，剑桥大学出版社，1941 年。</li>
+<li>有些领域，我原以为群论派不上多大用场，却常常惊讶地发现它在那里也有应用。譬如，参见 S. B. Chakraborty 和 S. Sen 的《研究土星环稳定性的一种诱导表示方法》（arXiv:1410.5865）。看过电影《星际穿越》的读者或许会对这篇论文格外感兴趣。</li>
+<li>套用尤吉·贝拉的话，有些理论物理学家要是不想学群论，谁也没法让他们学。</li>
+<li>阿尔伯特·爱因斯坦，1934 年对一群学童的讲话。</li>
+<li>下文简称《量子场论小书》（QFT Nut）。</li>
+<li>譬如，见 F. 维尔切克写的推荐语，载于《量子场论小书》第一版封底或第二版卷首。</li>
+<li>说真的，我当年在高中学完线性代数后，要是能有一本像这样的书，那该多好啊！</li>
+<li>甚至还反映了别人不喜欢什么。譬如，我的论文导师叫我离杨表远远的，打那以后我就一直照办。</li>
+<li>下文简称《可畏》（<i>Fearful</i>）。</li>
+<li>他听说过霍金的名言，物理科普书里每多一个方程，销量就减半。</li>
+<li>这是应杰出的高能实验物理学家哈里·纳尔逊的敦促。</li>
+<li>就是说，书里给出了完整证明，课堂上我却没讲这个证明。</li>
+<!--p8-->
+<li>尼尔斯·玻尔：“所谓专家，就是那种……懂得的范围越来越小，懂得的东西却越来越多，到头来对空无一物无所不知的人。”</li>
+<li>我赞同孔夫子的时候屈指可数，这算一次。唉，我身边却常常尽是些知之而不乐之的人。</li>
+<li>其实，爱因斯坦似乎也是痛斥“群瘟”（die Gruppenpest）的人之一。参见<a href="i-1.html">第 I.1 章</a>。不过，我还没见过什么确凿的文献证据。</li>
+<li>本书即将完稿时，我偶然读到数学家 H. Khudaverdyan 的一段话，很是喜欢：“我记得那些简单的事，也记得自己当初怎么也弄不懂那些简单的事。正因为这样，我才成了老师。”见 A. Borovik《显微镜下的数学》，第 61 页。</li>
+</ol>
+<div class="pager"><a href="./">全书目录</a><a href="i-1.html">I.1 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>Preface</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('article'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ const list=h.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

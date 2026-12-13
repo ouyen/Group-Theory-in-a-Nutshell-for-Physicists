@@ -1,0 +1,309 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>舒尔引理与大正交定理 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="./">全书目录</a>　/　II.2</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">舒尔引理</a><a href="#sec2">舒尔引理的证明</a><a href="#sec3">大正交定理</a><a href="#sec4">特征标的正交性</a><a href="#sec5">特征标表</a><a href="#sec6">可约性的判据</a><a href="#sec7">正则表示的特征标好算得离谱</a><a href="#sec8">特征标表是方的</a><a href="#sec9">附录 1　不同的不可约表示彼此正交</a><a href="#sec10">附录 2　行正交性的第一条线索</a><a href="#sec11">附录 3　弗罗贝尼乌斯代数、群代数与类代数</a><a href="#sec12">附录 4　特征标表是方的</a><a href="#sec13">附录 5　再谈类代数</a><a href="#sec14">习题</a><a href="#sec15">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>II.2</b>　 原书 101–113 页</div><h1>舒尔引理与大正交定理</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<!--p1-->
+<p>本章<sup>1</sup>我们要证明几个优雅的定理，许多人认为它们是数学中最美的几个定理。到第 II.3 章，我们就用这些定理来确定各种有限群的不可约表示。头一回接触群论的读者也许愿意先跳过证明的细节，只把这些定理说的是什么消化一下。</p>
+<h2 id="sec1">舒尔引理</h2>
+<p>表示论中有一条至关重要的定理，叫作舒尔引理<sup>∗</sup>。它说，若 \(D(g)\) 是有限群 \(G\) 的一个不可约表示，且有某个矩阵 \(A\)，对所有 \(g\) 都满足 \(AD(g)=D(g)A\)，那么必有 \(A=\lambda I\)，其中 \(\lambda\) 是某个常数。</p>
+<p>这是什么意思？</p>
+<p>我给你一堆矩阵 \(D_1,D_2,\ldots,D_n\)，单位矩阵 \(I\) 当然跟它们全都对易。不过，你也很有可能找到一个与单位矩阵不成比例的矩阵 \(A\)，它也跟这 \(n\) 个矩阵全都对易。定理说，假如给你的 \(D_1,D_2,\ldots,D_n\) 来头不小，是堂堂一个群的不可约表示的表示矩阵，可不是随便从街角拉来凑数的一帮矩阵，那你就办不到了。</p>
+<p>要证明舒尔引理，先给这条引理来个小引理。我们可以假定 \(A\) 是厄米矩阵而不失一般性。</p>
+<p>道理如下。回想一下，根据“幺正定理”（见<a href="ii-1.html">第 II.1 章</a>），\(D(g)\) 是幺正的。对 \(AD(g)=D(g)A\) 取厄米共轭，得到 \(D(g)^\dagger A^\dagger=A^\dagger D(g)^\dagger\)。由于 \(D(g)\) 幺正，这可以写成 \(D(g)^{-1}A^\dagger=A^\dagger D(g)^{-1}\)，于是 \(A^\dagger D(g)=D(g)A^\dagger\)。两式相加、相减，得到 \((A+A^\dagger)D(g)=D(g)(A+A^\dagger)\) 和 \(i(A-A^\dagger)D(g)=D(g)i(A-A^\dagger)\)。只要舒尔引理的结论对两个厄米矩阵<!--p2-->\((A+A^\dagger)\) 和 \(i(A-A^\dagger)\) 成立，对原矩阵也就成立。所以不妨分别考察这两个矩阵，把手头的矩阵改称 \(H\)，以突出它的厄米性。</p>
+<aside>∗ 到第 III.1 章我们就会看到，舒尔引理相当于量子力学中的一个重要论断。</aside>
+<h2 id="sec2">舒尔引理的证明</h2>
+<p>我们要证明，若对所有 \(g\) 都有 \(HD(g)=D(g)H\)，则 \(H=\lambda I\)，其中 \(\lambda\) 是某个常数。</p>
+<p>由于 \(H\) 是厄米的，可以把它对角化，写成 \(H=W^\dagger H'W\)，其中 \(H'\) 是对角矩阵，\(W\) 是某个幺正矩阵。变换到那组基下，写出 \(D(g)=W^\dagger D'(g)W\)。定理中的等式 \(HD(g)=D(g)H\) 就变成</p>
+\[(W^\dagger H'W)(W^\dagger D'(g)W)=(W^\dagger D'(g)W)(W^\dagger H'W),\]
+<p>左乘 \(W\)，右乘 \(W^\dagger\)，又变成 \(H'D'(g)=D'(g)H'\)。现在把撇号丢掉。可见在定理的叙述中，除了可以假定 \(H\) 是厄米的，还可以假定它是对角的。<sup>∗</sup></p>
+<p>现在取等式 \(HD(g)=D(g)H\) 的 \(ij\) 分量（用线性代数复习中讲过的上下指标，但暂且搁置重复指标求和的约定），得</p>
+\[(HD(g))^i{}_j=H^i{}_iD^i{}_j(g)=(D(g)H)^i{}_j=D^i{}_j(g)H^j{}_j,\]
+<p>由此可知 \((H^i{}_i-H^j{}_j)D^i{}_j(g)=0\)。注意，随着 \(i,j,g\) 各自在自己的范围内取遍所有的值，这里有许许多多个方程。</p>
+<p>快到终点了。给定一对 \(i,j\)，除非对所有 \(g\) 都有 \(D^i{}_j(g)=0\)（注意这里强调的是“所有”），否则就可以断定 \(H^i{}_i=H^j{}_j\)。我们已经知道 \(H\) 是对角的，现在又证明了不同的对角元彼此相等。取遍所有可能的 \(i,j\)，就能断定 \(H\) 与单位矩阵成正比。舒尔引理证毕。</p>
+<p>表示的不可约性恰好替我们挡住了上一段里那个“除非”。假设这个表示能约化成一个三维表示和一个七维表示的直和，</p>
+\[D(g)=\begin{pmatrix}D^{(3)}(g)&0\\0&D^{(7)}(g)\end{pmatrix}.\]
+<p>那么，举例来说，\(D(g)\) 第二行第五列的元素对所有 \(g\) 都等于零。在证明中我们就没法说明 \(H^2{}_2=H^5{}_5\)。所以我们不能断定 \(H\) 与单位矩阵成正比，只能断定<sup>†</sup></p>
+\[H=\begin{pmatrix}\mu I_3&0\\0&\nu I_7\end{pmatrix}\]
+<p>是由两个单位矩阵 \(I_3\) 和 \(I_7\) 分别乘上任意实数 \(\mu,\nu\) 后堆起来的。</p>
+<aside>∗ 今后遇到类似情形，我们就不再把这些步骤一一细说，只说可以换到一组使 \(H\) 对角化的基。</aside>
+<aside>† 在物理应用中，这就已经给了我们非常有价值的信息。见第 III.1 和 III.2 章。</aside>
+<!--p3-->
+<p>再说一遍，要求表示不可约，这一点至关重要。否则，\(H\) 比如说就可能取上面那种形式，完全可以跟单位矩阵不成正比。</p>
+<h2 id="sec3">大正交定理</h2>
+<p>现在可以请出表示论的核心定理了。给定有限群 \(G\) 的一个 \(d\) 维不可约表示 \(D(g)\)，有</p>
+\[\sum_g D^\dagger(g)^i{}_jD(g)^k{}_l=\frac{N(G)}d\delta^i{}_l\delta^k{}_j\tag{1}\]
+<p>其中 \(N(G)\) 是群元素的个数。</p>
+<p>这条定理的精髓在于，它断言左边的和正比于 \(\delta^i{}_l\delta^k{}_j\)，而后者的值要么是 0，要么是 1。</p>
+<p>直觉博士踱了过来，嘴里嘀咕着，“这告诉我们，一旦对整个群求和，什么有关‘取向’的信息都冲刷得一干二净了。这就像物理中常见的情形，对角度积分或取平均之后<sup>∗</sup>，物理结果就不能偏袒任何一个方向。”</p>
+<p>还要注意，我们又用上了适合幺正矩阵的上下指标约定，在线性代数复习中已经详细解释过。</p>
+<p>右边的比例常数大可不必记。只要令 \(j=k\)，再对这个指标能取的全部 \(d\) 个值求和，就很容易确定它。左边变成 \(\sum_g\delta^i{}_l=N(G)\delta^i{}_l\)，这就把比例常数定成了 \(N(G)/d\)。</p>
+<p>以下是定理的证明。</p>
+<p>任取一个矩阵 \(X\)，构造矩阵 \(A=\sum_gD^\dagger(g)XD(g)\)。注意到根据群公理，对任意 \(g\)，</p>
+\[\begin{aligned}D^\dagger(g)AD(g)&=D^\dagger(g)\Big(\sum_{g'}D^\dagger(g')XD(g')\Big)D(g)\\&=\sum_{g'}D^\dagger(g'g)XD(g'g)=A.\end{aligned}\]
+<p>（又动用了一次重排引理。）由舒尔引理，\(A=\lambda I_d\)。取迹得 \(\operatorname{tr}A=\lambda d=\sum_g\operatorname{tr}(D^\dagger(g)XD(g))=\sum_g\operatorname{tr}X=N(G)\operatorname{tr}X\)，这就确定了 \(\lambda=\frac{N(G)}d\operatorname{tr}X\)。</p>
+<p>到此为止，讨论对任意 \(X\) 都成立。现在我们来挑一个 \(X\)，让它除了第 \(j\) 行第 \(k\) 列的元素 \(X^j{}_k=1\) 之外，处处为零（\(j,k\) 各取某个特定的数，比如 3 和 11）。于是<sup>†</sup> \(\operatorname{tr}X=\delta^k{}_j\)。现在用刚才得到的结果，算一下矩阵 \(A\) 中某个特定的元素 \(A^i{}_l\)，</p>
+\[\begin{aligned}A^i{}_l&=\sum_g(D^\dagger(g)XD(g))^i{}_l=\sum_g D^\dagger(g)^i{}_jD(g)^k{}_l\\&=\lambda\delta^i{}_l=\frac{N(G)}d\delta^i{}_l\operatorname{tr}X=\frac{N(G)}d\delta^i{}_l\delta^k{}_j,\end{aligned}\]
+<p>这恰恰就是式（1）。</p>
+<p>显然，式（1）给表示矩阵施加了一个强有力的约束。我们要毫不留情地利用这个约束来确定 \(D(g)\)。</p>
+<p>有一条重要的推论。若 \(r\) 和 \(s\) 是两个不等价的不可约表示，则 \(\sum_gD^{(r)\dagger}(g)^i{}_jD^{(s)}(g)^k{}_l=0\)。</p>
+<aside>∗ 想一想对旋转群 \(SO(3)\) 的群元素积分。</aside>
+<aside>† 左边的量没有指标，右边却有个 \(\delta^j{}_k\)，看起来也许有点怪。可在这里 \(j,k\) 只是我们随意选定的两个数。换句话说，按构造，\(X\) 就依赖于 \(j,k\)。</aside>
+<!--p4-->
+<p>有一个快捷但不严格的“物理学家式”论证。两个不可约表示若不等价，指标 \(i,j\) 和指标 \(k,l\) 就生活在截然不同的空间里，右边根本没法写出克罗内克 \(\delta\) 来。严格说来，为了强调这一点，我们本该写成 \(\sum_gD^{(r)\dagger}(g)^\mu{}_\nu D^{(s)}(g)^k{}_l=0\)。尤其是，若 \(r\) 和 \(s\) 维数不同，连克罗内克 \(\delta\) 的意义都说不通。这条推论的证明要走好几步，为了不打断叙述，我把它挪到附录 1 去了。</p>
+<p>有了这条推论，我们就能把式（1）写成更完备的形式，</p>
+\[\sum_gD^{(r)\dagger}(g)^i{}_jD^{(s)}(g)^k{}_l=\frac{N(G)}{d_r}\delta^{rs}\delta^i{}_l\delta^k{}_j\tag{2}\]
+<p>两个不可约表示相同（即等价）时，克罗内克 \(\delta^{rs}\) 等于 1，否则等于 0。</p>
+<p>看哪，这就是大<sup>2</sup>正交定理！</p>
+<h2 id="sec4">特征标的正交性</h2>
+<p>表示矩阵 \(D^{(r)}(g)\) 当然依赖于基的选取，我们总可以作相似变换 \(D^{(r)}(g)\to S^{-1}D^{(r)}(g)S\)。取个迹，就能消除这种依赖。如<a href="ii-1.html">第 II.1 章</a>所述，特征标 \(\chi^{(r)}(c)\equiv\operatorname{tr}D^{(r)}(g)\) 只依赖于 \(g\) 所属的类 \(c\)。</p>
+<p>其实式（2）所含的信息如此丰富，取迹丢掉一点也无妨。令 \(i=j\) 和 \(k=l\)，再求和。搬出那句名言“特征标是类的函数！”，就得到</p>
+\[\sum_g(\chi^{(r)}(g))^*\chi^{(s)}(g)=\sum_c n_c(\chi^{(r)}(c))^*\chi^{(s)}(c)=N(G)\delta^{rs},\]
+<p>其中 \(n_c\) 表示属于类 \(c\) 的元素个数。这样我们就导出了关于特征标的一个结论，</p>
+\[\sum_c n_c(\chi^{(r)}(c))^*\chi^{(s)}(c)=N(G)\delta^{rs}\tag{3}\]
+<p>我们将会看到，这个结果用处极大。</p>
+<p>第 II.3 章我们要研究一大批式（3）的例子，眼下先看看它用在 \(Z_N\) 上有多妙。事实上，对 \(Z_N\) 而言，式（3）的正交性说到底就是傅里叶<sup>3</sup>分析背后的思想。对 \(Z_N\)，用取值为 \(0,\ldots,N-1\) 的整数 \(k\) 标记各个表示。用同样可以取 \(0,\ldots,N-1\) 的整数 \(j\) 标记各个等价类。由于不可约表示都是一维的，立刻就知道特征标是 \(\chi^{(k)}(j)=e^{i2\pi kj/N}\)。这时特征标正交关系（3）说的就是</p>
+\[\sum_{j=0}^{N-1}e^{-i2\pi lj/N}e^{i2\pi kj/N}=\sum_{j=0}^{N-1}e^{i2\pi(k-l)j/N}=N\delta^{lk},\]
+<p>这差不多就是傅里叶那个绝妙点子的根基了。</p>
+<h2 id="sec5">特征标表</h2>
+<p>给定一个有限群，就可以编出它的“特征标表”，列出 \(\chi^{(r)}(c)\)。我们沿纵轴列出不同的等价类 \(c\)，沿横轴<!--p5--><sup>∗</sup>列出不同的不可约表示 \(r\)。为了让大家有个具体的东西好琢磨，我在这里先不作推导<sup>†</sup>，直接给出 \(A_4\) 的特征标表（仍按前面的定义，\(\omega=e^{i2\pi/3}\)），</p>
+\[\begin{array}{ccc|cccc}
+A_4&n_c&c&\mathbf1&\mathbf1'&\mathbf1''&\mathbf3\\\hline
+&1&I&1&1&1&3\\
+Z_2&3&(12)(34)&1&1&1&-1\\
+Z_3&4&(123)&1&\omega&\omega^*&0\\
+Z_3&4&(132)&1&\omega^*&\omega&0
+\end{array}\tag{4}\]
+<p>竖线左边的第三列列出了<a href="i-2.html">第 I.2 章</a>讲过的 \(A_4\) 的四个不同的等价类。每个等价类由一个“典型”成员来标明，依次为 \(I,(12)(34),(123),(132)\)。第二列列出各类所含的元素个数 \(n_c\)，依次为 \(1,3,4,4\)。一如既往，单位元“独自成一类”。第一列指明各类的代表元生成的子群。举例来说，\((123)^3=I\)，所以 \((123)\) 生成 \(Z_3\)。</p>
+<p>最上面一行（竖线右边）列出了 \(A_4\) 的四个不同的不可约表示（我们会在第 II.3 章推导出来）。按维数给它们取名，其中三个是一维的，叫作 \(\mathbf1,\mathbf1',\mathbf1''\)，还有一个是三维的，叫作 \(\mathbf3\)。</p>
+<p>不可约表示 \(\mathbf1\) 就是平凡表示，用数 1 表示群的每一个元素。于是表格主体的第一列（紧靠竖线右边那一列）就不费吹灰之力地定下来了。</p>
+<p>第一行（也是指表格主体里的，今后说的都是这个意思）给出 \(\chi^{(r)}(I)=d_r\)，即表示的维数。因为如前所述，在表示 \(r\) 中，单位元 \(I\) 总是由 \(d_r\otimes d_r\) 的单位矩阵来表示。</p>
+<p>马上就有一个推论。先定义表征群 \(G\) 的两个数，\(N(C)=\) 等价类的个数，\(N(R)=\) 不可约表示的个数。（对 \(A_4\)，两个数都是 4。）对每个 \(s\)，考虑当 \(c\) 取遍 \(N(C)\) 个可能值时，由（一般为复数的）\( (n_c)^{1/2}\chi^{(s)}(c)\) 排成的一列数。把这列数看成 \(N(C)\) 维复矢量空间里的一个矢量。式（3）告诉我们，这些矢量总共有 \(N(R)\) 个，彼此正交。换言之，表中四列按上述方式加权后彼此正交。这就叫作列正交性。</p>
+<p>可是在 \(N(C)\) 维复矢量空间里，这样的矢量最多只有 \(N(C)\) 个（做习题 1）。我们刚刚证明了</p>
+\[N(R)\le N(C)\tag{5}\]
+<aside>∗ 反过来的约定也很常用，沿横轴列出各个等价类，沿纵轴列出各个不可约表示。我用惯了当年在学校里学的那套。</aside>
+<aside>† 第 II.3 章我们要用本章学到的东西确定各种有限群的特征标表，尤其是这里给出的这张表。</aside>
+<!--p6-->
+<p>有限群的不可约表示数以类数为上界。这就回答了第 II.2 章提出的一个问题。从直觉上说，你可能并不意外。我们隐约感到，类数在某种意义上衡量了群有多复杂。</p>
+<p>本章稍后我们会证明，不等式（5）其实是等式。对 \(Z_N\) 来说，等号确实成立。前面说过，它有 \(N(C)=N\)（“人人各自成一类”），而且 \(N(R)=N\)。（好吧，连物理学家也不会把这叫作证明。）</p>
+<p>不妨回到取迹之前的正交定理（2），再玩一遍同样的把戏。显然，这回应当能得到更多信息。（先别往下读，看看你自己能不能做出来。）</p>
+<p>那么，对每个三元组 \((s,k,l)\)，考虑当 \(g\) 取遍 \(N(G)\) 个可能值时，由复数 \(D^{(s)}(g)^k{}_l\) 排成的一列数。把这列数看成 \(N(G)\) 维复矢量空间里的一个矢量。对每个 \(s\)，指标 \(k\) 和 \(l\) 各能取 \(d_s\) 个值，所以这种矢量共有 \(\sum_s d_s^2\) 个。式（2）告诉我们，它们彼此正交。于是照前面那样推理，便得到</p>
+\[\sum_s d_s^2\le N(G)\tag{6}\]
+<p>和刚才一样，从直觉上讲，存在某种上界或许不会让你吃惊。群的“大小” \(N(G)\) 既然定了，它的不可约表示就不可能“太大”。（可约表示倒是随你高兴，爱堆多大就能堆多大。）</p>
+<p>后面我们会证明，不等式（6）其实也是等式。</p>
+<h2 id="sec6">可约性的判据</h2>
+<p>假如有个看起来不大可靠的家伙，想卖给你一个二手表示，赌咒发誓到了你手里绝不会散架。有没有办法验验他这话是真是假？</p>
+<p>给定一个表示，怎么检验它可不可约呢？假设它可约。把表示矩阵想成由一摞不可约表示堆成的样子，</p>
+\[D(g)=\begin{pmatrix}\ddots&0&0&0&0\\0&D^{(r)}(g)&0&0&0\\0&0&\ddots&0&0\\0&0&0&D^{(s)}(g)&0\\0&0&0&0&\ddots\end{pmatrix}\quad(\forall g\in G)\tag{7}\]
+<p>具体说来，维数为 \(d_r\) 的不可约表示 \(r\) 可能出现 \(n_r\) 次。（例如<sup>∗</sup>，在式（II.1.9）中，不可约表示 \(\mathbf1\) 和 \(\mathbf3\) 各出现<!--p7-->两次。）于是这个表示的特征标为 \(\chi(c)=\sum_r n_r\chi^{(r)}(c)\)。根据式（3），</p>
+\[\begin{aligned}\sum_c n_c\chi^*(c)\chi(c)&=\sum_c n_c\sum_{r,s}n_rn_s\chi^{*(r)}(c)\chi^{(s)}(c)\\&=N(G)\sum_{r,s}n_rn_s\delta^{rs}=N(G)\sum_r(n_r)^2\end{aligned}\tag{8}\]
+<aside>∗ 没错，式（II.1.9）讲的是旋转群，本章讨论的重点则是有限群。请注意，一个不可约表示在可约表示中出现多少次，这个概念既适用于连续群，也适用于有限群。</aside>
+<p>这个结果威力很大，在第 II.3 章我们会一再看到它大显身手。眼下先看看它告诉我们些什么。</p>
+<p>给定一个表示，只要取几次迹算出 \(\chi(c)\)，再对 \(c\) 三下两下求个和，就能得到 \(\sum_r(n_r)^2\) 这个量。若它等于 1，我们便知道有一个 \(n_r\) 等于 1，其余的 \(n_r\) 全都等于 0。（\(n_r\) 是不可约表示 \(r\) 在给定表示中出现的次数，必定是非负整数。）给定的表示 \(D(g)\) 只含不可约表示 \(r\)，而且恰好一次。换句话说，\(D(g)\) 不可约，它其实就是 \(D^{(r)}(g)\)。</p>
+<p>反过来，若 \(\sum_r(n_r)^2\) 大于 1，那给我们的表示果然可约。其实，若 \(\sum_r(n_r)^2>1\) 但又不太大，我们一眼就能看出它分解成的各个不可约表示的维数。比方说，假设 \(\sum_r(n_r)^2=3\)，那唯一的可能就是三个不同的不可约表示各出现一次。</p>
+<aside>译注　这里仅凭平方和能确定的是各表示出现的次数。要确定它们各自的维数，还需要别的信息。</aside>
+<p>我们还可以更进一步。取人家兜售给你的那个表示的特征标，拿它跟表示 \(r\) 的特征标作缩并，</p>
+\[\sum_c n_c\chi^{*(r)}(c)\chi(c)=\sum_c n_c\sum_s n_s\chi^{*(r)}(c)\chi^{(s)}(c)=N(G)n_r\tag{9}\]
+<p>这样一来，\(n_r\) 就确定了。那个摆在眼前的二手表示会不会散架，我们看得出来，连它会散成几块也知道。</p>
+<p>提请注意记号。这场游戏里出场的数很多，很容易搞混。我们来清点一下。\(N(C)\) 是等价类的个数，\(n_c\) 是类 \(c\) 的成员个数，\(N(G)\) 是群元素的个数，\(N(R)\) 是群所拥有的不可约表示的个数。这些数都是给定的群本身所固有的。至于 \(n_r\)，即表示 \(r\) 在给定的某个可能可约的表示中出现的次数，则只反映那个特定表示的情况。务必把这些不同的概念区分清楚。</p>
+<h2 id="sec7">正则表示的特征标好算得离谱</h2>
+<p><a href="i-2.html">第 I.2 章</a>里你学过凯莱定理，任何有 \(N(G)\) 个元素的有限群 \(G\) 都是置换群 \(S_{N(G)}\) 的子群。又如<a href="ii-1.html">第 II.1 章</a>所述，\(S_{N(G)}\) 有一个维数为 \(N(G)\) 的定义表示，所以任何有限群 \(G\) 都有一个 \(N(G)\) 维的表示，称为正则表示。</p>
+<p>把上一节的结果用到有限群 \(G\) 的正则表示上试试。注意，构成正则表示的矩阵个头相当大，<!--p8-->阶数是 \(N(G)\)。（例如，对 \(A_4\) 来说，它们是 \(12\times12\) 矩阵。）不过这些矩阵里满是零，<a href="ii-1.html">第 II.1 章</a>我们已经拿 \(S_4\) 示范过了。</p>
+<p>直觉博士溜达过来，嘀咕着，“个头大到阶乘那个份儿上，又有那么多零，我觉得这正则表示准能约化出一大堆东西来。”</p>
+<p>拜这么多零所赐，正则表示的特征标好算得离谱。按构造，除了代表单位元 \(I\) 的单位矩阵，其他矩阵的对角线上一个非零元都没有。只有单位元的特征标 \(\chi(I)\) 不为零（单位元独自成一类，所以这一类的成员数为 1）。跟任何表示的情形都一样，特征标 \(\chi(I)\) 等于表示的维数，而正则表示的维数按构造就是 \(N(G)\)。</p>
+<p>把可约性判据（8）用到正则表示上，得到 \(\sum_c n_c\chi^*(c)\chi(c)=(\chi(I))^2=N(G)^2=N(G)\sum_r(n_r)^2\)。于是 \(\sum_r(n_r)^2=N(G)\)，对非平凡群来说当然大于 1。可见正则表示可约。直觉博士的直觉正中靶心。</p>
+<p>另外，对正则表示来说，式（9）给出 \(\sum_c n_c\chi^{*(r)}(c)\chi(c)=\chi^{*(r)}(I)\chi(I)=d_rN(G)=N(G)n_r\)，于是</p>
+\[n_r=d_r\tag{10}\]
+<p>这个了不起的结果说，在正则表示中，每个不可约表示 \(r\) 的维数 \(d_r\) 是多少，它就出现多少次。由此可见，正则表示中的矩阵有如下形式，</p>
+\[D^{\mathrm{reg}}(g)=\begin{pmatrix}\ddots&0&0&0&0\\0&D^{(r)}(g)&0&0&0\\0&0&\ddots&0&0\\0&0&0&D^{(r)}(g)&0\\0&0&0&0&\ddots\end{pmatrix}\tag{11}\]
+<p>其中 \(d_r\times d_r\) 矩阵 \(D^{(r)}(g)\) 出现了 \(d_r\) 次。我们知道 \(D^{\mathrm{reg}}(g)\) 是一个 \(N(G)\times N(G)\) 矩阵，于是得知</p>
+\[\sum_r d_r^2=N(G)\tag{12}\]
+<p>兑现承诺了，不等式（6）果然是等式。</p>
+<h2 id="sec8">特征标表是方的</h2>
+<p>到这里，我们可以接着证明 \(N(C)\le N(R)\)，再结合式（5）便得到</p>
+\[N(C)=N(R)\tag{13}\]
+<p>刚才那个不等式的证明有点曲折，我把它挪到附录 4 去了。</p>
+<!--p9-->
+<p>知道群的结构，差不多就等于知道它的元素怎么分类，尤其是知道类数 \(N(C)\)。这样也就知道了不可约表示的个数 \(N(R)\)，从而知道求和式 \(\sum_r d_r^2=N(G)\) 里共有多少项。当 \(N(G)\) 较小时，这个约束强得往往能把各不可约表示的维数唯一地定下来。比如 \(A_4\) 有四个等价类，所以有 \(1^2+d_1^2+d_2^2+d_3^2=12\)。唯一的解是 \(1^2+1^2+1^2+3^2=12\)。我们断定，有三个互不等价的一维不可约表示和一个三维不可约表示。</p>
+<p>知道特征标表是方的以后，我们不妨写下 \(U^c{}_s=\sqrt{\frac{n_c}{N(G)}}\chi^{(s)}(c)\)。于是列正交关系（3）就有了一个颇能给人启发的形式，\(\sum_c(U^c{}_r)^*U^c{}_s=\sum_c(U^\dagger)^r{}_cU^c{}_s=\delta^r{}_s\)（我们给克罗内克 \(\delta\) 发明了一种新记号，这点自由我们当然有）。换句话说，把适当归一化后的特征标表看成矩阵，它就是幺正矩阵。可是 \(U^\dagger U=I\) 蕴含 \(UU^\dagger=I\)，反过来也就有 \(U^\dagger U=I\)。把 \(UU^\dagger=I\) 展开来写，说的就是不同的行彼此正交，\(\sum_r\chi^{(r)}(c)^*\chi^{(r)}(c')=N(G)\delta^{cc'}/n_c\)。还要注意，第一行的正交归一条件又给出了式（12）。</p>
+<p>我要提醒读者，这可算不上行正交性<sup>4</sup>的证明<sup>∗</sup>。附录 4 证明特征标表是方的时，中途有一步就得先证明行正交性。</p>
+<p>直觉博士又溜达过来了。“一个群能有多少个不可约表示，你原先的直觉是怎么说的？”他问道，接着又嘀咕起来，“我的直觉是，群越复杂，不可约表示就越多。式（13）表明，我这感觉还真对，而且衡量群有多复杂的那个量，恰恰就是类数。”</p>
+<aside>∗ 不过用它来帮助记忆倒是很管用。</aside>
+<h2 id="sec9">附录 1　不同的不可约表示彼此正交</h2>
+<p>现在来讨论正文没有处理的情形 \(d_r\ne d_s\)。跟前面一样，构造 \(A=\sum_gD^{(r)\dagger}(g)XD^{(s)}(g)\)，不过这回 \(A\) 和 \(X\) 都是 \(d_r\times d_s\) 的矩形矩阵。跟前面一样，有 \(D^{(r)\dagger}(g)AD^{(s)}(g)=A\)，于是</p>
+\[AD^{(s)}(g)=D^{(r)}(g)A\quad\Longrightarrow\quad A^\dagger D^{(r)\dagger}(g)=D^{(s)}(g)^\dagger A^\dagger\tag{14}\]
+<p>左乘 \(A\)，得到 \(AA^\dagger D^{(r)\dagger}(g)=AD^{(s)}(g)^\dagger A^\dagger\)，可以写成</p>
+\[AA^\dagger D^{(r)}(g^{-1})=AD^{(s)}(g^{-1})A^\dagger\tag{15}\]
+<p>这里我们用到了两个表示的幺正性。由 \(D^{(r)\dagger}(g)D^{(r)}(g)=I\) 连同 \(D^{(r)}(g^{-1})D^{(r)}(g)=I\) 可知 \(D^{(r)\dagger}(g)=D^{(r)}(g^{-1})\)，把 \(r\) 换成 \(s\) 也一样。利用式（14），有 \(AA^\dagger D^{(r)}(g^{-1})=D^{(r)}(g^{-1})AA^\dagger\)。注意，\(A\) 是 \(d_r\times d_s\) 的，\(A^\dagger\) 是 \(d_s\times d_r\) 的，因而 \(AA^\dagger\) 其实是个 \(d_r\times d_r\) 的方阵。可 \(g^{-1}\) 也同样是“任意群元素”，所以刚得到的等式正好满足舒尔引理的前提，由此可知 \(AA^\dagger=\lambda I_{d_r}\)。（同理可证 \(A^\dagger A\propto I_{d_s}\)。）</p>
+<p>现在可以证明 \(\lambda=0\) 了。要讲得清楚些，最好给 \(d_r,d_s\) 取两个具体的值，比如分别取 7 和 3。请在脑子里描绘一下等式 \(\underbrace{(7\otimes3)}_A\underbrace{(3\otimes7)}_{A^\dagger}=\lambda I_7\)。</p>
+<!--p10-->
+<p>看看这张示意图，</p>
+<figure><img loading="lazy" src="assets/c13-10-152-274.png" alt="原书第 110 页图表或公式" width="740" style="aspect-ratio:612.0/96.624"></figure>
+<p>这里的 \(x\) 泛指各种数。只消给 \(A\) 添上四列零，构造一个新矩阵 \(B\)。也就是说，定义 \(j\le3\) 时 \(B^i{}_j=A^i{}_j\)，\(j\ge4\) 时 \(B^i{}_j=0\)。显然有 \(\underbrace{(7\otimes7)}_B\underbrace{(7\otimes7)}_{B^\dagger}=\lambda I_7\)。再看一张示意图就清楚了，</p>
+<figure><img loading="lazy" src="assets/c13-10-350-475.png" alt="原书第 110 页图表或公式" width="740" style="aspect-ratio:612.0/99.0"></figure>
+<p>现在对等式两边取行列式，就得到<sup>∗</sup> \(\lambda=0\)。这样我们就如愿证明了 \(A=\sum_gD^{(r)\dagger}(g)XD^{(s)}(g)=0\)（对任意 \(X\)）。</p>
+<p>还没完全结束呢。要是两个不等价的表示 \(r,s\) 碰巧维数相同，又怎么样？</p>
+<p>由于 \(d_r=d_s\)，\(A\) 是方阵。情形 1，\(\det A=0\Rightarrow\lambda=0\)，定理得证。情形 2，\(\det A\ne0\Rightarrow\lambda\ne0\)。于是 \(A^{-1}\) 存在，先前的等式 \(AD^{(s)}(g)=D^{(r)}(g)A\) 就意味着 \(D^{(s)}(g)=A^{-1}D^{(r)}(g)A\)，这可是在说表示 \(r\) 和 \(s\) 其实等价。</p>
+<aside>∗ 这里用了线性代数复习中的两个结果，乘积的行列式等于行列式的乘积，以及拉普拉斯展开式。</aside>
+<h2 id="sec10">附录 2　行正交性的第一条线索</h2>
+<p>正文里我们证明了，表示 \(r\) 在正则表示中出现 \(d_r\) 次，所以类 \(c\) 在正则表示中的特征标为 \(\chi^{\mathrm{reg}}(c)=\sum_r d_r\chi^{(r)}(c)\)。</p>
+<p>稍稍滥用一下记号，程度小到无穷小吧。让 \(I\) 也表示单位元傲然独占的那个类。由于 \(\chi^{(r)}(I)\)（单位元在表示 \(r\) 中的特征标）就是 \(d_r\)（表示 \(r\) 的维数），刚才关于正则表示的结果也可以写成 \(\chi^{\mathrm{reg}}(c)=\sum_r\chi^{(r)}(I)\chi^{(r)}(c)\)。尤其是，若 \(c\) 不是 \(I\)，则 \(0=\chi^{\mathrm{reg}}(c)=\sum_r\chi^{(r)}(I)\chi^{(r)}(c)\)。可若 \(c\) 就是 \(I\)，则 \(N(G)=\chi^{\mathrm{reg}}(I)=\sum_r(\chi^{(r)}(I))^2\)，其中第一个等号只不过道出了正则表示的维数。我们又得到了式（12）。</p>
+<p>有趣的是，\(c\ne I\) 时 \(\sum_r\chi^{(r)}(I)\chi^{(r)}(c)=0\)，这说的就是特征标表的第一行跟其余各行都正交。这给了我们关于行正交性的第一条线索。行正交性说的是所有的行都彼此正交。我们将在附录 3 中证明这一点。</p>
+<aside>译注　原书此处写作附录 3。附录 3 引入所需的类代数，证明见附录 4。</aside>
+<!--p11-->
+<h2 id="sec11">附录 3　弗罗贝尼乌斯代数、群代数与类代数</h2>
+<p>群由它的乘法结构来定义，在这个结构里，把群元素加起来毫无意义。把置换 \((12)(34)\) 和 \((123)\) 相加，能是什么意思呢？不过，数学家当然有自由去考虑一种代数，其中的对象形如 \(\sum_i a_i g_i\)，这里 \(a_i\) 是一堆数。我们可以相当自然地把这样的对象相加、相乘，</p>
+\[\sum_i a_i g_i+\sum_i b_i g_i=\sum_i(a_i+b_i)g_i,\qquad \Big(\sum_i a_i g_i\Big)\Big(\sum_j b_j g_j\Big)=\sum_{ij}a_i b_j(g_i g_j).\]
+<p>这种代数结构叫作群 \(G\) 的弗罗贝尼乌斯代数（或群代数）。</p>
+<p>考虑一个等价类 \(c=\{g_1^{(c)},\ldots,g_{n_c}^{(c)}\}\)。上标 \(c\) 指明群元素所属的类 \(c\)，下标则用来区分该类的不同成员。定义类平均<sup>∗</sup></p>
+\[K(c)\equiv\frac1{n_c}\sum_i g_i^{(c)}\tag{16}\]
+<p>把各个类叫作 \(c,d,e,\ldots\)，再把各个类平均乘起来，\(K(c)K(d)=n_c^{-1}n_d^{-1}\sum_i\sum_jg_i^{(c)}g_j^{(d)}\)。注意这个二重和包含 \(n_cn_d\) 项。对任意 \(g\in G\)，</p>
+\[g^{-1}\Big(\sum_i\sum_jg_i^{(c)}g_j^{(d)}\Big)g=\sum_i\sum_j(g^{-1}g_i^{(c)}g)(g^{-1}g_j^{(d)}g)=\sum_i\sum_jg_i^{(c)}g_j^{(d)}\tag{17}\]
+<p>可见，用任意 \(g\) 作相似变换，这 \(n_cn_d\) 个群元素不过是彼此调换一下位置。</p>
+<p>这不意味着它们必定只构成一个类。一般说来，它们可以构成一批类 \(e\)。所以乘积 \(K(c)K(d)\) 等于各个类平均的线性组合。我们有理由写下</p>
+\[K(c)K(d)=\sum_e\Gamma(c,d;e)K(e)\tag{18}\]
+<p>这就定义了类系数 \(\Gamma(c,d;e)\)，按构造它们是正整数。类系数衡量类 \(e\) 在类 \(c\) 与类 \(d\) 的乘积里出现了多少次。群代数的这个子代数叫作类代数（见附录 5）。<sup>5</sup> 读到这儿要是有点糊涂，就挑一个你最喜欢的有限群，把它的类代数算出来。留作练习！</p>
+<aside>译注　原文说类系数是正整数，这对未归一化的类和中非零的系数成立。式（16）用的是类平均，式（18）中的系数一般是非负有理数，例如下文的 \(\Gamma(c,\bar c;I)=1/n_c\)。</aside>
+<aside>∗ 定义里去掉因子 \(n_c^{-1}\) 所得的相应对象叫作类和。</aside>
+<h2 id="sec12">附录 4　特征标表是方的</h2>
+<p>现在转到表示矩阵的层次。对某个表示 \(D(g)\) 和某个类 \(c\)，定义<sup>†</sup></p>
+\[\mathcal D(c)\equiv\frac1{n_c}\sum_{g\in c}D(g)\tag{19}\]
+<p>（为了让式子清爽些，暂时把 \(D^{(r)}(g)\) 上的上标 \((r)\) 略去。）注意，\(\mathcal D(c)\) 是表示矩阵的加权和（既然是矩阵，当然可以相加），自身却并非表示矩阵。千万别把它和 \(D(g)\) 混为一谈。</p>
+<p>我们又要故技重施了。注意对任意 \(g'\)，</p>
+\[D(g'^{-1})\mathcal D(c)D(g')=\frac1{n_c}\sum_{g\in c}D(g'^{-1}gg')=\mathcal D(c)\tag{20}\]
+<p>于是由舒尔引理，\(\mathcal D(c)=\lambda(c)I\)，其中 \(I\) 是与 \(D(g)\) 同维的单位矩阵，\(\lambda(c)\) 是某个依赖于类的常数。取迹得 \(\chi(c)=\lambda(c)\chi(I)\)，由此定出 \(\lambda(c)=\chi(c)/\chi(I)\)。</p>
+<aside>† 一定要分清 \(\mathcal D\) 和 \(D\)。</aside>
+<!--p12-->
+<p>参照式（18），现在有</p>
+\[\mathcal D(c)\mathcal D(d)=\sum_e\Gamma(c,d;e)\mathcal D(e)\tag{21}\]
+<p>利用 \(\mathcal D(c)=\lambda(c)I\)，得到 \(\lambda(c)\lambda(d)=\sum_e\Gamma(c,d;e)\lambda(e)\)。代入 \(\lambda(c)=\chi(c)/\chi(I)\)，终于得到</p>
+\[\chi(c)\chi(d)=\chi(I)\sum_e\Gamma(c,d;e)\chi(e)\tag{22}\]
+<p>注意，\(n_c,n_d,n_e\) 和 \(\Gamma(c,d;e)\) 是群本身的性质，\(\chi(c),\chi(d),\chi(e)\) 和 \(\chi(I)\) 则还取决于具体的表示 \(r\)（先前说好了把它略去）。</p>
+<p>现在恢复指标 \(r\)，把上式写成 \(\chi^{(r)}(c)\chi^{(r)}(d)=\chi^{(r)}(I)\sum_e\Gamma(c,d;e)\chi^{(r)}(e)\)。对 \(r\) 求和，得到</p>
+\[\sum_r\chi^{(r)}(c)\chi^{(r)}(d)=\sum_e\Gamma(c,d;e)\sum_r\chi^{(r)}(I)\chi^{(r)}(e)=\Gamma(c,d;I)N(G)\tag{23}\]
+<p>最后一个等号来自附录 2 第二段的结果，即 \(\sum_r\chi^{(r)}(I)\chi^{(r)}(e)\) 在 \(e\ne I\) 时为零，在 \(e=I\) 时等于 \(N(G)\)。</p>
+<p><a href="i-2.html">第 I.2 章</a>我们定义了类 \(\bar c\)，它由类 \(c\) 所含全部元素的逆元组成。由于 \(\chi^{(r)}(d)=\chi^{(r)}(\bar d)^*\)，为了下面讨论方便，可以把式（23）写成 \(\sum_r\chi^{(r)}(\bar d)^*\chi^{(r)}(c)=\Gamma(c,d;I)N(G)\)。</p>
+<p>把 \(c\) 和 \(\bar c\) 乘起来，按构造，单位元出现 \(n_c\) 次。换句话说，注意到 \(K\) 定义里的因子 \(1/n_c\)，我们有 \(\Gamma(c,\bar c;I)=1/n_c\)（这里又用 \(I\) 表示单位元独占的那个类）。反之，若 \(d\ne\bar c\)，则 \(\Gamma(c,d;I)=0\)，因为这时两类 \(c,d\) 的乘积中不会含有单位元。于是得到</p>
+\[\sum_r\chi^{(r)}(c)^*\chi^{(r)}(c')=\frac{N(G)}{n_c}\delta^{cc'}\tag{24}\]
+<p>两个不同的类 \(c,c'\) 的特征标彼此正交。</p>
+<p>如约所言，我们导出了行正交性。这意味着，在一个 \(N(R)\) 维矢量空间里，我们有了 \(N(C)\) 个彼此正交的矢量。所以 \(N(C)\le N(R)\)。如正文所述，这就意味着 \(N(C)=N(R)\)。特征标表果然是方的。</p>
+<h2 id="sec13">附录 5　再谈类代数</h2>
+<p>附录 3 中我们引进类代数，作为证明行正交性的工具。其实类代数本身就很有趣，能告诉我们不少关于群的事情。本附录再谈谈类代数的一些性质。</p>
+<p>首先，这是个阿贝尔代数，因为</p>
+\[K(c)K(d)=K(d)K(c)\tag{25}\]
+<p>其次，</p>
+\[K(c)K(\bar c)=\frac1{n_c}I+\ldots\tag{26}\]
+<p>这里把 \(K(I)\) 写成了 \(I\)（其实算不上滥用记号，因为 \(I\) 独自成一类）。</p>
+<p>现在我们索性把式（18）改写成</p>
+\[K(c)K(d)=\sum_e n_ef(c,d,e)K(\bar e)\tag{27}\]
+<p>这里定义了 \(f(c,d,e)\equiv\Gamma(c,d;\bar e)/n_e\)，并且注意到对 \(e\) 求和与对 \(\bar e\) 求和是一回事。你马上就会看到，记号上这么（微不足道地）改一改能带来什么方便。</p>
+<!--p13-->
+<p>用 \(K(e)\) 右乘式（27），得到</p>
+\[K(c)K(d)K(e)=\sum_a n_af(c,d,a)K(\bar a)K(e)=f(c,d,e)I+\ldots\tag{28}\]
+<p>第二个等号是这么来的。注意乘积 \(K(\bar a)K(e)\) 等于一堆 \(K\) 的和，但只有 \(a=e\) 那一项才可能出现 \(K(I)\)（因为这时 \(K(\bar e)\) 里含有 \(K(e)\) 中各群元素的逆元），然后再用式（26）和（27）即可。因此，类代数的结构常数 \(f(c,d,e)\) 衡量了单位元 \(I\) 在三个类平均的乘积 \(K(c)K(d)K(e)\) 中所占的分量。</p>
+<p>可是这个代数是阿贝尔的，这样一来，我们就证明了结构常数 \(f(c,d,e)\) 对它的三个宗量完全对称，也就是说，交换任意两个宗量都不变，</p>
+\[\begin{aligned}f(c,d,e)&=f(d,c,e)=f(d,e,c)=f(e,c,d)\\&=f(c,e,d)=f(e,d,c)\end{aligned}\tag{29}\]
+<p>若用 \(\Gamma(c,d;e)\) 来表达这个对称性，就有点别扭了。记号本身也反映了这一点，\(\Gamma(c,d;e)\) 里有个分号，\(f(c,d,e)\) 里没有。此外，\(f(c,d,e)=f(\bar c,\bar d,\bar e)\)。练习！请证明这一点。接着，再用结合律证明</p>
+\[\sum_e f(c,d,e)f(\bar e,a,b)=\sum_e f(d,a,e)f(\bar e,c,b)\tag{30}\]
+<aside>译注　式（30）照原书保留。按式（27）的归一化，从结合律推出的等式两边应在求和号内各乘一个 \(n_e\)。</aside>
+<h2 id="sec14">习题</h2>
+<ol>
+<li>证明在三维复矢量空间中，三个矢量 \(\begin{pmatrix}1\\1\\1\end{pmatrix},\begin{pmatrix}1\\\omega\\\omega^*\end{pmatrix},\begin{pmatrix}1\\\omega^*\\\omega\end{pmatrix}\)（其中 \(\omega=e^{i2\pi/3}\)）彼此正交。再证明，与这三个矢量都正交的矢量 \(\begin{pmatrix}u\\v\\w\end{pmatrix}\) 必为零。证明 \(d\) 维复矢量空间里至多有 \(d\) 个彼此正交的非零矢量。</li>
+<li>确定 \(D_5=C_{5v}\) 的类代数乘法表。</li>
+<li>证明 \(f(c,d,I)=\delta_{\bar c d}/n_c\)。</li>
+<li>证明 \(f(c,d,e)=f(\bar c,\bar d,\bar e)\)。</li>
+<li>证明式（30）。</li>
+<li>用舒尔引理证明下面这个几乎不言自明的事实，阿贝尔群的所有不可约表示都是一维的。</li>
+</ol>
+<h2 id="sec15">注释</h2>
+<ol>
+<li>不要把伊萨伊·舒尔（Issai Schur）和另一位德国数学家弗里德里希·舒尔（Friedrich Schur）弄混。</li>
+<li>这里的“大”，跟用来称颂交响曲和帝王的那个“大”是一个意思。参看牛顿的两条绝妙定理和高斯的绝妙定理（Theorema Egregium）。</li>
+<li>别忘了，物理学和数学界的许多伟人都当过炮兵军官，像 C. 傅里叶、E. 薛定谔、K. 施瓦茨希尔德、R. 图恩等等。</li>
+<li>我见过有些书误把这个论证当成行正交性的证明。</li>
+<li>别把类代数（class algebra）跟你当年肯定轻轻松松就过了的代数课（algebra class）搞混了（哈哈）。</li>
+</ol>
+<div class="pager"><a href="ii-1.html">← II.1</a><a href="./">全书目录</a><a href="ii-i1.html">II.i1 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>II.2 Schur’s Lemma and the Great Orthogonality Theorem</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('article'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ const list=h.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>
