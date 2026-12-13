@@ -1,0 +1,173 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电子自旋与克拉默斯简并 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="./">全书目录</a>　/　IV.6</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">自旋 \(\tfrac12\) 的神秘魅力</a><a href="#sec2">电子自旋</a><a href="#sec3">电子的波函数</a><a href="#sec4">自旋进动</a><a href="#sec5">时间反演与反幺正算符</a><a href="#sec6">克拉默斯简并</a><a href="#sec7">那个神秘而诡异的年代</a><a href="#sec8">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>IV.6</b>　 原书 255–260 页</div><h1>电子自旋与克拉默斯简并</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<span class="pageanchor" id="p255"></span>
+<h2 id="sec1">自旋 \(\tfrac12\) 的神秘魅力</h2>
+<p>1913 年，尼尔斯·玻尔大胆假定角动量是量子化的，只能取 \(\hbar\) 的整数倍，就这样解出了氢原子问题。物理学家们震惊了，震惊了，震惊了。可真正让他们目瞪口呆的事发生在 1925 年。那一年，乔治·乌伦贝克和萨姆·古兹密特提出<sup>1</sup>，电子会自旋<sup>2</sup>，角动量为 \(\tfrac12\hbar\)。</p>
+<p>乍一想，凡是把转过 \(2\pi\) 的旋转表示为 \(-I\) 的表示，在物理学里似乎都一无是处。可是，量子力学那不可思议的奥妙，竟使角动量 \(\tfrac12\) 的表示免遭埋没。转过 \(2\pi\) 时，粒子的波函数 \(\Psi\) 完全可以变号，因为我们假定物理可观测量都是由 \(\Psi^\dagger\) 和 \(\Psi\) 构成的双线性式，例如自旋矢量 \(\Psi^\dagger\frac{\vec\sigma}{2}\Psi\)（见下文），它显然不会变号。</p>
+<p>如今我们知道，带有自旋 \(\tfrac12\) 的可不止电子。构成物质的基本粒子——夸克和轻子——全都带有自旋 \(\tfrac12\)。在许多理论物理学家眼里，自旋 \(\tfrac12\) 至今仍有一种神秘的魅力。</p>
+<p>我们将在第 VII.4 章讲到，描述自旋 \(\tfrac12\) 粒子的是美得令人惊叹的狄拉克方程。</p>
+<p>几十年后，盖尔曼最初提出夸克时，理论物理学界有许多人心存疑虑，有些人甚至抱有敌意。单说夸克所带的分数电荷，就和人们的成见相抵触。喜欢夸克的名家寥寥无几，狄拉克是其中之一。盖尔曼问他为什么，狄拉克答道：“它们的自旋是 \(\tfrac12\)，对吧？”</p>
+<h2 id="sec2">电子自旋</h2>
+<p>发现<sup>3</sup>电子的自旋为 \(\tfrac12\)，无疑是物理学史上最激动人心的篇章之一。想想看，量子力学初创时，乱成一团的量子数把人们弄得多么糊涂。后来大家才意识到，要解释光谱<span class="pageanchor" id="p256"></span>数据，还得额外引入一个神秘的量子数。即便有人提出了电子自旋，信与不信还得看你的哲学立场。信奉经验实证主义的人非得问个明白，一个自转的粒子怎么会有 \(\tfrac12\) 的自旋，这又是什么意思？奉行数学实用主义的人则会说，只要一个粒子的量子态按旋转群的覆盖群的二维表示变换，它就带有自旋 \(\tfrac12\)。就这么回事。</p>
+<p>在一个很远很远的星系里，物理学家大有可能早已把旋转群的二重覆盖摸得一清二楚，因而能预言自旋 \(\tfrac12\) 有可能出现。其实，就在我们自己的文明里，也有人知道这些，只不过他们叫作数学家。或许还有少数几位物理学家，比如哈密顿，也知道。那时和今天一样，数学家和物理学家之间的交流，既有语言上的隔阂，又有数不清的其他障碍。<sup>4</sup></p>
+<h2 id="sec3">电子的波函数</h2>
+<p>提出电子的自旋是 \(\tfrac12\)，就意味着电子波函数 \(\psi\) 有两个分量，变换规律为 \(\psi\to e^{i\vec\varphi\cdot\vec\sigma/2}\psi\)。可是，正如<a href="iv-5.html">第 IV.5 章</a>已经指出的，绕 \(z\) 轴转过 \(2\pi\) 时，</p>
+\[\psi\to e^{i(2\pi)\sigma_3/2}\psi=\begin{pmatrix}e^{i\pi}&0\\0&e^{-i\pi}\end{pmatrix}\psi=-\psi\tag{1}\]
+<p>照常理想，转过 \(2\pi\) 就等于压根儿没转，怎么会有东西变号呢？</p>
+<p>我们得求助于量子力学的魔法。量子力学中一切可测量的量都是 \(\psi\) 和它的复共轭 \(\psi^\dagger\) 的双线性式，例如概率密度 \(\psi^\dagger\psi\)。因此，转过 \(2\pi\) 时 \(\psi\) 变号，在物理上是可以接受的。现在就让我们具体看看，电子自旋的表现的确如我们所料。</p>
+<h2 id="sec4">自旋进动</h2>
+<p>一个静止不动的电子满足薛定谔方程（为使式子清爽些，取 \(\hbar=1\)）</p>
+\[i\frac{\partial}{\partial t}\Psi(t)=H\Psi(t)\tag{2}\]
+<p>由于电子不动，\(\Psi_\alpha(t)\) 不依赖于它的位置 \(\vec x\)，却依赖于一个指标 \(\alpha\)，这个指标表明它按 \(SU(2)\) 的定义表示变换。于是电子的自旋角动量为 \(\vec S=\Psi^\dagger\frac{\vec\sigma}{2}\Psi\)。施加一个外磁场 \(\vec B\)，哈密顿量便为</p>
+\[H=\mu\vec B\cdot\frac{\vec\sigma}{2}=\frac12\mu(B_1\sigma_1+B_2\sigma_2+B_3\sigma_3)\tag{3}\]
+<p>其中 \(\mu\) 衡量磁矩的大小。这个哈密顿量实际上是一个 \(2\times2\) 矩阵。由于 \(\vec B\) 选定了一个方向，哈密顿量就显式地破坏了旋转不变性。为简单起见，令 \(\vec B\) 不随时间<span class="pageanchor" id="p257"></span>变化，马上就能解出薛定谔方程，得到</p>
+\[\Psi(t)=e^{-i\mu\vec B\cdot\frac{\vec\sigma}{2}t}\Psi(0)=U(t)\Psi(0)\tag{4}\]
+<p>其中幺正的时间演化矩阵 \(U(t)\) 恰好就是式 (IV.5.11) 中研究过的 \(U\)，现在 \(\vec\varphi=-\mu\vec B t\) 是时间的线性函数。</p>
+<p>的确，把磁场方向取作第三轴的方向，直接照搬式 (IV.5.12)，就得到</p>
+\[\Psi(t)=\begin{pmatrix}e^{-i\frac{\mu Bt}{2}}&0\\0&e^{i\frac{\mu Bt}{2}}\end{pmatrix}\Psi(0)=\left(\cos\frac{\mu Bt}{2}I-i\sin\frac{\mu Bt}{2}\sigma_3\right)\Psi(0)\tag{5}\]
+<p>磁场的作用无非是给上、下两个分量各乘上一个相位因子，使两者产生相位差。</p>
+<p>请再次留意，经过时间 \(t=2\pi(\mu B)^{-1}\)，自旋 \(\tfrac12\) 粒子转过 \(2\pi\)，它的波函数就变号了。</p>
+<p>由式 (IV.5.13) 可见，自旋 \(\vec S\) 发生进动，正如我们对经典磁矩所预期的那样，</p>
+\[\begin{aligned}
+\vec S_1(t)&=\cos\mu Bt\,\vec S_1(0)-\sin\mu Bt\,\vec S_2(0)\\
+\vec S_2(t)&=\sin\mu Bt\,\vec S_1(0)+\cos\mu Bt\,\vec S_2(0)\\
+\vec S_3(t)&=\vec S_3(0)
+\end{aligned}\tag{6}\]
+<p>经过时间 \(t=2\pi(\mu B)^{-1}\)，自旋 \(\vec S\) 果然回到了原来的方向。</p>
+<p>这毕竟是一本讲群论的书，量子力学并非本书的主题，我就克制一下，不去细谈与电子自旋有关的许多有趣现象<sup>5</sup>了。</p>
+<h2 id="sec5">时间反演与反幺正算符</h2>
+<p>维格纳在 1932 年的一篇著名论文中证明，时间反演由反幺正算符表示。这个话题容易把人弄糊涂，我会慢慢讲，让方程中体现的物理来引路。</p>
+<p>来看薛定谔方程 \(i\frac{\partial}{\partial t}\Psi(t)=H\Psi(t)\)。说具体些，可以想成 \(H=-\frac{1}{2m}\nabla^2+V(\vec x)\)，就是简简单单的单粒子非相对论量子力学。我们把 \(\Psi\) 对 \(\vec x\) 的依赖略去不写。</p>
+<p>考虑变换 \(t\to t'=-t\)。我们想找一个 \(\Psi'(t')\)，使得</p>
+\[i\frac{\partial}{\partial t'}\Psi'(t')=H\Psi'(t')\tag{7}\]
+<p>写成 \(\Psi'(t')=T\Psi(t)\)，其中 \(T\) 是有待确定的算符（允许相差一个任意的相位因子 \(\eta\)）。我们要求，只要 \(\Psi\) 满足式 (2)，\(\Psi'\) 就满足式 (7)。</p>
+<p>代入得 \(i\frac{\partial}{\partial(-t)}T\Psi(t)=HT\Psi(t)\)。左乘 \(T^{-1}\)，得到 \(T^{-1}(-i)T\frac{\partial}{\partial t}\Psi(t)=T^{-1}HT\Psi(t)\)。由于 \(H\) 中不含时间，我们希望 \(HT=TH\)，即 \(T^{-1}HT=H\)。于是 \(T^{-1}(-i)T\frac{\partial}{\partial t}\Psi(t)=H\Psi(t)\)。要让 \(T\) 起到它该起的作用，我们就和维格纳当年一样，只能得出如下结论。</p>
+\[T^{-1}(-i)T=i\tag{8}\]
+<span class="pageanchor" id="p258"></span>
+<p>说得通俗一点，在量子物理里，时间总跟着一个 \(i\)，所以要把时间反过来，就得把 \(i\) 也反过来。</p>
+<p>令 \(T=UK\)，其中 \(K\) 对它右边的一切取复共轭。利用 \(K^2=I\)，得到 \(T^{-1}=KU^{-1}\)。于是，只要 \(U^{-1}iU=i\)，也就是说，只要 \(U^{-1}\) 是个对 \(i\) 毫无影响的普通（幺正）矩阵，式 (8) 就成立。我们会在往下讲的过程中确定 \(U\)。有了 \(K\)，\(T\) 就成了反幺正算符。</p>
+<p>我们拿一个处于平面波态 \(\Psi(t)=e^{i(\vec p\cdot\vec x-Et)}\) 的无自旋粒子来试试看。按这套办法，得到 \(\Psi'(t')=T\Psi(t)=UK\Psi(t)=U\Psi^*(t)=Ue^{-i(\vec p\cdot\vec x-Et)}=\eta e^{-i(\vec p\cdot\vec x-Et)}\)。由于 \(\Psi\) 只有一个分量，\(U\) 是个 \(1\times1\) 矩阵，因而只是一个相位因子<sup>∗</sup> \(\eta\)，我们可以把它取为 \(1\)。把式子改写一下（注意 \(\Psi'\) 的自变量！），就有 \(\Psi'(t)=e^{-i(\vec p\cdot\vec x+Et)}=e^{i(-\vec p\cdot\vec x-Et)}\)。果然，\(\Psi'\) 描述一个波矢为 \((-\vec p)\)、朝相反方向传播的平面波，正合我们对时间反演的预期。尤其要注意，\(\Psi'(t)\propto e^{-iEt}\)，因而能量为正，理应如此。<sup>6</sup>还要注意，作用在无自旋粒子上时，\(T^2=UKUK=UU^*K^2=+1\)，也在意料之中。</p>
+<aside>∗ 之所以只能是相位因子，不能是任意复数，是因为我们要求 \(|\Psi'|^2=|\Psi|^2\)。</aside>
+<h2 id="sec6">克拉默斯简并</h2>
+<p>接下来考虑一个自旋为 \(\tfrac12\) 的非相对论电子。为简单起见，可以让它静止。自旋这一可观测量为 \(\vec S=\psi^\dagger(\tfrac12\vec\sigma)\psi\)，其中 \(\psi\) 是电子的二分量旋量。在时间反演算符 \(T=UK\) 的作用下，\(\vec S\to\tfrac12\psi^\dagger(UK)^\dagger\vec\sigma\,UK\psi=\tfrac12\psi^\dagger KU^\dagger\vec\sigma\,UK\psi\)。我们希望结果是 \(-\vec S\)。取 \(U=\eta\sigma_2\)，其中 \(\eta\) 是某个相位因子，就能如愿，因为</p>
+\[KU^\dagger\vec\sigma\,UK=\eta^*\eta K\sigma_2\vec\sigma\,\sigma_2K=K\begin{pmatrix}-\sigma_1\\+\sigma_2\\-\sigma_3\end{pmatrix}K=-\vec\sigma\tag{9}\]
+<p>全对上了！其中 \(K\) 不可或缺。注意，这里还有一个至关重要的性质，就是 \(SU(2)\) 的二维旋量表示（也就是定义表示）具有伪实性。</p>
+<p>与自旋 \(0\) 的情形不同，对自旋 \(\tfrac12\) 来说，需要一个 \(2\times2\) 矩阵 \(U=\eta\sigma_2\) 才能把自旋翻转过来。关键是要看到，作用在自旋 \(\tfrac12\) 粒子上时，</p>
+\[T^2=\eta\sigma_2 K\eta\sigma_2 K=\eta\sigma_2\eta^*\sigma_2^*KK=-1\tag{10}\]
+<p>连续做两次时间反演，得到的竟然不是恒等变换！把时间的流向颠倒两次，自旋 \(\tfrac12\) 粒子竟然回不到它自身。</p>
+<p>这就是克拉默斯简并的由来。所谓克拉默斯简并，说的是一个电子在电场中运动，无论电场多么复杂，每个能级都必定有二重简并。</p>
+<span class="pageanchor" id="p259"></span>
+<p>证明很简单。</p>
+<p>由于电场在时间反演下不变（想想两块带电极板之间产生的电场），哈密顿量具有时间反演不变性（\(HT=TH\)），所以 \(\Psi\) 和 \(T\Psi\) 的能量相同。</p>
+<p>接下来要问的是，\(\Psi\) 和 \(T\Psi\) 代表两个不同的态，还是同一个态？</p>
+<p>假设它们果真代表同一个态，这就意味着 \(T\Psi\) 与 \(\Psi\) 成正比。于是 \(T\Psi=e^{i\alpha}\Psi\)，其中 \(e^{i\alpha}\) 是某个相位因子。可这样一来，</p>
+\[T^2\Psi=T(T\Psi)=Te^{i\alpha}\Psi=e^{-i\alpha}T\Psi=e^{-i\alpha}e^{i\alpha}\Psi=\Psi\tag{11}\]
+<p>然而，根据式 (10)，\(T^2\Psi\) 应当等于 \(-\Psi\)。我们得出了矛盾，这就说明 \(\Psi\) 和 \(T\Psi\) 必定代表两个不同的态！于是就有了二重简并。</p>
+<aside>译注：原书式 (11) 后一句将 \(T^2\Psi\) 误写为 \(T\Psi\)，这里据式 (10) 改正。</aside>
+<p>克拉默斯定理的证明比量子力学中大多数定理的证明要微妙一些，学生们<sup>7</sup>往往觉得很难自己从头把证明想出来。要害在于，所谓简并，意味着能量相同的两个态彼此有别。为了证明这一点，我们假设所讨论的两个态 \(\Psi\) 和 \(T\Psi\) 彼此成正比，然后导出矛盾。</p>
+<p>克拉默斯简并可以立即推广到电场中含有奇数个电子<sup>8</sup>的系统。各个能级必定有二重简并。这一事实对当代凝聚态物理有着深远的意义。</p>
+<h2 id="sec7">那个神秘而诡异的年代</h2>
+<p>电子的半整数自旋当年让人多么困惑，很难让今天的读者体会到。恐怕唯一的办法就是引述<sup>9</sup>当年几位杰出物理学家的话。比如，早年曾与泡利一起发表过一篇电子自旋论文的 C. G. 达尔文写道：“看来竟有漏网之鱼，以至于有些物理量，若要用张量来表达，就会……既牵强又不方便。发现这一点，颇令人不安。”1932 年，保罗·埃伦费斯特写到“这则诡异的消息，说有个神秘的部落，名叫旋量家族，栖居在各向同性的［三维］空间和爱因斯坦–闵可夫斯基的［四维］世界里”。</p>
+<h2 id="sec8">注释</h2>
+<ol>
+<li>大约早在半年之前，当时才刚满 20 岁的拉尔夫·德·莱尔·克罗尼格就想到了同一个主意。偏偏他运气不好，把这想法说给沃尔夫冈·泡利听，招来泡利一番嘲笑。相比之下，保罗·埃伦费斯特给乌伦贝克和古兹密特的忠告就很在理，反正他们还没什么名声，也就不怕名声受损。许多反对意见看起来确实无懈可击。比如，按当时对电子大小的估计，电子表面的运动速度会大大超过光速。再加上泡利所谓“经典物理无法描述的二值性”，更叫人彻底糊涂了。读者从中得到的教训或许是，别太把专家的意见放在心上。</li>
+<li>到今天，自旋 \(\tfrac12\) 早已是公认的事实，还成了现代技术的重要组成部分。</li>
+<li>我推荐朝永振一郎（Sin-itiro Tomonaga）的《自旋的故事》（The Story of Spin），芝加哥大学出版社，1997 年。</li>
+<span class="pageanchor" id="p260"></span>
+<li>霍普夫映射 \(S^3\to S^2\) 得名于 H. 霍普夫。在苏黎世联邦理工学院，从泡利的办公室沿走廊走上几步，就是霍普夫的办公室。霍普夫映射与泡利矩阵有着密切的关系。</li>
+<li>去读读有关自旋电子学的资料吧，这可是一整门学问。</li>
+<li>注意，这里可没扯什么负能态的鬼话。</li>
+<li>这里我有意给物理学教授们留了点面子。</li>
+<li>关于如何推广到相对论电子，可参看 QFT Nut，第 104 页。</li>
+<li>两段引文均出自前面提过的朝永振一郎的《自旋的故事》第 130 页。</li>
+</ol>
+<div class="pager"><a href="iv-5.html">← IV.5</a><a href="./">全书目录</a><a href="iv-7.html">IV.7 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>IV.6 The Electron Spin and Kramer’s Degeneracy</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

@@ -1,0 +1,378 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>张量与旋转群 SO(N) 的表示 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="./">全书目录</a>　/　IV.1</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">怎样表示旋转群</a><a href="#sec2">几个问题，几番大胆猜测</a><a href="#sec3">构造 \(SO(N)\) 的不可约表示</a><a href="#sec4">张量恐惧症</a><a href="#sec5">表示论</a><a href="#sec6">可约还是不可约？</a><a href="#sec7">给高手的一点小点心</a><a href="#sec8">不变符号</a><a href="#sec9">对偶张量</a><a href="#sec10">构造 \(SO(N)\) 的更大不可约表示</a><a href="#sec11">指标的缩并</a><a href="#sec12">为什么 \(SO(3)\) 很特殊</a><a href="#sec13">\(SO(3)\) 不可约表示的维数</a><a href="#sec14">\(SO(2)\) 的张量</a><a href="#sec15">极分解</a><a href="#sec16">高维空间中的旋转</a><a href="#sec17">自对偶与反自对偶</a><a href="#sec18">限制到子群上</a><a href="#sec19">伴随表示和雅可比恒等式</a><a href="#sec20">\(SO(N)\) 的伴随表示</a><a href="#sec21">习题</a><a href="#sec22">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>IV.1</b>　 原书 185–202 页</div><h1>张量与旋转群 SO(N) 的表示</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<span class="pageanchor" id="p185"></span>
+<h2 id="sec1">怎样表示旋转群</h2>
+<p>到现在，你已经知道怎样表示有限群了。那连续群呢？比如说，怎样表示 \(N\) 维欧几里得空间的旋转群 \(SO(N)\)？</p>
+<p>早在<a href="i-3.html">第 I.3 章</a>，我们就把 \(SO(N)\) 定义为由满足以下条件的所有 \(N\times N\) 矩阵 \(R\) 构成的群：</p>
+\[R^T R=I\tag{1}\]
+<p>以及</p>
+\[\det R=1\tag{2}\]
+<p>我们索性在 \(N\) 维空间里作一般性的讨论好了。除了让有关的矩阵指标一直取到 \(N\) 而非 3，几乎不费什么事。不过，为了让初次接触这些内容的读者容易抓住要领，我会时常专讲 \(N=3\) 的情形。从现在起，我会在 \(N\) 和 3 之间跳来跳去，恕不另行奉告。以后我们会看到，\(SO(3)\) 有些特性是一般的 \(SO(N)\) 所没有的。</p>
+<p>因此，由 (1) 和 (2)，我们已经知道了那个 \(N\) 维的定义表示，又称基本表示（当然还知道那个一维平凡表示）。按照定义，表示 \(SO(N)\) 各元素的正是把 \(N\) 个单位基矢量 \(\vec e_1,\vec e_2,\ldots,\vec e_N\) 彼此变换的 \(N\times N\) 矩阵。说得更确切些，矢量给出了这个 \(N\) 维不可约表示。容我再强调一遍，矢量是由它在旋转下如何变换来定义的*：</p>
+\[V^i\to V'^{i}=R^{ij}V^j\tag{3}\]
+<p>其中 \(i,j=1,2,\ldots,N\)。</p>
+<aside>* 在<a href="ii-1.html">第 II.1 章</a>，我们曾把特征标表中的一列数称为矢量。这里和<a href="i-3.html">第 I.3 章</a>一样，我们又回到物理学中对矢量所下的较严格的定义。</aside>
+<span class="pageanchor" id="p186"></span>
+<h2 id="sec2">几个问题，几番大胆猜测</h2>
+<p>跟<a href="ii-1.html">第 II.1 章</a>一样，很自然就会冒出几个问题。旋转群有多少个不可约表示？怎样刻画它们？维数各是多少？</p>
+<p>如果你是头一回接触这些内容，答案恐怕远非显而易见。其实，如果我告诉你，咱们再熟悉不过的三维欧几里得空间的旋转群有个五维不可约表示，你很可能会像我当初一样大吃一惊。（当然，我这话既不是对以前就接触过旋转群的读者说的，也不是对天生就有惊人数学洞察力的读者说的。）生活在三维空间里的这五个怪物到底是什么？</p>
+<p>我们对有限群表示论的了解，为回答这些问题提供了一些线索。正如<a href="ii-1.html">第 II.1 章</a>所指出的，我们对有限群证明的那些定理，关键在于重排恒等式成立，以及对群元素求和有意义。直觉告诉我们，只要适当修改，那些定理应该仍然成立。</p>
+<p>既然咱们是自豪的物理学家，就来大胆猜一猜 \(SO(2)\) 的表示吧。考虑有限群 \(Z_N\)，可以把它看成由转过 \(2\pi/N\) 角的旋转生成的群。<a href="ii-1.html">第 II.1 章</a>告诉我们，它有 \(N\) 个一维不可约表示，用整数 \(k=0,\ldots,N-1\) 标记。群元素 \(e^{i2\pi j/N}\) 的表示是 \(D^{(k)}(e^{i2\pi j/N})=e^{i2\pi kj/N}\)。好，当 \(N\to\infty\) 时，有限群 \(Z_N\) 应该就变成了连续群 \(SO(2)\)。这样说来，\(SO(2)\) 应该有无穷多个不可约表示，对应于 \(k=0,\ldots,\infty\)，其中转过 \(\theta\) 角的旋转由 \(e^{ik\theta}\) 表示。</p>
+<p>哈！这么胡乱一猜，居然灵验了！\(D^{(k)}(\theta)D^{(k)}(\theta')=e^{ik\theta}e^{ik\theta'}=e^{ik(\theta+\theta')}=D^{(k)}(\theta+\theta')\)，而且 \(D^{(k)}(2\pi)=1\)。（本章后面还会谈到这一点。）你还指望我们怎么样？咱们物理学家自己也承认做事马虎，公然不把数学的规矩放在眼里，想取极限就取极限。</p>
+<p>那么，包含 \(SO(2)\) 这个子群的更大的群 \(SO(3)\) 呢？谁只要稍有一点数学常识就看得出，一个群的不可约表示未必能“提升”为包含它作为子群的更大群的不可约表示。不过，咱们还是再大胆猜一次，\(SO(3)\) 也有无穷多个用一个整数标记的不可约表示。结果这也猜对了。</p>
+<h2 id="sec3">构造 \(SO(N)\) 的不可约表示</h2>
+<p>物理学家和数学家都喜欢构造更大、也就是维数更高的不可约表示，至于为什么，在毫不知情的普通男女看来，实在是个谜。*<span class="pageanchor" id="p187"></span>早在<a href="ii-1.html">第 II.1 章</a>，为了构造 \(SO(3)\) 的较大表示，我们天真得可笑，只管把较小的表示摞在一起。按定义，这样得到的表示是可约的。不行。要得到更大的不可约表示，得稍微动点脑筋，考虑带有更多指标的对象，来推广矢量的概念。</p>
+<p>设想有一批带两个指标的数学对象 \(T^{ij}\)，在 \(N\) 维空间中，\(i,j=1,2,\ldots,N\)。假如这些 \(T^{ij}\) 在旋转下按如下方式变换：</p>
+\[T^{ij}\to T'^{ij}=R^{ik}R^{jl}T^{kl}\tag{4}\]
+<p>我们就说 \(T\) 像张量那样变换，因而它就是张量。<sup>1</sup>（这里用的是线性代数回顾中介绍的爱因斯坦求和约定。右边实际指 \(\sum_{k=1}^N\sum_{l=1}^N R^{ik}R^{jl}T^{kl}\)，即共有 \(N^2\) 项的二重求和。）我们看到，这的确只是推广了矢量的变换律。</p>
+<h2 id="sec4">张量恐惧症</h2>
+<p>容我扯几句闲话。按我的教学经验，总有那么几个学生弄不清张量的概念。看来，光是“张量”这个词就会让他们紧张。这些可怜人还莫名其妙地害怕指标，两种恐惧纠缠在一起，雪上加霜。亲爱的读者，如果你不在这些可怜人之列，那再好不过了！你可以飞快地读完这一章。不过，为了消除张量恐惧症患者心中那股无名的恐惧，我会慢慢来，讲得具体些。</p>
+<p>把张量 \(T^{ij}\) 想成一群数学对象，一共 \(N^2\) 个，它们会变换成彼此的线性组合。我们把 \(N=3\) 时的 \(T^{ij}\) 逐一列出来。共有 \(3^2=9\) 个，即 \(T^{11},T^{12},T^{13},T^{21},T^{22},T^{23},T^{31},T^{32},T^{33}\)。就这么回事，九个对象，各自变成这九个对象的线性组合。比如，(4) 告诉我们</p>
+\[\begin{aligned}T'^{21}=R^{2k}R^{1l}T^{kl}
+&=R^{21}R^{11}T^{11}+R^{21}R^{12}T^{12}+R^{21}R^{13}T^{13}\\
+&\quad+R^{22}R^{11}T^{21}+R^{22}R^{12}T^{22}+R^{22}R^{13}T^{23}\\
+&\quad+R^{23}R^{11}T^{31}+R^{23}R^{12}T^{32}+R^{23}R^{13}T^{33}.\end{aligned}\]
+<p>这就明明白白地显示出，\(T'^{21}\) 是这九个对象的某个特定的线性组合，仿佛一开始还有什么可怀疑的似的。就这些了，张量 \(T^{ij}\) 由九个对象组成，在旋转下，它们变成自身的线性组合。</p>
+<p>我们还可以进一步推广，用诸如 \(W^{ijn}\to W'^{ijn}=R^{ik}R^{jl}R^{nm}W^{klm}\) 这样的变换律来定义†三指标张量、四指标张量，等等。这里我们着重讨论二指标张量。我们不加限定地说“张量”时，常常指的就是二指标张量，但也有例外。（照这个定义，不妨说矢量是单指标张量，标量是零指标张量，不过这种说法不常用。）标量像一个压根儿没有指标的张量那样变换，<span class="pageanchor" id="p188"></span>即 \(S\to S'=S\)。换句话说，标量不变。标量给出一维平凡表示。</p>
+<aside>* 当然，从历史上看，群论的发展并不像我在这里说得那么轻巧。张量在物理学里自然而然地出现，并起了重要作用。十八、十九世纪的物理学家和数学家都曾试图解决涉及旋转的复杂问题，其中有些在技术上相当重要，例如陀螺仪的进动。</aside>
+<aside>† 咱们那位爱讲行话的朋友告诉我们，张量所带的指标数叫作它的阶。</aside>
+<h2 id="sec5">表示论</h2>
+<p>在脑子里把九个对象 \(T^{ij}\) 排成*一列 \(\begin{pmatrix}T^{11}\\T^{12}\\\vdots\\T^{33}\end{pmatrix}\)。于是，这九个对象的线性变换就可以用作用在这一列上的一个 \(9\times9\) 矩阵 \(D(R)\) 表示。†</p>
+<p>因而，对每个由 \(3\times3\) 矩阵 \(R\) 指定的旋转，我们都能配上一个 \(9\times9\) 矩阵 \(D(R)\)，它使九个对象 \(T^{ij}\) 彼此作线性变换。\(D(R)\) 给出了 \(SO(3)\) 的一个九维表示，这相当明显，不过为初学者着想，还是来明白地验证一下。先作旋转 \(R_1\)，再作旋转 \(R_2\)。用两次 (4)，得到</p>
+\[\begin{aligned}T^{ij}&\to T'^{ij}=R_1^{ik}R_1^{jl}T^{kl}\\
+&\to T''^{ij}=R_2^{ik}R_2^{jl}T'^{kl}=R_2^{ik}R_1^{km}R_2^{jl}R_1^{ln}T^{mn}\\
+&\hspace{4em}=(R_2R_1)^{im}(R_2R_1)^{jn}T^{mn}.\end{aligned}\tag{5}\]
+<p>所以，的确有 \(D(R_2)D(R_1)=D(R_2R_1)\)。你看，关键在于 \(T^{ij}\) 上的两个指标各自独立变换，也就是说，齐头并进，互不干扰。它们同住一个屋檐下，却互不搭话。</p>
+<aside>译注：原书上式左边第二个因子误作 \(D(R_2)\)，据 (5) 改正。</aside>
+<p>还有一种想法（不过可能会让有些学生犯糊涂），即 (4) 规定张量 \(T^{ij}\) 变换起来，就好像它等于‡两个矢量的乘积 \(V^iW^j\)，尽管一般来说它并不等于这个乘积。<sup>2</sup>（其实，假如 \(T^{ij}\) 真等于 \(V^iW^j\)，就有 \(T^{11}/T^{21}=T^{12}/T^{22}=\cdots=T^{1N}/T^{2N}=V^1/V^2\)，张量的 \(N^2\) 个分量便不全是独立的了。）</p>
+<p>张量 \(T\) 给出了旋转群 \(SO(3)\) 的一个九维表示。</p>
+<aside>* 这九个对象的排列顺序无关紧要。正如<a href="ii-1.html">第 II.1 章</a>指出的，变换顺序只相当于对 \(D(R)\) 作相似变换。</aside>
+<aside>† 这里我们慢得要命，因为这一点常常引起混淆。有些作者沿用一种惯常的术语滥用法，把这一列叫作九分量“矢量”。我已经说过，本章把“矢量”一词留给像矢量那样变换的东西，即 \(V'^i=R^{ij}V^j\)。可不是随便找一堆什么东西排成一列，就会像矢量那样变换。见习题 I.3.1。</aside>
+<aside>‡ 把 \(V^iW^j\to V'^iW'^j=R^{ik}V^kR^{jl}W^l=R^{ik}R^{jl}V^kW^l\) 与 (4) 比一比。</aside>
+<h2 id="sec6">可约还是不可约？</h2>
+<p>可是这个九维表示到底可不可约？在彼此变换的这九个对象 \(T^{ij}\) 当中，有没有一个子集，其成员只在自己人之间变来变去？打个比方，有没有一个秘密小圈子？</p>
+<p>稍一琢磨就发现，确实有这么个小圈子。考虑 \(A^{ij}\equiv T^{ij}-T^{ji}\)。在旋转下，</p>
+<span class="pageanchor" id="p189"></span>
+\[\begin{aligned}A^{ij}\to A'^{ij}&\equiv T'^{ij}-T'^{ji}=R^{ik}R^{jl}T^{kl}-R^{jk}R^{il}T^{kl}\\
+&=R^{ik}R^{jl}T^{kl}-R^{jl}R^{ik}T^{lk}\\
+&=R^{ik}R^{jl}(T^{kl}-T^{lk})=R^{ik}R^{jl}A^{kl}.\end{aligned}\tag{6}\]
+<p>这里我又慢得叫人受不了，其实这很明显，对吧？我们刚在 (6) 里验证了 \(A^{ij}\) 像张量那样变换，因而就是张量。再者，交换这个张量的两个指标，它就变号（\(A^{ij}=-A^{ji}\)），所以叫作反对称张量。前面已经指出，变换律 (4) 对两个指标一视同仁，毫不偏心，因而保持张量的反对称性。假如 \(A^{ij}=-A^{ji}\)，就也有 \(A'^{ij}=-A'^{ji}\)。关键还是 \(T^{ij}\) 上的两个指标各自独立变换。</p>
+<p>这里有几个对象？来数一数。\(A^{ij}\) 的指标 \(i\) 有 \(N\) 种取值，每取一个值，指标 \(j\) 都只有 \(N-1\) 种取值（因为 \(N\) 个对角元 \(A^{ii}=-A^{ii}=0\)，其中 \(i=1,2,\ldots,N\)，这里暂停使用重复指标求和约定）。但为免重复计数（因为 \(A^{ij}=-A^{ji}\)），还得除以 2。因此 \(A\) 的独立分量数等于 \(\tfrac12N(N-1)\)。比如 \(N=3\) 时有 \(A^{12},A^{23},A^{31}\) 三个对象。细心的读者会记得，<a href="i-3.html">第 I.3 章</a>里我们也这么数过一次。</p>
+<p>显然，对称组合 \(S^{ij}\equiv T^{ij}+T^{ji}\) 也一样。你可以做道极简单的练习，验证 \(S^{ij}\to S'^{ij}=R^{ik}R^{jl}S^{kl}\)。交换两个指标时不变号（\(S^{ij}=S^{ji}\)）的张量 \(S^{ij}\) 称为对称张量。除了 \(i\ne j\) 的分量 \(S^{ij}\)，\(S\) 还有 \(N\) 个对角分量，即 \(S^{11},S^{22},\ldots,S^{NN}\)。所以 \(S\) 的独立分量数等于 \(\tfrac12N(N-1)+N=\tfrac12N(N+1)\)。啰嗦了这么半天，无非是说对称张量 \(S\) 的分量比反对称张量 \(A\) 多，不过我见过初学者在这里也犯糊涂。</p>
+<p>\(N=3\) 时，\(A\) 和 \(S\) 的分量数分别为 \(\tfrac12\cdot3\cdot2=3\) 和 \(\tfrac12\cdot3\cdot4=6\)。（\(N=4\) 时，\(A\) 和 \(S\) 的分量数分别为 6 和 10。）所以在适当的基下，上文所说的 \(9\times9\) 矩阵其实分成一个 \(3\times3\) 块和一个 \(6\times6\) 块。这个九维表示是可约的。</p>
+<p>不过还没完。那个六维表示也是可约的。要看出这一点，注意</p>
+\[S^{ii}\to S'^{ii}=R^{ik}R^{il}S^{kl}=(R^T)^{ki}R^{il}S^{kl}=(R^{-1})^{ki}R^{il}S^{kl}=\delta^{kl}S^{kl}=S^{kk}\tag{7}\]
+<p>第三个等号用到了 \(SO(N)\) 中的 O。（这里采用重复指标求和约定，指标 \(i\) 和 \(k\) 都要求和。）换句话说，线性组合 \(S^{11}+S^{22}+\cdots+S^{NN}\)，即 \(S\) 的迹，变换成自身，也就是根本不变。它是个独行侠，独自一人组成一个小圈子。描述六个对象 \(S^{ij}\) 的线性变换的 \(6\times6\) 矩阵，分成一个 \(1\times1\) 块和一个 \(5\times5\) 块。</p>
+<p>仍然为初学者着想，我们来明确算出给出 \(SO(3)\) 的表示 \(\mathbf5\) 的五个对象。先对 \(SO(N)\) 定义无迹对称张量 \(\tilde S\)：</p>
+\[\tilde S^{ij}=S^{ij}-\delta^{ij}(S^{kk}/N)\tag{8}\]
+<span class="pageanchor" id="p190"></span>
+<p>（重复指标 \(k\) 要求和。）明写出来，\(\tilde S^{ii}=S^{ii}-N(S^{kk}/N)=0\)，所以 \(\tilde S\) 无迹。专看 \(N=3\)。现在只剩五个对象，即 \(\tilde S^{11},\tilde S^{22},\tilde S^{12},\tilde S^{13},\tilde S^{23}\)。\(\tilde S^{33}\) 不另算，因为它等于 \(-(\tilde S^{11}+\tilde S^{22})\)。</p>
+<p>如刚才所说，在 \(SO(3)\) 旋转下，这五个对象变成彼此的线性组合。说得具体点，比如 \(\tilde S^{13}\) 变成</p>
+\[\begin{aligned}
+\tilde S'^{13}&=R^{1k}R^{3l}\tilde S^{kl}\\
+&=R^{11}R^{31}\tilde S^{11}+R^{11}R^{32}\tilde S^{12}+R^{11}R^{33}\tilde S^{13}\\
+&\quad+R^{12}R^{31}\tilde S^{21}+R^{12}R^{32}\tilde S^{22}+R^{12}R^{33}\tilde S^{23}\\
+&\quad+R^{13}R^{31}\tilde S^{31}+R^{13}R^{32}\tilde S^{32}+R^{13}R^{33}\tilde S^{33}\\
+&=(R^{11}R^{31}-R^{13}R^{33})\tilde S^{11}+(R^{11}R^{32}+R^{12}R^{31})\tilde S^{12}\\
+&\quad+(R^{11}R^{33}+R^{13}R^{31})\tilde S^{13}+(R^{12}R^{32}-R^{13}R^{33})\tilde S^{22}\\
+&\quad+(R^{12}R^{33}+R^{13}R^{32})\tilde S^{23},
+\end{aligned}\]
+<p>最后一个等号用到了 \(\tilde S^{ij}=\tilde S^{ji}\) 和 \(\tilde S^{33}=-(\tilde S^{11}+\tilde S^{22})\)。果然，\(\tilde S^{13}\) 变成了 \(\tilde S^{11},\tilde S^{22},\tilde S^{12},\tilde S^{13},\tilde S^{23}\) 的线性组合。</p>
+<p>总之，如果把九个对象 \(T^{ij}\) 组成的基换成由三个 \(A^{ij}\)、一个 \(S^{kk}\)（别忘了重复指标求和！）和五个 \(\tilde S^{ij}\) 组成的基，\(9\times9\) 矩阵 \(D(R)\) 就分解成“摞在一起”的三个矩阵，大小分别为 \(3\times3\)、\(1\times1\) 和 \(5\times5\)。示意如下：</p>
+\[S^{-1}D(R)S=\begin{pmatrix}
+(3\times3\text{ 块})&0&0\\
+0&(1\times1\text{ 块})&0\\
+0&0&(5\times5\text{ 块})
+\end{pmatrix}\tag{9}\]
+<p>注意，新基一经选定，这种分解就对所有旋转成立。换句话说，存在一个相似变换 \(S\)，能把所有 \(R\) 的 \(D(R)\) 同时分块对角化。</p>
+<p>我们说，在 \(SO(3)\) 中，\(\mathbf9=\mathbf5\oplus\mathbf3\oplus\mathbf1\)。更一般地，普通二指标张量给出的 \(N^2\) 维表示，分解成一个 \(\tfrac12N(N-1)\) 维表示、一个 \((\tfrac12N(N+1)-1)\) 维表示和一个一维表示。例如，在 \(SO(4)\) 中，\(\mathbf{16}=\mathbf9\oplus\mathbf6\oplus\mathbf1\)，在 \(SO(5)\) 中，\(\mathbf{25}=\mathbf{14}\oplus\mathbf{10}\oplus\mathbf1\)。</p>
+<p>你或许注意到了，在整个讨论过程中，我们从没必要用三个旋转角把 \(R\) 明写出来，也不用拿这些角来写出五个对象 \(\tilde S^{11},\ldots,\tilde S^{23}\) 怎样彼此变换。要紧的只有数数。你不妨把这看成数学与算术的区别。<sup>3</sup></p>
+<h2 id="sec7">给高手的一点小点心</h2>
+<p>这一章我讲得这么慢，真怕把程度较高的读者闷坏了。给他们来点小点心。稍作一点“小小的”修改，\(SO(4)\) 的六维和十维表示都在理论物理学里扮演了光彩夺目的角色。猜得出它们是什么吗？一组六个对象，另一组十个。</p>
+<p>给你个提示。假如麦克斯韦和爱因斯坦当年懂点群论，理论物理学的发展说不定会快一些。<sup>4</sup></p>
+<span class="pageanchor" id="p191"></span>
+<h2 id="sec8">不变符号</h2>
+<p>到这里，我们把刚才的做法形式化一下。讨论将针对一般的 \(N\) 展开，到头来却会凸显出 \(N=3\) 特殊在哪里。</p>
+<p>先回到 (7)，把它写成 \(S'^{ii}=\delta^{ij}S'^{ij}=(\delta^{ij}R^{ik}R^{jl})S^{kl}=\delta^{kl}S^{kl}=S^{kk}\)。可见，要证明迹不变（换言之，它给出一维平凡表示），所需的关键性质就藏在这里的第三个等号里，即</p>
+\[\delta^{ij}R^{ik}R^{jl}=\delta^{kl}\tag{10}\]
+<p>这就是 (1)，所以我们用到了 \(SO(N)\) 中的 O。</p>
+<p>那么 \(SO(N)\) 中的 S，也就是 \(\det R=1\) 这个要求呢？</p>
+<p>回想线性代数回顾中讲过，行列式可以用反对称符号 \(\varepsilon^{ijk\ldots n}\) 写出来。在 \(N\) 维空间中，反对称符号带 \(N\) 个指标，由以下两条性质定义：</p>
+\[\varepsilon^{\ldots l\ldots m\ldots}=-\varepsilon^{\ldots m\ldots l\ldots},\qquad\varepsilon^{12\ldots N}=1\tag{11}\]
+<p>换句话说，交换任意一对指标，反对称符号 \(\varepsilon\) 就变号。所以有两个指标相同时，\(\varepsilon\) 就为零。（注意，第二条性质只规定了归一化。）因为每个指标只能取 \(1,2,\ldots,N\)，如前所述，\(N\) 维空间的反对称符号必须带 \(N\) 个指标。比如 \(N=2\) 时，\(\varepsilon^{12}=-\varepsilon^{21}=1\)，其余分量全为零。\(N=3\) 时，\(\varepsilon^{123}=\varepsilon^{231}=\varepsilon^{312}=-\varepsilon^{213}=-\varepsilon^{132}=-\varepsilon^{321}=1\)，其余分量全为零。</p>
+<p>对任意矩阵 \(R\)，行列式定义为</p>
+\[\varepsilon^{ijk\ldots n}R^{ip}R^{jq}R^{kr}\cdots R^{ns}=\varepsilon^{pqr\ldots s}\det R\tag{12}\]
+<p>见线性代数回顾。（对 \(N=2,3\) 验证一下。）若 \(R\) 是旋转，\(\det R=1\)，因而</p>
+\[\varepsilon^{ijk\ldots n}R^{ip}R^{jq}R^{kr}\cdots R^{ns}=\varepsilon^{pqr\ldots s}\tag{13}\]
+<p>用大白话来说，一群旋转矩阵一碰上反对称符号，噗的一声就烟消云散了。</p>
+<p>端详一下 (10) 和 (13)（分别对应于 \(SO(N)\) 中的 O 和 S），我们看出，可以把 \(\delta^{ij}\) 和 \(\varepsilon^{ijk\ldots n}\) 看作不变符号。旋转矩阵按上面的方式作用在它们身上，它们又变回自己。（我们称 \(\delta^{ij}\) 和 \(\varepsilon^{ijk\ldots n}\) 为符号而不称为张量，<sup>5</sup>因为它们无非是一堆 0 和 1，带上正负号罢了。）</p>
+<p>顺便一提，涉及这些符号的恒等式有好些，见本章的几道习题。有一条简单却重要的恒等式，若 \(U^{ij}\) 是对称张量，\(V^{ij}\) 是反对称张量，则 \(U^{ij}V^{ij}=0\)。要看出这一点，注意 \(U^{ij}V^{ij}=-U^{ji}V^{ji}=-U^{ij}V^{ij}=0\)，因为等于自身相反数的东西一定为零。注意，第二个等号只不过是把求和的哑指标换了名字。<span class="pageanchor" id="p192"></span>特别地，反对称符号与任何对称张量缩并，结果都为零。例如 \(\varepsilon^{ijk\ldots n}U^{ij}=0\)。</p>
+<h2 id="sec9">对偶张量</h2>
+<p>根据上面的讨论，给定反对称张量 \(A^{ij}\)，就可以定义另一个带 \(N-2\) 个指标的反对称张量 \(B^{k\ldots n}=\varepsilon^{ijk\ldots n}A^{ij}\)。由 (11)，交换任意一对指标，张量 \(B^{k\ldots n}\) 显然就变号。来验证一下它确实是张量。在旋转下，\(B^{k\ldots n}\to\varepsilon^{ijk\ldots n}R^{ip}R^{jq}A^{pq}\)。但在 (13) 两边乘上一串带适当指标的 \(R^T\)，就有 \(\varepsilon^{ijk\ldots n}R^{ip}R^{jq}=\varepsilon^{pqr\ldots s}R^{kr}\cdots R^{ns}\)。（推导一下！）于是</p>
+\[\begin{aligned}B^{k\ldots n}&\to\varepsilon^{ijk\ldots n}R^{ip}R^{jq}A^{pq}\\
+&=\varepsilon^{pqr\ldots s}R^{kr}\cdots R^{ns}A^{pq}=R^{kr}\cdots R^{ns}B^{r\ldots s}\end{aligned}\tag{14}\]
+<p>这恰好是带 \(N-2\) 个指标的张量应有的变换方式。我们称张量 \(A\) 和 \(B\) 互为对偶。</p>
+<p>特别地，\(N=3\) 时，\(B^k=\varepsilon^{ijk}A^{ij}\) 带 \(3-2=1\) 个指标，像矢量那样变换。这样，在前面的讨论中，我们发现九维可约表示分解成 \(\mathbf5\oplus\mathbf3\oplus\mathbf1\)，其中的 \(\mathbf3\) 并非新的不可约表示，就是老相识矢量表示，又叫定义表示。（\(\mathbf1\) 当然就是平凡表示。）我们发现的唯一一个新的不可约表示是 \(\mathbf5\)。这结果可远非显而易见。正如我先前说过的，如果你从没听说过这些事，乍听到三维旋转能让五个对象*只变成它们自己的线性组合，你很可能会大吃一惊。</p>
+<p>\(N=4\) 时，因 \(4-2=2\)，二指标反对称张量与另一个二指标反对称张量对偶。这件“怪事”在理论物理学中也起了重要作用。再给程度较高的读者上一点跟前面那份有关的小点心，电场和磁场互为对偶。以后我们还会回到这里。</p>
+<h2 id="sec10">构造 \(SO(N)\) 的更大不可约表示</h2>
+<p>现在我们能构造 \(SO(N)\) 的一大类†不可约表示了。它们的名字不出所料，叫作张量表示，每一个都由一个张量 \(T^{ij\ldots m}\) 给出。按定义，变换律是 \(T^{ij\ldots n}\to T'^{ij\ldots n}=R^{ik}R^{jl}\cdots R^{nm}T^{kl\ldots m}\)。如前面所说，由于变换对 \(T\) 的各个指标一视同仁，\(T\) 有什么对称性质，\(T'\) 就有什么对称性质。例如，假设 \(T\) 对头三个指标对称，对接下来的四个指标反对称，对再接下来的两个指标对称，等等，那么 \(T'\) 也一样。</p>
+<aside>* 例如，在经典力学里，它们出现在惯性矩张量 \(\int d^3x\,\rho(x)(x^ix^j-\tfrac13\delta^{ij}x^2)\) 中。</aside>
+<aside>† 第 VII.1 章还会再来谈旋量表示。</aside>
+<span class="pageanchor" id="p193"></span>
+<p>有些人把一生中的一部分时间用来给所有可能的这类对称模式分类并加以研究，不过，本着费曼“闭嘴，算就是了”物理学派的精神，*我们就克制一下，不干这个了。人们发明杨表这套语言，正是为了记录这些模式。幸好大自然待我们不薄，大多数时候我们只需对付 \(SO(3)\)、\(SO(4)\) 这样比较小的群。即使在粒子物理学里，偶尔会冒出 \(SO(10)\)、\(SO(18)\) 这样比较大的群，我们也只需考虑最多带几个指标的张量。我念研究生时，教授告诉我不必费心学杨表，现在我也给你同样的建议。万一碰上一个既不完全对称也不完全反对称的张量，比如上面举的那个例子，通常可以具体问题具体处理。很少有必要搬出整套杨表来。写一本这样篇幅的书，我总得省去一些题目，杨表就是我决定省去的一个。</p>
+<h2 id="sec11">指标的缩并</h2>
+<p>像 (7) 那样，把张量的两个指标取成相等再求和，就叫作把这两个指标缩并。要看一般情形下怎么做，取一个按 \(T^{ij\ldots np}\to T'^{ij\ldots np}=R^{ik}R^{jl}\cdots R^{nm}R^{pq}T^{kl\ldots mq}\) 变换的一般张量。随便挑两个指标，比如 \(j\) 和 \(n\)，把它们缩并。于是</p>
+\[T^{ij\ldots jp}\to T'^{ij\ldots jp}=R^{ik}R^{jl}\cdots R^{jm}R^{pq}T^{kl\ldots mq}=R^{ik}\cdots R^{pq}T^{kl\ldots lq}\tag{15}\]
+<p>因为 \(R^{jl}R^{jm}=\delta^{lm}\)。也就是说，\(T^{ij\ldots jp}\) 像少了两个指标的张量 \(T^{i\ldots p}\) 那样变换。被缩并的指标 \(j\) 和 \(n\) 消失了，打个比方，它俩同归于尽了。你看，(7) 正是它的特例，\(S^{ii}\) 变换起来就像没有指标一样。</p>
+<p>糊涂子说：“嗯，我明白了。虽然 \(T^{ij\ldots jp}\) 里出现了字母 \(j\)，它实际代表的是 \(T^{i1\ldots1p}+T^{i2\ldots2p}+\cdots+T^{iN\ldots Np}\)。”</p>
+<h2 id="sec12">为什么 \(SO(3)\) 很特殊</h2>
+<p>正如刚刚看到的，3 的特殊之处在于 \(3-2=1\)，一对反对称指标总能换成一个指标。我们断言，对于 \(SO(3)\)，只需跟带 \(j\) 个指标的完全对称无迹张量打交道，这里 \(j\) 是任意正整数。也就是这样一个张量 \(S^{i_1i_2\ldots i_j}\)，交换任意两个指标，它都不变，缩并任意两个指标，它都为零。</p>
+<p>我们将对 \(j\) 用归纳法证明这个断言。已经看到，\(j=2\) 时断言成立，反对称二指标张量等价于单指标张量。</p>
+<p>现在来看三指标张量 \(T^{ijk}\)，问问它包含什么新的不可约表示。和以前一样，可以对头两个指标<span class="pageanchor" id="p194"></span>作对称化和反对称化，把张量分解为对称组合 \(T^{\{ij\}k}\equiv(T^{ijk}+T^{jik})\) 和反对称组合 \(T^{[ij]k}\equiv(T^{ijk}-T^{jik})\)。（标准记号 \(\{ij\}\) 和 \([ij]\) 分别表示张量对括号里的指标对称和反对称。）</p>
+<aside>* 更不用提“人生苦短”这条定理了。</aside>
+<p>我们不关心反对称组合 \(T^{[ij]k}\)，因为知道它的真身就是二指标张量 \(B^{lk}\equiv\varepsilon^{ijl}T^{[ij]k}\)，而所有*二指标张量我们已经都收拾过了。我说过，我们用的是归纳法。</p>
+<p>至于对称组合 \(T^{\{ij\}k}\)，现在可以使蛮力，把三个指标全都对称化。（动手吧，做完再往下读。）具体写成</p>
+\[\begin{aligned}3T^{\{ij\}k}&=(T^{\{ij\}k}+T^{\{jk\}i}+T^{\{ki\}j})\\
+&\quad+(T^{\{ij\}k}-T^{\{jk\}i})+(T^{\{ij\}k}-T^{\{ki\}j}).\end{aligned}\]
+<p>请验证，第一个圆括号里的式子对三个指标完全对称。其实它就是把 \(T^{ijk}\) 的三个指标作全部 \(6=3!\) 种置换再求和。另外两个圆括号里的式子分别对 \(ki\) 和 \(kj\) 反对称，所以可以分别乘上 \(\varepsilon^{kil}\) 和 \(\varepsilon^{kjl}\)，把它们变成二指标张量，顺着归纳法的梯子往下扔一级。</p>
+<p>因此，唯一的新东西就是对三个指标完全对称的三指标张量 \(S^{ijk}\)。再者，跟前面讨论的一样，可以把迹减掉，使所得的张量† \(\tilde S^{ijk}\) 无迹，即 \(\delta^{ij}\tilde S^{ijk}=0\)。（注意，由于指标对置换完全对称，克罗内克 \(\delta\) 与哪对指标缩并都无关紧要。）所以新对象就是完全对称无迹的三指标张量 \(\tilde S^{ijk}\)。（波浪号就此省去，不再客气。）</p>
+<p>断言得证。</p>
+<h2 id="sec13">\(SO(3)\) 不可约表示的维数</h2>
+<p>来数一数 \(S^{i_1i_2\ldots i_j}\) 有多少个独立分量，这便给出由 \(S^{i_1i_2\ldots i_j}\) 提供、用整数 \(j\) 标记的不可约表示的维数。</p>
+<p>我们分三个小步来做。第一步，假定指标只能取 1 和 2 两个值。独立分量就是 \(S^{22\ldots2},S^{22\ldots21},S^{22\ldots211},\ldots,S^{11\ldots1}\)。由于 1 的个数可以从 0 到 \(j\)，一共数出 \(j+1\) 种可能。第二步，允许指标取值 3。此时各种可能为 \(S^{33\ldots3xx\ldots x}\)（即指标中有 \(k\) 个 \(x\)，\(x\) 代表 1 或 2，\(k\) 从 0 到 \(j\)，还有 \(j-k\) 个 3）。由高斯求和公式，得到总数</p>
+\[\sum_{k=0}^j(k+1)=\frac12j(j+1)+(j+1)=\frac12(j+1)(j+2)\tag{16}\]
+<p>（中途核对一下，\(j=1\) 时得 \(\tfrac12\cdot2\cdot3=3\)，\(j=2\) 时得 \(\tfrac12\cdot3\cdot4=6\)。）</p>
+<aside>* 所谓“所有”，是就变换性质而言。</aside>
+<aside>† 具体地，\(\tilde S^{ijk}=S^{ijk}-\frac1{N+2}(\delta^{ij}S^{hhk}+\delta^{ik}S^{hhj}+\delta^{jk}S^{hhi})\)。</aside>
+<span class="pageanchor" id="p195"></span>
+<p>还没完，还得加上无迹条件 \(\delta^{i_1i_2}S^{i_1i_2\ldots i_j}=0\)。左边是带 \(j-2\) 个指标的完全对称张量，按 (16)，它有 \(\tfrac12(j-2+1)(j-2+2)=\tfrac12(j-1)j\) 个分量。令它们为零，就相当于加上 \(\tfrac12j(j-1)\) 个条件。于是，终于得到不可约表示 \(j\) 的维数</p>
+\[d=\frac12(j+1)(j+2)-\frac12j(j-1)=\frac12(j^2+3j+2-j^2+j)=2j+1\tag{17}\]
+<p>来核对一下，\(j=0,1,2,3,\ldots\) 时，\(d=1,3,5,7,\ldots\)，头三个数印证了我们先前的讨论。可见维数 \(d\) 只随 \(j\) 线性增长。相比之下，一个带 \(j\) 个指标、每个指标可取三个值而又不加任何限制的张量，会有 \(3^j\) 个分量。</p>
+<p>公式 \(d=2j+1\) 在量子力学和原子物理学史上大名鼎鼎。其实，它早在经典物理学中就已随球谐函数一道出现了，我们将在<a href="iv-2.html">第 IV.2 章</a>讨论球谐函数。</p>
+<h2 id="sec14">\(SO(2)\) 的张量</h2>
+<p>从 \(N=3\) 降到 \(N=2\)。注意，现在反对称符号 \(\varepsilon^{ij}\) 只带两个指标。假设带 \(m\) 个指标的张量 \(T^{\ldots i\ldots j\ldots}\) 对指标 \(i,j\) 反对称。把它与 \(\varepsilon^{ij}\) 缩并，就得到带 \(m-2\) 个指标的张量 \(\varepsilon^{ij}T^{\ldots i\ldots j\ldots}\)。因此，在归纳构造中，每一步我们都可以径直去考虑完全对称张量 \(S^{i_1i_2\ldots i_j}\)，其他的一概不管。上文已经算出，它有 \(j+1\) 个独立分量。但还没加上无迹条件 \(\delta^{i_1i_2}S^{i_1i_2\ldots i_j}=0\)。跟以前一样推理，条件左边是带 \(j-2\) 个指标的对称张量，因而这相当于 \(j-2+1\) 个条件。于是不可约表示的维数是 \((j+1)-(j-2+1)=2\)。全都是二维的！</p>
+<p>其实，稍一想就知道表示矩阵是什么：</p>
+\[D^{(j)}(\theta)=\begin{pmatrix}\cos j\theta&\sin j\theta\\-\sin j\theta&\cos j\theta\end{pmatrix}\tag{18}\]
+<p>特别地，\(j=1\) 对应于定义表示或基本表示。你不妨把它当作练习算一算（比如取 \(j=2\)），也可以等读过下一节再算。</p>
+<h2 id="sec15">极分解</h2>
+<p>这时糊涂子愤愤不平地叫起来：“怎么回事？你在本章开头说过，\(SO(2)\) 的不可约表示跟 \(Z_N\) 的一样，都是一维的。这里的不可约表示却是二维的！”</p>
+<p>好极了！这位糊涂子一天比一天听得仔细了。</p>
+<span class="pageanchor" id="p196"></span>
+<p>那么，究竟怎么回事？原来 (18) 给出的表示其实是可约的。考虑幺正变换</p>
+\[\begin{aligned}
+U^\dagger D^{(j)}(\theta)U
+&=\frac1{\sqrt2}\begin{pmatrix}1&1\\i&-i\end{pmatrix}^{\dagger}
+\begin{pmatrix}\cos j\theta&\sin j\theta\\-\sin j\theta&\cos j\theta\end{pmatrix}
+\frac1{\sqrt2}\begin{pmatrix}1&1\\i&-i\end{pmatrix}\\
+&=\frac12\begin{pmatrix}1&-i\\1&i\end{pmatrix}
+\begin{pmatrix}e^{ij\theta}&e^{-ij\theta}\\ie^{ij\theta}&-ie^{-ij\theta}\end{pmatrix}\\
+&=\begin{pmatrix}e^{ij\theta}&0\\0&e^{-ij\theta}\end{pmatrix}
+\end{aligned}\tag{19}\]
+<p>我们明白地证明了，二维表示 \(D^{(j)}(\theta)\) 约化为两个一维表示 \(e^{ij\theta}\) 和 \(e^{-ij\theta}\)。</p>
+<p>一看便知，幺正矩阵 \(U\) 的两列 \(\begin{pmatrix}1\\i\end{pmatrix}\) 和 \(\begin{pmatrix}1\\-i\end{pmatrix}\) 正是 \(D^{(j)}(\theta)\) 的本征矢量，相应的本征值分别是 \(e^{ij\theta}\) 和 \(e^{-ij\theta}\)。这相当于从笛卡儿坐标 \((x,y)\) 转到复坐标 \((z,z^*)=(x+iy,x-iy)\)。在物理学里，例如在研究电磁波时，这相当于写出 \(\vec E_x\pm i\vec E_y\) 等组合，从横向偏振转到圆偏振。</p>
+<p>用我们一直在用的笛卡儿张量具体看看这是怎么回事，也很有启发。考虑 \(j=2\)，此时 \(S^{11}=-S^{22},S^{12}=S^{21}\)。极分解相当于写成 \(S^{++}=S^{1+i2,\,1+i2}\)，\(S^{--}=S^{1-i2,\,1-i2}\)。（\(S^{+-}\) 跑到哪儿去了？）</p>
+<p>其实，这番对话证实了早在<a href="i-1.html">第 I.1 章</a>就指出的 \(SO(2)\) 与 \(U(1)\) 的同构。一一映射就是 \(R(\theta)\leftrightarrow e^{i\theta}\)。</p>
+<h2 id="sec16">高维空间中的旋转</h2>
+<p>上面的讨论凸显了一个重要事实。旋转群 \(SO(N)\) 中，物理学家最熟悉的 \(N=3\) 和 \(N=2\) 两种情形其实相当特殊。关键在于，它们的反对称符号分别带三个和两个指标。</p>
+<p>要看 \(N\) 更大时哪里会“出岔子”，考虑张量 \(T^{hijkl}\)，它对三个指标 \(hij\) 对称，对两个指标 \(kl\) 反对称。当 \(N=3\) 时，与 \(\varepsilon^{klm}\) 缩并使指标数从五个减为四个，我们利用过这一招。我们只需考虑完全对称张量。可是当 \(N=4\) 时，与反对称符号缩并得到 \(\varepsilon^{klmn}T^{hijkl}\)，张量的指标数照旧，还是五个。因此，\(N>3\) 时，一般说来我们得面对那些在交换指标时具有复杂对称模式的张量。</p>
+<p>为免引起混淆，补充一句。在群论里，“对称”一词难免用得太多。我们在线性代数回顾中看到，几何图形或物理定律的对称性与某个群相关联。讨论张量时，我们又常说一个张量在交换指标时是对称的还是反对称的。这里涉及的群是某个置换群，跟这个张量给出其表示的那个群很少有关系，甚至毫无关系。</p>
+<span class="pageanchor" id="p197"></span>
+<h2 id="sec17">自对偶与反自对偶</h2>
+<p>偶数维空间的旋转群 \(SO(2n)\) 还有个特点，有自对偶和反自对偶张量。考虑带 \(n\) 个指标的反对称张量 \(A^{i_1i_2\ldots i_n}\)，它有 \(2n(2n-1)\cdots(n+1)/n!=(2n)!/(n!)^2\) 个分量。照前面的讨论，你大概会以为它给出一个不可约表示。还有什么能把它约化呢？</p>
+<p>构造与 \(A\) 对偶的张量 \(B^{i_1i_2\ldots i_n}\equiv\frac1{n!}\varepsilon^{i_1i_2\ldots i_n i_{n+1}i_{n+2}\ldots i_{2n}}A^{i_{n+1}i_{n+2}\ldots i_{2n}}\)。那么 \(A\) 也与 \(B\) 对偶，即 \(A^{i_{n+1}i_{n+2}\ldots i_{2n}}=\frac1{n!}\varepsilon^{i_1i_2\ldots i_n i_{n+1}i_{n+2}\ldots i_{2n}}B^{i_1i_2\ldots i_n}\)。</p>
+<p>由此可见，两个张量 \(T_\pm^{i_1i_2\ldots i_n}\equiv(A^{i_1i_2\ldots i_n}\pm B^{i_1i_2\ldots i_n})\) 分别是自对偶和反自对偶的。略写就是 \(\varepsilon T_\pm\sim\varepsilon(A\pm B)\sim\varepsilon A\pm\varepsilon B\sim B\pm A\sim\pm(A\pm B)\sim\pm T_\pm\)。因此 \(T_+\sim\varepsilon T_+\) 与自身对偶，而 \(T_-\sim-\varepsilon T_-\) 与自身的负值对偶。</p>
+<p>显然，在 \(SO(2n)\) 变换下，\(T_+\) 变成 \(T_+\) 各分量的线性组合，\(T_-\) 则变成 \(T_-\) 各分量的线性组合。这两个张量对应于两个不可约表示，每个维数为 \((2n)!/(2(n!)^2)\)，而非 \((2n)!/(n!)^2\)。例如，\(SO(6)\) 的自对偶和反自对偶表示的维数都是 \(6\cdot5\cdot4/(2\cdot3\cdot2)=20/2=10\)。</p>
+<aside>译注：上文的正负组合直接适用于偶数 \(n\)。在欧几里得空间，对 \(n\) 阶反对称张量连续作两次同一定义的对偶运算，所得因子为 \((-1)^n\)。奇数 \(n\) 时须在复数域上用 \(A\pm iB\)，对偶算符的本征值为 \(\mp i\)。\(SO(6)\) 的两个复表示仍各为十维。</aside>
+<h2 id="sec18">限制到子群上</h2>
+<p>考虑群 \(G\) 的某个不可约表示。如果把范围限制在子群 \(H\subset G\) 上，原来的不可约表示通常会分解成 \(H\) 的几个不可约表示。这很有道理，因为可用来混合那个表示各分量的变换少了。举几个例子最能说明问题。令 \(G=SO(4)\)，它的定义表示或矢量表示由四维矢量的分量 \(V^i\)，\(i=1,2,3,4\) 构成。考虑由 \(SO(4)\) 中不动 \(V^4\) 的那些元素组成的子群 \(H=SO(3)\)。换句话说，子群 \(SO(3)\) 只把 \((V^1,V^2,V^3)\) 彼此旋转。四个对象 \(V^i\) 分成两组，即 \((V^1,V^2,V^3)\) 和 \(V^4\)。我们把它写作 \(\mathbf4\to\mathbf3\oplus\mathbf1\)，意思是 \(SO(4)\) 的四维矢量表示分解为 \(SO(3)\) 的一个三维表示和一个一维表示。</p>
+<p>第 VII.2 章将详细讨论洛伦兹群，现在只说，粗略地讲，它就是适当修改过的 \(SO(4)\)。子群 \(SO(3)\) 就是咱们熟悉的旋转群。那么 \(\mathbf4\to\mathbf3\oplus\mathbf1\) 这句话说的无非是，在非相对论物理学里，时空分成了空间加时间。</p>
+<p>反对称张量 \(A^{ij}\) 给出的 \(SO(4)\) 六维不可约表示又如何分解呢？只要列举一下就行了，\(A^{14},A^{24},A^{34}\) 和 \(A^{12},A^{23},A^{31}\)。即 \(\mathbf6\to\mathbf3\oplus\mathbf3\)。第 VII.2 章将会看到，这相当于电磁场分成电场和磁场。</p>
+<aside>译注：原书这里称六维表示为“不可约表示”。如上一节所述，它在 \(SO(4)\) 下已经能分成自对偶与反自对偶两个三维表示。这里按空间和时间指标分组，讨论的是限制到 \(SO(3)\) 后的分解。</aside>
+<p>对称无迹张量 \(S^{ij}\) 给出的 \(SO(4)\) 的 \(\tfrac12\cdot4\cdot5-1=9\) 维不可约表示呢？还是把九个对象列出来就行。<span class="pageanchor" id="p198"></span>它们怎样分组？显然，引进指标 \(a,b=1,2,3\) 会很方便。首先是 \(S^{44}\)，给出 \(SO(3)\) 的一维表示。其次是 \(S^{a4},a=1,2,3\)，给出 \(SO(3)\) 的三维表示。最后构造对称无迹张量 \(\tilde S^{ab}=S^{ab}-\tfrac13\delta^{ab}S^{cc}\)（\(c\) 取 \(1,2,3\) 求和，见 (8)），它给出 \(SO(3)\) 的五维表示。注意，这里减去的迹 \(S^{cc}\) 等于 \(-S^{44}\)，已经数过了。于是 \(\mathbf9\to\mathbf5\oplus\mathbf3\oplus\mathbf1\)。</p>
+<h2 id="sec19">伴随表示和雅可比恒等式</h2>
+<p>依照先前的承诺，我们现在较详细地讨论<a href="i-3.html">第 I.3 章</a>简略提过的伴随表示。要说明为什么会想到伴随表示，也许最好回头看看那一章怎样处理 \(SO(3)\)。我们对表示 \(SO(3)\) 李代数的三个矩阵</p>
+\[\begin{aligned}
+J_x&=-i\begin{pmatrix}0&0&0\\0&0&1\\0&-1&0\end{pmatrix},\quad
+J_y=-i\begin{pmatrix}0&0&-1\\0&0&0\\1&0&0\end{pmatrix},\quad
+J_z=-i\begin{pmatrix}0&1&0\\-1&0&0\\0&0&0\end{pmatrix}
+\end{aligned}\tag{20}\]
+<p>求对易子，得到对易关系</p>
+\[[J_a,J_b]=i\varepsilon_{abc}J_c\tag{21}\]
+<p>其中 \(a,b,c=x,y,z\)。</p>
+<p>在物理学里，带三个指标的对象，比如完全反对称符号 \(\varepsilon_{abc}\)，是出了名的难摆弄。相比之下，带两个指标的对象可以看成矩阵，乘起来顺理成章。现在我们来作一个看似天真的观察。固定 \(a\)，比如取 \(a=x\)。于是<sup>6</sup> \(\varepsilon_{1bc}\) 带有两个指标 \(bc\)，可以看成矩阵，第 \(b\) 行第 \(c\) 列的元素由 \(\varepsilon_{abc}\) 给出。</p>
+<p>眼尖的读者会认出，这恰好就是 (20) 列出的第一个矩阵中括号内的部分。确实，三个矩阵 \(J_a\) 恰好满足 \((J_a)_{bc}=-i\varepsilon_{abc}\)。（这里 \((J_a)_{bc}\) 表示矩阵 \(J_a\) 第 \(b\) 行第 \(c\) 列的元素。）</p>
+<p>这到底是个惊人的巧合，还是怎么回事？在定义表示中，代表生成元的三个矩阵由结构常数给出。这是一般的结果吗？</p>
+<p>答案比简单说声是或否要复杂些。</p>
+<p>首先，否，这不可能是一般的。稍一想就会记起，对于 \(SO(N)\)，定义表示或基本表示是 \(N\) 维的，结构常数 \(f^{abc}\) 的指标却有 \(N(N-1)/2\) 种取值。只有 \(N=3\) 时才有 \(N=N(N-1)/2\)。</p>
+<p>可接着又得说，是，结构常数一般的确给出一个表示，即伴随表示。</p>
+<p>要理解这一点，得求助于雅可比恒等式。<sup>7</sup>它说，相当一般地，对三个矩阵或算符 \(A,B,C\)，有</p>
+\[[[A,B],C]+[[B,C],A]+[[C,A],B]=0\tag{22}\]
+<p>只需把 (22) 中各项全写出来，你就能证明雅可比恒等式。<sup>8</sup></p>
+<span class="pageanchor" id="p199"></span>
+<p><a href="i-3.html">第 I.3 章</a>讲过，李代数由对易关系定义：</p>
+\[[T^a,T^b]=if^{abc}T^c\tag{23}\]
+<p>指标 \(a,b,c,\ldots\) 各有 \(n\) 种取值，其中 \(n\) 是代数的生成元个数。现在把它代入雅可比恒等式，\([[T^a,T^b],T^c]+[[T^b,T^c],T^a]+[[T^c,T^a],T^b]=0\)。第一项等于 \(if^{abd}[T^d,T^c]=(if^{abd})(if^{dcg})T^g\)。同样，另两项也可写成各 \(T^g\) 的线性组合。令 \(T^g\) 的系数为 0，便得到结构常数满足的一个漂亮的恒等式：</p>
+\[f^{abd}f^{dcg}+f^{bcd}f^{dag}+f^{cad}f^{dbg}=0\tag{24}\]
+<p>现在用下式指定第 \(c\) 行第 \(d\) 列的元素，以此定义矩阵 \(T^b\)：</p>
+\[(T^b)_{cd}=-if^{bcd}\tag{25}\]
+<p>我想提醒读者，记号可能会引起混淆。(23) 中的 \(T^b\) 指李代数的一个生成元，你愿意的话，可以说是一个抽象的数学对象。(23) 讲的是代数本身，与我们想选什么表示无关。而 (25) 定义的则是在伴随表示中代表 \(T^b\) 的具体矩阵。</p>
+<p>我们断言，(25) 定义的矩阵 \(T^b\) 表示李代数 (23)。为证明这一点，利用 (25)，把 (24) 的第一项写成 \(f^{abd}f^{dcg}=if^{abd}(T^d)_{cg}\)，第二、三项写成</p>
+\[\begin{aligned}
+f^{bcd}f^{dag}+f^{cad}f^{dbg}
+&=-(T^b)_{cd}(-T^a)_{dg}-(-T^a)_{cd}(-T^b)_{dg}\\
+&=(T^bT^a)_{cg}-(T^aT^b)_{cg}=-([T^a,T^b])_{cg}.
+\end{aligned}\]
+<p>（注意，我们用到了结构常数对头两个指标的反对称性，例如 \(f^{dag}=-f^{adg}\)。）于是得到</p>
+\[([T^a,T^b])_{cg}=if^{abd}(T^d)_{cg}\tag{26}\]
+<p>这正是伴随表示下的 (23)。</p>
+<p>我们证明了，李代数的结构常数给出该代数的一个表示，称为伴随表示，它的维数等于生成元的个数。</p>
+<h2 id="sec20">\(SO(N)\) 的伴随表示</h2>
+<p>对一般李代数，我们刚刚证明了想要证明的事，就这么回事。再没有什么非说不可了。不过，看看具体到 \(SO(N)\) 时这一套是怎么运作的，还是很有启发的。让我们另起炉灶，走一条跟上一节略有不同的路。</p>
+<p>本章前面讲过，\(SO(N)\) 的反对称二指标张量 \(T^{ij}\) 给出一个 \(\tfrac12N(N-1)\) 维不可约表示。</p>
+<p>回想<a href="i-3.html">第 I.3 章</a>，\(SO(N)\) 有 \(\tfrac12N(N-1)\) 个生成元，在 \(N\) 维定义表示中，代表这些生成元的是反对称矩阵</p>
+\[\mathcal J_{(mn)}^{ij}=(\delta^{mi}\delta^{nj}-\delta^{mj}\delta^{ni})\tag{27}\]
+<span class="pageanchor" id="p200"></span>
+<p>（物理学家还定义厄米矩阵 \(J_{(mn)}=-i\mathcal J_{(mn)}\)。）正如<a href="i-3.html">第 I.3 章</a>解释过的，别把矩阵指标 \(i,j\) 跟指标 \(m,n\) 混为一谈。为讲解清楚，我特意把 \(m,n\) 放在圆括号里。指标 \(m,n\) 指出我们说的是 \(\tfrac12N(N-1)\) 个矩阵中的哪一个。尤其要注意，每个 \(\mathcal J_{(mn)}\) 都是 \(N\times N\) 矩阵，这样的矩阵有 \(\tfrac12N(N-1)\) 个。</p>
+<p>那位可怜人也许会问：“两者有联系吗？”当然有！为看清这一点，把有 \(\tfrac12N(N-1)\) 种取值的标号 \((mn)\) 改写成 \(a\)，让符号 \(a\) 从 1 取到 \(\tfrac12N(N-1)\)。于是我们有了 \(\tfrac12N(N-1)\) 个矩阵 \(\mathcal J_a^{ij}\)，每一个都是 \(N\times N\) 矩阵。</p>
+<aside>译注：原书末句将每个矩阵的大小误写成 \(\tfrac12N(N-1)\times\tfrac12N(N-1)\)。这里更换的仅是标号，矩阵大小仍由 \(i,j\) 的范围决定。</aside>
+<p>糊涂子说：“我和朋友们就是这么给弄晕的，满眼都是 \(\tfrac12N(N-1)\)，到处都是！”</p>
+<p>的确。何况在物理学上最重要的 \(N=3\) 情形，\(\tfrac12N(N-1)\) 和 \(N\) 都等于 3！</p>
+<p>好戏来了。反对称张量 \(T^{ij}\) 也可以看成 \(N\times N\) 矩阵，因而可以写成各个 \(\mathcal J_a\) 的线性组合，系数记为 \(A_a\)：</p>
+\[T^{ij}=\sum_{a=1}^{\frac12N(N-1)}A_a\mathcal J_a^{ij}=A_a\mathcal J_a^{ij}\tag{28}\]
+<p>第二个等号用了重复指标求和约定。为免糊涂，记住 \(A_a\mathcal J_a^{ij}\) 里各指标的范围，\(i=1,\ldots,N\)，而 \(a=1,\ldots,\tfrac12N(N-1)\)。</p>
+<p>换句话说，\(T^{ij}\) 可以换成 \(A_a\)，反过来也行。清点一下，看看有没有谁掉队。果然，两边各有 \(\tfrac12N(N-1)\) 个。你可以把 \(T^{ij}\) 和 \(A_a\) 看作同一个东西在两组不同的基下的表达，\(T^{ij}\) 和 \(A_a\) 互为线性组合。</p>
+<p>这些 \(A_a\) 怎样变换呢？回到 (4)，记得 \(T^{ij}\to T'^{ij}=R^{ik}R^{jl}T^{kl}=R^{ik}T^{kl}(R^T)^{lj}\)，所以</p>
+\[T\to T'=RTR^T=RTR^{-1}\tag{29}\]
+<p>（要是把表示转置的 \(T\) 和表示张量的 \(T\) 弄混了，就回到起点从头再来吧。）把反对称张量 \(T\) 看成反对称矩阵，它的变换方式就像线性代数中的相似变换。对无穷小旋转，\(R\simeq I+\theta_a\mathcal J_a\)，故 \(T'\simeq(I+\theta_a\mathcal J_a)T(I-\theta_a\mathcal J_a)\simeq T+\theta_a[\mathcal J_a,T]\)。因此 \(T\) 在旋转下的变化量为*</p>
+\[\delta T=\theta_a[\mathcal J_a,T]=\theta_a[\mathcal J_a,A_b\mathcal J_b]=\theta_a A_b[\mathcal J_a,\mathcal J_b].\]
+<aside>译注：据 (29) 将原书右侧因子中的加号改为减号，并依 (28) 将原书此处的 \(T_b\) 统一为 \(A_b\)。</aside>
+<p>一般说来，李代数由生成元之间的对易关系和结构常数刻画。在这里，用物理学家的记号，\([J_a,J_b]=if_{abc}J_c\)，或者，去掉几个无关紧要的 \(i\) 因子，\([\mathcal J_a,\mathcal J_b]=f_{abc}\mathcal J_c\)。</p>
+<aside>* 注意，这里我把 \(T\) 当作“抽象的”数学对象，把 \(\mathcal J\) 当作数值矩阵。</aside>
+<span class="pageanchor" id="p201"></span>
+<p>现在差不多大功告成了。写出 \(\delta T=\delta A_c\mathcal J_c=\theta_aA_b[\mathcal J_a,\mathcal J_b]=\theta_a A_bf_{abc}\mathcal J_c\)，比较 \(\mathcal J_c\) 的系数，得到</p>
+\[\delta A_c=f_{abc}\theta_a A_b\tag{30}\]
+<p>这 \(\tfrac12N(N-1)\) 个对象 \(A_a\) 按 (30) 变换，我们说它们给出了伴随表示。见 (25)。</p>
+<p>其实，对 \(SO(3)\)，这个结论我们再熟悉不过了，此时结构常数 \(f_{abc}\) 就是反对称符号 \(\varepsilon_{abc}\)。用矢量记号（对 \(SO(3)\)，指标 \(a,b,c\) 都取三个值，所以看得出 \(A_a\) 是个矢量），可以写成 \(\delta\vec A=\vec\theta\otimes\vec A\)。不失一般性，让 \(\vec\theta\) 沿 \(z\) 轴方向，便得到（照例，只要不影响清晰，我就毫不犹豫地滥用记号）\(\delta A_x=-\theta A_y,\delta A_y=\theta A_x\)。我们又回到了<a href="i-3.html">第 I.3 章</a>的出发点。换回 \(J_x,J_y,J_z\) 的记号也许更能说明问题。这里说的无非是 \(SO(3)\) 的三个生成元像矢量那样变换，\(\delta\vec J=\vec\theta\otimes\vec J\)。完全合情合理。</p>
+<p>伴随表示显然有特殊意义，因为可以说，它告诉我们生成元怎样变换。值得再次强调，一般说来，伴随表示与矢量表示或基本表示并不相同（当 \(N\ne3\) 时，当然有 \(\tfrac12N(N-1)\ne N\)）。以后我们还会遇到其他连续群的伴随表示。</p>
+<h2 id="sec21">习题</h2>
+<ol>
+<li>证明对称张量 \(S^{ij}\) 的确是张量。</li>
+<li>证明雅可比恒等式。</li>
+<li>对绕第三轴转过 \(\varphi\) 角的旋转，算出 \(\tilde S'^{13}\)。</li>
+<li>设 \(T^{ijk}\) 是完全反对称的三指标张量。证明 \(T\) 有 \(\frac1{3!}N(N-1)(N-2)\) 个分量。指出 \(N=3\) 时唯一的那个独立分量。</li>
+<li>对 \(SO(3)\)，考虑上题的张量 \(T^{ijk}\)。证明它像标量那样变换。</li>
+<li><p>在物理学里，我们谈过的各种抽象对象，如标量、矢量、张量等，通常都依赖于位置 \(\vec x\)，称作标量场、矢量场、张量场等。比如空间中给定一点的温度就是标量场 \(T(\vec x)\)。电场 \(\vec E(\vec x)\) 你当然很熟悉。因而我们可以对这些量取空间导数。</p>
+<p>定义 \(\vec\nabla\equiv(\frac{\partial}{\partial x^1},\frac{\partial}{\partial x^2},\ldots,\frac{\partial}{\partial x^D})\)。证明若 \(\phi\) 是标量场，则 \(\vec\nabla\phi\) 像矢量那样变换，而 \((\vec\nabla\phi)^2=\vec\nabla\phi\cdot\vec\nabla\phi=\sum_k(\frac{\partial\phi}{\partial x^k})^2\) 和 \(\nabla^2\phi\) 像标量那样变换。拉普拉斯算符的定义为 \(\nabla^2=\vec\nabla\cdot\vec\nabla=\frac{\partial^2}{\partial(x^1)^2}+\frac{\partial^2}{\partial(x^2)^2}+\cdots+\frac{\partial^2}{\partial(x^D)^2}\)。</p></li>
+<li>给定三维矢量 \(\vec p=(p^1,p^2,p^3)\)，证明把 \(p^ip^j\) 对 \(\vec p\) 的方向取平均，得到 \(\frac1{4\pi}\int d\Omega\,p^ip^j=\frac1{4\pi}\int d\theta\,d\phi\,\cos\theta\,p^ip^j=\frac13\vec p^{\,2}\delta^{ij}\)。（这里 \(\theta,\phi\) 是球坐标中确定 \(\vec p\) 方向的两个角。）在物理学里，我们经常遇到这类积分。我在<a href="ii-2.html">第 II.2 章</a>正交性定理后面的那番议论，依据就在这里。</li>
+<span class="pageanchor" id="p202"></span>
+<li>证明 \(\varepsilon^{ijk\ldots n}R^{ip}R^{jq}=\varepsilon^{pqr\ldots s}R^{kr}\cdots R^{ns}\)。</li>
+<li>对 \(j=2\) 验证 (18)，让自己确信它成立。</li>
+<li>对于 \(SO(3)\)，利用 (13) 证明 \(\varepsilon^{ijk}A^iB^j\equiv C^k\) 定义了一个矢量 \(\vec C=\vec A\otimes\vec B\)，即熟悉的叉积。</li>
+<li>证明恒等式
+\[\varepsilon^{ijk}\varepsilon^{lnk}=\delta^{il}\delta^{jn}-\delta^{in}\delta^{jl}\tag{31}\]
+与 \(A^j,B^l,C^n\) 缩并，得到一条你或许认得的恒等式，\(\vec A\otimes(\vec B\otimes\vec C)=\vec B(\vec A\cdot\vec C)-\vec C(\vec A\cdot\vec B)\)。</li>
+<li>列出 \(SO(5)\) 最小的五个不可约表示的维数，并指出相应的张量。</li>
+<li>求带 \(h\) 个指标的对称无迹张量给出的 \(SO(4)\) 不可约表示的维数。</li>
+</ol>
+<h2 id="sec22">注释</h2>
+<ol>
+<li><p>很久以前，有个本科生上完一堂群论课后来问我：“张量到底是什么？”他后来成了一位杰出的凝聚态物理学家。我告诉他，张量就是像张量那样变换的东西。多年后我碰见他，他给我讲了下面这件趣事。他毕业时，他父亲大概还在心疼那笔交给儿子就读的名牌私立大学的巨款，便问他，上大学四年，学到的最令人难忘的一条知识是什么。他答道：“张量就是像张量那样变换的东西。”</p>
+<p>不过，这不该让我们困惑。鸭子就是像鸭子那样嘎嘎叫的东西。数学对象同样可以用它们的行为来定义。</p></li>
+<li>在牛顿力学中，潮汐力用 \(R_{ij}\equiv\partial_i\partial_jV(r)\) 描述。如果 \(V(r)\) 是标量，这个量显然就是张量。可是一般来说，\(R_{ij}\) 当然不具有 \(V^iW^j\) 的形式。参见例如《G Nut》第 58 页。</li>
+<li>跟欧拉角苦斗过的人，或许能听出那句话背后的辛酸。</li>
+<li>这里我有点开玩笑。若指标 \(\mu,\nu\) 各可取四个不同的值，反对称张量 \(F_{\mu\nu}\) 和对称张量 \(g_{\mu\nu}\) 就分别有六个和十个分量。在几个正负号上稍微动点手脚，它们便分别对应于电磁场和弯曲时空的度规。不过这里我也有点马虎，跟爱因斯坦引力理论有关的群其实是 \(GL(4,\mathbb R)\)，并非 \(SO(4)\)。后面几章我会提到这些张量，但要彻底讨论，远远超出了本书的范围。</li>
+<li>许多作者，包括《G Nut》的作者，都用“不变张量”这个可能引起混淆的术语。</li>
+<li>正如我在前言中说过的，我在这里故意把 \(x,y,z\) 和 \(1,2,3\) 混着用，好让初学者看出这些“名字”无关紧要。</li>
+<li>这条恒等式在黎曼几何和爱因斯坦引力理论中起着至关重要的作用。</li>
+<li>说来也妙，V. I. 阿诺尔德指出，中学几何里三角形三条高交于一点的定理，可以从雅可比恒等式推出。（他是在一篇题为《Sur L’Éducation Mathématique》（论数学教育）的文章中指出这一点的，感谢 H. Orland 把文章寄给我。）（万一你忘了，高就是过一个顶点且垂直于对边的直线。）网上能找到多种证明。我喜欢 Hovik Khudaverdian 给出的那个。读到证明结尾，你会同意作者的说法，这整件事的确是 <em>zabavno</em>（妙趣横生）。</li>
+</ol>
+<div class="pager"><a href="iii-3.html">← III.3</a><a href="./">全书目录</a><a href="iv-2.html">IV.2 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>IV.1 Tensors and Representations of the Rotation Groups SO(N)</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

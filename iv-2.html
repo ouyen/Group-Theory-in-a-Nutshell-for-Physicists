@@ -1,0 +1,291 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SO(3) 的李代数与阶梯算符：产生与湮灭 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="./">全书目录</a>　/　IV.2</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">怎样表示 \(SO(3)\) 的李代数</a><a href="#sec2">顺着梯子爬上爬下</a><a href="#sec3">要求梯子有尽头</a><a href="#sec4">神秘现身的半整数</a><a href="#sec5">阶梯算符</a><a href="#sec6">两个 \(SO(3)\) 表示相乘</a><a href="#sec7">怎样给不可约表示命名？</a><a href="#sec8">卡西米尔不变量</a><a href="#sec9">勒让德多项式和球谐函数</a><a href="#sec10">附录 1　海森堡代数与产生、湮灭算符</a><a href="#sec11">附录 2　角动量代数的约尔当–施温格构造</a><a href="#sec12">附录 3　角动量代数的狄拉克构造</a><a href="#sec13">习题</a><a href="#sec14">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>IV.2</b>　 原书 203–215 页</div><h1>SO(3) 的李代数与阶梯算符：产生与湮灭</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<span class="pageanchor" id="p203"></span>
+<p>\(SO(3)\) 的李代数是所有李代数的原型。本章用来对付这个代数的方法，会给我们很大的启发，让我们知道以后该怎样对付更复杂的代数，例如第 V.3、VI.3 章里的那些。</p>
+<p>你还会学到怎样把 \(SO(3)\) 的两个不可约表示相乘，也就是所谓的克莱布施–戈尔丹分解。接着我们讨论卡西米尔不变量、勒让德多项式和球谐函数。</p>
+<p>在附录 1 里，我会介绍海森堡代数，以及产生算符和湮灭算符这两个重要概念。附录 2 讲约尔当和施温格怎样用这些算符构造角动量代数。附录 3 略述狄拉克的构造。瞧，这一章的料可真不少！</p>
+<h2 id="sec1">怎样表示 \(SO(3)\) 的李代数</h2>
+<p>在<a href="iv-1.html">第 IV.1 章</a>，我们用张量法构造了群 \(SO(3)\) 的不可约表示。这一章，我们来构造李代数 \(SO(3)\) 的不可约表示。＊早在<a href="i-3.html">第 I.3 章</a>，我们就已经得到了这个代数，即</p>
+\[[J_x,J_y]=iJ_z,\qquad [J_y,J_z]=iJ_x,\qquad [J_z,J_x]=iJ_y\tag{1}\]
+<p>表示这个代数是什么意思呢？</p>
+<p>就是要找出三个矩阵 \(J_x,J_y,J_z\)，使它们满足式（1）的对易关系。我们知道，旋转由各个 \(J\) 的线性组合取指数给出，所以这样一来，我们也就得到了表示旋转群的矩阵。</p>
+<p>我们已经亲手构造过这个代数的三维定义表示。<a href="i-3.html">第 I.3 章</a>明明白白地写出了 \(J_x,J_y,J_z\) 这三个 \(3\times3\) 矩阵。</p>
+<aside>＊ 有些作者很仔细，特意把代数写成 \(\mathfrak{so}(3)\)，以区别于群。我们沿用物理文献中的惯例，只要不至于引起混淆，群和代数都记作 \(SO(3)\)。</aside>
+<span class="pageanchor" id="p204"></span>
+<p>不过，由<a href="iv-1.html">第 IV.1 章</a>我们知道，对每一个非负整数 \(j\)，旋转群都有一个 \((2j+1)\) 维表示。因此，这个代数也一定有相应的 \((2j+1)\) 维表示。只要考虑无穷小旋转就明白了。</p>
+<p>下面我们姑且装作不知道这件事，到头来正好可以验证这个结果。</p>
+<p>先交代一句。严格说来，应该把表示抽象算符 \(J_x,J_y,J_z\) 的矩阵同算符本身区分开来。不过再添些记号只会把事情弄乱。我们就沿袭物理学家马马虎虎的做法，仍用 \(J_x,J_y,J_z\) 来表示代表抽象算符 \(J_x,J_y,J_z\) 的矩阵。</p>
+<h2 id="sec2">顺着梯子爬上爬下</h2>
+<p>正如在线性代数复习中解释过的，三个生成元 \(J_x,J_y,J_z\) 彼此不对易，因而不能同时对角化。不过，我们可以把其中一个对角化。就选 \(J_z\)，在一组使 \(J_z\) 为对角矩阵的基底下工作。</p>
+<p>下面这一招能一下子打开局面，有些学物理的同学也许很熟悉。它很像从二维坐标 \(x,y\) 转到复变量＊ \(z=x+iy,z^*=x-iy\)，又像从横向偏振的电磁波转到圆偏振的电磁波。定义 \(J_\pm\equiv J_x\pm iJ_y\)。于是可将式（1）改写成</p>
+\[[J_z,J_\pm]=\pm J_\pm,\qquad[J_+,J_-]=2J_z\tag{2}\]
+<p>我们先把矩阵放在一边，采用线性代数复习中也讲过的狄拉克左矢、右矢记号。把 \(J_z\) 的本征值为 \(m\) 的本征矢量记作 \(|m\rangle\)，换句话说，</p>
+\[J_z|m\rangle=m|m\rangle\tag{3}\]
+<p>由于 \(J_z\) 是厄米的，\(m\) 是实数。我们所做的就是转到一组使 \(J_z\) 对角化的基底。由式（2），在这组基底下 \(J_\pm\) 不可能是对角的。</p>
+<p>现在考虑态 \(J_+|m\rangle\)，让 \(J_z\) 作用在它上面：</p>
+\[\begin{aligned}J_zJ_+|m\rangle&=(J_+J_z+[J_z,J_+])|m\rangle=(J_+J_z+J_+)|m\rangle\\&=(mJ_++J_+)|m\rangle=(m+1)J_+|m\rangle\end{aligned}\tag{4}\]
+<p>第二个等号用到了式（2）。（往后我们会反复用到式（2），就不再一一指出了。）</p>
+<p>可见 \(J_+|m\rangle\) 是 \(J_z\) 的本征矢量（或称本征态，这两个词可以换着用），本征值为 \(m+1\)。于是，由 \(|m\rangle\) 的定义，态 \(J_+|m\rangle\) 必定等于态 \(|m+1\rangle\) 乘上某个归一化常数。换句话说，\(J_+|m\rangle=c_{m+1}|m+1\rangle\)，其中复数 \(c_{m+1}\) 待定。</p>
+<aside>＊ 当然，别跟第三个坐标弄混了！</aside>
+<span class="pageanchor" id="p205"></span>
+<figure><a href="assets/c25-3-125-351.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c25-3-125-351.png" alt="原书第 205 页图表或公式" width="740" style="aspect-ratio:612.0/178.992"></a></figure>
+<p>图 1</p>
+<p>同样，\(J_zJ_-|m\rangle=(J_-J_z+[J_z,J_-])|m\rangle=(J_-J_z-J_-)|m\rangle=(m-1)J_-|m\rangle\)，由此得出 \(J_-|m\rangle=b_{m-1}|m-1\rangle\)，这里又有一个未知的归一化常数。</p>
+<p>把各个态 \(\ldots,|m-1\rangle,|m\rangle,|m+1\rangle,\ldots\) 想象成梯子上的一级级横档，很有帮助。见图 1。由 \(J_+|m\rangle=c_{m+1}|m+1\rangle\) 可知，可以把 \(J_+\) 看作一个“升算符”，让我们顺着梯子向上爬一级，从 \(|m\rangle\) 到 \(|m+1\rangle\)。同样，\(J_-|m\rangle=b_{m-1}|m-1\rangle\) 告诉我们，可以把 \(J_-\) 看作一个“降算符”，让我们顺着梯子向下爬一级。\(J_\pm\) 统称阶梯算符。</p>
+<p>为了把 \(b_m\) 和 \(c_m\) 联系起来，我们用到 \(J_x,J_y,J_z\) 的厄米性。由此有 \((J_+)^\dagger=(J_x+iJ_y)^\dagger=J_x-iJ_y=J_-\)。</p>
+<p>用 \(\langle m+1|\) 左乘 \(J_+|m\rangle=c_{m+1}|m+1\rangle\)，并按 \(\langle m|m\rangle=1\) 将各态归一化，得到 \(\langle m+1|J_+|m\rangle=c_{m+1}\)。取复共轭，得 \(c_{m+1}^*=\langle m|(J_+)^\dagger|m+1\rangle=\langle m|J_-|m+1\rangle=\langle m|b_m|m\rangle=b_m\)，即 \(b_{m-1}=c_m^*\)，于是可以写成 \(J_-|m\rangle=c_m^*|m-1\rangle\)。</p>
+<p>再让 \(J_+\) 作用上去，得 \(J_+J_-|m\rangle=c_m^*J_+|m-1\rangle=|c_m|^2|m\rangle\)。同样，让 \(J_-\) 作用在 \(J_+|m\rangle=c_{m+1}|m+1\rangle\) 上，得 \(J_-J_+|m\rangle=c_{m+1}J_-|m+1\rangle=|c_{m+1}|^2|m\rangle\)。</p>
+<h2 id="sec3">要求梯子有尽头</h2>
+<p>既然知道表示是有限维的，梯子就得有尽头，也就是说，一定有最高一级。把 \(m\) 的最大值叫作 \(j\)。到目前为止，我们只知道 \(j\) 是实数。（注意，我们可没假设 \(m\) 是整数。）这样就有一个态 \(|j\rangle\) 满足 \(J_+|j\rangle=0\)。它对应于梯子的最高一级。</p>
+<p>到这一步，我们只用到了式（2）的前半部分。现在用后半部分，\(0=\langle j|J_-J_+|j\rangle=\langle j|J_+J_--2J_z|j\rangle=|c_j|^2-2j\)，于是定出 \(|c_j|^2=2j\)。此外，</p>
+<span class="pageanchor" id="p206"></span>
+\[\begin{aligned}\langle m|[J_+,J_-]|m\rangle&=\langle m|(J_+J_--J_-J_+)|m\rangle\\&=|c_m|^2-|c_{m+1}|^2=\langle m|2J_z|m\rangle=2m.\end{aligned}\]
+<p>我们得到了递推关系 \(|c_m|^2=|c_{m+1}|^2+2m\)，结合 \(|c_j|^2=2j\)，就能定出未知的 \(|c_m|\)。</p>
+<p>来吧，\(|c_{j-1}|^2=|c_j|^2+2(j-1)=2(2j-1)\)，接着 \(|c_{j-2}|^2=|c_{j-1}|^2+2(j-2)=2(3j-1-2)\)，依此类推，终于得到 \(|c_{j-s}|^2=2((s+1)j-\sum_{i=1}^s i)\)。想起高斯公式 \(\sum_{i=1}^s i=\tfrac12s(s+1)\)，就得到 \(|c_{j-s}|^2=2((s+1)j-\tfrac12s(s+1))=(s+1)(2j-s)\)。</p>
+<p>我们顺着梯子一直往下爬，每爬一级 \(s\) 就增加 1。到 \(s=2j\) 时，看到 \(c_{-j}\) 变成了零。我们到梯子底了。说得明白些，按刚才的推导，\(J_-|-j\rangle=c_{-j}^*|-j-1\rangle=0\)。\(m\) 的最小值是 \(-j\)。由于 \(s\) 数的是往下爬了几级，必定是整数，所以梯子有尽头的条件 \(s=2j\) 意味着，\(s\) 为偶数时 \(j\) 是整数，\(s\) 为奇数时 \(j\) 是半整数。梯子若有尽头，我们就得到一组态 \(|-j\rangle,|-j+1\rangle,\ldots,|j-1\rangle,|j\rangle\)，共 \((2j+1)\) 个。譬如 \(j=2\) 时，这些态是 \(|-2\rangle,|-1\rangle,|0\rangle,|1\rangle,|2\rangle\)。从 \(|2\rangle\) 出发，施加四次 \(J_-\) 就到达 \(|-2\rangle\)。（本章稍后我们会具体算一遍。）为了强调右矢 \(|m\rangle\) 对 \(j\) 的依赖，有时把它写作 \(|j,m\rangle\)。注意，梯子在 \(|m\rangle\to|-m\rangle\) 下是对称的。这个对称性可以追溯到式（1）的代数在 \(J_x\to J_x,J_y\to-J_y,J_z\to-J_z\)（即绕 \(x\) 轴旋转 \(\pi\)）下的不变性。</p>
+<p>在<a href="iv-1.html">第 IV.1 章</a>中，我们用张量法证明，群 \(SO(3)\) 的表示是 \((2j+1)\) 维的，其中 \(j\) 为整数。所以，对整数 \(j\)，张量法和李代数法的结果一致。太好了！</p>
+<h2 id="sec4">神秘现身的半整数</h2>
+<p>可是，\(j\) 为半整数时对应的那些代数的表示又是怎么回事？例如 \(j=\tfrac12\) 时，我们有一个 \(2\cdot\tfrac12+1=2\) 维表示，由 \(|-\tfrac12\rangle\) 和 \(|\tfrac12\rangle\) 两个态组成。从 \(|\tfrac12\rangle\) 只需往下爬一级就到 \(|-\tfrac12\rangle\) 了。在<a href="i-3.html">第 I.3 章</a>里，可连二维表示的影子都没见到！</p>
+<p>等到<a href="iv-5.html">第 IV.5 章</a>讨论 \(SU(2)\) 时，\(j=\tfrac12\) 表示之谜就会解开。不过咱们也别卖关子，吊读者的胃口了。我相信多数读者都听说过，它描述的是电子的自旋。</p>
+<p>我们没去找 \(\tfrac12\) 这个古怪的数，\(\tfrac12\) 倒自己找上门来了。</p>
+<h2 id="sec5">阶梯算符</h2>
+<p>你应该已经注意到了，要求梯子有尽头，还有一个副产品，那就是我们也定出了 \(|c_m|^2\)。的确，令 \(s=j-m\)，就有 \(|c_m|^2=(j+m)(j+1-m)\)。回想 \(c_m\) 的定义，得到</p>
+\[J_+|m\rangle=c_{m+1}|m+1\rangle=\sqrt{(j+1+m)(j-m)}\,|m+1\rangle\tag{5}\]
+<span class="pageanchor" id="p207"></span>
+<p>以及</p>
+\[J_-|m\rangle=c_m^*|m-1\rangle=\sqrt{(j+1-m)(j+m)}\,|m-1\rangle\tag{6}\]
+<p>稍微验算一下，果然有 \(J_+|j\rangle=0\) 和 \(J_-|-j\rangle=0\)。你也许还注意到，\(c_m\) 的相位没有定下来，这就对了，因为右矢 \(|m\rangle\) 和 \(|m-1\rangle\) 的相对相位完全由我们自己选。＊当心，不同的作者选法不同。我就取 \(c_m\) 为正实数。各种 \(j\) 的 \(c_m\) 有表可查，不过随用随写也够容易的。还要注意，式（5）和（6）里的两个根式可以通过 \(m\leftrightarrow-m\) 互相转换。</p>
+<p>我列出物理中最常用的两种情形：</p>
+\[j=\tfrac12:\quad J_+\left|-\tfrac12\right\rangle=\left|\tfrac12\right\rangle,\quad J_-\left|\tfrac12\right\rangle=\left|-\tfrac12\right\rangle\tag{7}\]
+\[\begin{aligned}j=1:\quad &J_+|-1\rangle=\sqrt2\,|0\rangle,\quad J_+|0\rangle=\sqrt2\,|1\rangle\\ &J_-|1\rangle=\sqrt2\,|0\rangle,\quad J_-|0\rangle=\sqrt2\,|-1\rangle\end{aligned}\tag{8}\]
+<p>注意，这两种情形的（非零）\(c_m\) 特别好记（要是你出于某种奇怪的原因想记住它们的话）。一种全是 1，另一种全是 \(\sqrt2\)。</p>
+<p>再写下 \(j=2\) 的情形，留待后用：</p>
+\[\begin{aligned}j=2:\qquad&\\ J_+|-2\rangle=2|-1\rangle,\quad &J_+|-1\rangle=\sqrt6\,|0\rangle,\quad J_+|0\rangle=\sqrt6\,|1\rangle,\quad J_+|1\rangle=2|2\rangle\\ J_-|2\rangle=2|1\rangle,\quad &J_-|1\rangle=\sqrt6\,|0\rangle,\quad J_-|0\rangle=\sqrt6\,|-1\rangle,\quad J_-|-1\rangle=2|-2\rangle\end{aligned}\tag{9}\]
+<h2 id="sec6">两个 \(SO(3)\) 表示相乘</h2>
+<p>我们来把 \(SO(3)\) 的表示相乘，先用<a href="iv-1.html">第 IV.1 章</a>的张量法，再用这里讨论的阶梯法。</p>
+<p>张量简直是在求我们把它们乘起来。要是来个天底下最一般的情形，主要工作无非是写上一大堆 \(\cdots\)。我觉得从教学上说，讲一个具体例子要清楚得多。</p>
+<p>假设给了我们两个 \(SO(3)\) 张量，一个对称无迹张量 \(S^{ij}\) 和一个矢量 \(T^k\)。它们分别给出五维和三维不可约表示。乘积 \(P^{ijk}=S^{ij}T^k\) 显然是个有 \(5\cdot3=15\) 个分量的三指标张量，但 \(P^{ijk}\) 肯定不是个完全对称无迹的三指标张量。它对前两个指标对称且无迹，可是比如说，交换 \(j\) 和 \(k\)，它就没有什么特别的对称性了。<a href="iv-1.html">第 IV.1 章</a>告诉我们，\(SO(3)\) 的不可约表示由对称无迹张量给出。所以，咱们的玩法就是把 \(P^{ijk}\) 敲打成对称无迹张量的线性组合。</p>
+<aside>＊ 这里选择的自由到头来却给理论物理学家添了一点小麻烦。例如，到（V.1.10）我们想比较用不同形式体系得到的结果时，它又会回头咬我们一口。</aside>
+<span class="pageanchor" id="p208"></span>
+<p>首先，构造对称张量 \(U^{ijk}=S^{ij}T^k+S^{ik}T^j+S^{kj}T^i\)。它的迹由矢量 \(U^k=\delta^{ij}U^{ijk}=2S^{ik}T^i\) 给出。（注意，由于 \(U^{ijk}\) 完全对称，求迹时缩并 \(U^{ijk}\) 的哪一对指标都无所谓。）其次，定义 \(\widetilde U^{ijk}=U^{ijk}-\tfrac15(\delta^{ij}U^k+\delta^{jk}U^i+\delta^{ki}U^j)\)，把迹去掉。（验算一下 \(\widetilde U^{ijk}\) 确实无迹。）\(\widetilde U^{ijk}\) 有 \((2\cdot3+1)=7\) 个分量，给出一个七维不可约表示。</p>
+<p>接下来，把乘积 \(S^{ij}T^k\) 与反对称符号缩并，提取它的反对称部分，\(V^{il}=S^{ij}T^k\varepsilon^{jkl}\)。（当然，拿指标对 \(ij\) 去跟 \(\varepsilon\) 符号缩并就没意思了。）张量 \(V^{il}\) 无迹（验算一下！），所以包含 \(3\cdot3-1=8\) 个量。取出它的对称和反对称部分，\(W^{il}=V^{il}+V^{li}\) 和 \(X^{il}=V^{il}-V^{li}\)。</p>
+<p>反对称部分可以显式地写成一个矢量，\(\tfrac12 X^{il}\varepsilon^{mil}=S^{ij}T^k\varepsilon^{jkl}\varepsilon^{mil}=S^{ij}T^k(\delta^{jm}\delta^{ki}-\delta^{ij}\delta^{km})=S^{im}T^i\)。我们一眼就认出，这是矢量 \(\tfrac12 U^m\)。（第二个等号用到了习题 IV.1.11 的一个结果。）这就给出一个三维不可约表示。</p>
+<p>对称部分 \(W^{il}=S^{ij}T^k\varepsilon^{jkl}+S^{lj}T^k\varepsilon^{jki}\) 显然无迹（只要令 \(i=l\) 再求和就行了）。所以它有 \(\tfrac12(3\cdot4)-1=5\) 个分量。</p>
+<p>这样，我们就推导出了</p>
+\[5\otimes3=7\oplus5\oplus3\tag{10}\]
+<p>一个也没丢，\(5\cdot3=15=7+5+3\)。</p>
+<p>一般情形该怎样处理，想必已经清楚了。给定两个完全对称无迹张量 \(S^{i_1\cdots i_j}\) 和 \(T^{k_1\cdots k_{j'}}\)，一个有 \(j\) 个指标，另一个有 \(j'\) 个指标，乘积就是一个有 \(j+j'\) 个指标的张量。先把它对称化，再去掉迹，就得到以 \(j+j'\) 为标记的不可约表示。</p>
+<p>接着，与 \(\varepsilon^{ikl}\) 缩并，其中 \(i\) 是 \(S\) 的一个指标，\(k\) 是 \(T\) 的一个指标。我们拿 \(i,k\) 两个指标换来一个指标 \(l\)，于是得到一个有 \(j+j'-1\) 个指标的张量。这样就得到以 \(j+j'-1\) 为标记的不可约表示。反复做下去，直到没东西可做为止。</p>
+<p>不失一般性，取 \(j\ge j'\)。等 \(T\) 上的指标全用完了，就没东西可做了。我们由此证明了 \(j\otimes j'\) 包含不可约表示 \((j+j')\oplus(j+j'-1)\oplus(j+j'-2)\oplus\cdots\oplus(j-j'+1)\oplus(j-j')\)。用上绝对值，就能去掉条件 \(j\ge j'\)：</p>
+\[j\otimes j'=(j+j')\oplus(j+j'-1)\oplus(j+j'-2)\oplus\cdots\oplus(|j-j'|+1)\oplus|j-j'|\tag{11}\]
+<p>例如，用式（11）的语言，式（10）可以写成 \(2\otimes1=3\oplus2\oplus1\)。</p>
+<p>到<a href="iv-3.html">第 IV.3 章</a>，我们会用另一种方法推导这个结果。眼下先数数分量，看看有没有谁掉队。起初有 \((2j+1)(2j'+1)\) 个分量。要数清式（11）包含多少个分量，得用到 \(\sum_{n}^{m}1=(m-n+1)\)，还得用高斯的妙招得出 \(\sum_{n}^{m}k=\tfrac12(m-n+1)(m+n)\)，</p>
+<span class="pageanchor" id="p209"></span>
+<p>于是 \(\sum_{n}^{m}(2k+1)=(m-n+1)((m+n)+1)=(m+1)^2-n^2\)。这样，式（11）包含的分量数就是</p>
+\[\sum_{|j-j'|}^{j+j'}(2k+1)=(j+j'+1)^2-(j-j')^2=(2j+1)(2j'+1)\tag{12}\]
+<p>丝毫不差。</p>
+<p>我相信你已经看出来了，我们在<a href="iv-1.html">第 IV.1 章</a>引入双指标张量概念的方式本身就是式（11）的一个特例。我们把张量定义成这样一个对象，它变换起来就好像是由两个矢量相乘构成的。于是 \(1\otimes1=0\oplus1\oplus2\)。的确，这就是“可约还是不可约？”那一节的内容。我们在那里证明了 \(3\otimes3=9=1\oplus3\oplus5\)。</p>
+<h2 id="sec7">怎样给不可约表示命名？</h2>
+<p>要谈谈给不可约表示命名的惯例，放在这里大概正合适。光是 \(SO(3)\)，你就已经见过两种叫法了。可以用给出这个表示的张量的指标数来称呼它，也就是 \(j\)，也可以用它的维数 \(2j+1\)。</p>
+<p>如前所述，对于更大的群，例如 \(N>3\) 的 \(SO(N)\)，张量在指标互换下的对称性质可能相当复杂。我们得指明它的对称性质。例如在 \(SO(N)\) 中，\(n\) 个指标的完全反对称张量给出的表示常记作 \([n]\)，而 \(n\) 个指标的完全对称无迹张量给出的表示则记作 \(\{n\}\)。显然，\([1]=\{1\}\)。对 \(SO(3)\)，我们解释过，\([2]=\{1\}=[1]\)。</p>
+<p>物理学各个领域各有惯例，不同的作者也各有所好。我通常喜欢用维数来指称不可约表示。（一般不怕混淆，不过偶尔也有歧义，两个不同的表示碰巧可能有相同的＊维数。）用这种记法，把不可约表示相乘时，一眼就看得出有没有人失踪，式（10）就是一例。</p>
+<p>\(SO(3)\) 群在物理学中资格老，又跟原子光谱学沾亲带故，名字多得让人犯晕，简直比读俄国小说还厉害。你知道，平凡表示 0 或 1 还叫作“s 波”！名单还长着呢，1 或 3 叫 p，2 或 5 叫 d，3 或 7 叫 f，等等。†</p>
+<aside>＊ 先卖个关子。\(SO(8)\) 有三个彼此不同、维数却都是 8 的不可约表示，这件事可是出了名的，至于是美名还是恶名就难说了。见第 VII.1 章。</aside>
+<aside>† 万一你忘了，或是根本没学过光谱学，它们分别代表 sharp（锐）、principal（主）、diffuse（漫）、fundamental（基）等。</aside>
+<p>有一点显而易见得不能再显而易见了，上一节用的那些字母 \(S,T,P,U,V,W,X\) 完全无关紧要，它们无非是些衣帽架，用来挂指标。
+<span class="pageanchor" id="p210"></span>
+这让人想起狄拉克发明左矢、右矢记号的一个动机，老写那个字母 \(\psi\) 有什么意思？</p>
+<h2 id="sec8">卡西米尔不变量</h2>
+<p>在<a href="iv-1.html">第 IV.1 章</a>，我们看到 \(SO(3)\) 的生成元 \(J_x,J_y,J_z\) 在旋转下像矢量一样变换，\(\delta\vec J=\vec\theta\otimes\vec J\)。这意味着旋转不改变 \(J^2\equiv\vec J^{\,2}=J_x^2+J_y^2+J_z^2\)，这个量称为 \(SO(3)\) 的卡西米尔不变量。的确，我们有＊ \([J_i,\vec J^{\,2}]=[J_i,J_jJ_j]=([J_i,J_j]J_j+J_j[J_i,J_j])=i\varepsilon_{ijk}(J_kJ_j+J_jJ_k)=0\)。（一般来说，一个李代数可以有好几个卡西米尔不变量。第 VII.2 章会举一个例子。）</p>
+<p>特别地，\([J_\pm,\vec J^{\,2}]=0\)。所以，在不可约表示 \(j\) 的各个态上计算 \(\vec J^{\,2}\)，应该得到同一个值。我们很容易验证这句话，并把这个值算出来。先写成</p>
+\[J^2=\tfrac12(J_+J_-+J_-J_+)+J_z^2\tag{13}\]
+<p>于是，\(J^2|j,m\rangle=(\tfrac12(J_+J_-+J_-J_+)+J_z^2)|j,m\rangle=(\tfrac12(|c_m|^2+|c_{m+1}|^2)+m^2)|j,m\rangle=j(j+1)|j,m\rangle\)。不出所料，在 \(|j,m\rangle\) 上算出的 \(J^2\) 只依赖于 \(j\)，与 \(m\) 无关。</p>
+<p>这个结果有时写作</p>
+\[J^2=j(j+1)\tag{14}\]
+<p>这里不言而喻，等式是在不可约表示 \(j\) 中成立的。（有些初学者被这个等式弄糊涂了，部分原因在于照惯例要把 \(\vec J^{\,2}\) 上的箭头略去。要紧的是，\(J^2\) 并不等于 \(j^2\)，因为 \(\vec J\) 是三个彼此不对易的算符组成的一组量，不能当成一组数。至于 \(j\)，当然只是一个整数或半整数。）</p>
+<aside>＊ 这里用到的恒等式是 \([A,BC]=[A,B]C+B[A,C]\)。</aside>
+<aside>译注：上式原书在展开对易子的括号前多印了一个 \(i\varepsilon_{ijk}\)，此处已删去。</aside>
+<h2 id="sec9">勒让德多项式和球谐函数</h2>
+<p>我相信大多数读者学物理时都遇见过勒让德¹多项式和球谐函数。两者都跟旋转群 \(SO(3)\) 关系密切，这一点应该不足为奇，因为一碰到球对称的问题，它们就冒出来了。要看清这种联系，回想<a href="i-3.html">第 I.3 章</a>里说过的一句话，\(SO(3)\) 的生成元除了写成矩阵，也可以写成微分算符。这里为了遵循古老的惯例，我们把生成元从 \(J_i\) 改记作 \(L_i\)。在<a href="i-3.html">第 I.3 章</a>中，我提到</p>
+\[L_x=i\left(z\frac{\partial}{\partial y}-y\frac{\partial}{\partial z}\right),\quad L_y=i\left(x\frac{\partial}{\partial z}-z\frac{\partial}{\partial x}\right),\quad L_z=i\left(y\frac{\partial}{\partial x}-x\frac{\partial}{\partial y}\right)\tag{15}\]
+<p>满足对易关系†</p>
+<span class="pageanchor" id="p211"></span>
+\[[L_x,L_y]=iL_z,\qquad [L_y,L_z]=iL_x,\qquad [L_z,L_x]=iL_y\tag{16}\]
+<aside>† 这里澄清一点。这里定义的各个 \(L\) 都是无量纲的，对易关系（16）说的纯粹是微分学里的事。学过量子力学的读者会记得，动量 \(\vec p\) 由 \(-i\hbar\vec\nabla\) 表示，其中约化普朗克常数 \(\hbar\) 是为了使量纲正确而必需的。因此，在量子力学里，角动量算符 \(\vec L_{\rm QM}=\vec r\otimes\vec p=-i\hbar\vec r\otimes\vec\nabla\) 等于这里定义的 \(\vec L\) 乘以 \(\hbar\)。</aside>
+<p>瞧瞧抽象数学的威力！根据本章的讨论，我们立刻知道，存在一些 \(x,y,z\) 的函数，或者等价地说，\(r,\theta,\varphi\) 的函数，表示李代数（16）。这些函数满足</p>
+\[\vec L^{\,2}Y_l^m(\theta,\varphi)=l(l+1)Y_l^m(\theta,\varphi)\tag{17}\]
+<p>以及</p>
+\[L_zY_l^m(\theta,\varphi)=mY_l^m(\theta,\varphi)\tag{18}\]
+<p>不费吹灰之力，我们就知道 \(l=0,1,2,\ldots\) 是非负整数，且 \(m=-l,-l+1,\ldots,l-1,l\)。（之所以可以取 \(Y_l^m(\theta,\varphi)\) 与径向坐标 \(r\) 无关，是因为 \(\vec L\) 作用在 \(r\) 上得零。要看清这一点，注意 \(L_zr^2=i(y\frac{\partial}{\partial x}-x\frac{\partial}{\partial y})(x^2+y^2+z^2)=2i(yx-xy)=0\)。）</p>
+<p>函数 \(Y_l^m\) 就叫作球谐函数。注意，李代数的数学虽能推出式（17）和（18），可要真想知道 \(Y_l^m\) 是什么，还得埋头苦干一番，做点可以称之为“相当乏味的算术”的活儿。第一步是用球坐标写出 \(L_x,L_y,L_z\)。最容易的是 \(L_z=-i\frac{\partial}{\partial\varphi}\)（在脑子里绕 \(z\) 轴转一转就明白了）。这样一来，立刻就能解出式（18），把 \(Y_l^m\) 对 \(\varphi\) 的依赖分离出来，写成 \(Y_l^m(\theta,\varphi)=N_l^m e^{im\varphi}P_l^m(\cos\theta)\)。这里 \(N_l^m\) 是个讨厌的归一化常数，＊而 \(P_l^m(\cos\theta)\) 叫作缔合勒让德函数。</p>
+<aside>＊ 这些常数可以归咎于种种“历史偶然”。球谐函数按 \(\int d(\cos\theta)\,d\varphi\,|Y_l^m(\theta,\varphi)|^2=1\) 归一化，而 \(P_l^m(\cos\theta)\) 却另有一套归一化办法。</aside>
+<p>顺便把 \(L_\pm\) 的表达式也记在这里（对我们来说，它们比 \(L_x,L_y\) 更有用），\(L_\pm=e^{\pm i\varphi}(i\cot\theta\frac{\partial}{\partial\varphi}\pm\frac{\partial}{\partial\theta})\)。利用式（13），得到卡西米尔不变量</p>
+\[\vec L^{\,2}=\tfrac12(L_+L_-+L_-L_+)+L_z^2=-\left(\frac1{\sin\theta}\frac{\partial}{\partial\theta}\left(\sin\theta\frac{\partial}{\partial\theta}\right)+\frac1{\sin^2\theta}\frac{\partial^2}{\partial\varphi^2}\right)\tag{19}\]
+<p>于是，式（17）正是我们熟悉的球谐函数所满足的偏微分方程，它可以从拉普拉斯方程分离变量得到。</p>
+<p>细节我就不往下讲了，你学静电学之类的课时很可能早就熟悉了。这里倒要给你看看勒让德多项式 \(P_l(\cos\theta)\)（也就是 \(P_l^{m=0}(\cos\theta)\) 的名称）和张量之间一个巧妙的联系。考虑单位矢量 \(V^i\)。在球坐标中，\(V^3=\cos\theta\)，这恰好就是勒让德多项式 \(P_1(\cos\theta)\)。事实上，用圆基底写出的 \(V^i\) 的三个分量 \(V^{1\pm i2},V^3\)，除归一化因子外，正是 \(Y_1^{\pm1},Y_1^0\)。再考虑对称无迹张量 \(T^{ij}=V^iV^j-\tfrac13\delta^{ij}\vec V^{\,2}=V^iV^j-\tfrac13\delta^{ij}\)。于是 \(T^{33}=\cos^2\theta-1/3\)，这恰好就是 \(P_2(\cos\theta)\)（照例相差一个归一化因子）。接着，考虑对称无迹三指标张量 \(T^{ijk}=V^iV^jV^k-\tfrac15(\delta^{ij}V^k+\delta^{jk}V^i+\delta^{ki}V^j)\)。于是</p>
+<span class="pageanchor" id="p212"></span>
+<p>\(T^{333}=\cos^3\theta-\tfrac35\cos\theta\)，这恰好就是 \(P_3(\cos\theta)\)。注意，正交条件 \(\int_{-1}^1d\cos\theta\,P_l(\cos\theta)P_{l'}(\cos\theta)\propto\delta_{ll'}\) 也可由此推出。张量法的威力，你看到了吧。</p>
+<p>也许你还看出来了，球谐函数就是乔装打扮的右矢 \(|l,m\rangle\)。在量子力学中，粒子的位置当作算符 \(\hat x\) 处理，本征态 \(|x\rangle\) 由 \(\hat x|x\rangle=x|x\rangle\) 确定。在球坐标中，\(|x\rangle\) 应写成 \(|r,\theta,\varphi\rangle\)。既然我们谈论的旋转不改变 \(r\)，就省去径向坐标，写成 \(|\theta,\varphi\rangle\)。球谐函数无非就是 \(Y_l^m(\theta,\varphi)=\langle\theta,\varphi|l,m\rangle\)。（注意，我们的讨论虽然受量子力学启发，又用了左矢、右矢记号，其实跟量子力学本身毫无关系。在经典数学中，照样完全可以定义 \(|\theta,\varphi\rangle\)。）</p>
+<h2 id="sec10">附录 1　海森堡代数与产生、湮灭算符</h2>
+<p>我得提一句，这本书既然是群论教材，我讲的主要是李代数，不过物理学家对别的代数也有兴趣，尤其是支撑着量子力学的海森堡代数。接触过一点量子力学的读者都知道，海森堡把位置 \(q\) 和动量 \(p\) 提升为满足下式的算符：</p>
+\[[q,p]=i\tag{20}\]
+<p>这个代数可以用微分算符实现，\(q=x\)，\(p=\tfrac1i\tfrac{d}{dx}\)。把式（20）的左边作用在任意函数 \(f(x)\) 上，得到 \([q,p]f(x)=(x\tfrac1i\tfrac{d}{dx}-\tfrac1i\tfrac{d}{dx}x)f(x)=-i(x\tfrac{df}{dx}-\tfrac{d(xf)}{dx})=if(x)\)，与 \([q,p]=i\) 一致。</p>
+<p>让我们追随狄拉克，考虑一下这两个算符：</p>
+\[a=\frac1{\sqrt2}(q+ip)\quad\text{和}\quad a^\dagger=\frac1{\sqrt2}(q-ip)\tag{21}\]
+<p>由式（20）得</p>
+\[[a,a^\dagger]=\tfrac12[q+ip,q-ip]=-i[q,p]=1\tag{22}\]
+<p>不妨把它叫作狄拉克代数。</p>
+<p>厄米算符 \(N\equiv a^\dagger a\) 可以对角化，设本征态为 \(|n\rangle\)，本征值为 \(n\)。眼下 \(n\) 还没定下来，不过由于 \(N\) 是厄米的，知道它是实数。由式（22）得到（用到本章一条脚注中提过的恒等式）</p>
+\[[a,N]=[a,a^\dagger a]=[a,a^\dagger]a=a\tag{23}\]
+<p>因而</p>
+\[Na|n\rangle=(aN+[N,a])|n\rangle=(n-1)a|n\rangle\tag{24}\]
+<p>于是 \(a|n\rangle\) 是 \(N\) 的本征态，本征值等于 \((n-1)\)。写成 \(a|n\rangle=c_n|n-1\rangle\)，其中 \(c_n\) 是某个归一化因子。取厄米共轭，得 \(\langle n|a^\dagger=\langle n-1|c_n^*\)。</p>
+<p>把 \(|n\rangle\) 归一化，对一切 \(n\) 都有 \(\langle n|n\rangle=1\)。求 \(a|n\rangle\) 的模平方，得到 \(|(a|n\rangle)|^2=(\langle n|a^\dagger)(a|n\rangle)=\langle n|a^\dagger a|n\rangle=\langle n|N|n\rangle=n=\langle n-1|c_n^*c_n|n-1\rangle=c_n^*c_n\)，这就意味着 \(c_n=\sqrt n\)（把一个相位因子吸收²到 \(|n\rangle\) 的定义中之后）。</p>
+<p>虽说记号颇有暗示性，可到目前为止，我们还没证明 \(n\) 是整数。</p>
+<p>假如 \(n\) 是整数，那么反复利用 \(a|n\rangle=\sqrt n\,|n-1\rangle\) 这个结果，就有 \(a|n-1\rangle=\sqrt{n-1}\,|n-2\rangle\)，等等，最后总会“爬下”到态 \(|0\rangle\)，满足</p>
+\[a|0\rangle=0\tag{25}\]
+<span class="pageanchor" id="p213"></span>
+<p>换句话说，\(c_0=0\)。可是，如果 \(n\) 不是整数，序列 \(|n\rangle\) 就会没完没了地继续下去，每一步 \(n\) 都减 1。但 \(n\) 一变成负数，就跟上面推导出的关系 \(|(a|n\rangle)|^2=\langle n|a^\dagger a|n\rangle=n\) 矛盾了，因为左边显然是正的。</p>
+<p>所以，序列 \(\{n\}=\{0,1,2,\ldots,\infty\}\) 由非负整数组成，而态 \(|0\rangle\) 是存在的，它叫作真空态，或称基态。</p>
+<p>你还可以证明（或者把上面的结果取厄米共轭就得到）\([N,a^\dagger]=a^\dagger\)，所以 \(Na^\dagger|n\rangle=(n+1)a^\dagger|n\rangle\)，由此又得到 \(a^\dagger|n\rangle=\sqrt{n+1}\,|n+1\rangle\)。</p>
+<p>不妨把态 \(|n\rangle\) 想象成含有 \(n\) 个量子或粒子。这样，下面的关系</p>
+\[a|n\rangle=\sqrt n\,|n-1\rangle\quad\text{和}\quad a^\dagger|n\rangle=\sqrt{n+1}\,|n+1\rangle\tag{26}\]
+<p>就给 \(a^\dagger\) 和 \(a\) 分别带来了产生算符和湮灭算符这两个名字。注意，这样就能用一个表示 \(a\) 的无穷维矩阵 \(A\) 来实现狄拉克代数（22），矩阵中仅有的非零矩阵元 \(A_{n-1,n}=\langle n-1|a|n\rangle=\sqrt n\) 就在主对角线上方。＊由此可见，海森堡代数（20）中的算符 \(p\) 和 \(q\) 也能用无穷维矩阵实现。注意，在这组基底下，粒子数算符 \(N=a^\dagger a\) 是对角矩阵，对角元为 \(0,1,2,\ldots\)。</p>
+<aside>＊ 这个矩阵的行和列都从 0 编到 \(\infty\)。</aside>
+<p>量子力学教科书通常结合谐振子来讨论产生算符和湮灭算符。但请注意，这里讨论的代数性质在逻辑上与哈密顿量 \(H\) 是什么完全无关。我们甚至还没提起过 \(H\)。不过，如果 \(H\) 碰巧与粒子数算符 \(N\) 有简单的关系（例如 \(H=\tfrac12(N+1)\)），那么 \(H\) 的本征值就是 \(\tfrac12(n+1)\)，因而是等间隔的。来看看这个 \(H\) 对应于什么：</p>
+\[\begin{aligned}H&=\tfrac12(N+1)=\tfrac12a^\dagger a+\tfrac12=\tfrac12\big((q-ip)(q+ip)+1\big)=\tfrac12(p^2+q^2)\\&=-\tfrac12\frac{d^2}{dx^2}+\tfrac12 x^2\end{aligned}\tag{27}\]
+<p>这恰恰就是谐振子的哈密顿量（选取适当的单位，把质量和弹簧的劲度系数都置为 1）。</p>
+<p>在这里我忍不住要说，\(H=\tfrac12 a^\dagger a+\tfrac12\) 里加上的那个 \(+\tfrac12\)，意味着 \(H|0\rangle=\tfrac12\)，它可是量子场论中一切头疼事的根源。³ 基态有怎么也减不掉的 \(\tfrac12\) 个单位的能量，这是海森堡不确定性原理的直接后果。</p>
+<aside>译注：式（27）及前后文字照原书保留。按式（21），\((q-ip)(q+ip)=2a^\dagger a\)，所以此处的谐振子应取 \(H=N+\tfrac12=a^\dagger a+\tfrac12\)，本征值为 \(n+\tfrac12\)，且 \(H|0\rangle=\tfrac12|0\rangle\)。</aside>
+<h2 id="sec11">附录 2　角动量代数的约尔当–施温格构造</h2>
+<p>约尔当和施温格指出了一件了不起的事，式（1）中的角动量代数也可以用两套产生算符和湮灭算符来实现。设 \(a\) 和 \(b\) 是两套彼此对易的算符（即 \([a,b]=0,[a^\dagger,b]=0\)，等等），满足 \([a,a^\dagger]=1\) 和 \([b,b^\dagger]=1\)。你很容易证明</p>
+\[\begin{aligned}[a^\dagger a-b^\dagger b,a^\dagger b]&=2a^\dagger b,\qquad [a^\dagger a-b^\dagger b,b^\dagger a]=-2b^\dagger a,\\ {}[a^\dagger b,b^\dagger a]&=a^\dagger a-b^\dagger b\end{aligned}\tag{28}\]
+<p>我们认出这恰恰就是角动量代数</p>
+\[[J_z,J_\pm]=\pm J_\pm,\qquad [J_+,J_-]=2J_z\tag{29}\]
+<p>也就是式（1）里的代数，只要作如下对应：</p>
+\[J_z\leftrightarrow\tfrac12(a^\dagger a-b^\dagger b),\qquad J_+\leftrightarrow a^\dagger b,\qquad J_-\leftrightarrow b^\dagger a\tag{30}\]
+<p>只要想象 \(a^\dagger\) 产生一个自旋朝上的自旋 \(\tfrac12\) 粒子，而 \(b^\dagger\) 产生一个自旋朝下的自旋 \(\tfrac12\) 粒子，约尔当–施温格构造在物理上就很好懂了。那么 \(2J_z\) 数的就是
+<span class="pageanchor" id="p214"></span>
+朝上粒子数减去朝下粒子数。这样，我们就认出正文中讨论的态 \(|j,m\rangle\) 对应于</p>
+\[|j,m\rangle=\frac1{\sqrt{(j+m)!(j-m)!}}(a^\dagger)^{j+m}(b^\dagger)^{j-m}|0\rangle\tag{31}\]
+<p>归一化因子留给你在习题 4 中算。升算符 \(J_+\leftrightarrow a^\dagger b\) 拿走一个朝下的粒子，放进一个朝上的粒子。\(J_-\) 同理。我们还看到，朝上粒子数加上朝下粒子数等于 \(j\)。</p>
+<aside>译注：原书此处作 \(j\)，按式（31），总粒子数应为 \((j+m)+(j-m)=2j\)。</aside>
+<p>用这套形式体系，很容易重新得到式（5）之类的关系：</p>
+\[\begin{aligned}J_+|j,m\rangle&=a^\dagger b|j,m\rangle=\frac1{\sqrt{(j+m)!(j-m)!}}(a^\dagger)^{j+m+1}b(b^\dagger)^{j-m}|0\rangle\\
+&=\frac1{\sqrt{(j+m)!(j-m)!}}(a^\dagger)^{j+m+1}[b,(b^\dagger)^{j-m}]|0\rangle\\
+&=\frac{\sqrt{j+m+1}(j-m)}{\sqrt{(j+m+1)!(j-m)!}}(a^\dagger)^{j+m+1}(b^\dagger)^{j-m-1}|0\rangle\\
+&=\sqrt{(j+1+m)(j-m)}\,|m+1\rangle\end{aligned}\tag{32}\]
+<p>正如我老说的，数学就是管用。</p>
+<h2 id="sec12">附录 3　角动量代数的狄拉克构造</h2>
+<p>角动量生成元也能用左矢和右矢写出来。给定两个右矢 \(|+\rangle,|-\rangle\) 和相应的左矢 \(\langle+|,\langle-|\)，按 \(\langle+|+\rangle=1,\langle+|-\rangle=0\) 等条件归一化，写下</p>
+\[J_z=\tfrac12(|+\rangle\langle+|-|-\rangle\langle-|),\quad J_+=|+\rangle\langle-|,\quad J_-=|-\rangle\langle+|\tag{33}\]
+<p>那么，譬如说，\(J_+J_-=|+\rangle\langle-|-\rangle\langle+|=|+\rangle\langle+|\)，同样，\(J_-J_+=|-\rangle\langle-|\)。于是</p>
+\[[J_+,J_-]=|+\rangle\langle+|-|-\rangle\langle-|=2J_z\tag{34}\]
+<p>再举一例，\(J_zJ_+=\tfrac12(|+\rangle\langle+|-|-\rangle\langle-|)|+\rangle\langle-|=\tfrac12|+\rangle\langle-|\)，同样，\(J_+J_z=|+\rangle\langle-|\tfrac12(|+\rangle\langle+|-|-\rangle\langle-|)=-\tfrac12|+\rangle\langle-|\)。于是</p>
+\[[J_z,J_+]=|+\rangle\langle-|=J_+\tag{35}\]
+<p>我想你看得出来，一旦摸清了这套玩法，拿它算起东西来，效率可高了。</p>
+<p>做完习题 1，你也许还会看出来，这无非是用狄拉克的左矢、右矢记号，把表示各个 \(J\) 的 \(2\times2\) 矩阵写了出来。</p>
+<h2 id="sec13">习题</h2>
+<ol>
+<li>利用式（7）、（8）和（9），写出在 \(j=\tfrac12,1,2\) 的不可约表示中代表 \(J_x,J_y,J_z\) 的矩阵，并验证对易关系（1）。</li>
+<li>用张量法算出 \(P_4(\cos\theta)\)。</li>
+<li>证明不同勒让德多项式之间的正交关系可以从以下两个事实推出：当 \(l\ne l'\) 时 \(l\otimes l'\) 不含 0，以及 \(\int d\cos\theta\,P_l(\cos\theta)\propto\delta_{l,0}\)（这由定义可知）。</li>
+<li>证明 \(|n\rangle=\frac1{\sqrt{n!}}(a^\dagger)^n|0\rangle\)。</li>
+</ol>
+<span class="pageanchor" id="p215"></span>
+<h2 id="sec14">注释</h2>
+<ol>
+<li>阿德里安-马里·勒让德（1752—1833）去世后将近 200 年里，竟一直蒙受着这样的屈辱：据说是他的画像，画的其实是另一个跟他同姓的人。</li>
+<li>我们可以令 \(|n\rangle\to e^{i\phi_n}|n\rangle\)。相应地，\(c_n\to e^{i(\phi_{n-1}-\phi_n)}c_n\)。可以适当选取各个 \(\phi_n\)，使 \(c_n\) 成为实数。</li>
+<li>见 G Nut 第 X.7 章。</li>
+</ol>
+<div class="pager"><a href="iv-1.html">← IV.1</a><a href="./">全书目录</a><a href="iv-3.html">IV.3 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>IV.2 Lie Algebra of SO(3) and Ladder Operators: Creation and Annihilation</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

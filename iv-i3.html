@@ -1,0 +1,165 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>群论与特殊函数 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="./">全书目录</a>　/　IV.i3</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">欧几里得群 \(E(2)\)</a><a href="#sec2">平面的李代数</a><a href="#sec3">欧几里得代数的无穷维表示</a><a href="#sec4">欧几里得群的无穷维表示</a><a href="#sec5">诱导表示</a><a href="#sec6">习题</a><a href="#sec7">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>IV.i3</b>　 原书 295–298 页</div><h1>群论与特殊函数</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<span class="pageanchor" id="p295"></span>
+<p>发现群论与你在物理学里碰到的那些特殊函数有着密切的联系，你大概不会觉得意外。我们已经看到，球谐函数以及作为其特例的勒让德多项式都与 \(SO(3)\) 有关。这里我来简略地谈谈欧几里得群 \(E(2)\) 及其与贝塞尔函数的联系。<sup>1</sup> 说简略，那可真是简略得很，因为这个题目已经有人写过整本整本的书，细究起来能把人吓一跳。<sup>2</sup> 我只想挑一个特别简单的例子，让你体会一下这种联系是怎么来的。</p>
+<p>还有一个理由值得我们研究 \(E(2)\)。它可以看成是我们将在第 VII.2 章遇到的庞加莱群的袖珍版。</p>
+<h2 id="sec1">欧几里得群 \(E(2)\)</h2>
+<p>走了这么多年的路，我们对欧几里得平面的不变群 \(E(2)\) 已经相当熟悉了。二维矢量的旋转和平移</p>
+\[\vec x\to\vec x'=R\vec x+\vec a \tag{1}\]
+<p>显然构成一个群。做完一个变换再做另一个，就得到 \(\vec x\to R_2(R_1\vec x+\vec a_1)+\vec a_2=R_2R_1\vec x+R_2\vec a_1+\vec a_2\)。把群元素记作 \(g(R,\vec a)\)，它由三个实参数刻画，即 \(R\) 中隐含的角度 \(\theta\) 和矢量 \(\vec a\) 的两个分量。于是复合律为</p>
+\[g(R_2,\vec a_2)g(R_1,\vec a_1)=g(R_2R_1,R_2\vec a_1+\vec a_2) \tag{2}\]
+<p>为了让式子清爽一点，我要稍稍滥用一下记号，照物理学家的惯例，把群元素和表示它们的算符混为一谈。</p>
+<p>把纯平移记作 \(T(\vec a)=g(I,\vec a)\)，把纯旋转记作 \(R=g(R,\vec 0)\)（滥用记号了吧！）。于是</p>
+\[g(R,\vec a)=T(\vec a)R \tag{3}\]
+<span class="pageanchor" id="p296"></span>
+<p>\(E(2)\) 的任一元素都可以写成先旋转再平移。注意，次序很要紧。事实上，\(RT(\vec a)=g(R,R\vec a)\ne T(\vec a)R=g(R,\vec a)\)。</p>
+<p>所有 \(T(\vec a)\) 构成一个子群，所有 \(R\) 也构成一个子群。实际上，平移构成的子群还是个正规子群，因为</p>
+\[\begin{aligned}
+g(R,\vec b)^{-1}g(I,\vec a)g(R,\vec b)&=R^{-1}T(-\vec b)T(\vec a)T(\vec b)R\\
+&=R^{-1}T(\vec a)R=g(R^{-1},0)g(R,\vec a)\\
+&=g(I,R^{-1}\vec a)
+\end{aligned}\tag{4}\]
+<p>注意，\(\vec b\) 消掉了。</p>
+<h2 id="sec2">平面的李代数</h2>
+<p>照李的办法，在单位元附近展开，\(R\simeq I-i\theta J\)，\(T(\vec a)\simeq I-i\vec a\cdot\vec P\)，就得到李代数</p>
+\[[J,P_i]=i\varepsilon_{ij}P_j,\quad i=1,2,\qquad [P_1,P_2]=0 \tag{5}\]
+<p>于是 \(R=e^{-i\theta J}\)，\(T(\vec a)=e^{-i\vec a\cdot\vec P}\)。</p>
+<p>定义 \(P_\pm=P_1\pm iP_2\)。于是 \([J,P_\pm]=\pm P_\pm\)。注意，\(P^2\equiv P_1^2+P_2^2=P_-P_+=P_+P_-\) 与 \(J\) 和 \(P_\pm\) 都对易。因此，\(P^2\) 和 \(J\) 构成一个极大对易算符集，我们可以把它们同时对角化。把本征态记作 \(|pm\rangle\)，则</p>
+\[P^2|pm\rangle=p^2|pm\rangle,\qquad J|pm\rangle=m|pm\rangle \tag{6}\]
+<p>这里 \(p^2\ge 0\)，因为</p>
+\[\langle pm|P^2|pm\rangle=p^2=\langle pm|P_+^\dagger P_+|pm\rangle=\langle pm|P_-^\dagger P_-|pm\rangle \tag{7}\]
+<p>这里我们默认已作了归一化，\(\langle pm|pm\rangle=1\)。</p>
+<h2 id="sec3">欧几里得代数的无穷维表示</h2>
+<p>\(p=0\) 的情形很平凡，因为 \(|0m\rangle\) 对 \(\vec P\) 毫无反应。可以说，平移压根儿不起作用，我们得到的又是 \(SO(2)\) 的一个表示。所以取 \(p>0\)。让 \(J\) 作用在 \(P_\pm|pm\rangle\) 上，再利用 \([J,P_\pm]=\pm P_\pm\)，就会看到，\(P_\pm|pm\rangle\) 与 \(p|p,m\pm1\rangle\) 只差一个待定的相位因子。我们把它选为 \(\mp i\)（为的是与马上就要冒出来的贝塞尔函数的标准定义相符）。</p>
+<p>这样，李代数的表示就由下式给出</p>
+\[\langle pm'|J|pm\rangle=m\delta_{m'm},\qquad \langle pm'|P_\pm|pm\rangle=\mp ip\delta_{m',\,m\pm1} \tag{8}\]
+<p>这个表示用实数 \(p>0\) 标记。它是无穷维的，因为 \(m=0,\pm1,\pm2,\ldots\) 遍取无穷多个整数。</p>
+<span class="pageanchor" id="p297"></span>
+<h2 id="sec4">欧几里得群的无穷维表示</h2>
+<p>有了李代数的表示，只消取个指数，就有了李群 \(E(2)\) 的表示。元素 \(g(R,\vec a)\) 由下面这个（无穷维）矩阵表示</p>
+\[\begin{aligned}
+D^{(p)}(\theta,\vec a)_{m'm}&\equiv\langle pm'|g(R,\vec a)|pm\rangle=\langle pm'|T(\vec a)R|pm\rangle\\
+&=\langle pm'|T(\vec a)e^{-i\theta J}|pm\rangle\\
+&=\langle pm'|T(\vec a)|pm\rangle e^{-im\theta}
+\end{aligned}\tag{9}\]
+<p>这里 \(\theta\) 是 \(R\) 中隐含的角度。我们总可以把沿 \(x\) 轴的“标准”矢量 \((a,0)\) 旋转成 \(\vec a\)，所以</p>
+\[\begin{aligned}
+\langle pm'|T(\vec a)|pm\rangle
+&=e^{i(m-m')\phi}\langle pm'|g(I,\vec a=(a,0))|pm\rangle\\
+&=e^{i(m-m')\phi}\langle pm'|e^{-iaP_1}|pm\rangle,
+\end{aligned}\]
+<p>其中 \(a\) 和 \(\phi\) 分别是极坐标下 \(\vec a\) 的长度和极角。可见，\(D^{(p)}(\theta,\vec a)_{m'm}\) 的精华全在 \(\langle pm'|e^{-iaP_1}|pm\rangle\) 这个因子里。</p>
+<p>我要说的是</p>
+\[\langle pm'|e^{-iaP_1}|pm\rangle=J_{m-m'}(pa) \tag{10}\]
+<p>这里 \(J_n\) 表示 \(n\) 阶（第一类）贝塞尔函数。学物理的学生往往是在具有圆柱对称性的问题中头一回遇见贝塞尔函数的。<sup>3</sup> 取圆柱的轴为 \(z\) 轴。把依赖于 \(z\) 的部分提出来以后，剩下的就是垂直于 \(z\) 轴的二维平面的对称性，由 \(E(2)\) 描述。所以，甭管你是爱它们还是恨它们，贝塞尔函数从这里冒出来，实在一点儿也不奇怪。</p>
+<p>式（10）的证明很直接，也没多少启发性，我在这里就只勾勒一下。由于 \(P_+\) 和 \(P_-\) 对易，把式（10）中的 \(e^{-iaP_1}\) 写成 \(e^{-ia(P_++P_-)/2}=e^{-iaP_+/2}e^{-iaP_-/2}\)。把两个指数函数分别展开，就得到两个无穷级数，分别对 \(n_+\) 和 \(n_-\) 求和。这时会碰到形如 \(\langle pm'|P_+^{n_+}P_-^{n_-}|pm\rangle\) 的矩阵元。根据式（8），作用在 \(|pm\rangle\) 上时，\(P_+\) 把“量子数” \(m\) 升高，\(P_-\) 则把它降低，所以除非 \(n_+-n_-=m'-m\)，这些矩阵元都为零。于是两个无穷级数就并成了一个。翻翻手册，我们就认出这正是定义贝塞尔函数的级数。</p>
+<h2 id="sec5">诱导表示</h2>
+<p>求 \(E(2)\) 的表示还有另一种办法，叫作诱导表示法。要领就是另选一组极大对易算符，取 \(P_1\) 和 \(P_2\)（上面选的是 \(J\) 和 \(P^2\)），把它们同时对角化。把本征态记作 \(|\vec p\rangle=|p,\phi\rangle\)（第二种写法用的是极坐标），满足 \(P_i|\vec p\rangle=p_i|\vec p\rangle\)，\(i=1,2\)。按构造，这些态是平移算符的本征态，</p>
+\[T(\vec a)|\vec p\rangle=e^{-i\vec a\cdot\vec P}|\vec p\rangle=e^{-i\vec a\cdot\vec p}|\vec p\rangle \tag{11}\]
+<p>却不是旋转算符的本征态。显然，\(R(\theta)|p,\phi\rangle=|p,\phi+\theta\rangle\)。</p>
+<span class="pageanchor" id="p298"></span>
+<p>如式（10）所示，我们感兴趣的是平移算符的矩阵元 \(\langle pm'|e^{-i\vec a\cdot\vec P}|pm\rangle\)。</p>
+<p>可是在 \(|\vec p\rangle=|p,\phi\rangle\) 这组基底下，根据式（11），平移算符的矩阵元就是一个简单的相位因子 \(e^{-iap\cos\phi(\vec a,\vec p)}\)，其中 \(\phi(\vec a,\vec p)\) 是 \(\vec a\) 与 \(\vec p\) 之间的夹角。所以，我们需要的是从 \(|pm\rangle\) 到 \(|p,\phi\rangle\) 的基底变换，这事儿傅里叶早就教过我们了。除了一个待定的归一化因子 \(c_m\) 以外，我们有</p>
+\[|pm\rangle=c_m\int_0^{2\pi}\frac{d\phi}{2\pi}\,e^{im\phi}|p,\phi\rangle \tag{12}\]
+<p>这样一来，式（10）中的矩阵元 \(\langle pm'|e^{-iaP_1}|pm\rangle\) 最终就由一个对角度的积分给出。正如你所料，这个积分恰好就是贝塞尔函数的积分表示，即 \(J_n(z)=\int_0^{2\pi}\frac{d\phi}{2\pi}\,e^{i(n\phi-z\sin\phi)}\)。</p>
+<p>要是我告诉你，研究三维欧几里得空间的不变群 \(E(3)\) 会把我们引向令人望而生畏的球贝塞尔函数，你大概也不会觉得意外。</p>
+<p>我相信，经过这番简短的讨论，你已经领会到特殊函数与群论的联系究竟是怎么来的了。</p>
+<h2 id="sec6">习题</h2>
+<ol>
+<li>证明 \(3\times3\) 矩阵 \(D(R,\vec a)=\begin{pmatrix}R&\vec a\\0&1\end{pmatrix}\) 给出 \(E(2)\) 的一个三维表示，其中 \(R\) 是相应的 \(2\times2\) 的 \(SO(2)\) 矩阵。注意，这个表示虽是有限维的，却显然不是幺正的。</li>
+<li>确定式（12）中的 \(c_m\)。</li>
+</ol>
+<h2 id="sec7">注释</h2>
+<aside>1. 这里我们沿用 W.-K. Tung 在《物理学中的群论》（<i>Group Theory in Physics</i>）第 9 章中的处理方法。</aside>
+<aside>2. 例如 J. D. Talman，《特殊函数》（<i>Special Functions</i>），Benjamin，1968 年。</aside>
+<aside>3. 例如圆柱形波导中的电磁波。参见任一本电磁学教材。</aside>
+<div class="pager"><a href="iv-i2.html">← IV.i2</a><a href="./">全书目录</a><a href="iv-i4.html">IV.i4 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>IV.i3 Group Theory and Special Functions</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

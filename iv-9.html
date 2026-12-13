@@ -1,0 +1,204 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从拉格朗日量到量子场论：一步之遥 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="./">全书目录</a>　/　IV.9</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">场论的最低限度入门</a><a href="#sec2">从离散标号到连续标号</a><a href="#sec3">场与对称群</a><a href="#sec4">具有内部对称性的拉格朗日量</a><a href="#sec5">给大忙人看的摘要</a><a href="#sec6">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>IV.9</b>　 原书 283–288 页</div><h1>从拉格朗日量到量子场论：一步之遥</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<span class="pageanchor" id="p283"></span>
+<h2 id="sec1">场论的最低限度入门</h2>
+<p>我要在这里试着做一件几乎不可能的事，短短几页就把量子场论的精髓讲给你听。不管是眼下还是往后，<sup>∗</sup>我们用到的都只是场论的一点入门知识。我会尽量用最简单的话，讲讲最起码的那点东西。处在两个极端的读者，已经懂场论的和还在跟量子力学苦苦搏斗的，尽可跳过这段讨论。夹在中间的读者呢，可以，也应该，读个大致印象就好。当然，大家心里都清楚，要把正儿八经的讨论比作一幅肖像，这里画的充其量是张漫画。</p>
+<p>要读完这本书余下的部分，对这里讲的东西有个模模糊糊的印象就够了。为方便一部分读者，我在本章末尾备了一份给大忙人看的摘要。</p>
+<p>咱们一步一步来。首先得复习一下经典力学，不过这事<a href="iii-3.html">第 III.3 章</a>已经做过了。接下来，向量子力学进军！如<a href="iv-2.html">第 IV.2 章</a>所述，海森堡把 \(q\) 和 \(p\) 提升为满足下式的算符</p>
+\[
+[q,p]=i \tag{1}
+\]
+<p>随后，狄拉克引进了产生算符 \(a^\dagger=\frac{1}{\sqrt{2}}(q-ip)\) 和湮灭算符 \(a=\frac{1}{\sqrt{2}}(q+ip)\)。根据式（1），它们满足 \([a,a^\dagger]=\frac12[q+ip,q-ip]=-i[q,p]=1\)。对于谐振子，哈密顿量 \(H=\frac12\omega a^\dagger a\) 与粒子数算符成正比。在海森堡的量子力学表述中，算符 \(O\) 随时间的演化遵循 \(\frac{dO}{dt}=i[H,O]\)。特别地，位置算符随时间的变化为</p>
+\[
+q(t)=\frac{1}{\sqrt{2}}(ae^{-i\omega t}+a^\dagger e^{i\omega t}) \tag{2}
+\]
+<p>注意 \(q(0)=q\)。</p>
+<aside>∗ 例如第 V.4、VII.3 和 VII.4 章。</aside>
+<aside>译注：上文的哈密顿量照录原书。按这里的算符定义，要得到式（2），略去零点能后应为 \(H=\omega a^\dagger a\)。</aside>
+<span class="pageanchor" id="p284"></span>
+<p>照这么个玩命的速度，我们已经快到量子场论的门口了。我假定读者熟悉场的概念，譬如电场 \(\vec E(t,\vec x)\)。就我们的目的而言，可以把场定义为一个还依赖于空间坐标 \(\vec x\) 的动力学变量。</p>
+<h2 id="sec2">从离散标号到连续标号</h2>
+<p>从粒子到场<sup>1</sup>，可以看成分两步走：</p>
+\[
+q(t)\to q_a(t)\to\phi(t,\vec x) \tag{3}
+\]
+<p>第一步，把单个粒子换成用 \(a=1,2,\ldots,N\) 标记的 \(N\) 个粒子。第二步，把离散标号 \(a\) 提升为连续标号 \(\vec x\)（顺手把它搬进括号里去住）。顺便说一句，动力学变量的记号从 \(q\) 改成 \(\phi\)，纯粹是向传统致敬。</p>
+<p>要紧的是弄明白，空间坐标 \(\vec x\) 只是个标号，并非动力学变量。因此，\(\vec E(t,\vec x)\) 这个记号告诉我们，关注的焦点是 \(\vec x\) 处的电场怎样随时间变化。给定任意一个 \(\vec x\)，动力学变量是 \(\vec E(t,\vec x)\)，不是<sup>2</sup> \(\vec x\)。</p>
+<p>在多粒子情形下，拉格朗日量中会有把不同粒子联系起来的项，比如用弹簧把它们连起来，就会有形如 \(\sim-\frac12 k(q_a-q_b)^2\) 的项。离散变量 \(a\) 提升为连续变量 \(\vec x\) 后，这些项就成了<sup>3</sup> \(\sim(\phi(\vec x+\vec\varepsilon)-\phi(\vec x))^2\sim\varepsilon^i(\frac{\partial\phi}{\partial x^i})^2\) 这样的形式。作为中间步骤，不妨把空间想成一个晶格，格距 \(\varepsilon\) 小到微观尺度，最后我们再让它趋于零，使空间变得连续。</p>
+<aside>译注：上式末项照录原书。沿第 \(i\) 个方向取位移时，差值平方的最低阶项应为 \((\varepsilon^i)^2(\partial\phi/\partial x^i)^2\)（此处对 \(i\) 不求和）。</aside>
+<p>在中间阶段，拉格朗日量写成一个和 \(L=\sum_a(\ldots)\)。到了连续极限，对 \(a\) 的求和变成对 \(\vec x\) 的积分。于是，拉格朗日量最终写成空间积分 \(L=\int d^3x\,\mathcal L\)，其中 \(\mathcal L\) 称为拉格朗日量密度。要是你领会了前几段的“诗意”，或许就能看出，拉格朗日量密度具有如下形式</p>
+\[
+\mathcal L=\frac12\left(\frac{\partial\phi}{\partial t}\right)^2-\frac{c^2}{2}\sum_{i=1}^3\left(\frac{\partial\phi}{\partial x^i}\right)^2-V(\phi) \tag{4}
+\]
+<p>第一项就是平常的动能。这里已经做过一番整理。例如，乘在 \(\frac12(\frac{\partial\phi}{\partial t})^2\) 前面的常数可以吸收到 \(\phi\) 的定义里。格距 \(\varepsilon\) 也同样吸收掉了。这里得有个 \(c\)，量纲才对，所以它的量纲是长度除以时间，也就是速度的量纲。在相对论性理论中，\(c\) 就是光速。通常选取适当的单位使得 \(c=1\)（譬如，量长度就用光秒，别拿英格兰哪位国王的一只脚当尺子）。换句话说，把 \(\vec x\) 重新标度一下，就能把 \(c\) 吸收掉。</p>
+<p>大家惯常在用语上随便一点，省去“密度”二字，管 \(\mathcal L\) 就叫拉格朗日量。注意，作用量 \(S=\int dt\,L=\int dt\,d^3x\,\mathcal L=\int d^4x\,\mathcal L\) 可以写成拉格朗日量（密度）\(\mathcal L\) 在四维时空上的积分。</p>
+<span class="pageanchor" id="p285"></span>
+<p>一句话，在空间的每一点 \(\vec x\) 放上一个振子，你就有了场论。<sup>4</sup>场 \(\phi(t,\vec x)\) 描述位于 \(\vec x\) 处的振子在时刻 \(t\) 的振幅。\((\frac{\partial\phi}{\partial x^i})^2\) 这一项把空间中相邻两点的振子联系起来。</p>
+<p>把时间坐标和空间坐标打包成时空坐标 \(x^\mu=(t,x^i)\)，其中 \(x^0=t\)，再引进简洁的记号 \(\partial_\mu\equiv\frac{\partial}{\partial x^\mu}=(\frac{\partial}{\partial t},\frac{\partial}{\partial x^i})\)，我们就能把式（4）中的拉格朗日量密度写成</p>
+\[
+\mathcal L=\frac12(\partial_\mu\phi)^2-V(\phi) \tag{5}
+\]
+<p>这里我们提前用上了第 VII.2 章讨论的相对论物理，那一章专讲洛伦兹群。（为了不给读者再添负担，我看眼下最简单的办法就是把<sup>5</sup> \((\partial_\mu\phi)^2\) 当成式（4）中 \((\frac{\partial\phi}{\partial t})^2-\sum_{i=1}^3(\frac{\partial\phi}{\partial x^i})^2\) 这一组合的简写。）</p>
+<p>回想一下<a href="iii-3.html">第 III.3 章</a>的欧拉–拉格朗日方程</p>
+\[
+\frac{d}{dt}\left(\frac{\delta L}{\delta\frac{dq}{dt}}\right)=\frac{\delta L}{\delta q} \tag{6}
+\]
+<p>从力学一下跳到场论，\(q(t)\) 就换成了 \(\phi(t,\vec x)\)。因此，想必你听说欧拉–拉格朗日方程很自然地就能推广到既含时间导数又含空间导数，也不会觉得意外。只消把式（6）的左边换成</p>
+\[
+\partial_\mu\left(\frac{\delta\mathcal L}{\delta\partial_\mu\phi}\right)
+\equiv\frac{\partial}{\partial t}\left(\frac{\delta\mathcal L}{\delta\frac{\partial\phi}{\partial t}}\right)+\frac{\partial}{\partial x^i}\left(\frac{\delta\mathcal L}{\delta\frac{\partial\phi}{\partial x^i}}\right).
+\]
+<p>于是，场论的欧拉–拉格朗日方程为</p>
+\[
+\partial_\mu\left(\frac{\delta\mathcal L}{\delta\partial_\mu\phi}\right)=\frac{\delta\mathcal L}{\delta\phi} \tag{7}
+\]
+<p>相应的运动方程是</p>
+\[
+\left(\frac{\partial^2}{\partial t^2}-\frac{\partial^2}{\partial\vec x^2}\right)\phi+V'(\phi)=0 \tag{8}
+\]
+<p>在最简单的情形下，\(V(\phi)=\frac12 m^2\phi^2\)（不妨把它看成简谐近似），运动方程就变成了 \((\frac{\partial^2}{\partial t^2}-\frac{\partial^2}{\partial\vec x^2}+m^2)\phi=0\)。它的解是 \(\phi(t,\vec x)\propto e^{-i(\omega_k t-\vec k\cdot\vec x)}\)，其中 \(\omega_k^2=\vec k^2+m^2\)。</p>
+<p>要把这个场论量子化，我们“只消”照海森堡的方子办。与 \(\phi(t,\vec x)\) 共轭的动量是 \(\pi(t,\vec x)\equiv\frac{\delta\mathcal L}{\delta\frac{\partial\phi}{\partial t}}=\frac{\partial\phi}{\partial t}\)。（这几乎就是 \(p(t)=m\frac{dq}{dt}\) 的直接推广。）最后的结果不出所料，场又可以用产生和湮灭算符展开，式（2）推广为</p>
+\[
+\phi(t,\vec x)=\int\frac{d^3k}{\sqrt{(2\pi)^3 2\omega_k}}\left(a(\vec k)e^{-i(\omega_k t-\vec k\cdot\vec x)}+a(\vec k)^\dagger e^{i(\omega_k t-\vec k\cdot\vec x)}\right) \tag{9}
+\]
+<p>假定 \(\phi\) 为实场，更确切地说，假定它是厄米的（\(\phi^\dagger=\phi\)），式（9）的第二项就由第一项确定了。</p>
+<p>有一点大不相同，现在产生算符 \(a(\vec k)^\dagger\) 和湮灭算符 \(a(\vec k)\) 都是 \(\vec k\) 的函数。显然，\(\phi\) 对 \(\vec x\) 的依赖转化成了 \(a^\dagger\) 和 \(a\) 对 \(\vec k\) 的依赖。从物理上说，\(a(\vec k)^\dagger\) 作用在真空态 \(|0\rangle\) 上，产生的<span class="pageanchor" id="p286"></span>是一个单粒子态，粒子的动量为 \(\vec k\)，能量为 \(\omega_k=+\sqrt{\vec k^2+m^2}\)。（别忘了，我们一直取 \(\hbar=1\)，动量和能量其实分别是 \(\hbar\vec k\) 和 \(\hbar\omega_k\)。）顺便说一句，式（9）中的归一化因子 \(\sqrt{(2\pi)^3 2\omega_k}\) 选成这样，就是为了让这个态按惯例归一化。<sup>6</sup></p>
+<h2 id="sec3">场与对称群</h2>
+<p>这毕竟是一本讲群论的教科书，量子场论并非本书的主题。场的动力学足以写成好几大卷书，而且确实早就有人这么写了。我们对它兴趣稍淡，更感兴趣的是怎样把对称性纳入场论。旋转不变性（<a href="iii-3.html">第 III.3 章</a>）和相对论不变性（本章）我们已经谈过了。<a href="iv-5.html">第 IV.5 章</a>里提到，海森堡引进同位旋，为我们打开了内部对称性的广阔天地。于是，除了这些时空对称性以外，物理学家手里又多了好些对称性可以玩。后来，对这些内部对称性的探索成了亚原子物理的中心课题之一。<sup>∗</sup>这里我们先谈一般的群论框架，具体例子留到后面几章再讲。</p>
+<p>根据实验观察或理论上的考虑，我们推断并假定存在一个对称群 \(G\)，各种场分别给出 \(G\) 的各种表示 \(R_1,R_2,\ldots\)（同时也给出狭义相对论中洛伦兹群的表示）。眼前的任务就是构造拉格朗日量（密度）。按照定义，说 \(G\) 是个对称群，就是说拉格朗日量在 \(G\) 的变换下不变。</p>
+<p>因此，数学上的问题说来也简单，就是用这些 \(R\) 构造出一个在 \(G\) 作用下不变的对象 \(\mathcal L\)。</p>
+<p>空对空地唠叨了半天，咱们赶紧来个具体例子。设 \(G=SU(N)\)（<a href="iv-4.html">第 IV.4 章</a>讨论过），理论中有两个场<sup>7</sup>，一个是 \(\phi_{ij}\)（按带两个下指标的对称张量变换），另一个是 \(\eta^k\)（属于定义表示）。那么 \(\phi_{ij}\eta^i\eta^j\) 就是可以放进 \(\mathcal L\) 的一个不变项，描述一个 \(\phi\) 型粒子与两个 \(\eta\) 型粒子的相互作用。物理上我们可以看出，把场 \(\phi\) 和 \(\eta\) 用产生和湮灭算符展开后，拉格朗日量里有一项会湮灭一个 \(\phi\) 粒子，同时产生两个 \(\eta\) 粒子。这描述的就是一个 \(\phi\) 粒子衰变为两个 \(\eta\) 粒子的过程。</p>
+<p>下面把这番话展开讲讲。</p>
+<h2 id="sec4">具有内部对称性的拉格朗日量</h2>
+<p>最简单的例子是一个具有 \(U(1)\) 不变性的理论，其中有个场 \(\phi\) 属于定义表示，即在群元 \(e^{i\theta}\) 的作用下，\(\phi\to e^{i\theta}\phi\)。由于 \(\phi^\dagger\to e^{-i\theta}\phi^\dagger\)，厄米性条件 \(\phi=\phi^\dagger\) 就无法维持。必然有 \(\phi\ne\phi^\dagger\)，所以 \(\phi\) 是个非厄米场，通常叫作复场。</p>
+<aside>∗ 我们在第 V 和第 VIII 部分讨论这些进展。</aside>
+<span class="pageanchor" id="p287"></span>
+<p>一个直接的后果是，我们必须写成</p>
+\[
+\phi(t,\vec x)=\int\frac{d^3k}{\sqrt{(2\pi)^3 2\omega_k}}\left(a(\vec k)e^{-i(\omega_k t-\vec k\cdot\vec x)}+b(\vec k)^\dagger e^{i(\omega_k t-\vec k\cdot\vec x)}\right) \tag{10}
+\]
+<p>由于 \(\phi^\dagger\ne\phi\)，我们不得不引进两套产生和湮灭算符 \((a,a^\dagger)\) 和 \((b,b^\dagger)\)。与式（9）不同，这里的第二项跟第一项没有关系。</p>
+<p>你应该验证一下，在 \(U(1)\) 作用下，两个产生算符 \(a^\dagger\) 和 \(b^\dagger\) 的变换恰好相反。如果我们说态 \(a^\dagger(\vec k)|0\rangle\) 描述一个动量为 \(\vec k\) 的粒子，那么态 \(b^\dagger(\vec k)|0\rangle\) 描述的就是一个动量为 \(\vec k\) 的反粒子。<sup>8</sup></p>
+<p>事实上，电磁学就有 \(U(1)\) 对称性，随便哪本量子场论教科书里都讲过这一点。刚才说的两个态所带的电荷大小相等，符号相反。</p>
+<p>由于 \(U(1)\) 同构于 \(SO(2)\)，一个复场的理论也可以用两个实场来写，就像一个复数可以用两个实数写成 \(z=x+iy\) 一样。只须令</p>
+\[
+\phi=\frac{1}{\sqrt{2}}(\phi_1+i\phi_2) \tag{11}
+\]
+<p>两个实场 \(\phi_1\) 和 \(\phi_2\) 各自都可以按式（9）展开，可见确实需要两套产生和湮灭算符 \((a_1,a_1^\dagger)\) 和 \((a_2,a_2^\dagger)\)。</p>
+<p>式（11）中那个重要的因子 \(\frac{1}{\sqrt{2}}\) 可以这样理解。把 \(\phi_1\) 和 \(\phi_2\) 分别产生的态 \(a_1^\dagger|0\rangle\) 和 \(a_2^\dagger|0\rangle\) 称为 \(|1\rangle\) 和 \(|2\rangle\)。把这两个态归一化<sup>9</sup>，使得 \(\langle1|1\rangle=1\) 和 \(\langle2|2\rangle=1\)。把式（11）定义的 \(\phi\) 按式（10）展开，那么 \(\phi\) 中的产生算符 \(a^\dagger\) 产生的态就是 \(|s\rangle=\frac{1}{\sqrt{2}}(|1\rangle+|2\rangle)\)。这里的因子 \(\frac{1}{\sqrt{2}}\) 来自式（11）中的 \(\frac{1}{\sqrt{2}}\)。这样，态 \(|s\rangle\) 就恰好归一化了，\(\langle s|s\rangle=\frac12(\langle1|1\rangle+\langle2|2\rangle)=\frac12(1+1)=1\)。</p>
+<aside>译注：此段沿用原书写法。严格按式（10）和（11），\(\phi\) 中的产生算符是 \(b^\dagger\)，产生的态为 \((|1\rangle+i|2\rangle)/\sqrt{2}\)。\(a^\dagger\) 出现在 \(\phi^\dagger\) 中，产生的态为 \((|1\rangle-i|2\rangle)/\sqrt{2}\)。相对相位不影响这里的归一化计算。</aside>
+<p>从这里再轻轻一跳，就到了在某个群 \(G\) 下具有对称性<sup>10</sup>的场论。出现在拉格朗日量 \(\mathcal L\) 中的各种场按 \(G\) 的各种不可约表示变换。要把它们组合起来，使 \(\mathcal L\) 保持不变。换句话说，\(\mathcal L\) 在 \(G\) 的作用下按单态变换。</p>
+<p>物理学中已知的内部对称群全都是紧群。因此，已知的场所属的不可约表示都是幺正的。换句话说，在群元 \(g\) 作用下，场 \(\phi\) 按照 \(\phi\to D(g)\phi\) 变换，其中 \(D(g)^\dagger=D(g)^{-1}\)。这意味着质量项 \(m^2\phi^\dagger\phi\) 和“动能”项 \(\frac{\partial\phi^\dagger}{\partial t}\frac{\partial\phi}{\partial t}\) 以及 \(\frac{\partial\phi^\dagger}{\partial x^i}\frac{\partial\phi}{\partial x^i}\) 总是允许的。<sup>11</sup></p>
+<p>因此，给定对称群 \(G\) 和理论中由各个场实现的一组不可约表示，构造不变的拉格朗日量就成了一个群论问题。我们把各种不可约表示乘起来，构成单态。很快，在第 V.1 章和第 V.4 章就会看到具体例子。</p>
+<h2 id="sec5">给大忙人看的摘要</h2>
+<p>我介绍量子场论的速度快如闪电，看来最好在这里给大忙人备一份摘要。</p>
+<ol>
+<li>把力学中的坐标 \(q(t)\) 提升为一组场 \(\phi(t,\vec x)\)。</li>
+<span class="pageanchor" id="p288"></span>
+<li>在内部对称群 \(G\) 的作用下，各个场 \(\phi(t,\vec x)\) 分属不同的不可约表示，并按相应的表示变换。</li>
+<li>用场 \(\phi(t,\vec x)\) 构造的拉格朗日量密度 \(\mathcal L\) 必须在 \(G\) 的作用下保持不变。这一要求提出了一个群论问题。</li>
+</ol>
+<h2 id="sec6">注释</h2>
+<ol>
+<li>参见《QFT Nut》第 18 页。</li>
+<li>这就是为什么在上面的讨论中，我用 \(q\) 而不用 \(x\) 表示粒子的位置。学量子场论的学生历来容易在这个地方犯糊涂。参见《QFT Nut》第 19 页。</li>
+<li>《QFT Nut》第 17 页。</li>
+<li>我听黄克孙说，李政道曾兴冲冲地告诉他，杨振宁和米尔斯发明了一种场论，在空间的每一点 \(\vec x\) 都放了个滴溜溜转的陀螺。</li>
+<li>更确切地说，可以定义 \(\partial^\mu\equiv(\frac{\partial}{\partial t},-\frac{\partial}{\partial x^i})\)，于是 \((\partial_\mu\phi)^2=\partial^\mu\phi\,\partial_\mu\phi=(\frac{\partial\phi}{\partial t})^2-\sum_{i=1}^3(\frac{\partial\phi}{\partial x^i})^2\)。我劝你现阶段别太操心正负号的事。</li>
+<li>这些有点烦人却又不可少的归一化因子，每本量子场论教科书里都有解释。例如可参见《QFT Nut》第 63 页。</li>
+<li>这里暗含一个假定，这些场在洛伦兹群作用下按标量变换。详情见第 VII 部分。</li>
+<li>进一步的讨论见《QFT Nut》第 65 页。</li>
+<li>为简单起见，一些无关紧要的细节我们就一笔带过了，比如态 \(|1\rangle\) 和 \(|2\rangle\) 都依赖于动量 \(\vec k\)，而 \(\vec k\) 不同的态彼此正交。还是那句话，随便找本量子场论的书看看就行。</li>
+<li>想了解更多细节，例如可参见《QFT Nut》第 I.10 章。</li>
+<li>在第 VII.2 至 VII.5 章里，我们会遇到几个有趣的例外。</li>
+</ol>
+<div class="pager"><a href="iv-8.html">← IV.8</a><a href="./">全书目录</a><a href="iv-i1.html">IV.i1 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>IV.9 From the Lagrangian to Quantum Field Theory: It Is but a Skip and a Hop</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

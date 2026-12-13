@@ -30,6 +30,9 @@ footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
 @media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
 @media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
 
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
 h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
 nav{scrollbar-width:thin}nav a{font-size:14px}
 .bar b a{color:var(--ink)}
@@ -58,7 +61,7 @@ div.entry span{color:var(--muted)}
 <div class="meta"><b>II.i3</b>　 原书 154–157 页</div><h1>弗罗贝尼乌斯群</h1>
 <div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
 
-<!--p1-->
+<span class="pageanchor" id="p154"></span>
 <h2 id="sec1">弗罗贝尼乌斯群 \(T_{13}\) 的展示</h2>
 <p>有空的时候，你不妨也发明一两个群玩玩。还真有不少绝顶聪明的人这么干过。</p>
 <p>你已经知道什么是循环群、什么是直积群，因而也就认识群 \(Z_{13}\otimes Z_3\) 了。它有两个元素 \(a\) 和 \(b\)，满足</p>
@@ -76,7 +79,7 @@ div.entry span{color:var(--muted)}
 <p>这样得到的群叫作弗罗贝尼乌斯群 \(Z_{13}\rtimes Z_3=T_{13}\)。它的展示为</p>
 \[\langle a,b\mid a^{13}=I,\ b^3=I,\ bab^{-1}=a^3\rangle\tag{5}\]
 <p>那位术语老兄告诉我们，这个怪模怪样的符号 \(\rtimes\) 叫作半直积。依我听来，这名字多少有点儿底气不足。</p>
-<!--p2-->
+<span class="pageanchor" id="p155"></span>
 <h2 id="sec2">共轭类与不可约表示</h2>
 <p>这里我们想把第二篇里发展起来的那套威力十足的工具用在 \(T_{13}\) 上，求出它的不可约表示。</p>
 <p>群 \(T_{13}\) 有 \(13\cdot3=39\) 个元素，形如 \(g=a^mb^n\)，其中 \(0\le m\le12\)，\(0\le n\le2\)。这跟 \(Z_{13}\otimes Z_3\) 一模一样，当然，两个群的结构却大不相同。咱们来算算 \(T_{13}\) 的各个等价类。</p>
@@ -96,7 +99,7 @@ div.entry span{color:var(--muted)}
 <p>群 \(T_{13}\) 有七个等价类，所以根据<a href="ii-2.html">第 II.2 章</a>的一个定理，它有七个不可约表示。于是，我们得找出六个整数 \(d_i\)，使得</p>
 \[1+\sum_{i=1}^6d_i^2=39\tag{10}\]
 <p>先来看看除了平凡表示 \(\mathbf{1}\) 以外，还有没有别的一维表示。</p>
-<!--p3-->
+<span class="pageanchor" id="p156"></span>
 <p>如果 \(a\) 和 \(b\) 都只是数，那么条件 \(bab^{-1}=a^3\) 就简化为 \(a^2=1\)，但条件 \(a^{13}=1\) 又不允许 \(a=-1\)。因此，\(a=1\)，而条件 \(b^3=1\) 则容许三种可能，\(b=1,\omega,\omega^*\)（和以前一样，\(\omega=e^{\frac{2\pi i}{3}}\) 表示三次单位根），分别对应于三种可能的一维表示。我们把这些表示称为 \(\mathbf{1}\)、\(\mathbf{1}'\) 和 \(\mathbf{1}^{\prime *}\)。</p>
 <p>找到了 \(\mathbf{1}'\) 和 \(\mathbf{1}^{\prime *}\) 这一对互为共轭的表示之后，接下来就要找四个整数，使它们的平方和等于 \(36\)。唯一的可能是 \(3^2+3^2+3^2+3^2=36\)。（另一种可能 \(5^2+3^2+1^2+1^2=25+9+1+1=36\) 已经排除了，因为所有的一维表示我们都找齐了。）</p>
 <p>为了求出这四个三维不可约表示，我们选择把 \(a\) 对角化。先从条件 \(b^3=I\) 入手，用下面的矩阵来表示 \(b\)</p>
@@ -111,8 +114,8 @@ div.entry span{color:var(--muted)}
 \[a=\begin{pmatrix}\rho&0&0\\0&\rho^3&0\\0&0&\rho^9\end{pmatrix}^*=\begin{pmatrix}\rho^{12}&0&0\\0&\rho^{10}&0\\0&0&\rho^4\end{pmatrix}\tag{14}\]
 <p>和</p>
 \[a=\begin{pmatrix}\rho^2&0&0\\0&\rho^6&0\\0&0&\rho^5\end{pmatrix}^*=\begin{pmatrix}\rho^{11}&0&0\\0&\rho^7&0\\0&0&\rho^8\end{pmatrix}\tag{15}\]
-<!--p4-->
-<p>表示 \(a\) 和 \(b\) 的这些三维矩阵，行列式全都等于 \(1\)（例如，在式（15）中，\(\det a=\rho^{11+7+8}=\rho^{26}=1\)）。根据<a href="ii-1.html">第 II.1 章</a>证明的一个基本定理，这些矩阵必定是幺正的，一眼看去，果然如此。在第 IV.4 章我们会学到，所有行列式等于 \(1\) 的 \(3\times3\) 幺正矩阵构成群 \(SU(3)\)。因此，弗罗贝尼乌斯群 \(T_{13}\) 是 \(SU(3)\) 的一个子群<sup>1</sup>。</p>
+<span class="pageanchor" id="p157"></span>
+<p>表示 \(a\) 和 \(b\) 的这些三维矩阵，行列式全都等于 \(1\)（例如，在式（15）中，\(\det a=\rho^{11+7+8}=\rho^{26}=1\)）。根据<a href="ii-1.html">第 II.1 章</a>证明的一个基本定理，这些矩阵必定是幺正的，一眼看去，果然如此。在<a href="iv-4.html">第 IV.4 章</a>我们会学到，所有行列式等于 \(1\) 的 \(3\times3\) 幺正矩阵构成群 \(SU(3)\)。因此，弗罗贝尼乌斯群 \(T_{13}\) 是 \(SU(3)\) 的一个子群<sup>1</sup>。</p>
 <p>在那之前，你可以自己找找别的弗罗贝尼乌斯群，找着玩儿。比方说，把 \(13\) 换成 \(7\) 试试。</p>
 <h2 id="sec3">注</h2>
 <aside>1. 这样一来，要弄清 \(T_{13}\) 的种种性质，比如它的两个不可约表示的直积如何分解，最简单的办法就是利用 \(SU(3)\) 的性质（我们将在第五篇中推导这些性质），弄清楚把 \(SU(3)\) 的不可约表示限制到 \(T_{13}\) 上时，它们会怎样分解。</aside>
@@ -127,7 +130,7 @@ if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth
 const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
 for(const h of document.querySelectorAll('article h2')){
  if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
- const list=h.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
  [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
  for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
  if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){

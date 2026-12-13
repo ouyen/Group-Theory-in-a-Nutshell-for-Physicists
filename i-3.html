@@ -30,6 +30,9 @@ footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
 @media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
 @media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
 
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
 h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
 nav{scrollbar-width:thin}nav a{font-size:14px}
 .bar b a{color:var(--ink)}
@@ -58,7 +61,7 @@ div.entry span{color:var(--muted)}
 <div class="meta"><b>I.3</b>　 原书 70–85 页</div><h1>旋转与李代数的概念</h1>
 <div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
 
-<!--p1-->
+<span class="pageanchor" id="p70"></span>
 <h2 id="sec1">研究平面旋转的两种不同方法</h2>
 <p>要是说普及有限群知识得请置换群来当形象大使，那么连续群的形象大使当然非旋转群莫属。我们生来就置身于三维欧几里得空间，旋转群在物理学里起着举足轻重的作用，也就毫不奇怪了。说起来，群这个概念本身就是从旋转的行为中抽象出来的。</p>
 <p>这一章<sup>1</sup>我的教学策略是，先拿一件你再熟悉不过的事，也就是平面旋转，用一种你也许不熟悉的方式来讲，慢慢地讲，细细地讲，套句俗话，非把它“嚼烂了”不可。接着我们再上一个台阶，讨论三维空间乃至更高维空间中的旋转。</p>
@@ -69,8 +72,8 @@ div.entry span{color:var(--muted)}
 \[x'=\cos\theta\,x+\sin\theta\,y,\qquad y'=-\sin\theta\,x+\cos\theta\,y\tag{1}\]
 <aside>∗ 这一观点与理论物理若干高深领域（如相对论和引力理论）所用的约定在精神上更为接近。</aside>
 <aside>† 例如，比较图中的相似三角形，就得到 \(x'=(x/\cos\theta)+(y-x\tan\theta)\sin\theta\)。</aside>
-<!--p2-->
-<figure><img loading="lazy" src="assets/c10-2-122-282.png" alt="原书第 71 页图表或公式" width="740" style="aspect-ratio:612.0/126.72"></figure>
+<span class="pageanchor" id="p71"></span>
+<figure><a href="assets/c10-2-122-282.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c10-2-122-282.png" alt="原书第 71 页图表或公式" width="740" style="aspect-ratio:612.0/126.72"></a></figure>
 <p>图 1</p>
 <p>当然，对两位观察者来说，\(P\) 到原点 \(O\) 的距离必须相同。由勾股定理，这就要求 \(\sqrt{x'^2+y'^2}=\sqrt{x^2+y^2}\)，你可以用（1）来核对。</p>
 <p>引入列矢量 \(\vec r=\binom{x}{y}\) 和 \(\vec r^{\prime}=\binom{x'}{y'}\)，以及旋转矩阵</p>
@@ -80,7 +83,7 @@ div.entry span{color:var(--muted)}
 <h2 id="sec3">线性变换下的不变性</h2>
 <p>给定两个矢量 \(\vec p=\binom{p^1}{p^2}\) 和 \(\vec q=\binom{q^1}{q^2}\)，标量积（或称点积）定义为 \(\vec p^{\,T}\cdot\vec q=p^1q^1+p^2q^2\)。这里转置矢量 \(\vec p^{\,T}\) 是行矢量 \((p^1,p^2)\)。</p>
 <p>由勾股定理，\(\vec p\) 的长度的平方为 \(\vec p^{\,2}\equiv\vec p^{\,T}\cdot\vec p=(p^1)^2+(p^2)^2\)。根据定义，旋转保持 \(\vec p\) 的长度不变，因而也保持 \(\vec p^{\,2}\) 不变。换言之，若 \(\vec p^{\prime}=R(\theta)\vec p\)，则 \(\vec p^{\prime\,2}=\vec p^{\,2}\)。这对任意矢量 \(\vec p\) 都成立，当然也包括 \(\vec p\) 恰好由两个任意矢量 \(\vec u\) 和 \(\vec v\) 组合而成的情形（即 \(\vec p=\vec u+\lambda\vec v\)，其中 \(\lambda\) 是任意实数）。又因为 \(\vec p^{\,2}=(\vec u+\lambda\vec v)^2=\vec u^{\,2}+\lambda^2\vec v^{\,2}+2\lambda\vec u^{\,T}\cdot\vec v\)，所以旋转也保持任意两个矢量的点积不变。具体说，由于 \(\lambda\) 可以任意改变，从 \(\vec p^{\prime\,2}=\vec p^{\,2}\)（其中 \(\vec p^{\prime}=\vec u^{\prime}+\lambda\vec v^{\prime}=R\vec p=R\vec u+\lambda R\vec v\)）就能推出 \(\vec u^{\prime T}\cdot\vec v^{\prime}=\vec u^{\,T}\cdot\vec v\)。</p>
-<p>由于 \(\vec u^{\prime}=R\vec u\)（为求简洁，常把 \(R(\theta)\) 对 \(\theta\) 的依赖略去不写），因而 \(\vec u^{\prime T}=\vec u^{\,T}R^T\)，现在就有 \(\vec u^{\,T}\cdot\vec v=\vec u^{\prime T}\cdot\vec v^{\prime}=(\vec u^{\,T}R^T)\cdot(R\vec v)=\vec u^{\,T}(R^TR)\vec v\)。<!--p3-->这对任意两个矢量 \(\vec u\) 和 \(\vec v\) 都成立，故必有矩阵方程</p>
+<p>由于 \(\vec u^{\prime}=R\vec u\)（为求简洁，常把 \(R(\theta)\) 对 \(\theta\) 的依赖略去不写），因而 \(\vec u^{\prime T}=\vec u^{\,T}R^T\)，现在就有 \(\vec u^{\,T}\cdot\vec v=\vec u^{\prime T}\cdot\vec v^{\prime}=(\vec u^{\,T}R^T)\cdot(R\vec v)=\vec u^{\,T}(R^TR)\vec v\)。<span class="pageanchor" id="p72"></span>这对任意两个矢量 \(\vec u\) 和 \(\vec v\) 都成立，故必有矩阵方程</p>
 \[R^TR=I\tag{3}\]
 <p>这就给 \(R\) 加上了一个条件。</p>
 <p>满足（3）的矩阵称为正交矩阵。<sup>2</sup><a href="i-1.html">第 I.1 章</a>已经说过，这些正交矩阵生成群 \(O(2)\)，乘法法则为 \(R(\theta_1)R(\theta_2)=R(\theta_1+\theta_2)\)。</p>
@@ -96,7 +99,7 @@ div.entry span{color:var(--muted)}
 <aside>译注：原书此处的 \(90^\circ\) 应为 \(180^\circ\)。</aside>
 <p>我们把旋转定义为既正交又特殊的矩阵，即同时满足（3）和（5）的矩阵。因此平面旋转群由全体二阶特殊正交矩阵组成，称为 \(SO(2)\)。</p>
 <p>我们在线性代数回顾的一条尾注里提过，做物理、做数学，养成把方程和逻辑推理倒过来看看的习惯很有好处。从（2）出发，很容易验证（3）和（5）。请你验证，给定（3）和（5），也能得到（2）。其实下一节就会教我们在任意维数下怎么办，而不局限于几乎不费吹灰之力的二维情形。</p>
-<!--p4-->
+<span class="pageanchor" id="p73"></span>
 <h2 id="sec5">每次只做一点点</h2>
 <p>挪威物理学家马里乌斯·索菲斯·李（Marius Sophus Lie，1842—1899）有个几乎连小孩子都想得到、却又妙不可言的主意。比方说，要转 \(29^\circ\)，你大可以每次转亿万分之一度，把这个过程重复二十九个亿万次。要研究旋转，只消研究转过无穷小角度的旋转就够了。牛顿和莱布尼茨的影子又出现了！把无穷小旋转反复施行，总能得到转过有限角度的旋转。和物理学、数学中许多深刻的论断一样，李的想法简单得惊人。把那句格言“今日事，今日毕”换成“该做的事，每次做一点点”吧。</p>
 <p>转过无穷小角度 \(\theta\) 的旋转几乎就是单位元 \(I\)，也就是根本没转，因而可以写成</p>
@@ -112,7 +115,7 @@ div.entry span{color:var(--muted)}
 \[R=I+\theta\mathcal J+O(\theta^2)=\begin{pmatrix}1&\theta\\-\theta&1\end{pmatrix}+O(\theta^2)\tag{9}\]
 <aside>∗ 注意，这个结果是令 \(\theta\) 阶的项相等得到的，它是精确的。</aside>
 <aside>† 等价地说，对无穷小的 \(\theta\)，变换 \(x'\simeq x+\theta y\)、\(y'\simeq y-\theta x\) 在 \(\theta\) 的一阶近似下满足勾股条件 \(x'^2+y'^2=x^2+y^2\)。（你可以验证，（1）取到 \(\theta\) 的最低非平凡阶，的确就化为这个变换。）或者，写成 \(x'=x+\delta x,\ y'=y+\delta y\)，求解 \(\delta\vec r\) 垂直于 \(\vec r\) 的条件 \(x\delta x+y\delta y=0\)。</aside>
-<!--p5-->
+<span class="pageanchor" id="p74"></span>
 <p>反对称矩阵 \(\mathcal J\) 称为旋转群的生成元。哪怕对三角学一窍不通，我们也得到了无穷小旋转下 \(x\to x'\simeq x+\theta y\)、\(y\to y'=-\theta x+y\)，这当然与（1）一致。画个带无穷小角的初等几何图形也能得到这个结果。</p>
 <p>现在回想恒等式 \(e^x=\lim_{N\to\infty}(1+\frac{x}{N})^N\)（两边求导便很容易证明）。于是对于有限的（即并非无穷小的）角度 \(\theta\)，有</p>
 \[R(\theta)=\lim_{N\to\infty}\left[R\left(\frac\theta N\right)\right]^N=\lim_{N\to\infty}\left(1+\frac{\theta\mathcal J}{N}\right)^N=e^{\theta\mathcal J}\tag{10}\]
@@ -129,12 +132,12 @@ div.entry span{color:var(--muted)}
 <p>总之，条件 \(R^TR=I\) 确定了先前用三角学得到的旋转矩阵。</p>
 <p>作者的老友糊涂兄（Confusio）溜达过来了。他看上去有点困惑。“咱们怎么不用加上 \(\det R=1\) 这个条件呢？”</p>
 <p>啊，那是因为我们考虑的 \(R\) 都能连续地变到单位元 \(I\)。反射 \(P\) 的 \(\det P=-1\)，显然没法连续地变到 \(\det I=+1\) 的单位元。</p>
-<!--p6-->
+<span class="pageanchor" id="p75"></span>
 <h2 id="sec6">研究旋转的两条途径</h2>
 <p>总结一下，研究旋转有两条不同的途径。</p>
 <p>第一条途径，对图 1 应用三角学，写下（1），从而得到（2）。</p>
 <p>第二条途径，先指定旋转要保持什么量不变，从而用旋转必须满足的条件（3）来定义旋转。接着李告诉我们，只须对无穷小旋转求解（3）就行了。然后把无穷小旋转相乘，就能构造出转过有限角度的旋转，从而同样得到（2）。</p>
-<p>乍看起来，第一条途径似乎直接得多。写下（2），完事了。第二条途径看起来绕了些弯子。要紧的是，第二条途径推广到更高维空间（以及别的场合，例如讨论幺正群的第 IV.4 章）比第一条容易得多。我们马上就会看到这一点。</p>
+<p>乍看起来，第一条途径似乎直接得多。写下（2），完事了。第二条途径看起来绕了些弯子。要紧的是，第二条途径推广到更高维空间（以及别的场合，例如讨论幺正群的<a href="iv-4.html">第 IV.4 章</a>）比第一条容易得多。我们马上就会看到这一点。</p>
 <h2 id="sec7">相邻两点间距离的平方</h2>
 <p>继续往下讲之前，先处理一个技术细节。我们假定有撇先生和无撇女士建立的坐标系共用同一原点 \(O\)。现在就来说明，只要考虑 \(P\) 和 \(Q\) 两个点（上面只考虑了一个点），研究从 \(P\) 连到 \(Q\) 的矢量怎样变换，这个条件就不必有了。设无撇女士给 \(P\) 和 \(Q\) 分别指派坐标 \(\vec r_P=(x,y)\) 和 \(\vec r_Q=(\tilde x,\tilde y)\)。那么有撇先生给 \(P\) 指派的坐标 \(\vec r'_P=(x',y')\) 和给 \(Q\) 指派的坐标 \(\vec r'_Q=(\tilde x',\tilde y')\) 就由 \(\vec r'_P=R(\theta)\vec r_P\) 和 \(\vec r'_Q=R(\theta)\vec r_Q\) 给出。两式相减，得到 \((\vec r'_P-\vec r'_Q)=R(\theta)(\vec r_P-\vec r_Q)\)。定义 \(\Delta x=\tilde x-x,\ \Delta y=\tilde y-y\)，带撇的量也照样定义，便得到 \(\binom{\Delta x'}{\Delta y'}=\begin{pmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{pmatrix}\binom{\Delta x}{\Delta y}\)。旋转保持 \(P\)、\(Q\) 两点间的距离不变，即 \((\Delta x')^2+(\Delta y')^2=(\Delta x)^2+(\Delta y)^2\)。你当然看得出，我啰啰唆唆说了一大通，说的全是明摆着的事，不过这里我想讲得严谨些。旋转当然保持任意两点间的距离不变。（这也就意味着旋转保持 \(P\) 到原点的距离不变，\(Q\) 到原点的距离也一样。）</p>
 <aside>译注：若两坐标系的原点不同，上述两个坐标变换式右边还要加上同一平移矢量，相减时它就抵消了。</aside>
@@ -142,7 +145,7 @@ div.entry span{color:var(--muted)}
 \[dx^2+dy^2=dx'^2+dy'^2\tag{13}\]
 <p>要点全在于现在完全没提原点 \(O\)（也没提有撇先生和无撇女士究竟是否共用同一个原点）。</p>
 <p>把这一列 \(d\vec x=\binom{dx^1}{dx^2}\equiv\binom{dx}{dy}\) 定义为基本矢量，或者叫原初矢量，它是其余一切矢量的样板。再说一遍，矢量的定义就是在旋转下像 \(d\vec x\) 一样变换的东西。</p>
-<!--p7-->
+<span class="pageanchor" id="p76"></span>
 <h2 id="sec8">从平面到高维空间</h2>
 <p>在力学课上跟欧拉角较量过的读者都知道，到了三维空间，与（2）相应的公式已经够乱的了。照李的办法，正如前面说过的，我们却可以一下子跳到 \(N\) 维欧几里得空间。只要规定邻近两点间距离的平方由勾股定理显而易见的推广给出，就定义了这个空间，即 \(ds^2=\sum_{i=1}^N(dx^i)^2=(dx^1)^2+(dx^2)^2+\cdots+(dx^N)^2\)。旋转定义为保持 \(ds^2\) 不变的线性变换 \(d\vec x^{\prime}=R\,d\vec x\)（\(R\) 为 \(N\) 阶矩阵）。</p>
 <p>根据前面的讨论，可以把这个条件写成 \(R^TR=I\)。和先前一样，我们想加上条件 \(\det R=1\)，排除反射，集中讨论旋转。满足这两个条件的全体 \(N\) 阶矩阵 \(R\) 构成特殊正交群 \(SO(N)\)，说穿了，这个华丽的名称指的就是 \(N\) 维空间中的旋转群。</p>
@@ -154,14 +157,14 @@ div.entry span{color:var(--muted)}
 <p>可要写出所有可能的 \(N\) 阶反对称矩阵，实在太容易了！当 \(N=2\) 时，只有一个，就是先前引入的 \(\mathcal J\)。当 \(N=3\) 时，基本上有三个</p>
 \[\mathcal J_x=\begin{pmatrix}0&0&0\\0&0&1\\0&-1&0\end{pmatrix},\quad\mathcal J_y=\begin{pmatrix}0&0&-1\\0&0&0\\1&0&0\end{pmatrix},\quad\mathcal J_z=\begin{pmatrix}0&1&0\\-1&0&0\\0&0&0\end{pmatrix}\tag{14}\]
 <p>任意三阶反对称矩阵都可以写成 \(A=\theta_x\mathcal J_x+\theta_y\mathcal J_y+\theta_z\mathcal J_z\)，其中 \(\theta_x,\theta_y,\theta_z\) 是三个实数。这三个三阶反对称矩阵 \(\mathcal J_x,\mathcal J_y,\mathcal J_z\) 称为生成元。它们生成旋转，当然可别把它们跟旋转混为一谈，按定义，旋转是行列式为 1 的三阶正交矩阵。</p>
-<!--p8-->
+<span class="pageanchor" id="p77"></span>
 <p>这番讨论的一个结果是，任何三维旋转（未必是无穷小旋转）都可以写成</p>
 \[R(\theta)=e^{\theta_x\mathcal J_x+\theta_y\mathcal J_y+\theta_z\mathcal J_z}=e^{\sum_i\theta_i\mathcal J_i}\tag{15}\]
 <p>（其中 \(i=x,y,z\)），因而由三个实数 \(\theta_x,\theta_y,\theta_z\) 刻画。正如我说过的，那些在力学课上饱受刚体旋转之苦的读者，想必会欣赏这种办法的简便之处，先研究无穷小旋转的生成元，然后取个指数就行了。</p>
 <p>在数学家眼里，物理学家用的记号常常很古怪。眼下连 \(i\) 的影子都没有，可物理学家偏要塞一个进来。学过量子力学，你就知道这里研究的旋转生成元 \(\mathcal J\) 和角动量算符有关。你也会知道，量子力学里的可观测量用厄米算符或厄米矩阵表示。可在我们的讨论里，\(\mathcal J\) 自然而然地以实反对称矩阵的面貌出现，因而是反厄米的。为了让它们成为厄米的，我们把它们乘上虚数<sup>3</sup>单位 \(i\) 的某个倍数。于是定义<sup>4</sup> \(J_x\equiv-i\mathcal J_x,\ J_y\equiv-i\mathcal J_y,\ J_z\equiv-i\mathcal J_z\)，把一般的旋转写成</p>
 \[R(\theta)=e^{i\sum_j\theta_jJ_j}=e^{i\vec\theta\cdot\vec J}\tag{16}\]
 <p>这里把三个实数 \(\theta_j\) 和三个矩阵 \(J_j\) 分别看成两个三维矢量。</p>
-<p>现在你该动手写出四维空间的旋转生成元了。至少也数一数有几个。看到了吧，研究任意高维空间的旋转有多容易！我们在第 IV.1 章还会回到这个问题。</p>
+<p>现在你该动手写出四维空间的旋转生成元了。至少也数一数有几个。看到了吧，研究任意高维空间的旋转有多容易！我们在<a href="iv-1.html">第 IV.1 章</a>还会回到这个问题。</p>
 <p>学物理的都知道，许多物理情形呈现球<sup>5</sup>对称性，这时旋转群 \(SO(3)\) 就起着核心作用。</p>
 <h2 id="sec10">李代数</h2>
 <p><a href="i-1.html">第 I.1 章</a>提过，一般来说旋转不对易。跟着李的思路，我们可以试着把注意力集中在无穷小旋转上，把握群乘法的这一实质。</p>
@@ -169,7 +172,7 @@ div.entry span{color:var(--muted)}
 \[[A,B]\equiv AB-BA,\tag{17}\]
 <p>称为 \(A\) 与 \(B\) 的对易子。<sup>∗</sup></p>
 <aside>∗ 在线性代数回顾里也已经提过。</aside>
-<!--p9-->
+<span class="pageanchor" id="p78"></span>
 <p>例如对 \(SO(3)\)，\(A\) 是各个 \(J_i\) 的线性组合，我们把这些 \(J_i\) 称为 \(SO(3)\) 的李代数的生成元。因此可以写成 \(A=i\sum_i\theta_iJ_i\)，同样有 \(B=i\sum_j\theta'_jJ_j\)。从而 \([A,B]=i^2\sum_{ij}\theta_i\theta'_j[J_i,J_j]\)，所以只要把对易子 \([J_i,J_j]\) 算出来，就一劳永逸了。</p>
 <p>回想一下，两个矩阵 \(M_1\) 和 \(M_2\) 满足 \((M_1M_2)^T=M_2^TM_1^T\)。转置会颠倒次序。<sup>∗</sup>于是 \(([J_i,J_j])^T=-[J_i,J_j]\)。换句话说，对易子 \([J_i,J_j]\) 本身就是三阶反对称矩阵，因而也能写成各个 \(J_k\) 的线性组合</p>
 \[[J_i,J_j]=ic_{ijk}J_k\tag{18}\]
@@ -185,7 +188,7 @@ div.entry span{color:var(--muted)}
 <p>这里要说的是，对易关系（22）告诉我们无穷小旋转的乘法结构。然后像（15）里那样，对生成元 \(J_i\) 取指数，我们就能把握未必是无穷小的旋转的乘法结构。</p>
 <p>注意，对易关系把 \(J_i\) 的符号也确定了。换句话说，变换 \(J_i\to-J_i,\ i=1,2,3\) 不能保持（22）不变。</p>
 <h2 id="sec11">结构常数</h2>
-<p>李的伟大洞见在于，前面的讨论适用于任何这样的群，它的群元 \(g(\theta_1,\theta_2,\ldots)\) 用一组连续参数标记，且 \(g(0,0,\ldots)\) 就是<!--p10-->单位元 \(I\)。（例如，在 \(SO(3)\) 的情形，连续参数就是角度 \(\theta_i,\ i=1,2,3\)。）</p>
+<p>李的伟大洞见在于，前面的讨论适用于任何这样的群，它的群元 \(g(\theta_1,\theta_2,\ldots)\) 用一组连续参数标记，且 \(g(0,0,\ldots)\) 就是<span class="pageanchor" id="p79"></span>单位元 \(I\)。（例如，在 \(SO(3)\) 的情形，连续参数就是角度 \(\theta_i,\ i=1,2,3\)。）</p>
 <aside>∗ 注意，这个事实在上上节里已经起过关键作用。</aside>
 <aside>† 在线性代数回顾里已经引入过。</aside>
 <p>对于这些如今称为李群的群，照下面四个简单步骤做就行了。</p>
@@ -202,7 +205,7 @@ div.entry span{color:var(--muted)}
 <p>注意，李群由乘法刻画，它的李代数则由对易运算刻画。</p>
 <p>糊涂兄说：“我刚学群论时，没把李群和李代数分清楚。我一直没领会到，它们允许的运算截然不同。我把那些 \(J_i\) 乘来乘去，怎么也弄不明白得到了些什么。”</p>
 <p>确实，务必记住，李群和李代数在数学上是相当不同的结构。在群里，你把两个元素相乘（有人要挑字眼的话，就说复合），得到另一个元素。在相应的代数里（当然，假定群是连续的），你取两个元素，对它们做对易运算，得到代数里的另一个元素。（还是为了免得有人挑字眼，既然我们常说群元素，也许这里说代数的两个成员更好些。）</p>
-<p>旋转群就是个好例子。它的代数的成员 \(\mathcal J\) 是实反对称矩阵，<sup>∗</sup>可把两个实反对称矩阵相乘，当然不能保证得到实反对称矩阵。这个代数对<!--p11-->乘法不封闭，只对对易运算封闭。初学者可能有一点想不通，算对易子时，中间有一步偏偏得把两个实反对称矩阵乘起来。用大白话说，得先走出代数，才能再走回来。</p>
+<p>旋转群就是个好例子。它的代数的成员 \(\mathcal J\) 是实反对称矩阵，<sup>∗</sup>可把两个实反对称矩阵相乘，当然不能保证得到实反对称矩阵。这个代数对<span class="pageanchor" id="p80"></span>乘法不封闭，只对对易运算封闭。初学者可能有一点想不通，算对易子时，中间有一步偏偏得把两个实反对称矩阵乘起来。用大白话说，得先走出代数，才能再走回来。</p>
 <aside>∗ 你要是喜欢谈 \(J=-i\mathcal J\)，那就是厄米矩阵。</aside>
 <p>现在给出一种更数学化的表述。</p>
 <p>李代数是生成元的线性组合 \(\sum_i\theta_i\mathcal J_i\) 张成的线性空间。反观旋转群，在群里取旋转的线性组合就毫无意义。给定两个旋转 \(R_1\) 和 \(R_2\)，线性和 \(R_s=c_1R_1+c_2R_2\) 一般说来当然算不上旋转。</p>
@@ -214,7 +217,7 @@ div.entry span{color:var(--muted)}
 \[(J_{(mn)})^{ij}=-i(\delta^{mi}\delta^{nj}-\delta^{mj}\delta^{ni})\tag{24}\]
 <p>再说一遍，在符号 \((J_{(mn)})^{ij}\)（我们常简写成 \(J_{(mn)}^{ij}\)）里，指标 \(i\) 和 \(j\) 分别表示矩阵 \(J_{(mn)}\) 的元素 \((J_{(mn)})^{ij}\) 所在的行和列，而指标 \(m\) 和 \(n\)（为了讲清楚，我把它们放进了圆括号）表示我们说的是哪一个矩阵。\(J_{(mn)}\) 的第一个指标 \(m\) 可取 \(N\) 个值，随后第二个指标 \(n\) 就只能取 \(N-1\) 个值，因为显然有 \(J_{(mm)}=0\)。另外，由于 \(J_{(nm)}=-J_{(mn)}\)，我们要求 \(m>n\)，以免重复计数。这样一来，\(N\) 阶实反对称矩阵 \(\mathcal J_{(mn)}\) 就只有 \(\frac12N(N-1)\) 个。（24）中的克罗内克 δ 符号只不过把上一段用文字说的话又说了一遍。</p>
 <p>和前面一样，无穷小旋转由 \(R\simeq I+A\) 给出，最一般的 \(A\) 是 \(J_{(mn)}\) 的线性组合，\(A=i\sum_{m,n}\theta_{(mn)}J_{(mn)}\)，其中反对称系数 \(\theta_{(mn)}=-\theta_{(nm)}\) 表示 \(\frac12N(N-1)\) 个广义角。（核对一下，\(N=2\) 和 3 时，\(\frac12N(N-1)\) 分别等于 1 和 3。）矩阵 \(J_{(mn)}\) 就是群 \(SO(N)\) 的生成元。</p>
-<!--p12-->
+<span class="pageanchor" id="p81"></span>
 <h2 id="sec13">绕一根轴旋转，还是在一个平面内旋转</h2>
 <p>糊涂兄开口了：“这些都说得通，可我还是想不明白。我们学物理的习惯于绕一根轴旋转，<sup>∗</sup>尤其是绕 \(x,y,z\) 轴转。在我最熟悉的 \(N=3\) 的情形，生成元只用一个指标来标记，即 \(J_x,J_y,J_z\)。奇怪的是，一般说来 \(J_{(mn)}\) 却用两个指标标记。”</p>
 <p>我们得谢谢糊涂兄。记号上的这个古怪之处，的确弄糊涂了不少学生。解释起来很简单。亲爱的读者，请想一想，比方说在八维欧几里得空间里，绕第五根轴旋转是什么意思？毫无意义！可要说在某个平面内旋转，比如在（3-7）平面内旋转，那就完全说得通了，只消让第三根轴和第七根轴彼此转向对方。当 \(N=3\) 时，指标 \(m,n\) 都可取三个值，所以可以写成<sup>†</sup> \(J_x=J_{23},\ J_y=J_{31},\ J_z=J_{12}\)。在三维空间中，而且只有在三维空间中，一个平面才由垂直于它的矢量唯一确定。因此，通常所说的绕 \(z\) 轴旋转，最好把它看成在（12）平面内，也就是在 \((xy)\) 平面内旋转。<sup>‡</sup></p>
@@ -226,11 +229,11 @@ div.entry span{color:var(--muted)}
 <p>不过有个更漂亮的办法，先算出 \(SO(4)\) 的情形，从中得到处理一般情形的灵感。首先，正如你大概猜得到的，\([J_{(12)},J_{(34)}]=0\)，因为（1-2）平面内和（3-4）平面内的旋转，就像在不同地盘上活动的黑帮分子。接着来对付 \([J_{(23)},J_{(31)}]\)。注意，所有活动都在 \(SO(4)\) 的子群 \(SO(3)\) 里进行，所以答案早就知道了，\([J_{(23)},J_{(31)}]=[J_x,J_y]=iJ_z=iJ_{(12)}\)。这两个例子加上反对称性 \(J_{(mn)}=-J_{(nm)}\)，其实已把各种可能的情形都解决了。在对易子 \([J_{(mn)},J_{(pq)}]\) 里，两组指标 \((mn)\) 和 \((pq)\) 有三种可能，（i）没有共同的整数，（ii）有一个共同的整数，或（iii）有两个共同的整数。在（i）和（iii）两种情形，对易子都为零，理由简单得很（却各不相同）。在情形（ii）中，不失一般性，设 \(m=p\)，那么对易子等于 \(iJ_{(nq)}\)。</p>
 <p>对任意 \(N\)，我们得到</p>
 \[[J_{(mn)},J_{(pq)}]=i(\delta_{mp}J_{(nq)}+\delta_{nq}J_{(mp)}-\delta_{np}J_{(mq)}-\delta_{mq}J_{(np)})\tag{25}\]
-<p>外行人看了也许觉得挺复杂，其实这个式子只是用数学符号把上一段最后三句话说了一遍。首先，右边是各个 \(J\) 的线性组合（正如上面的一般论证所要求的），<!--p13-->只要注意到左边在 \(m\leftrightarrow n\)、\(p\leftrightarrow q\) 和 \((mn)\leftrightarrow(pq)\) 这三种单独的交换下都反对称，右边的第一项就把整个组合完全确定了。其次，那一堆克罗内克 δ 符号无非是说，倘若 \((mn)\) 和 \((pq)\) 两组数没有共同的整数，对易子就为零。若有一个共同的整数，只管把它“划掉”。例如 \([J_{(12)},J_{(14)}]=iJ_{(24)}\)，而 \([J_{(23)},J_{(31)}]=-iJ_{(21)}=iJ_{(12)}\)。（跟你用笨办法硬算出来的一样吗？练习你肯定做了吧！）</p>
+<p>外行人看了也许觉得挺复杂，其实这个式子只是用数学符号把上一段最后三句话说了一遍。首先，右边是各个 \(J\) 的线性组合（正如上面的一般论证所要求的），<span class="pageanchor" id="p82"></span>只要注意到左边在 \(m\leftrightarrow n\)、\(p\leftrightarrow q\) 和 \((mn)\leftrightarrow(pq)\) 这三种单独的交换下都反对称，右边的第一项就把整个组合完全确定了。其次，那一堆克罗内克 δ 符号无非是说，倘若 \((mn)\) 和 \((pq)\) 两组数没有共同的整数，对易子就为零。若有一个共同的整数，只管把它“划掉”。例如 \([J_{(12)},J_{(14)}]=iJ_{(24)}\)，而 \([J_{(23)},J_{(31)}]=-iJ_{(21)}=iJ_{(12)}\)。（跟你用笨办法硬算出来的一样吗？练习你肯定做了吧！）</p>
 <p>糊涂兄看上去有点迷惑。“可是（25）看着跟李代数的标准定义（23）不大像啊。”</p>
 <p>我们告诉他，惹他犯糊涂的只是记号而已。标记生成元的古怪符号 \((mn)\) 是从某套字母表里抽两个字母，再加上圆括号拼成的。我们大可以把它叫作 \(a\)，其中 \(a=1,2,\ldots,\frac12N(N-1)\)，把生成元 \(J_{(mn)}\) 写成 \(J_a\)。举个具体例子，考虑有六个生成元 \(J_{(mn)}\) 的 \(SO(4)\)。给指标建立如下一一映射 \((mn)\leftrightarrow a\)，即 \((12)\leftrightarrow1,\ (13)\leftrightarrow2,\ (14)\leftrightarrow3,\ (23)\leftrightarrow4,\ (24)\leftrightarrow5,\ (34)\leftrightarrow6\)。只要 \((mn)\leftrightarrow a\) 是一一对应的，这 \(\frac12N(N-1)\) 个 \(J_a\) 怎么排序都无所谓。</p>
 <p>（25）右边无非是各个 \(J_c\) 的线性组合，因而（25）的确可以像（23）一样写成 \([T_a,T_b]=if_{abc}T_c\)。</p>
-<p>第 IV.1 章讨论伴随表示时，我们还会回到这一点。</p>
+<p><a href="iv-1.html">第 IV.1 章</a>讨论伴随表示时，我们还会回到这一点。</p>
 <h2 id="sec15">附录 1　用微分算符代替矩阵</h2>
 <p>除了用矩阵，我们还可以用作用在坐标 \((x,y,z)\) 上的微分算符来表示算符 \(J_i\)。具体说，令 \(J_z=-i(x\frac{\partial}{\partial y}-y\frac{\partial}{\partial x})\)，循环置换就得到 \(J_x\) 和 \(J_y\) 的类似表达式。换句话说，</p>
 \[\vec J=-i\vec x\otimes\vec\nabla\tag{26}\]
@@ -238,9 +241,9 @@ div.entry span{color:var(--muted)}
 <p>要紧的是验证定义 \(SO(3)\) 李代数的那些对易子。只须注意 \([\frac{\partial}{\partial z},z]=1\) 等等，还有，比如说，\([y\frac{\partial}{\partial z},z\frac{\partial}{\partial x}]=y(\frac{\partial}{\partial z}z)\frac{\partial}{\partial x}=y\frac{\partial}{\partial x}\)。于是得到</p>
 \[[J_x,J_y]=\left[-i\left(y\frac{\partial}{\partial z}-z\frac{\partial}{\partial y}\right),-i\left(z\frac{\partial}{\partial x}-x\frac{\partial}{\partial z}\right)\right]=iJ_z\tag{27}\]
 <p>以及由此循环置换得到的式子，与（22）一致。</p>
-<p>对学过一点量子力学的读者，我已经提过，旋转生成元 \(J_i\) 与量子力学里的角动量算符关系密切。旋转生成元当然是无量纲的，角动量的量纲则是长度乘动量，这当然恰好就是量子力学带进物理学的新基本常数 \(\hbar\) 的量纲。实际上，对角动量的经典表达式 \(\vec J=\vec x\otimes\vec p\) 应用海森堡的处方 \(\vec p\to-i\vec\nabla\)，就得到了角动量算符（26）。详见第 IV.3 章。</p>
+<p>对学过一点量子力学的读者，我已经提过，旋转生成元 \(J_i\) 与量子力学里的角动量算符关系密切。旋转生成元当然是无量纲的，角动量的量纲则是长度乘动量，这当然恰好就是量子力学带进物理学的新基本常数 \(\hbar\) 的量纲。实际上，对角动量的经典表达式 \(\vec J=\vec x\otimes\vec p\) 应用海森堡的处方 \(\vec p\to-i\vec\nabla\)，就得到了角动量算符（26）。详见<a href="iv-3.html">第 IV.3 章</a>。</p>
 <p>顺便说一句，我们能在矩阵和微分算符之间来回转换，这当然正是量子力学里海森堡绘景和薛定谔绘景等价的基础。</p>
-<!--p14-->
+<span class="pageanchor" id="p83"></span>
 <h2 id="sec16">附录 2　\(SO(4)\) 代数怎样一分为二</h2>
 <p>群 \(SO(4)\) 有些相当迷人的性质。请用（25）写出它的李代数，最好是从头算起。写出六个四阶反对称矩阵 \(J_{12},J_{23},J_{31},J_{14},J_{24},J_{34}\)，直接算出它们的对易子。</p>
 <p>这六个矩阵很自然地分成两组。\(J_{12},J_{23},J_{31}\) 生成由第 1、2、3 轴张成的三维子空间内的旋转，\(J_{14},J_{24},J_{34}\) 分别把第 1、2、3 轴转向第 4 轴。有一种方便的记法，写成 \(J_3=J_{12},\ J_1=J_{23},\ J_2=J_{31}\) 和 \(K_1=J_{14},\ K_2=J_{24},\ K_3=J_{34}\)。请验证，李代数具有如下漂亮的形式</p>
@@ -264,7 +267,7 @@ div.entry span{color:var(--muted)}
 <p>这里讨论的是四维欧几里得空间中的旋转。想必你听说过，爱因斯坦把空间和时间合并成了四维时空。因此，在这里学到的 \(SO(4)\) 知识可大有用场。<sup>†</sup></p>
 <aside>∗ 在第 IV.5 和 IV.7 章，我们将讨论两个群怎么会局部同构而整体不同构。</aside>
 <aside>† 高维旋转群在理论物理里常会从最意想不到的地方冒出来。例如，要深入理解氢原子的能谱，\(SO(4)\) 就派得上用场。见第 VII 部插曲 1。</aside>
-<!--p15-->
+<span class="pageanchor" id="p84"></span>
 <h2 id="sec17">附录 3　对李代数取指数能覆盖整个群吗？</h2>
 <p>对旋转来说，李的想法是反复施行无穷小旋转就能构造出有限旋转，从物理上看，这显然成立。对 \(SO(2)\)，我们在（12）里已经直接验证过。对 \(SO(3)\)，只要把旋转轴叫作 \(z\) 轴，任意有限旋转基本上就化成了 \(SO(2)\) 的一个元素。\(SO(N)\) 的情形也类似。</p>
 <p>对李代数的一般元素取指数，就能把生出这个李代数的李群整个儿找回来，这总是成立的吗？往下读之前，先想一想。</p>
@@ -285,7 +288,7 @@ div.entry span{color:var(--muted)}
 <li>用（14）证明，绕 \(x\) 轴转过角度 \(\theta_x\) 的旋转由下式给出
 \[R_x(\theta_x)=\begin{pmatrix}1&0&0\\0&\cos\theta_x&\sin\theta_x\\0&-\sin\theta_x&\cos\theta_x\end{pmatrix}\]
 写出 \(R_y(\theta_y)\)。直接证明 \(R_x(\theta_x)R_y(\theta_y)\ne R_y(\theta_y)R_x(\theta_x)\)。</li>
-<!--p16-->
+<span class="pageanchor" id="p85"></span>
 <li>利用 \(J\) 的厄米性证明（18）中的 \(c_{ijk}\) 为实数。</li>
 <li>用（24）硬算出 \([J_{(mn)},J_{(pq)}]\)。</li>
 <li>生成 \(SO(4)\) 的六个四阶矩阵 \(J_{12},J_{23},J_{31},J_{14},J_{24},J_{34}\) 中，最多有几个可以同时对角化？</li>
@@ -316,7 +319,7 @@ if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth
 const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
 for(const h of document.querySelectorAll('article h2')){
  if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
- const list=h.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
  [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
  for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
  if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){

@@ -1,0 +1,202 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>辛群及其代数 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="./">全书目录</a>　/　IV.8</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">辛群 \(\mathrm{Sp}(2n,\mathbb R)\) 和 \(\mathrm{Sp}(2n,\mathbb C)\)</a><a href="#sec2">\(\mathrm{USp}(2n)\)</a><a href="#sec3">辛代数</a><a href="#sec4">附录 1　辛矩阵的特征多项式是回文多项式</a><a href="#sec5">附录 2　与辛代数同构的代数</a><a href="#sec6">习题</a><a href="#sec7">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>IV.8</b>　 原书 277–282 页</div><h1>辛群及其代数</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<span class="pageanchor" id="p277"></span>
+<p>为了装出多少还算面面俱到的样子，我在这里简要介绍一下辛群及其代数。<sup>1</sup>到第 VI 部分，我们还会遇到辛代数。</p>
+<h2 id="sec1">辛群 \(\mathrm{Sp}(2n,\mathbb R)\) 和 \(\mathrm{Sp}(2n,\mathbb C)\)</h2>
+<p>正交矩阵的定义是满足 \(R^T R=R^T I R=I\) 的实矩阵 \(R\)。我也真够迂腐的，非得在 \(R^T\) 和 \(R\) 之间插进一个单位矩阵。</p>
+<p>现在考虑这个 \(2n\times 2n\) 的“标准”反对称矩阵</p>
+\[J=\begin{pmatrix}0&amp;I\\-I&amp;0\end{pmatrix}\tag{1}\]
+<p>其中 \(I\) 是 \(n\times n\) 单位矩阵。我们把辛矩阵<sup>2</sup> \(R\) 定义为满足下式的 \(2n\times 2n\) 实矩阵</p>
+\[R^T J R=J\tag{2}\]
+<p>辛矩阵构成一个群，叫作 \(\mathrm{Sp}(2n,\mathbb R)\)。请核对一下，看看群的各条公理是否都满足。</p>
+<p>有些同学可能会犯糊涂，原因仅仅在于式（2）用了字母 \(R\)。物理学家一见到 \(R\) 就习惯地联想到旋转。（这里的 \(R\) 取自 real，意为实数，跟 rotation 即旋转无关。）显然，矩阵 \(R\) 一般并不正交。</p>
+<p>回想一下，我们在<a href="i-3.html">第 I.3 章</a>讨论满足 \(R^T R=I\) 的正交矩阵时，对这个定义关系式两边取行列式，得出 \(\det R=\pm1\)。随后我们又加上 \(\det R=1\) 这个条件，以排除反射。</p>
+<p>这里却不同。原来式（2）本身就蕴含了 \(\det R=1\)，比 \(\det R=\pm1\) 更强。我们无须另加 \(\det R=1\) 这个条件。要对其中的道理有点直观的认识，不妨看看对角反射矩阵 \(r\equiv\operatorname{diag}(-1,+1,\ldots,+1)\)。<span class="pageanchor" id="p278"></span>它虽满足正交条件 \(r^T I r=I\)，却断然不满足斜正交条件，也就是辛条件（2），因为 \(r^T J r\ne J\)。附录 1 将给出一个简单的证明，说明式（2）蕴含 \(\det R=1\)。在此之前，你可以先挑几个简单的情形亲手算算看。例如，取 \(n=1\)，把 \(R=\begin{pmatrix}p&amp;q\\r&amp;s\end{pmatrix}\) 代入式（2），你会发现<sup>3</sup> \(\det R=ps-qr=1\)。</p>
+<p>辛条件（2）的左边是反对称的，因此它给 \(R\) 的 \((2n)^2\) 个实参数施加了 \(2n(2n-1)/2\) 个约束。（当 \(n=1\) 时，四个实参数 \(p,q,r,s\) 受到一个条件的约束。）所以，刻画 \(\mathrm{Sp}(2n,\mathbb R)\) 需要 \(4n^2-n(2n-1)=n(2n+1)\) 个参数，即 \(n=1\) 时 3 个，\(n=2\) 时 10 个，\(n=3\) 时 21 个，依此类推。</p>
+<p>实辛矩阵就讲到这里。下面来看复辛矩阵，即满足下式的 \(2n\times 2n\) 复矩阵 \(C\)</p>
+\[C^T J C=J\tag{3}\]
+<p>显然，它们构成一个群，叫作 \(\mathrm{Sp}(2n,\mathbb C)\)。</p>
+<p>照样可以计数。现在条件（3）给 \(C\) 的 \((2n)^2\) 个复参数施加了 \(2n(2n-1)/2\) 个复约束。因此，刻画 \(\mathrm{Sp}(2n,\mathbb C)\) 需要 \(4n^2-n(2n-1)=n(2n+1)\) 个复参数，即 \(2n(2n+1)\) 个实参数，是 \(\mathrm{Sp}(2n,\mathbb R)\) 的两倍。</p>
+<p>我在<a href="iii-3.html">第 III.3 章</a>的一条尾注中已经提过，经典力学具有辛结构，这一点从哈密顿方程就看得出来。对于一个有 \(n\) 个坐标 \(q_i\)（\(i=1,\ldots,n\)）的问题，把 \(q_i\) 和共轭动量 \(p_i\) 合在一起，组成一个 \(2n\) 维矢量 \(Z=\binom{q}{p}\)，其中 \(Z_a\) 的指标 \(a\) 从 1 取到 \(2n\)。于是 \(\frac{dZ_a}{dt}=J_{ab}\frac{\partial H}{\partial Z_b}\)。辛矩阵在物理学中的好几项应用都源于这一观察。<sup>4</sup></p>
+<h2 id="sec2">\(\mathrm{USp}(2n)\)</h2>
+<p>考虑满足下式的全体 \(2n\times 2n\) 幺正矩阵</p>
+\[U^T J U=J\tag{4}\]
+<p>请验证这些矩阵构成一个群，叫作<sup>∗</sup> \(\mathrm{USp}(2n)\)。</p>
+<p>糊涂兄问道：“式（4）里用的是 \(U^T\)，不是 \(U^\dagger\)？你确定？”</p>
+<p>没错，确实是 \(U^T\)，不是 \(U^\dagger\)。这也是同学们常常犯糊涂的地方。式（2）里的字母 \(R\) 并不表示正交矩阵，式（4）里的字母 \(U\) 倒确实表示幺正矩阵。换句话说，除了式（4）以外，我们还要求 \(U^\dagger=U^{-1}\)。或者，用更数学化的语言来说，</p>
+\[\mathrm{USp}(2n)=\mathrm U(2n)\cap\mathrm{Sp}(2n,\mathbb C)\tag{5}\]
+<p>糊涂兄要再确认一下也在情理之中。我们还真不习惯看到幺正矩阵的转置。</p>
+<aside>∗ 遗憾的是，记号并不统一。有些作者把这个群叫作 \(\mathrm{Sp}(2n)\)（有些甚至叫它 \(\mathrm{Sp}(n)\)），造成了相当大的混乱。</aside>
+<span class="pageanchor" id="p279"></span>
+<p>注意，形如 \(e^{i\phi}I_{2n}\) 的矩阵显然一般不满足式（4），这里 \(I_{2n}\) 是 \(2n\times 2n\) 单位矩阵。所以 \(\mathrm{USp}(2n)\) 是 \(\mathrm{SU}(2n)\) 的子群，而不是<sup>∗</sup> \(\mathrm U(2n)=\mathrm{SU}(2n)\otimes\mathrm U(1)\) 的子群。</p>
+<aside>译注：严格说来，由式（5）可知它当然也是 \(\mathrm U(2n)\) 的子群。作者强调的是它已包含在 \(\mathrm{SU}(2n)\) 中，没有额外的连续整体相位自由度。</aside>
+<p>要数清 \(\mathrm{USp}(2n)\) 有多少个实参数，转到李代数上去看也许稍微清楚些。写成 \(U\simeq I+iH\)，其中 \(H\) 是厄米矩阵。于是式（4）变为 \(H^T J+JH=0\)，由此推出</p>
+\[H^T=JHJ\tag{6}\]
+<p>因为 \(J^2=-I\)。你应该算一算，这给 \(H\) 的 \((2n)^2\) 个实参数加上了多少个条件。</p>
+<p>也许最笨的办法最保险。把一般的 \(2n\times 2n\) 厄米矩阵 \(H=\begin{pmatrix}P&amp;W^\dagger\\W&amp;Q\end{pmatrix}\) 代入式（6），其中 \(P\) 和 \(Q\) 是厄米矩阵，\(W\) 是复矩阵。得到 \(Q=-P^T\) 和 \(W=W^T\)。因此 \(Q\) 完全由含有 \(n^2\) 个实参数的厄米矩阵 \(P\) 决定。并没有什么条件要求 \(P\) 的迹为零，但由于 \(\operatorname{tr}P=-\operatorname{tr}Q\)，\(H\) 的迹为零（顺便说一句，这一点我们早就知道了，因为如上所述，\(\mathrm{USp}(2n)\) 是 \(\mathrm{SU}(2n)\) 的子群，用不着把群放宽到 \(\mathrm U(2n)\)）。另一方面，复对称矩阵 \(W\) 有 \(n+n(n-1)/2\) 个复参数，即 \(n^2+n\) 个实参数。合在一起，\(H\) 共有 \(2n^2+n=n(2n+1)\) 个实参数。</p>
+<p>刻画群 \(\mathrm{USp}(2n)\) 需要 \(n(2n+1)\) 个实参数（跟 \(\mathrm{Sp}(2n,\mathbb R)\) 一样），如前所述，\(n=1\) 时有 3 个，\(n=2\) 时有 10 个，\(n=3\) 时有 21 个，依此类推。生成这个群的是下列形式的 \(2n\times 2n\) 厄米矩阵</p>
+\[H=\begin{pmatrix}P&amp;W^*\\W&amp;-P^T\end{pmatrix}\tag{7}\]
+<p>其中 \(P\) 是厄米矩阵，\(W\) 是复对称矩阵。</p>
+<p>生成元数目比较少的连续群并没有多少种，因此我们不妨猜想，有三个生成元的情形是 \(\mathrm{USp}(2)\simeq\mathrm{SU}(2)\simeq\mathrm{SO}(3)\)，有十个生成元的情形是 \(\mathrm{USp}(4)\simeq\mathrm{SO}(5)\)。结果这两个猜想都对。</p>
+<p>第一个局部同构很容易证实。一般的 \(\mathrm{SU}(2)\) 群元 \(U=e^{i\vec\theta\cdot\vec\sigma}\)（其中 \(\sigma_1,\sigma_2,\sigma_3\) 是三个泡利矩阵）所对应的生成元的确满足式（6）。第二个局部同构的猜想要到第 VI.5 章才会得到证实。另见本章附录 2。</p>
+<p>我们也来谈谈式（4）这个奇特的条件在物理学里是怎么冒出来的。例如，在量子场论中，我们可以考虑由两个 \(n\) 分量场 \(\chi\) 和 \(\xi\) 组成的一个 \(2n\) 分量场<sup>†</sup> \(\Psi=\binom{\chi}{\xi}\)。那么只要 \(U^T J U=J\)，\(\Psi^T J\Psi=\chi^T\xi-\xi^T\chi\) 在幺正变换 \(\Psi\to U\Psi\) 下就保持不变。</p>
+<aside>∗ 为了简便，这里没有采用<a href="iv-5.html">第 IV.5 章</a>讲过的更确切的写法 \(\mathrm U(2n)=(\mathrm{SU}(2n)/Z_{2n})\otimes\mathrm U(1)\)。</aside>
+<aside>† 我们将在第 VII.5 章讨论马约拉纳场。</aside>
+<span class="pageanchor" id="p280"></span>
+<h2 id="sec3">辛代数</h2>
+<p>用上线性代数回顾中介绍的直积记号很方便。这样就有 \(J=I\otimes i\sigma_2\)（\(I\) 为 \(n\times n\) 单位矩阵）。考虑下面这组 \(2n\times 2n\) 的无迹厄米矩阵</p>
+\[iA\otimes I,\quad S_1\otimes\sigma_1,\quad S_2\otimes\sigma_2,\quad S_3\otimes\sigma_3\tag{8}\]
+<p>这里 \(I\) 表示 \(2\times2\) 单位矩阵，\(A\) 表示任意一个 \(n\times n\) 实反对称矩阵，\(S_1,S_2,S_3\) 表示任意三个 \(n\times n\) 实对称矩阵。例如，</p>
+\[S_1\otimes\sigma_1=\begin{pmatrix}0&amp;S_1\\S_1&amp;0\end{pmatrix}\]
+<p>我断言，这些矩阵生成 \(\mathrm{USp}(2n)\) 的李代数。</p>
+<p>验证这一断言有个很直接的办法，就是证明先前得到的 \(H\) 可以写成这四组矩阵的线性组合。动手试试！</p>
+<p>更妙的办法是从头来过，验证这四组矩阵在取对易子的运算下构成一个李代数，并且每个矩阵都满足式（6），即 \(JHJ=H^T\)。</p>
+<p>第一步，数一数，确保生成元的数目对得上。一个 \(n\times n\) 实反对称矩阵有 \(\frac12 n(n-1)\) 个实参数，一个 \(n\times n\) 实对称矩阵有 \(\frac12 n(n+1)\) 个实参数。换句话说，有 \(\frac12 n(n-1)\) 个线性无关的 \(A\)，\(\frac12 n(n+1)\) 个线性无关的 \(S_1\)，等等。生成元的总数是 \(\frac12 n(n-1)+\frac32 n(n+1)=n(2n+1)\)，恰好对上。</p>
+<p>第二步，来证明式（8）是封闭的。首先注意</p>
+\[[iA\otimes I,S_a\otimes\sigma_a]=i[A,S_a]\otimes\sigma_a=iS_a'\otimes\sigma_a\tag{9}\]
+<p>因为反对称矩阵和对称矩阵的对易子是对称矩阵。接着注意</p>
+\[[S\otimes\sigma_1,S'\otimes\sigma_1]=[S,S']\otimes I=i(-iA)\otimes I\tag{10}\]
+<p>（无关紧要的下标就省掉了），因为两个对称矩阵的对易子是反对称矩阵。再注意</p>
+\[\begin{aligned}[S_1\otimes\sigma_1,S_2\otimes\sigma_2]&amp;=iS_1S_2\otimes\sigma_3-(-1)iS_2S_1\otimes\sigma_3\\&amp;=i\{S_1,S_2\}\otimes\sigma_3=iS_3\otimes\sigma_3\end{aligned}\tag{11}\]
+<p>因为两个对称矩阵的反对易子是对称矩阵。余下的就交给你了。</p>
+<p>最后，我们得验证 \(JHJ=H^T\)，也就是</p>
+\[(I\otimes i\sigma_2)(A\otimes I)(I\otimes i\sigma_2)=(A^T\otimes I)\tag{12}\]
+<span class="pageanchor" id="p281"></span>
+<p>以及</p>
+\[(I\otimes i\sigma_2)(S_a\otimes\sigma_a)(I\otimes i\sigma_2)=(S_a\otimes\sigma_a^T),\qquad a=1,2,3\tag{13}\]
+<p>式（8）中的生成元的确构成了 \(\mathrm{USp}(2n)\) 的辛代数。</p>
+<p>注意，生成元 \(I\otimes iA\) 和 \(\sigma_3\otimes S\) 的任意线性组合都具有如下矩阵形式</p>
+\[\begin{pmatrix}S+iA&amp;0\\0&amp;-(S-iA)\end{pmatrix}\tag{14}\]
+<aside>译注：上句沿用原文的因子次序。若沿用式（8）的直积约定，则应写作 \(iA\otimes I\) 和 \(S\otimes\sigma_3\)。</aside>
+<p>由于 \(S+iA\) 是任意厄米矩阵，这些恰好就是 \(\mathrm U(n)\simeq\mathrm{SU}(n)\otimes\mathrm U(1)\) 在可约表示 \(\mathbf n\oplus\mathbf n^*\) 中的生成元。我们找到了 \(\mathrm{USp}(2n)\) 代数的 \(\mathrm U(n)\) 子代数<sup>∗</sup>。它对应于式（7）中 \(W=0\) 的情形。取 \(S=I\)、\(A=0\) 得到的矩阵</p>
+\[\Sigma\equiv\begin{pmatrix}I&amp;0\\0&amp;-I\end{pmatrix}\tag{15}\]
+<p>生成的就是其中的 \(\mathrm U(1)\)。</p>
+<aside>∗ 请注意，是 \(\mathrm U(n)\)，不是 \(\mathrm U(2n)\)。</aside>
+<h2 id="sec4">附录 1　辛矩阵的特征多项式是回文多项式</h2>
+<p>这里我们要证明，满足辛条件 \(R^T J R=J\) 的 \(2n\times 2n\) 矩阵 \(R\) 的行列式等于 \(+1\)。</p>
+<p>首先，注意特征多项式满足</p>
+\[\begin{aligned}
+P(z)&amp;\equiv\det(R-zI)=z^{2n}\det(z^{-1}R-I)=z^{2n}\det R\det(z^{-1}-R^{-1})\\
+&amp;=z^{2n}\det R\det(z^{-1}+JR^T J)=z^{2n}(\det J)^2\det R\det(R^T-z^{-1})\\
+&amp;=z^{2n}\det R\det(R^T-z^{-1})\\
+&amp;=(\det R)z^{2n}P(1/z)
+\end{aligned}\tag{16}\]
+<p>第三个等号用到了 \(R^{-1}=-JR^T J\)，它可由式（2）左乘 \(J\)、右乘 \(R^{-1}\) 得到。</p>
+<p>因此，若 \(P(\lambda)=0\)，则也有 \(P(1/\lambda)=0\)。\(R\) 的本征值成对出现，每对为 \(\{\lambda_i,1/\lambda_i\}\)，因而 \(\det R=1\)。别处还可以找到更复杂的证明。<sup>5</sup></p>
+<aside>译注：这里还须说明自为倒数的本征值 \(1\) 和 \(-1\) 各有偶数重数。一个简便的补证是把 \(J\) 看成非退化的交替双线性形式 \(\omega\)。由式（2），\(R\) 保持 \(\omega\)，所以也保持非零的最高次外幂 \(\omega^{\wedge n}\)，即 \(\det R=1\)。除 \(\pm1\) 外的根已按重数互为倒数配对，故 \(-1\) 的重数为偶数，\(1\) 的重数也为偶数。</aside>
+<p>有趣的是，由此可知 \(R\) 的特征多项式 \(P(z)=\det(R-zI)=a_{2n}z^{2n}+a_{2n-1}z^{2n-1}+\cdots+a_1z+a_0\)（当然 \(a_{2n}=1\)）是回文的<sup>6</sup>，意思是 \(a_j=a_{2n-j}\)（这样一来，“句子” \(a_{2n}\,a_{2n-1}\ldots a_1\,a_0\) 就是回文了）。<sup>†</sup>利用 \(\det R=1\)，我们看到式（16）说的就是</p>
+\[P(z)=z^{2n}P(1/z)=a_{2n}+a_{2n-1}z+\cdots+a_1z^{2n-1}+a_0z^{2n}\tag{17}\]
+<p>断言得证。（当然，\(a_0=a_{2n}=1\) 与 \(\det R=1\) 是一回事。）</p>
+<aside>† 回文就是顺着读和倒着读都一样的句子。两个经典例子是“Madam, I’m Adam”（夫人，我是亚当）和“Sex at noon taxes”（大中午做爱可真累人）。</aside>
+<span class="pageanchor" id="p282"></span>
+<h2 id="sec5">附录 2　与辛代数同构的代数</h2>
+<p>物理学家往往相当马虎，经常把 \(\mathrm{USp}(2n)\) 简称为 \(\mathrm{Sp}(2n)\)，也不怕把 \(\mathrm{Sp}(2n,\mathbb R)\) 和 \(\mathrm{Sp}(2n,\mathbb C)\) 搞混。这里我就两个较小的辛代数说几句。正文已经提到，\(\mathrm{Sp}(2)\simeq\mathrm{SU}(2)\)，有三个生成元，而 \(\mathrm{Sp}(4)\simeq\mathrm{SO}(5)\)，有十个生成元。</p>
+<p>回头看式（7），可见当 \(n=1\) 时，\(P\) 是个实数，\(W\) 是个复数，所以 \(H=\begin{pmatrix}p&amp;c-id\\c+id&amp;-p\end{pmatrix}\)，这正是 \(c\sigma_1+d\sigma_2+p\sigma_3\)，生成的确实是 \(\mathrm{SU}(2)\)。</p>
+<p>取 \(n=2\)，式（8）中的矩阵就给出了 \(\mathrm{Sp}(4)\) 代数的 10 个生成元</p>
+\[\tau_2\otimes I,\qquad (I,\tau_1,\tau_3)_i\otimes\sigma_i,\quad i=1,2,3\tag{18}\]
+<p>我们用 \(I\) 表示 \(2\times2\) 单位矩阵，用 \((I,\tau_1,\tau_3)_i\) 表示 \(I,\tau_1,\tau_3\) 的任意线性组合（下标 \(i\) 表示 \(i\) 的取值不同，线性组合也随之而变）。数一数就能轻松核对，\(1+3\cdot3=10\)。显然，\(\mathrm{Sp}(4)\) 是 \(\mathrm{SU}(4)\) 的子群，后者由 \(4^2-1=15\) 个 \(4\times4\) 无迹厄米矩阵生成。在第 VII.1 章，我们将证明 \(\mathrm{SU}(4)\simeq\mathrm{SO}(6)\)，其中 \(\mathrm{SO}(6)\) 的定义矢量表示 \(\mathbf6\) 对应于 \(\mathrm{SU}(4)\) 的二阶反对称张量 \(A^{ab}\)，\(a,b=1,2,3,4\)（维数为 \(6=4\cdot3/2\)）。在 \(\mathrm{SU}(4)\) 的元素 \(U\) 作用下，有<sup>7</sup> \(A^{ab}\to A^{cd}U^{ca}U^{db}=(U^T AU)^{ab}\)。回头看式（4），我们便可断定，在 \(\mathrm{Sp}(4)\) 的作用下，\(\mathrm{SO}(6)\) 的 \(\mathbf6\) 中有一个分量保持不变。因此，\(\mathrm{Sp}(4)\) 与 \(\mathrm{SO}(5)\) 局部同构。</p>
+<h2 id="sec6">习题</h2>
+<ol>
+<li>证明满足式（2）的矩阵构成一个群。</li>
+<li>证明式（7）中的 \(H\) 的确可以用式（8）中的矩阵表示。</li>
+</ol>
+<h2 id="sec7">注释</h2>
+<ol>
+<li>讲个霍华德·乔治（Howard Georgi）的故事。他是大统一理论的创始人之一，我们将在第 IX 部分讨论这一理论。在他那本有名的李代数著作的第一版里，他用一句话就把辛代数打发了，大意是辛代数从来就跟粒子物理没什么关系。几十年后，有人在哈佛大学（乔治当时是那里的教授，现在也是）的一次研讨会上讲了些弦论的东西，其中用到了一个辛代数。在最后一张幻灯片上，他引了乔治书中贬低辛代数的那句话，想借此嘲弄一下乔治。霍华德当即回敬道：“恰恰相反，你的工作再有力不过地证实了我的说法！”一位亲眼目睹这番交锋的物理学家笑着对我说，这件事应该归到“自讨没趣”那一类里去。</li>
+<li>有些作者用“斜正交”（skew-orthogonal）和“伪正交”（pseudoorthogonal）这两个不怎么好听的词。凡是冠以“伪”（pseudo）字的术语，我一般都挺反感，不过还赶不上我对那些冠以“super”“hyper”“duper”和“superduper”之类字眼的术语的反感程度。</li>
+<li>这就说明 \(\mathrm{Sp}(2,\mathbb R)\simeq\mathrm{SL}(2,\mathbb R)\)。</li>
+<li>见 R. Littlejohn，<i>Phys. Rept.</i> 138（1986），第 193–291 页，及其中所引文献。另见 D. Holm、T. Schmah 和 C. Stoica 合著的《几何力学与对称性：从有限维到无限维》（<i>Geometric Mechanics and Symmetry: From Finite to Infinite Dimensions</i>），牛津大学出版社。辛积分器在分子动力学、天体力学等领域十分重要。</li>
+<li>其他证明可见 M. Hamermesh 的《群论及其在物理问题中的应用》（<i>Group Theory and Its Applications to Physical Problems</i>）和 Z.-Q. Ma 的《物理学家的群论》（<i>Group Theory for Physicists</i>）。我觉得这些证明都不怎么给人启发。</li>
+<li>感谢约书亚·费因伯格（Joshua Feinberg）告诉我这一点，也感谢他和我进行了多次有益的讨论。</li>
+<li>这里所用的记号和约定跟我们先前用的略有不同，这无关紧要。</li>
+</ol>
+<div class="pager"><a href="iv-7.html">← IV.7</a><a href="./">全书目录</a><a href="iv-9.html">IV.9 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>IV.8 Symplectic Groups and Their Algebras</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

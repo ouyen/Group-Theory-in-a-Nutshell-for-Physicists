@@ -30,6 +30,9 @@ footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
 @media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
 @media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
 
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
 h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
 nav{scrollbar-width:thin}nav a{font-size:14px}
 .bar b a{color:var(--ink)}
@@ -58,7 +61,7 @@ div.entry span{color:var(--muted)}
 <div class="meta"><b>II.i1</b>　 原书 146–149 页</div><h1>晶体之美</h1>
 <div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
 
-<!--p1-->
+<span class="pageanchor" id="p146"></span>
 <p>我先讲个故事。当年尤金·维格纳想离开布达佩斯，去德国学物理。他父亲问他，在自己的祖国匈牙利，搞物理的能有几个饭碗？维格纳说，他估摸着大概有一个吧。果不其然，拿到物理学博士学位后，维格纳到头来还是进了父亲的皮革厂。他很快就意识到，自己可不愿意把一辈子都鞣进皮子里，于是写信给柏林的几位老师，恳求他们给他找份工作。幸好，他在晶体学家魏森贝格那里谋到了一个差事。魏森贝格让他计算各种晶体中原子的平衡位置，又递给年轻的维格纳一本近世代数的书，说这里头有些东西兴许用得上。<sup>1</sup></p>
 <p>就这样，维格纳走上了把群论应用于物理学的道路，最终荣获诺贝尔奖。</p>
 <h2 id="sec1">晶体学</h2>
@@ -66,8 +69,8 @@ div.entry span{color:var(--muted)}
 <p>按定义，晶体是一个原子点阵，在平移 \(\vec T=n_1\vec u_1+n_2\vec u_2+n_3\vec u_3\) 下保持不变，其中 \(\vec u_i\) 是三个矢量，\(n_i\) 是三个整数。这些平移，加上旋转、反射，或许还有反演（\(\vec x\to-\vec x\)），所组成的群叫作晶体的空间群。<sup>3</sup>把平移去掉，所得的群就叫作点群。<sup>4</sup>这些无非是些名词术语。不过得提醒读者，晶体学家自有一套记号。<sup>5</sup></p>
 <p>晶体学的一大成就是给所有的晶体点群做了分类，可能的情形只有有限种。</p>
 <p>随着人们对材料科学的兴趣日益浓厚，晶体学已成为一门极其重要的学科。</p>
-<!--p2-->
-<figure><img loading="lazy" src="assets/c16-2-124-409.png" alt="原书第 147 页图表或公式" width="740" style="aspect-ratio:612.0/225.72"></figure>
+<span class="pageanchor" id="p147"></span>
+<figure><a href="assets/c16-2-124-409.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c16-2-124-409.png" alt="原书第 147 页图表或公式" width="740" style="aspect-ratio:612.0/225.72"></a></figure>
 <p>图 1</p>
 <h2 id="sec2">没有五重对称性</h2>
 <p>下面就是我要介绍给大家的著名定理。</p>
@@ -78,19 +81,19 @@ div.entry span{color:var(--muted)}
 <p>\[(\vec t-\vec t')^2=2\left(1-\cos\frac{2\pi}{n}\right)=4\sin^2\frac{\pi}{n}.\]</p>
 <p>可是我们已经假定 \(\vec t\) 是这类矢量中最短的，所以必须有 \(4\sin^2\frac{\pi}{n}\ge 1\)，即 \(\sin\frac{\pi}{n}\ge\frac12\)。</p>
 <p>当 \(n>6\) 时，这个条件就不成立了。看一眼图 2 就知道，这个结果简直是不言而喻的。两个矢量 \(\vec t\) 和 \(\vec t'\) 的夹角 \(2\pi/n\) 要是太小，它们的箭头尖之间的距离就会太短。</p>
-<!--p3-->
-<figure><img loading="lazy" src="assets/c16-3-119-226.png" alt="原书第 148 页图表或公式" width="740" style="aspect-ratio:612.0/84.744"></figure>
+<span class="pageanchor" id="p148"></span>
+<figure><a href="assets/c16-3-119-226.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c16-3-119-226.png" alt="原书第 148 页图表或公式" width="740" style="aspect-ratio:612.0/84.744"></a></figure>
 <p>图 2</p>
-<figure><img loading="lazy" src="assets/c16-3-278-466.png" alt="原书第 148 页图表或公式" width="740" style="aspect-ratio:612.0/148.896"></figure>
+<figure><a href="assets/c16-3-278-466.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c16-3-278-466.png" alt="原书第 148 页图表或公式" width="740" style="aspect-ratio:612.0/148.896"></a></figure>
 <p>图 3</p>
 <p>为了排除 \(n=5\)，把 \(\vec t'\) 绕 \(z\) 轴再转过 \(2\pi/n\)（转向和上次相同），把 \(\vec t'\) 旋转后得到的矢量叫作 \(\vec t''\)。这样，\(\vec t\) 和 \(\vec t''\) 的夹角就是 \(2\cdot 2\pi/n=4\pi/n\)。见图 3。于是平移矢量 \(\vec t+\vec t''\)（注意是加号！）的长度为 \(2\left|\cos\frac{2\pi}{n}\right|\)（注意这里是 \(2\pi\)，别写成 \(\pi\)）。同样，用初等三角学就能得到这个结果，或者取平方，</p>
 <p>\[(\vec t+\vec t'')^2=2\left(1+\cos\frac{4\pi}{n}\right)=4\cos^2\frac{2\pi}{n}.\]</p>
 <p>根据假设，\(|\vec t+\vec t''|\) 必须至少为 \(1\)，所以 \(\left|\cos\frac{2\pi}{n}\right|\ge\frac12\)。（加绝对值号，是因为当 \(n=2,3\) 时，\(\cos\frac{2\pi}{n}\) 为负。）由于 \(\cos\frac{2\pi}{5}=(\sqrt5-1)/4\approx 0.309\)，当 \(n=5\) 时，这个不等式不成立。<sup>∗</sup>关键在于，\(|\cos\theta|\) 的图线在 \(\theta=\frac{2\pi}{4}\) 处有个朝下的尖点，恰好触及零，而 \(\frac{2\pi}{5}\) 离 \(\frac{2\pi}{4}\) 实在太近了。</p>
 <aside>∗ 回想一下<a href="ii-3.html">第 II.3 章</a>末尾关于黄金分割比的那条注。你也许会觉得 \(n=4\) 时这个不等式也不成立，但在这种情况下，\(\vec t+\vec t''\) 其实根本算不上一个非零矢量。</aside>
 <p>还有一个稍微简单些的证明。<sup>8</sup>前面的步骤照旧，一直做到选好单位，使 \(\vec t\) 的长度为 \(1\) 为止。在一条对称轴上取一点 \(A\)，设 \(A\) 经 \(\vec t\) 平移后到达 \(B\) 点。见图 4。设 \(B\) 绕 \(A\) 旋转 \(2\pi/n\) 后到达 \(B'\) 点。同样，设 \(A\) 绕 \(B\) 旋转 \(2\pi/n\) 后到达 \(A'\) 点。\(A'\) 和 \(B'\) 之间的距离等于 \(1+2\sin\left(\frac{2\pi}{n}-\frac{\pi}{2}\right)=1-2\cos\frac{2\pi}{n}\)，根据假设，它必须等于某个非负整数 \(k\)。这就意味着 \(\cos\frac{2\pi}{n}=\frac12(1-k)\)。由于余弦值介于 \(-1\) 和 \(+1\) 之间，非负整数 \(k\) 只能取 \(0,1,2,3\)，分别对应于 \(n=6,4,3,2\)。
-<!--p4-->
+<span class="pageanchor" id="p149"></span>
 （其实 \(n=2\) 的情形是平凡的，所以实际上只有三种情形。我鼓励大家把每种情形的四边形 \(ABA'B'\) 都画一画。）</p>
-<figure><img loading="lazy" src="assets/c16-4-121-228.png" alt="原书第 149 页图表或公式" width="740" style="aspect-ratio:612.0/84.744"></figure>
+<figure><a href="assets/c16-4-121-228.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c16-4-121-228.png" alt="原书第 149 页图表或公式" width="740" style="aspect-ratio:612.0/84.744"></a></figure>
 <p>图 4</p>
 <p>这个证明有个讨人喜欢的地方，就是一下子就把 \(n=5\) 排除了，毫不费事。上一个证明要用到 \(\cos\frac{2\pi}{5}\) 的近似值，这里连它约等于多少都用不着知道。因为 \(\frac{2\pi}{5}=72^\circ\) 小于 \(90^\circ\)，从图上一看便知，\(A'\) 和 \(B'\) 之间的距离不可能是 \(1\) 的整数倍。</p>
 <aside>译注　原书此处将 \(72^\circ\) 误写为 \(75^\circ\)。图 4 中两次旋转的转向相反。一般来说，\(1-2\cos(2\pi/n)\) 是从 \(B'\) 到 \(A'\) 沿 \(AB\) 方向的有向距离，取绝对值才是两点的距离。若 \(n>6\)，该绝对值严格介于 \(0\) 和 \(1\) 之间，同样不合要求。</aside>
@@ -120,7 +123,7 @@ if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth
 const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
 for(const h of document.querySelectorAll('article h2')){
  if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
- const list=h.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
  [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
  for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
  if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){

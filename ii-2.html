@@ -30,6 +30,9 @@ footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
 @media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
 @media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
 
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
 h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
 nav{scrollbar-width:thin}nav a{font-size:14px}
 .bar b a{color:var(--ink)}
@@ -58,14 +61,14 @@ div.entry span{color:var(--muted)}
 <div class="meta"><b>II.2</b>　 原书 101–113 页</div><h1>舒尔引理与大正交定理</h1>
 <div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
 
-<!--p1-->
+<span class="pageanchor" id="p101"></span>
 <p>本章<sup>1</sup>我们要证明几个优雅的定理，许多人认为它们是数学中最美的几个定理。到<a href="ii-3.html">第 II.3 章</a>，我们就用这些定理来确定各种有限群的不可约表示。头一回接触群论的读者也许愿意先跳过证明的细节，只把这些定理说的是什么消化一下。</p>
 <h2 id="sec1">舒尔引理</h2>
 <p>表示论中有一条至关重要的定理，叫作舒尔引理<sup>∗</sup>。它说，若 \(D(g)\) 是有限群 \(G\) 的一个不可约表示，且有某个矩阵 \(A\)，对所有 \(g\) 都满足 \(AD(g)=D(g)A\)，那么必有 \(A=\lambda I\)，其中 \(\lambda\) 是某个常数。</p>
 <p>这是什么意思？</p>
 <p>我给你一堆矩阵 \(D_1,D_2,\ldots,D_n\)，单位矩阵 \(I\) 当然跟它们全都对易。不过，你也很有可能找到一个与单位矩阵不成比例的矩阵 \(A\)，它也跟这 \(n\) 个矩阵全都对易。定理说，假如给你的 \(D_1,D_2,\ldots,D_n\) 来头不小，是堂堂一个群的不可约表示的表示矩阵，可不是随便从街角拉来凑数的一帮矩阵，那你就办不到了。</p>
 <p>要证明舒尔引理，先给这条引理来个小引理。我们可以假定 \(A\) 是厄米矩阵而不失一般性。</p>
-<p>道理如下。回想一下，根据“幺正定理”（见<a href="ii-1.html">第 II.1 章</a>），\(D(g)\) 是幺正的。对 \(AD(g)=D(g)A\) 取厄米共轭，得到 \(D(g)^\dagger A^\dagger=A^\dagger D(g)^\dagger\)。由于 \(D(g)\) 幺正，这可以写成 \(D(g)^{-1}A^\dagger=A^\dagger D(g)^{-1}\)，于是 \(A^\dagger D(g)=D(g)A^\dagger\)。两式相加、相减，得到 \((A+A^\dagger)D(g)=D(g)(A+A^\dagger)\) 和 \(i(A-A^\dagger)D(g)=D(g)i(A-A^\dagger)\)。只要舒尔引理的结论对两个厄米矩阵<!--p2-->\((A+A^\dagger)\) 和 \(i(A-A^\dagger)\) 成立，对原矩阵也就成立。所以不妨分别考察这两个矩阵，把手头的矩阵改称 \(H\)，以突出它的厄米性。</p>
+<p>道理如下。回想一下，根据“幺正定理”（见<a href="ii-1.html">第 II.1 章</a>），\(D(g)\) 是幺正的。对 \(AD(g)=D(g)A\) 取厄米共轭，得到 \(D(g)^\dagger A^\dagger=A^\dagger D(g)^\dagger\)。由于 \(D(g)\) 幺正，这可以写成 \(D(g)^{-1}A^\dagger=A^\dagger D(g)^{-1}\)，于是 \(A^\dagger D(g)=D(g)A^\dagger\)。两式相加、相减，得到 \((A+A^\dagger)D(g)=D(g)(A+A^\dagger)\) 和 \(i(A-A^\dagger)D(g)=D(g)i(A-A^\dagger)\)。只要舒尔引理的结论对两个厄米矩阵<span class="pageanchor" id="p102"></span>\((A+A^\dagger)\) 和 \(i(A-A^\dagger)\) 成立，对原矩阵也就成立。所以不妨分别考察这两个矩阵，把手头的矩阵改称 \(H\)，以突出它的厄米性。</p>
 <aside>∗ 到<a href="iii-1.html">第 III.1 章</a>我们就会看到，舒尔引理相当于量子力学中的一个重要论断。</aside>
 <h2 id="sec2">舒尔引理的证明</h2>
 <p>我们要证明，若对所有 \(g\) 都有 \(HD(g)=D(g)H\)，则 \(H=\lambda I\)，其中 \(\lambda\) 是某个常数。</p>
@@ -83,7 +86,7 @@ div.entry span{color:var(--muted)}
 <p>是由两个单位矩阵 \(I_3\) 和 \(I_7\) 分别乘上任意实数 \(\mu,\nu\) 后堆起来的。</p>
 <aside>∗ 今后遇到类似情形，我们就不再把这些步骤一一细说，只说可以换到一组使 \(H\) 对角化的基。</aside>
 <aside>† 在物理应用中，这就已经给了我们非常有价值的信息。见第 III.1 和 III.2 章。</aside>
-<!--p3-->
+<span class="pageanchor" id="p103"></span>
 <p>再说一遍，要求表示不可约，这一点至关重要。否则，\(H\) 比如说就可能取上面那种形式，完全可以跟单位矩阵不成正比。</p>
 <h2 id="sec3">大正交定理</h2>
 <p>现在可以请出表示论的核心定理了。给定有限群 \(G\) 的一个 \(d\) 维不可约表示 \(D(g)\)，有</p>
@@ -104,7 +107,7 @@ div.entry span{color:var(--muted)}
 <p>有一条重要的推论。若 \(r\) 和 \(s\) 是两个不等价的不可约表示，则 \(\sum_gD^{(r)\dagger}(g)^i{}_jD^{(s)}(g)^k{}_l=0\)。</p>
 <aside>∗ 想一想对旋转群 \(SO(3)\) 的群元素积分。</aside>
 <aside>† 左边的量没有指标，右边却有个 \(\delta^j{}_k\)，看起来也许有点怪。可在这里 \(j,k\) 只是我们随意选定的两个数。换句话说，按构造，\(X\) 就依赖于 \(j,k\)。</aside>
-<!--p4-->
+<span class="pageanchor" id="p104"></span>
 <p>有一个快捷但不严格的“物理学家式”论证。两个不可约表示若不等价，指标 \(i,j\) 和指标 \(k,l\) 就生活在截然不同的空间里，右边根本没法写出克罗内克 \(\delta\) 来。严格说来，为了强调这一点，我们本该写成 \(\sum_gD^{(r)\dagger}(g)^\mu{}_\nu D^{(s)}(g)^k{}_l=0\)。尤其是，若 \(r\) 和 \(s\) 维数不同，连克罗内克 \(\delta\) 的意义都说不通。这条推论的证明要走好几步，为了不打断叙述，我把它挪到附录 1 去了。</p>
 <p>有了这条推论，我们就能把式（1）写成更完备的形式，</p>
 \[\sum_gD^{(r)\dagger}(g)^i{}_jD^{(s)}(g)^k{}_l=\frac{N(G)}{d_r}\delta^{rs}\delta^i{}_l\delta^k{}_j\tag{2}\]
@@ -121,7 +124,7 @@ div.entry span{color:var(--muted)}
 \[\sum_{j=0}^{N-1}e^{-i2\pi lj/N}e^{i2\pi kj/N}=\sum_{j=0}^{N-1}e^{i2\pi(k-l)j/N}=N\delta^{lk},\]
 <p>这差不多就是傅里叶那个绝妙点子的根基了。</p>
 <h2 id="sec5">特征标表</h2>
-<p>给定一个有限群，就可以编出它的“特征标表”，列出 \(\chi^{(r)}(c)\)。我们沿纵轴列出不同的等价类 \(c\)，沿横轴<!--p5--><sup>∗</sup>列出不同的不可约表示 \(r\)。为了让大家有个具体的东西好琢磨，我在这里先不作推导<sup>†</sup>，直接给出 \(A_4\) 的特征标表（仍按前面的定义，\(\omega=e^{i2\pi/3}\)），</p>
+<p>给定一个有限群，就可以编出它的“特征标表”，列出 \(\chi^{(r)}(c)\)。我们沿纵轴列出不同的等价类 \(c\)，沿横轴<span class="pageanchor" id="p105"></span><sup>∗</sup>列出不同的不可约表示 \(r\)。为了让大家有个具体的东西好琢磨，我在这里先不作推导<sup>†</sup>，直接给出 \(A_4\) 的特征标表（仍按前面的定义，\(\omega=e^{i2\pi/3}\)），</p>
 \[\begin{array}{ccc|cccc}
 A_4&n_c&c&\mathbf1&\mathbf1'&\mathbf1''&\mathbf3\\\hline
 &1&I&1&1&1&3\\
@@ -138,7 +141,7 @@ Z_3&4&(132)&1&\omega^*&\omega&0
 \[N(R)\le N(C)\tag{5}\]
 <aside>∗ 反过来的约定也很常用，沿横轴列出各个等价类，沿纵轴列出各个不可约表示。我用惯了当年在学校里学的那套。</aside>
 <aside>† <a href="ii-3.html">第 II.3 章</a>我们要用本章学到的东西确定各种有限群的特征标表，尤其是这里给出的这张表。</aside>
-<!--p6-->
+<span class="pageanchor" id="p106"></span>
 <p>有限群的不可约表示数以类数为上界。这就回答了第 II.2 章提出的一个问题。从直觉上说，你可能并不意外。我们隐约感到，类数在某种意义上衡量了群有多复杂。</p>
 <p>本章稍后我们会证明，不等式（5）其实是等式。对 \(Z_N\) 来说，等号确实成立。前面说过，它有 \(N(C)=N\)（“人人各自成一类”），而且 \(N(R)=N\)。（好吧，连物理学家也不会把这叫作证明。）</p>
 <p>不妨回到取迹之前的正交定理（2），再玩一遍同样的把戏。显然，这回应当能得到更多信息。（先别往下读，看看你自己能不能做出来。）</p>
@@ -150,7 +153,7 @@ Z_3&4&(132)&1&\omega^*&\omega&0
 <p>假如有个看起来不大可靠的家伙，想卖给你一个二手表示，赌咒发誓到了你手里绝不会散架。有没有办法验验他这话是真是假？</p>
 <p>给定一个表示，怎么检验它可不可约呢？假设它可约。把表示矩阵想成由一摞不可约表示堆成的样子，</p>
 \[D(g)=\begin{pmatrix}\ddots&0&0&0&0\\0&D^{(r)}(g)&0&0&0\\0&0&\ddots&0&0\\0&0&0&D^{(s)}(g)&0\\0&0&0&0&\ddots\end{pmatrix}\quad(\forall g\in G)\tag{7}\]
-<p>具体说来，维数为 \(d_r\) 的不可约表示 \(r\) 可能出现 \(n_r\) 次。（例如<sup>∗</sup>，在式（II.1.9）中，不可约表示 \(\mathbf1\) 和 \(\mathbf3\) 各出现<!--p7-->两次。）于是这个表示的特征标为 \(\chi(c)=\sum_r n_r\chi^{(r)}(c)\)。根据式（3），</p>
+<p>具体说来，维数为 \(d_r\) 的不可约表示 \(r\) 可能出现 \(n_r\) 次。（例如<sup>∗</sup>，在式（II.1.9）中，不可约表示 \(\mathbf1\) 和 \(\mathbf3\) 各出现<span class="pageanchor" id="p107"></span>两次。）于是这个表示的特征标为 \(\chi(c)=\sum_r n_r\chi^{(r)}(c)\)。根据式（3），</p>
 \[\begin{aligned}\sum_c n_c\chi^*(c)\chi(c)&=\sum_c n_c\sum_{r,s}n_rn_s\chi^{*(r)}(c)\chi^{(s)}(c)\\&=N(G)\sum_{r,s}n_rn_s\delta^{rs}=N(G)\sum_r(n_r)^2\end{aligned}\tag{8}\]
 <aside>∗ 没错，式（II.1.9）讲的是旋转群，本章讨论的重点则是有限群。请注意，一个不可约表示在可约表示中出现多少次，这个概念既适用于连续群，也适用于有限群。</aside>
 <p>这个结果威力很大，在<a href="ii-3.html">第 II.3 章</a>我们会一再看到它大显身手。眼下先看看它告诉我们些什么。</p>
@@ -163,7 +166,7 @@ Z_3&4&(132)&1&\omega^*&\omega&0
 <p>提请注意记号。这场游戏里出场的数很多，很容易搞混。我们来清点一下。\(N(C)\) 是等价类的个数，\(n_c\) 是类 \(c\) 的成员个数，\(N(G)\) 是群元素的个数，\(N(R)\) 是群所拥有的不可约表示的个数。这些数都是给定的群本身所固有的。至于 \(n_r\)，即表示 \(r\) 在给定的某个可能可约的表示中出现的次数，则只反映那个特定表示的情况。务必把这些不同的概念区分清楚。</p>
 <h2 id="sec7">正则表示的特征标好算得离谱</h2>
 <p><a href="i-2.html">第 I.2 章</a>里你学过凯莱定理，任何有 \(N(G)\) 个元素的有限群 \(G\) 都是置换群 \(S_{N(G)}\) 的子群。又如<a href="ii-1.html">第 II.1 章</a>所述，\(S_{N(G)}\) 有一个维数为 \(N(G)\) 的定义表示，所以任何有限群 \(G\) 都有一个 \(N(G)\) 维的表示，称为正则表示。</p>
-<p>把上一节的结果用到有限群 \(G\) 的正则表示上试试。注意，构成正则表示的矩阵个头相当大，<!--p8-->阶数是 \(N(G)\)。（例如，对 \(A_4\) 来说，它们是 \(12\times12\) 矩阵。）不过这些矩阵里满是零，<a href="ii-1.html">第 II.1 章</a>我们已经拿 \(S_4\) 示范过了。</p>
+<p>把上一节的结果用到有限群 \(G\) 的正则表示上试试。注意，构成正则表示的矩阵个头相当大，<span class="pageanchor" id="p108"></span>阶数是 \(N(G)\)。（例如，对 \(A_4\) 来说，它们是 \(12\times12\) 矩阵。）不过这些矩阵里满是零，<a href="ii-1.html">第 II.1 章</a>我们已经拿 \(S_4\) 示范过了。</p>
 <p>直觉博士溜达过来，嘀咕着，“个头大到阶乘那个份儿上，又有那么多零，我觉得这正则表示准能约化出一大堆东西来。”</p>
 <p>拜这么多零所赐，正则表示的特征标好算得离谱。按构造，除了代表单位元 \(I\) 的单位矩阵，其他矩阵的对角线上一个非零元都没有。只有单位元的特征标 \(\chi(I)\) 不为零（单位元独自成一类，所以这一类的成员数为 1）。跟任何表示的情形都一样，特征标 \(\chi(I)\) 等于表示的维数，而正则表示的维数按构造就是 \(N(G)\)。</p>
 <p>把可约性判据（8）用到正则表示上，得到 \(\sum_c n_c\chi^*(c)\chi(c)=(\chi(I))^2=N(G)^2=N(G)\sum_r(n_r)^2\)。于是 \(\sum_r(n_r)^2=N(G)\)，对非平凡群来说当然大于 1。可见正则表示可约。直觉博士的直觉正中靶心。</p>
@@ -178,7 +181,7 @@ Z_3&4&(132)&1&\omega^*&\omega&0
 <p>到这里，我们可以接着证明 \(N(C)\le N(R)\)，再结合式（5）便得到</p>
 \[N(C)=N(R)\tag{13}\]
 <p>刚才那个不等式的证明有点曲折，我把它挪到附录 4 去了。</p>
-<!--p9-->
+<span class="pageanchor" id="p109"></span>
 <p>知道群的结构，差不多就等于知道它的元素怎么分类，尤其是知道类数 \(N(C)\)。这样也就知道了不可约表示的个数 \(N(R)\)，从而知道求和式 \(\sum_r d_r^2=N(G)\) 里共有多少项。当 \(N(G)\) 较小时，这个约束强得往往能把各不可约表示的维数唯一地定下来。比如 \(A_4\) 有四个等价类，所以有 \(1^2+d_1^2+d_2^2+d_3^2=12\)。唯一的解是 \(1^2+1^2+1^2+3^2=12\)。我们断定，有三个互不等价的一维不可约表示和一个三维不可约表示。</p>
 <p>知道特征标表是方的以后，我们不妨写下 \(U^c{}_s=\sqrt{\frac{n_c}{N(G)}}\chi^{(s)}(c)\)。于是列正交关系（3）就有了一个颇能给人启发的形式，\(\sum_c(U^c{}_r)^*U^c{}_s=\sum_c(U^\dagger)^r{}_cU^c{}_s=\delta^r{}_s\)（我们给克罗内克 \(\delta\) 发明了一种新记号，这点自由我们当然有）。换句话说，把适当归一化后的特征标表看成矩阵，它就是幺正矩阵。可是 \(U^\dagger U=I\) 蕴含 \(UU^\dagger=I\)，反过来也就有 \(U^\dagger U=I\)。把 \(UU^\dagger=I\) 展开来写，说的就是不同的行彼此正交，\(\sum_r\chi^{(r)}(c)^*\chi^{(r)}(c')=N(G)\delta^{cc'}/n_c\)。还要注意，第一行的正交归一条件又给出了式（12）。</p>
 <p>我要提醒读者，这可算不上行正交性<sup>4</sup>的证明<sup>∗</sup>。附录 4 证明特征标表是方的时，中途有一步就得先证明行正交性。</p>
@@ -191,11 +194,11 @@ Z_3&4&(132)&1&\omega^*&\omega&0
 \[AA^\dagger D^{(r)}(g^{-1})=AD^{(s)}(g^{-1})A^\dagger\tag{15}\]
 <p>这里我们用到了两个表示的幺正性。由 \(D^{(r)\dagger}(g)D^{(r)}(g)=I\) 连同 \(D^{(r)}(g^{-1})D^{(r)}(g)=I\) 可知 \(D^{(r)\dagger}(g)=D^{(r)}(g^{-1})\)，把 \(r\) 换成 \(s\) 也一样。利用式（14），有 \(AA^\dagger D^{(r)}(g^{-1})=D^{(r)}(g^{-1})AA^\dagger\)。注意，\(A\) 是 \(d_r\times d_s\) 的，\(A^\dagger\) 是 \(d_s\times d_r\) 的，因而 \(AA^\dagger\) 其实是个 \(d_r\times d_r\) 的方阵。可 \(g^{-1}\) 也同样是“任意群元素”，所以刚得到的等式正好满足舒尔引理的前提，由此可知 \(AA^\dagger=\lambda I_{d_r}\)。（同理可证 \(A^\dagger A\propto I_{d_s}\)。）</p>
 <p>现在可以证明 \(\lambda=0\) 了。要讲得清楚些，最好给 \(d_r,d_s\) 取两个具体的值，比如分别取 7 和 3。请在脑子里描绘一下等式 \(\underbrace{(7\otimes3)}_A\underbrace{(3\otimes7)}_{A^\dagger}=\lambda I_7\)。</p>
-<!--p10-->
+<span class="pageanchor" id="p110"></span>
 <p>看看这张示意图，</p>
-<figure><img loading="lazy" src="assets/c13-10-152-274.png" alt="原书第 110 页图表或公式" width="740" style="aspect-ratio:612.0/96.624"></figure>
+<figure><a href="assets/c13-10-152-274.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c13-10-152-274.png" alt="原书第 110 页图表或公式" width="740" style="aspect-ratio:612.0/96.624"></a></figure>
 <p>这里的 \(x\) 泛指各种数。只消给 \(A\) 添上四列零，构造一个新矩阵 \(B\)。也就是说，定义 \(j\le3\) 时 \(B^i{}_j=A^i{}_j\)，\(j\ge4\) 时 \(B^i{}_j=0\)。显然有 \(\underbrace{(7\otimes7)}_B\underbrace{(7\otimes7)}_{B^\dagger}=\lambda I_7\)。再看一张示意图就清楚了，</p>
-<figure><img loading="lazy" src="assets/c13-10-350-475.png" alt="原书第 110 页图表或公式" width="740" style="aspect-ratio:612.0/99.0"></figure>
+<figure><a href="assets/c13-10-350-475.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c13-10-350-475.png" alt="原书第 110 页图表或公式" width="740" style="aspect-ratio:612.0/99.0"></a></figure>
 <p>现在对等式两边取行列式，就得到<sup>∗</sup> \(\lambda=0\)。这样我们就如愿证明了 \(A=\sum_gD^{(r)\dagger}(g)XD^{(s)}(g)=0\)（对任意 \(X\)）。</p>
 <p>还没完全结束呢。要是两个不等价的表示 \(r,s\) 碰巧维数相同，又怎么样？</p>
 <p>由于 \(d_r=d_s\)，\(A\) 是方阵。情形 1，\(\det A=0\Rightarrow\lambda=0\)，定理得证。情形 2，\(\det A\ne0\Rightarrow\lambda\ne0\)。于是 \(A^{-1}\) 存在，先前的等式 \(AD^{(s)}(g)=D^{(r)}(g)A\) 就意味着 \(D^{(s)}(g)=A^{-1}D^{(r)}(g)A\)，这可是在说表示 \(r\) 和 \(s\) 其实等价。</p>
@@ -205,7 +208,7 @@ Z_3&4&(132)&1&\omega^*&\omega&0
 <p>稍稍滥用一下记号，程度小到无穷小吧。让 \(I\) 也表示单位元傲然独占的那个类。由于 \(\chi^{(r)}(I)\)（单位元在表示 \(r\) 中的特征标）就是 \(d_r\)（表示 \(r\) 的维数），刚才关于正则表示的结果也可以写成 \(\chi^{\mathrm{reg}}(c)=\sum_r\chi^{(r)}(I)\chi^{(r)}(c)\)。尤其是，若 \(c\) 不是 \(I\)，则 \(0=\chi^{\mathrm{reg}}(c)=\sum_r\chi^{(r)}(I)\chi^{(r)}(c)\)。可若 \(c\) 就是 \(I\)，则 \(N(G)=\chi^{\mathrm{reg}}(I)=\sum_r(\chi^{(r)}(I))^2\)，其中第一个等号只不过道出了正则表示的维数。我们又得到了式（12）。</p>
 <p>有趣的是，\(c\ne I\) 时 \(\sum_r\chi^{(r)}(I)\chi^{(r)}(c)=0\)，这说的就是特征标表的第一行跟其余各行都正交。这给了我们关于行正交性的第一条线索。行正交性说的是所有的行都彼此正交。我们将在附录 3 中证明这一点。</p>
 <aside>译注　原书此处写作附录 3。附录 3 引入所需的类代数，证明见附录 4。</aside>
-<!--p11-->
+<span class="pageanchor" id="p111"></span>
 <h2 id="sec11">附录 3　弗罗贝尼乌斯代数、群代数与类代数</h2>
 <p>群由它的乘法结构来定义，在这个结构里，把群元素加起来毫无意义。把置换 \((12)(34)\) 和 \((123)\) 相加，能是什么意思呢？不过，数学家当然有自由去考虑一种代数，其中的对象形如 \(\sum_i a_i g_i\)，这里 \(a_i\) 是一堆数。我们可以相当自然地把这样的对象相加、相乘，</p>
 \[\sum_i a_i g_i+\sum_i b_i g_i=\sum_i(a_i+b_i)g_i,\qquad \Big(\sum_i a_i g_i\Big)\Big(\sum_j b_j g_j\Big)=\sum_{ij}a_i b_j(g_i g_j).\]
@@ -228,7 +231,7 @@ Z_3&4&(132)&1&\omega^*&\omega&0
 \[D(g'^{-1})\mathcal D(c)D(g')=\frac1{n_c}\sum_{g\in c}D(g'^{-1}gg')=\mathcal D(c)\tag{20}\]
 <p>于是由舒尔引理，\(\mathcal D(c)=\lambda(c)I\)，其中 \(I\) 是与 \(D(g)\) 同维的单位矩阵，\(\lambda(c)\) 是某个依赖于类的常数。取迹得 \(\chi(c)=\lambda(c)\chi(I)\)，由此定出 \(\lambda(c)=\chi(c)/\chi(I)\)。</p>
 <aside>† 一定要分清 \(\mathcal D\) 和 \(D\)。</aside>
-<!--p12-->
+<span class="pageanchor" id="p112"></span>
 <p>参照式（18），现在有</p>
 \[\mathcal D(c)\mathcal D(d)=\sum_e\Gamma(c,d;e)\mathcal D(e)\tag{21}\]
 <p>利用 \(\mathcal D(c)=\lambda(c)I\)，得到 \(\lambda(c)\lambda(d)=\sum_e\Gamma(c,d;e)\lambda(e)\)。代入 \(\lambda(c)=\chi(c)/\chi(I)\)，终于得到</p>
@@ -252,7 +255,7 @@ Z_3&4&(132)&1&\omega^*&\omega&0
 <p>现在我们索性把式（18）改写成</p>
 \[K(c)K(d)=\sum_e n_ef(c,d,e)K(\bar e)\tag{27}\]
 <p>这里定义了 \(f(c,d,e)\equiv\Gamma(c,d;\bar e)/n_e\)，并且注意到对 \(e\) 求和与对 \(\bar e\) 求和是一回事。你马上就会看到，记号上这么（微不足道地）改一改能带来什么方便。</p>
-<!--p13-->
+<span class="pageanchor" id="p113"></span>
 <p>用 \(K(e)\) 右乘式（27），得到</p>
 \[K(c)K(d)K(e)=\sum_a n_af(c,d,a)K(\bar a)K(e)=f(c,d,e)I+\ldots\tag{28}\]
 <p>第二个等号是这么来的。注意乘积 \(K(\bar a)K(e)\) 等于一堆 \(K\) 的和，但只有 \(a=e\) 那一项才可能出现 \(K(I)\)（因为这时 \(K(\bar e)\) 里含有 \(K(e)\) 中各群元素的逆元），然后再用式（26）和（27）即可。因此，类代数的结构常数 \(f(c,d,e)\) 衡量了单位元 \(I\) 在三个类平均的乘积 \(K(c)K(d)K(e)\) 中所占的分量。</p>
@@ -289,7 +292,7 @@ if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth
 const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
 for(const h of document.querySelectorAll('article h2')){
  if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
- const list=h.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
  [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
  for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
  if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){

@@ -1,0 +1,307 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>连续群上的积分、拓扑、陪集流形与 SO(4) · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="./">全书目录</a>　/　IV.7</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">紧连续群的特征标正交性</a><a href="#sec2">旋转的特征标</a><a href="#sec3">群流形</a><a href="#sec4">轴角参数化</a><a href="#sec5">积分测度</a><a href="#sec6">群流形上的不变测度举例</a><a href="#sec7">紧群与非紧群</a><a href="#sec8">\(SO(3)\) 群流形的测度</a><a href="#sec9">特征标正交性</a><a href="#sec10">傅里叶级数</a><a href="#sec11">克莱布施–戈尔丹分解</a><a href="#sec12">群流形的拓扑</a><a href="#sec13">\(SO(3)\) 的群流形</a><a href="#sec14">\(SU(2)\) 的群流形</a><a href="#sec15">用拓扑区分 \(SU(2)\) 与 \(SO(3)\)</a><a href="#sec16">群流形 \(SU(2)\) 及其积分测度</a><a href="#sec17">球面在群论中怎样出现？</a><a href="#sec18">\(SO(4)\) 与 \(SU(2)\otimes SU(2)\) 局部同构</a><a href="#sec19">检验 \(SO(3)\) 和 \(SU(2)\) 表示的实性</a><a href="#sec20">习题</a><a href="#sec21">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>IV.7</b>　 原书 261–276 页</div><h1>连续群上的积分、拓扑、陪集流形与 SO(4)</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<span class="pageanchor" id="p261"></span>
+<p>本章我们将学习以下内容。</p>
+<ol><li>旋转的特征标</li><li>群流形上的积分</li><li>紧群与非紧群</li><li>\(SO(3)\) 和 \(SU(2)\) 的拓扑</li><li>作为陪集流形的球面</li><li>\(SO(4)\) 与 \(SU(2)\otimes SU(2)\) 的局部同构</li></ol>
+<h2 id="sec1">紧连续群的特征标正交性</h2>
+<p>早在<a href="ii-2.html">第 II.2 章</a>，我们就推导出了有关特征标正交性的那一系列漂亮定理。当时已经说过，这些定理应当也适用于紧的连续群，也就是说，只要能把讨论有限群时对群元素 \(g\) 的求和直接换成积分 \(\int d\mu(g)\) 就行，其中 \(d\mu(g)\) 是某种使相应积分有限的积分测度。本章我们先算出我们最喜爱的连续群 \(SO(3)\) 的特征标，再确定 \(d\mu(g)\)。</p>
+<h2 id="sec2">旋转的特征标</h2>
+<p>\(SO(3)\) 不可约表示的特征标很容易算。绕哪根轴都一样，凡是转过角度 \(\psi\) 的旋转都等价，所以我们不妨考虑绕 \(z\) 轴的旋转。取 \(J_3\) 的本征态 \(|jm\rangle\)（\(m=j,j-1,\ldots,-j\)）。由于 \(J_3|jm\rangle=m|jm\rangle\)，就有 \(e^{i\psi J_3}|jm\rangle=e^{im\psi}|jm\rangle\)。所以旋转矩阵 \(R(\psi)\) 是对角矩阵，对角元等于 \(e^{im\psi}\)。取迹并利用高斯求和公式，<span class="pageanchor" id="p262"></span>就得到不可约表示 \(j\) 的特征标</p>
+\[\begin{aligned}
+\chi(j,\psi)&=\sum_{m=-j}^{j}e^{im\psi}=e^{ij\psi}+e^{i(j-1)\psi}+\cdots+e^{-ij\psi}\\
+&=e^{-ij\psi}(e^{2ij\psi}+e^{i(2j-1)\psi}+\cdots+1)=e^{-ij\psi}\frac{e^{i(2j+1)\psi}-1}{e^{i\psi}-1}\\
+&=\frac{\sin(j+\frac12)\psi}{\sin\frac{\psi}{2}}.
+\end{aligned}\tag{1}\]
+<p>表示 \(j\) 的维数由 \(\chi(j,0)=2j+1\) 给出。注意，\(\chi(0,\psi)=1\)（不出所料），\(\chi(1,\psi)=1+2\cos\psi\)，等等。</p>
+<p>慢着，刚才我们岂不是顺带把 \(SU(2)\) 不可约表示的特征标也算出来了？确实如此。只需允许式 (1) 中的 \(j\) 除整数外还可取半整数值。高斯求和公式才不管 \(j\) 只能取整数，还是半整数和整数都能取呢。因此，刚推导的表达式也适用于 \(SU(2)\)。于是 \(\chi(\tfrac12,\psi)=2\cos(\psi/2)\)，等等。</p>
+<figure><a href="assets/c30-2-117-332.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c30-2-117-332.png" alt="原书第 262 页图表或公式" width="740" style="aspect-ratio:612.0/170.28"></a></figure>
+<p>图 1</p>
+<p>图 1 画出了 \(j=\tfrac12,1,2\) 时的 \(\chi(j,\psi)\)。利用 \(\chi(j,0)=2j+1\)，你就能分清哪条是哪条。</p>
+<p>要试一试各种正交定理，接下来得弄清楚 \(d\mu(g)\)。</p>
+<h2 id="sec3">群流形</h2>
+<p>对连续群来说，群流形这个概念再自然不过了。对流形的拓扑，我们也有直观的认识。最简单的连续群 \(SO(2)\) 的流形显然是一个圆。我们自然会把群元素 \(R(\theta)\) 沿单位圆排开，其中 \(0\leq\theta< 2\pi\)，而且 \(R(2\pi)=R(0)\)。</p>
+<span class="pageanchor" id="p263"></span>
+<p>这就引导我们在群流形上引入一种衡量距离的办法，用微分几何的语言说，就是度规。<sup>1</sup> 在 \(SO(2)\) 中，元素 \(R(\theta)\) 与 \(R(\theta+d\theta)\) 只相隔无穷小的距离（照例，\(d\theta\) 为无穷小量），取 \(d\mu(g)=d\theta\) 完全合情合理。</p>
+<p>一般来说，对连续群 \(G\)，我们觉得，若 \(g_1^{-1}g_2\) 接近单位元，两个元素 \(g_1\) 和 \(g_2\) 就彼此接近。（当然，若 \(g_1=g_2\)，就有 \(g_1^{-1}g_2=I\)。）因此，只要了解了流形在原点附近的度规结构，把我们所知的一切乘上 \(g\)，自然就了解了任意元素 \(g\) 附近的结构。这番话说得有点含糊，到本章后面就会清楚了。</p>
+<h2 id="sec4">轴角参数化</h2>
+<p>好，\(SO(2)\) 的群流形是个圆。</p>
+<p>想法单纯的老兄也许会猜，接下来的旋转群 \(SO(3)\) 的群流形就是球面。但这显然不对，因为它要用三个参数来刻画，而球面是二维的。其实 \(SO(3)\) 的群流形有相当奇特的拓扑，我们现在就来讨论。</p>
+<p>如<a href="i-3.html">第 I.3 章</a>所述，把旋转写成 \(R(\theta_1,\theta_2,\theta_3)=e^{i\sum_k\theta_kJ_k}\)，是个简单的参数化办法。不过，许多时候用轴角参数化更方便（日常生活中用的其实就是它，拿 \(e^{i\sum_k\theta_kJ_k}\) 去跟一般的汽车修理工说说看就知道了）。指定旋转轴 \(\vec n\) 和绕 \(\vec n\) 转过的角度 \(\psi\)，旋转就确定了。由于在球坐标中，\(\vec n\) 由两个角 \(\theta\) 和 \(\phi\) 指定<sup>∗</sup>，一般的旋转 \(R(\vec n,\psi)\) 就由三个角 \(\theta,\phi,\psi\) 指定，与刚才所说的另一种参数化一致。于是，可以用一个矢量 \(\vec\psi\equiv\psi\vec n\) 来刻画旋转，其方向和长度分别确定旋转轴和旋转角。</p>
+<p>这么看来，群流形似乎就是三维球体<sup>†</sup> \(B^3\)。但这不对，因为绕 \(\vec n\) 转 \(\pi\) 与绕 \(-\vec n\) 转 \(\pi\) 是同一个旋转。（验证一下！）所以，群流形实际上是把表面上的对径点视为同一点所得的 \(B^3\)。见图 2，标着 \(A\) 的「两点」其实是一个点。标着 \(B\) 的「两点」也一样。这个流形没有边界。旅行者走近 \(\psi=\pi\) 时，会发现自己畅行无阻地从「世界的另一边」冒了出来。当然，这「另一边」就在眼前。这个流形虽然容易定义，却很难在脑中描绘出来，不过用不着为此烦恼。</p>
+<aside>∗ 即 \(\vec n=(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)\)。</aside>
+<aside>† 注意，数学上和日常生活中的用语不同，球面和球体是截然不同的概念。\(S^2\) 和 \(B^3\) 都是三维欧氏空间的子集，前者由满足 \(x^2+y^2+z^2=1\) 的点组成，后者由满足 \(x^2+y^2+z^2\leq1\) 的点组成。</aside>
+<p><a href="i-2.html">第 I.2 章</a>已经指出，旋转轴不同而旋转角 \(\psi\) 相同的两个旋转彼此等价<sup>‡</sup>，即 \(R(\vec n,\psi)\sim R(\vec n',\psi)\)。<span class="pageanchor" id="p264"></span>联系二者的相似变换就是把 \(\vec n'\) 转到 \(\vec n\) 的旋转。</p>
+<aside>‡ 更明确地说，\(R(\theta',\phi',\psi)\sim R(\theta,\phi,\psi)\)，而 \(R(\theta,\phi,\psi')\nsim R(\theta,\phi,\psi)\)。</aside>
+<figure><a href="assets/c30-4-119-267.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c30-4-119-267.png" alt="原书第 264 页图表或公式" width="740" style="aspect-ratio:612.0/117.216"></a></figure>
+<p>图 2</p>
+<p>固定 \(\psi\)，随着 \(\vec n\) 变化，旋转 \(R(\vec n,\psi)\) 描出一个半径为 \(\psi\) 的球面。有趣的是，\(SO(3)\) 的等价类对应于半径不同的球面。相比之下，\(SO(2)\) 的等价类对应于圆上的不同点。（这和我先前说的一致，阿贝尔群的每个元素都自成一个等价类。）</p>
+<p>还要注意，在 \(SO(3)\) 中，单位元对应于半径为零的球面，也就是原点。单位元照例骄傲地自成一类。</p>
+<p>现在就做习题 1 和 2。本章后面要用到结果。</p>
+<h2 id="sec5">积分测度</h2>
+<p>有了群流形的概念，我们自然想把群元素的各种函数 \(F(g)\) 在群 \(G\) 上积分。于是就需要一个积分测度 \(d\mu(g)\)，好把这类积分写成 \(\int_G d\mu(g)F(g)\)。</p>
+<p>我们希望积分测度具有什么性质？我们的最终目标是把有限群表示的一些精彩结果推广到连续群。回想一下，当时的关键一步是对任意矩阵 \(X\) 构造矩阵 \(A=\sum_g D^\dagger(g)XD(g)\)，并注意到 \(D^\dagger(g)AD(g)=A\)。正如<a href="ii-1.html">第 II.1 章</a>已经提到的，我们想把 \(\sum_g\) 换成 \(\int d\mu(g)\)。特别是，对于 \(A=\int d\mu(g)D^\dagger(g)XD(g)\)，我们希望和有限群一样，有 \(D^\dagger(g)AD(g)=A\)。</p>
+<p>这个条件的左边为</p>
+\[\begin{aligned}
+D^\dagger(g)\left(\int d\mu(g_1)D^\dagger(g_1)XD(g_1)\right)D(g)
+&=\int d\mu(g_1)D^\dagger(g_1g)XD(g_1g)\\
+&=\int d\mu(g_2g^{-1})D^\dagger(g_2)XD(g_2).
+\end{aligned}\tag{2}\]
+<p>最后一步只是写出 \(g_2=g_1g\)，再解出 \(g_1=g_2g^{-1}\)。我们希望这等于 \(A=\int d\mu(g_2)D^\dagger(g_2)XD(g_2)\)。若对任意 \(g\) 和 \(g_2\) 都有 \(d\mu(g_2g^{-1})=d\mu(g_2)\)，我们这点小小的心愿就能实现了。不过，既然 \(g_2g^{-1}\) 和 \(g_2\) 无非是任意两个群元素，我们不妨写成</p>
+<span class="pageanchor" id="p265"></span>
+\[d\mu(g)=d\mu(g').\tag{3}\]
+<p>这无非是说，不变测度 \(d\mu(g)\) 与你在群中所处的位置无关。</p>
+<p>这差不多就是你一开始会想到的吧？特别是，可以写成</p>
+\[d\mu(g)=d\mu(I).\tag{4}\]
+<p>直觉博士顺路过来了。「啧啧，啰啰嗦嗦说了这么多，这不是明摆着的吗？」他嘟囔道。「平常让谁去量一栋房子的面积，谁都会这么干。挑一把标准量尺，从方便的地方量起，拿着尺子从一个房间走到另一个房间，小心别让它有丝毫变形。」条件 (4) 无非是禁止我们每换一个房间就换一把尺子。这些话说得确实有点含糊，马上举几个例子就全清楚了。不过先说两点。</p>
+<p>积分 \(\int_G d\mu(g)\,1\) 有时称为群的体积 \(V(G)\)，由此便可衡量群 \(G\) 有多大。在有限群里与之直接对应的是 \(\sum_{g\in G}1=N(G)\)，也就是群元素数目。注意，式 (4) 没有告诉我们该怎样归一化 \(d\mu(g)\)。与 \(N(G)\) 不同，\(V(G)\) 并没有什么特别自然的归一化方法。要是你有强迫症，尽可以把 \(d\mu(g)\) 换成 \(d\mu(g)/(\int_G d\mu(g)\,1)\)。</p>
+<p>物理学家和数学家不同，常常要从抽象的群流形落实到一种具体的参数化。这就好比抽象地讨论球面 \(S^2\) 与实际动手用球坐标 \(\theta,\phi\) 计算的区别。设 \(y^1,y^2,\ldots,y^D\) 是 \(D\) 维流形上的一组坐标。于是可以写出 \(d\mu(g)=dy^1dy^2\cdots dy^D\rho(y^1,y^2,\ldots,y^D)\)，其中 \(\rho\) 有时称为密度。（我们当然熟悉球面上的无穷小面积元 \(d\theta\,d\phi\sin\theta\)，这里 \(\rho(\theta,\phi)=\sin\theta\)。给定 \(\delta\theta\) 和 \(\delta\phi\)，以 \(\delta\theta\) 和 \(\delta\phi\) 为边的大致呈矩形的小块，在赤道附近覆盖的面积比在两极附近大。）我们将看到，在具体坐标系下，不变测度可能有点复杂。就好比写一个 \(d\Omega\) 就完事了，和非得写出 \(d\theta\,d\phi\sin\theta\) 的区别。</p>
+<h2 id="sec6">群流形上的不变测度举例</h2>
+<p>说话算数，下面就举几个群流形上测度的例子。最简单的是已经提过的 \(SO(2)\)，其群流形是以 \(\theta\) 为参数的圆。只要稍有点常识，就会觉得不变测度无非是 \(d\theta\)。</p>
+<p>让我们像个令人受不了的老学究，费尽周折地推导一番。放下尺子，一端在 \(\theta=0\)，另一端在 \(\delta\theta\)。应用式 (4)。由于 \(R(\theta')R(\theta)=R(\theta'+\theta)\)，左乘 \(R(\theta')\) 就把尺子的两端移到 \(\theta'\) 和 \(\theta'+\delta\theta\)。因此由式 (4)，\(\theta'\) 和 \(\theta'+\delta\theta\) 之间的距离就是 \(\delta\theta\)，与 \(\theta'\) 无关。</p>
+<span class="pageanchor" id="p266"></span>
+<p>限制洛伦兹群 \(SO(1,1)\) 也许更能说明问题，因为它和圆不同，有两种常用的参数化。用快度角 \(\phi\) 来参数化洛伦兹变换，乘法定律就是 \(L(\phi')L(\phi)=L(\phi'+\phi)\)。于是照搬刚才对 \(SO(2)\) 所作的论证，就发现 \(SO(1,1)\) 的不变测度是 \(d\phi\)。关键当然在于，用快度角作参数很方便，它把群元素的相乘映成了各自参数的相加。</p>
+<h2 id="sec7">紧群与非紧群</h2>
+<p>现在我们看出了 \(SO(2)\) 和 \(SO(1,1)\) 之间的巨大差别。\(SO(2)\) 的体积（即 \(\int_0^{2\pi}d\theta=2\pi\)）有限，而 \(SO(1,1)\) 的体积（即 \(\int_{-\infty}^\infty d\phi=\infty\)）却是无穷大。如<a href="ii-1.html">第 II.1 章</a>曾经暗示过的，这就是紧群和非紧群的区别，后果非同小可。例如，我们看到，紧群和有限群一样有幺正表示，非紧群则没有。</p>
+<aside>译注：这里说的是非平凡的有限维幺正表示，且须对群有所限制。一般的非紧群也可能有这样的表示，例如下文的快度加法群有一维幺正表示 \(e^{it\phi}\)（\(t\) 为实数）。</aside>
+<p>限制洛伦兹群还说明了另一个要点。正如在弯曲流形上可以建立许多不同的坐标系，同一个群也有许多不同的参数化方式。事实上，物理学里用速度 \(v\) 来参数化洛伦兹群更有物理意义，</p>
+\[L(v)=\begin{pmatrix}\frac1{\sqrt{1-v^2}}&\frac v{\sqrt{1-v^2}}\\\frac v{\sqrt{1-v^2}}&\frac1{\sqrt{1-v^2}}\end{pmatrix}.\tag{5}\]
+<p>学过一点狭义相对论的读者知道，这就导出了如下的速度相加法则<sup>2</sup>，即 \(L(u)L(v)=L(v')\)，其中 \(v'=\frac{v+u}{1+vu}\)。不知道的读者只要把两个 \(2\times2\) 矩阵 \(L(u)\) 和 \(L(v)\) 乘起来就能验证这个关系。物理上说，若两位观察者以速度 \(u\) 相对运动，其中一位看到某粒子以速度 \(v\) 运动，另一位就会看到它以速度 \(v'\) 运动。</p>
+<p>现在就顺势把我们心爱的尺子放下，一端在 \(v\)，另一端在 \(v+\delta v\)。左乘 \(L(u)\) 把尺子的两端移到 \(v'\) 和 \(v'+\delta v'\)。接下来算出 \(v'+\delta v'=\frac{v+\delta v+u}{1+(v+\delta v)u}=\frac{v+u}{1+uv}+\frac{1-u^2}{(1+uv)^2}\delta v\)，故 \(\delta v'=\frac{1-u^2}{(1+uv)^2}\delta v\)。</p>
+<p>你也许已经意识到，我们只是算了一下从 \(v\) 到 \(v'(v)\)（略去 \(u\)）的变换的雅可比行列式。的确，落实到一种具体参数化，式 (4) 说的无非是</p>
+\[\begin{aligned}
+dy^1dy^2\cdots dy^D\rho(y^1,y^2,\ldots,y^D)&=dy'^1dy'^2\cdots dy'^D\rho(y'^1,y'^2,\ldots,y'^D)\\
+&=dy^1dy^2\cdots dy^D J\left(\frac{\partial y'}{\partial y}\right)\rho(y'^1,y'^2,\ldots,y'^D),
+\end{aligned}\]
+<p>其中 \(J(\frac{\partial y'}{\partial y})\) 表示从 \(y\) 到 \(y'\) 的雅可比行列式，因而</p>
+\[\rho(y^1,y^2,\ldots,y^D)=J\left(\frac{\partial y'}{\partial y}\right)\rho(y'^1,y'^2,\ldots,y'^D).\tag{6}\]
+<span class="pageanchor" id="p267"></span>
+<p>回到我们那个只有速度一个参数的简单例子。此时这个关系就是 \(\rho(v)dv=\rho(v')dv'=\rho(v')\frac{1-u^2}{(1+uv)^2}dv\)，也就是</p>
+\[\rho(v)=\frac{1-u^2}{(1+uv)^2}\rho\left(\frac{v+u}{1+uv}\right).\tag{7}\]
+<p>令 \(v=0\)，立刻解得 \(\rho(u)=\frac1{1-u^2}\rho(0)\)。（也可以令 \(u=-v\)，得到的解当然一样。）如前所述，测度只差一个总的常数因子就能确定，所以不妨取 \(\rho(0)=1\)。</p>
+<p>群的体积为 \(\int_{-1}^1\frac{dv}{1-v^2}=\infty\)。当然，群是否紧与参数化无关。</p>
+<p>其实，如果已经知道快度角参数化，只要简单地换个变量就能从一种参数化过渡到另一种。由关系式 \(v=\tanh\phi\)，有 \(dv=\frac{d\phi}{\cosh^2\phi}\) 和 \(\cosh^2\phi=\frac1{1-v^2}\)，于是，正如所料，\(d\phi=\cosh^2\phi\,dv=\frac{dv}{1-v^2}\)。</p>
+<h2 id="sec8">\(SO(3)\) 群流形的测度</h2>
+<p>数学家写到式 (4) 就罢手了，可物理学家非算不可，又偏爱落实到某组具体坐标上，所以总想把 \(SO(3)\) 群流形的测度明确算出来。本节接下来，有些读者所谓的「数学」会变得颇为复杂，到时可别忘了，在数学家看来，物理学家纯粹是自找麻烦。</p>
+<p>写下<sup>3</sup> \(d\mu(g)=d\theta\,d\phi\sin\theta\,d\psi f(\psi)\equiv d\Omega\,d\psi f(\psi)\)。（这里用到了旋转不变性，断定 \(f(\psi)\) 不可能依赖于 \(\theta\) 或 \(\phi\)。）</p>
+<p>我们的任务是确定 \(f(\psi)\)。倘若群流形是三维欧氏空间，就会有 \(f(\psi)\propto\psi^2\)，因为 \(\psi\) 扮演径向变量的角色。（这儿我们不过是在卖弄儿时学来的知识，三维空间的体积测度是 \(r^2dr\sin\theta\,d\theta\,d\phi\)。）</p>
+<p>直觉博士踱步而过，嘴里念叨着：「在单位元附近足够小的邻域内，算到最低阶就感觉不到曲率。」<sup>4</sup> 流形近乎欧氏的，所以 \(\psi\) 很小时应有 \(f(\psi)\propto\psi^2\)。但对于有限的 \(\psi\)，这绝不可能成立，因为这个流形显然是非欧氏的。我们还隐约觉得，\(f(\psi)\) 不可能是 \(\psi^2\) 这种和三角函数毫不沾边的东西。</p>
+<p>前进，去求 \(f(\psi)\)！我们要用三种办法，先来难的，下一节再来个容易的，最后还有个更容易的。</p>
+<p>把无穷小旋转写成 \(R(\delta,\varepsilon,\sigma)=I+\begin{pmatrix}0&-\delta&\sigma\\\delta&0&-\varepsilon\\-\sigma&\varepsilon&0\end{pmatrix}\equiv I+A\)。在单位元的小邻域内，\(\delta,\varepsilon,\sigma\) 可充当笛卡儿坐标，体积测度为 \(d\delta\,d\varepsilon\,d\sigma\)。式 (4) 的右边就说到这里，为方便起见把它重抄一遍，\(d\mu(g)=d\mu(I)\)。</p>
+<p>为求左边，现在要把这个典型的无穷小旋转搬到 \(R(\vec n,\psi)\) 的邻域内，办法是给 \(R(\delta,\varepsilon,\sigma)\) 左乘（喜欢的话，右乘也行）<span class="pageanchor" id="p268"></span>\(R(\vec n,\psi)\)。既然所求的量只依赖于 \(\psi\)，为省事，可以选 \(\vec n\) 沿 \(z\) 轴指向。</p>
+<p>那就来算 \(R(\vec n,\psi')=R(\vec e_z,\psi)R(\delta,\varepsilon,\sigma)\)。由 \(R(\vec e_z,\psi)=\begin{pmatrix}\cos\psi&-\sin\psi&0\\\sin\psi&\cos\psi&0\\0&0&1\end{pmatrix}\)，有 \(R(\vec n,\psi')\simeq R(\vec e_z,\psi)(I+A)=R(\vec e_z,\psi)+R(\vec e_z,\psi)A\)。</p>
+<p>算 \(R(\vec e_z,\psi)A\) 容易，但要确定 \(\vec n\) 和 \(\psi'\) 就得费一番力气了。幸好你，对，就是你，已经做过习题 2。用你的结果，我们得到 \(n_1=(\sin\psi\,\varepsilon+(1+\cos\psi)\sigma)/(2\sin\psi)\)，\(n_2=(-\sin\psi\,\sigma+(1+\cos\psi)\varepsilon)(2\sin\psi)\)，以及 \(n_3=1\)。可喜的是，无需把 \(\vec n\) 归一化，因为那会引入 \(O(\varepsilon^2)\) 项（这里把 \(\delta,\varepsilon,\sigma\) 一概看作 \(O(\varepsilon)\) 量级），而我们只算到 \(O(\varepsilon)\)。</p>
+<p>确定了旋转轴，还得确定旋转角。不必动手算，直觉就告诉我们 \(\psi'=\psi+\delta+O(\varepsilon^2)\)，因为在无穷小旋转 \(R(\delta,\varepsilon,\sigma)\) 中，绕 \(z\) 轴的旋转角是 \(\delta\)。当然，为求万无一失，还可以用你同样做过的习题 1 的结果。对 \(R(\vec e_z,\psi)R(\delta,\varepsilon,\sigma)\) 取迹，得到 \(1+2\cos\psi'=1+2\cos\psi-2(\sin\psi)\delta\)，验证了我们的直觉。</p>
+<p>把 \(\psi'\) 附近的局部笛卡儿坐标记作 \((x^1,x^2,x^3)\)。综合以上结果，有</p>
+\[\begin{aligned}
+(x^1,x^2,x^3)&=\psi'(n_1,n_2,n_3)\\
+&=\left(\psi\frac{\sin\psi\,\varepsilon+(1+\cos\psi)\sigma}{2\sin\psi},\ \psi(-\sin\psi\,\sigma+(1+\cos\psi)\varepsilon)(2\sin\psi),\ \psi+\delta\right)+O(\varepsilon^2).
+\end{aligned}\]
+<aside>译注：上面两处按原式照录。按所给矩阵相乘，一阶近似下应有 \(n_1=[(1+\cos\psi)\varepsilon-\sin\psi\,\sigma]/(2\sin\psi)\)，\(n_2=[\sin\psi\,\varepsilon+(1+\cos\psi)\sigma]/(2\sin\psi)\)，相应地 \(x^1=\psi n_1,\ x^2=\psi n_2\)。用这组分量可得下文的雅可比行列式。</aside>
+<p>从单位元附近的笛卡儿坐标 \((\varepsilon,\sigma,\delta)\) 到 \(\psi'\) 附近的笛卡儿坐标 \((x^1,x^2,x^3)\)，这个变换的雅可比行列式 \(J=\det\left(\frac{\partial(x^1,x^2,x^3)}{\partial(\varepsilon,\sigma,\delta)}\right)\) 特别容易算，因为 \(\delta\) 只出现在 \(x^3\) 中，因而只需求一个 \(2\times2\) 矩阵的行列式。得到 \(4J=2\psi^2(1+\cos\psi)/\sin^2\psi=2\psi^2/(1-\cos\psi)=\psi^2/\sin^2(\psi/2)\)。略去无关紧要的总常数因子，得到</p>
+\[d\varepsilon\,d\sigma\,d\delta=\frac{dx^1dx^2dx^3}{J}=\psi^2 d\psi(\sin\theta\,d\theta\,d\phi)\frac{\sin^2(\psi/2)}{\psi^2}=d\Omega\,d\psi\sin^2(\psi/2).\]
+<p>我们满意地看着那个「非三角函数」因子 \(\psi^2\) 消掉了。于是，除任意归一化常数外，得到 \(f(\psi)=\sin^2(\psi/2)\)。还要注意，按我们的构造，当 \(\psi\) 很小时，\(f(\psi)\propto\psi^2\)。</p>
+<p>对类函数 \(F(g)\) 积分时，通常的立体角元 \(d\Omega\) 就被积掉了。所谓类函数，就是只依赖于群元素所属的类的函数，而我们知道，类由 \(\psi\) 标记。于是，类函数在 \(SO(3)\) 群流形上的积分为</p>
+\[\int_{SO(3)}d\mu(g)F(g)=\int_0^\pi d\psi\left(\sin^2\frac\psi2\right)F(\psi).\tag{8}\]
+<h2 id="sec9">特征标正交性</h2>
+<p>我们终于能验证特征标正交性了。回想一下，已经算得不可约表示 \(j\) 的特征标为 \(\chi(j,\psi)=\frac{\sin(j+\frac12)\psi}{\sin\frac\psi2}\)。于是，</p>
+<span class="pageanchor" id="p269"></span>
+\[\begin{aligned}
+\int_{SO(3)}d\mu(g)\chi(k,\psi)^*\chi(j,\psi)
+&=\int_0^\pi d\psi\left(\sin^2\frac\psi2\right)\frac{\sin(k+\frac12)\psi\sin(j+\frac12)\psi}{\sin^2\frac\psi2}\\
+&=\int_0^\pi d\psi\sin\left(k+\frac12\right)\psi\sin\left(j+\frac12\right)\psi\\
+&=\frac12\int_0^\pi d\psi\big(\cos(j-k)\psi-\cos(j+k+1)\psi\big)\\
+&=\frac\pi2\delta_{jk}.
+\end{aligned}\tag{9}\]
+<p>密度 \(\sin^2(\frac\psi2)\) 消得干净利落。果然，当 \(j\ne k\) 时，不可约表示 \(j\) 和 \(k\) 的特征标彼此正交。这个计算还表明，如果想把 \(SO(3)\) 的体积归一到 1，归一化因子就是 \(2/\pi\)。</p>
+<p>我们也可以把这个计算倒过来，利用正交性确定积分测度，即要求 \(\int_0^\pi d\psi f(\psi)\chi(k,\psi)^*\chi(j,\psi)\propto\delta_{jk}\)，由此确定 \(f(\psi)\)。这就是我答应过的「容易」的办法。</p>
+<h2 id="sec10">傅里叶级数</h2>
+<p>到这里你也许恍然大悟，傅里叶级数，这个在物理学和数学中也许算得上最有用的工具之一，原来是以 \(U(1)\) 群的特征标正交性为基础的。</p>
+<p>在不可约表示 \(j\)（\(-\infty< j< \infty\)）中，元素 \(e^{i\theta}\)（\(0\leq\theta< 2\pi\)）由复数 \(e^{ij\theta}\) 表示，这个数因而也就是特征标。不变测度就是 \(d\theta\)，所以由特征标正交性可得</p>
+\[\int_0^{2\pi}d\theta\,(e^{ik\theta})^*e^{ij\theta}=2\pi\delta_{jk}.\tag{10}\]
+<p>如此理解傅里叶级数，可真够高深的！</p>
+<h2 id="sec11">克莱布施–戈尔丹分解</h2>
+<p>特征标正交性还给了我们一个相当巧妙的办法，可以求出 \(SO(3)\) 的克莱布施–戈尔丹级数。从这样一个观察出发（<a href="ii-1.html">第 II.1 章</a>说过，<a href="ii-3.html">第 II.3 章</a>用过），两个不可约表示 \(j\) 和 \(k\) 的张量积的特征标等于 \(j\) 和 \(k\) 的特征标之积。于是办法就是把 \(\chi(k)\chi(j)\) 写成和式 \(\sum_l\chi(l)\)。（为简洁起见，暂时略去对 \(\psi\) 的依赖。特征标当然依赖于 \(\psi\)。还记得吗？特征标是类的函数，而这里的类由 \(\psi\) 标记。）特征标已由式 (1) 给出，但就眼下的目的而言，用含正弦函数的最终形式反倒不太方便。我们定义 \(\zeta=e^{i\psi}\)，写成</p>
+\[\chi(j)=(\zeta^j+\zeta^{j-1}+\cdots+\zeta^{-j})=\zeta^{-j}(\zeta^{2j+1}-1)/(\zeta-1)=(\zeta^{j+1}-\zeta^{-j})/(\zeta-1).\tag{11}\]
+<span class="pageanchor" id="p270"></span>
+<p>于是（为便于阅读，不失一般性地假设 \(j\geq k\)），</p>
+\[\begin{aligned}
+\chi(k)\chi(j)&=(\zeta^k+\zeta^{k-1}+\cdots+\zeta^{-k})(\zeta^{j+1}-\zeta^{-j})/(\zeta-1)\\
+&=(\zeta^{j+k+1}+\zeta^{j+k}+\cdots+\zeta^{j-k+1}-\zeta^{j-k}-\cdots-\zeta^{-j-k+1}-\zeta^{-j-k})/(\zeta-1)\\
+&=\chi(j+k)+\chi(j+k-1)+\cdots+\chi(j-k).
+\end{aligned}\tag{12}\]
+<aside>译注：式 (12) 第二行首个负项原书作 \(-\zeta^{j-k}\)，由上一行相乘可知应为 \(-\zeta^{k-j}\)。</aside>
+<p>注意，在式 (12) 的第一个等号处，我们用了 \(\chi\) 的两种不同形式，而在第三个等号处，括号内的各项是「首尾相配」的。</p>
+<p>这样就得到了从<a href="iv-2.html">第 IV.2 章</a>起我们便很熟悉的结果，</p>
+\[k\otimes j=(j+k)\oplus(j+k-1)\oplus\cdots\oplus(j-k).\tag{13}\]
+<p>注意，这对 \(SO(3)\) 和 \(SU(2)\) 都成立。</p>
+<h2 id="sec12">群流形的拓扑</h2>
+<p>闭曲线的同伦是拓扑学的一个基本概念。为了照顾完全不熟悉同伦这个概念的读者，我极其简短地介绍一下其中的要点。流形上的两条闭曲线若能连续变形为彼此，就称它们彼此同伦。欧氏空间中的任意两条闭曲线都同伦，事实上每一条都能连续变形成一个点。类似地，球面上任意两条闭曲线都能连续变形为彼此，也都能连续变形成一个点。</p>
+<p>流形 \(M\) 的（第一）同伦群 \(\pi_1(M)\) 定义如下。在流形上选一点 \(P\)，考虑从 \(P\) 出发又回到 \(P\) 的闭曲线。同伦群的一个元素 \(g\) 对应于彼此同伦的全体曲线。乘积 \(g_1\cdot g_2\) 自然由这样一组闭曲线来定义，从 \(P\) 出发，沿 \(g_2\) 中的一条曲线走回 \(P\)，然后接着沿 \(g_1\) 中的一条曲线走，最后又回到 \(P\)。见图 3。单位元和逆元怎么定义，就留给你自己琢磨了。</p>
+<figure><a href="assets/c30-10-697-824.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c30-10-697-824.png" alt="原书第 270 页图表或公式" width="740" style="aspect-ratio:612.0/100.584"></a></figure>
+<p>图 3</p>
+<p>你想的当然对。单位元对应于所有能缩到点 \(P\) 的曲线。把 \(g\) 中的曲线<span class="pageanchor" id="p271"></span>反过来走，得到的曲线就对应于 \(g\) 的逆元。就这里的目的而言，重点不在 \(\pi_1(M)\) 的群结构上。要紧的是注意到，若两个流形的同伦群不同，那么它们在拓扑上显然不等价。</p>
+<p>举例来说<sup>5</sup>，考虑挖掉了一个洞（比如以原点为心的单位圆盘）的欧氏平面。它的同伦群 \(\pi_1\) 就是 \(\mathbb Z\)。从点 \(P\) 出发又回到 \(P\) 的闭曲线可以绕洞 \(j\) 圈，\(j\) 是整数。</p>
+<p>这段极其简短的讨论对同伦这个题目只是蜻蜓点水，但已经够我们用了。<sup>6</sup></p>
+<h2 id="sec13">\(SO(3)\) 的群流形</h2>
+<p>现在回到 \(SO(3)\) 及其前面讨论过的那个奇特的群流形。若一条闭曲线从单位元（我们称为原点 \(O\)）出发又回到单位元，途中没有到达 \(\psi=\pm\pi\)，显然就能缩成一点。见图 4a。反之，若一条曲线从 \(O\) 走到 \(\psi=\pi\) 处的点 \(A\)，从对径点 \(\bar A\) 冒出来，再回到 \(O\)（图 4b），就不能缩成一点。假如我们让曲线变形，把 \(A\) 挪到 \(A'\)，妄图让 \(A\) 和 \(\bar A\) 凑到一块儿，\(\bar A\) 也会如图所示挪到 \(\bar A'\)。把 \(\pi_1(SO(3))\) 中对应于这类曲线的元素叫作 \(g\)。</p>
+<figure><a href="assets/c30-11-120-282.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c30-11-120-282.png" alt="原书第 271 页图表或公式" width="740" style="aspect-ratio:612.0/128.304"></a></figure>
+<p>图 4</p>
+<p>接下来考虑 \(g\cdot g\) 所描述的那类曲线。这一类中典型的曲线从 \(O\) 走到点 \(A\)，从对径点 \(\bar A\) 出来，回到 \(O\)，再走到 \(\psi=\pi\) 处的点 \(B\)，从对径点 \(\bar B\) 出来，最后回到 \(O\)。见图 5a。妙的是，这些曲线能缩成一点。只要让 \(A\) 和 \(\bar B\) 凑到一块儿（于是 \(\bar A\) 和 \(B\) 也凑到了一块儿）。当 \(A\) 和 \(\bar B\) 重合时（于是 \(\bar A\) 和 \(B\) 也重合了），就能把曲线「往里一收」，使它离开 \(\psi=\pi\) 处，然后再缩回 \(O\)。见图 5b、c。</p>
+<p>因此，\(\pi_1(SO(3))=\mathbb Z_2\)。</p>
+<span class="pageanchor" id="p272"></span>
+<figure><a href="assets/c30-12-119-287.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c30-12-119-287.png" alt="原书第 272 页图表或公式" width="740" style="aspect-ratio:612.0/133.056"></a></figure>
+<p>图 5</p>
+<h2 id="sec14">\(SU(2)\) 的群流形</h2>
+<p>\(SO(3)\) 的群流形有着有趣的非平凡拓扑。\(SU(2)\) 的群流形又如何呢？</p>
+<p>我们在<a href="iv-5.html">第 IV.5 章</a>学过，\(SU(2)\) 的任意元素 \(U=e^{i\vec\phi\cdot\vec\sigma/2}\) 由三个实参数 \(\vec\phi\) 参数化，所以所求的群流形是三维的。其实，至少事后回头看，我们从式 (IV.5.11) 就已经可以读出群流形是什么了。不过为讲得更清楚，还是引入 \(SU(2)\) 的另一种与此密切相关的参数化。</p>
+<p>考虑用四个实数<sup>∗</sup> \((t,x,y,z)\) 参数化的矩阵 \(U=t+i\vec x\cdot\vec\sigma\)。\(U\) 为幺正矩阵的条件是 \(U^\dagger U=(t-i\vec x\cdot\vec\sigma)(t+i\vec x\cdot\vec\sigma)=t^2+\vec x^2=1\)（这里我用了式 (IV.5.10) 的一个特例）。直接计算，发现 \(U\) 的行列式等于 \(t^2+\vec x^2\)，而 \(\det U=1\) 给出的条件与先前相同。于是，要使 \(U\) 成为 \(SU(2)\) 的元素，四个实数 \((t,x,y,z)\) 必须满足</p>
+\[t^2+\vec x^2=t^2+x^2+y^2+z^2=1.\tag{14}\]
+<p>若把 \((t,x,y,z)\) 看成四维欧氏空间中一点的坐标，那么式 (14) 说的无非是该点到原点的距离的平方等于 1。因此满足式 (14) 的点 \((t,x,y,z)\) 的集合恰好就是四维欧氏空间中的三维单位球面 \(S^3\)。</p>
+<p>这里所用的参数化就是式 (IV.5.11) 中的参数化 \(U=\cos\frac\phi2 I+i\hat\phi\cdot\vec\sigma\sin\frac\phi2\) 换了个模样。群流形可用 \(\phi\) 和 \(\hat\phi\) 来刻画，即由三个实数确定的 \(\vec\phi\) 的长度和方向。对应关系就是 \(t=\cos\frac\phi2,\ \vec x=\sin\frac\phi2\hat\phi\)。</p>
+<aside>∗ 显然，研究相对论的物理学家很偏爱这套记法。见第 VII.2 章。</aside>
+<span class="pageanchor" id="p273"></span>
+<h2 id="sec15">用拓扑区分 \(SU(2)\) 与 \(SO(3)\)</h2>
+<p>\(SU(2)\) 竟有这么漂亮的群流形，或许颇令人欣慰。这也表明 \(SU(2)\) 和 \(SO(3)\) 绝不可能同构，因为它们的群流形在拓扑上大不相同。特别是，\(S^3\) 上任意一条闭曲线都能缩成一点，故 \(\pi_1(SU(2))=\varnothing\)，而我们刚看到，\(SO(3)\) 的群流形上有些闭曲线却缩不成一点。这个拓扑上的考量证实了我们已经知道的事，\(SU(2)\) 与 \(SO(3)\) 局部同构，但由于 \(SU(2)\) 是 \(SO(3)\) 的双覆盖，两者绝不可能全局同构。</p>
+<aside>译注：这里原书用 \(\varnothing\) 表示平凡群，按通常记法应写作 \(\{1\}\)，它只含单位元。</aside>
+<h2 id="sec16">群流形 \(SU(2)\) 及其积分测度</h2>
+<p>现在来确定 \(SU(2)\) 的积分测度。群流形是球面 \(S^3\)，而球面我们很熟。确定 \(S^3\) 上的积分测度有许多办法<sup>7</sup>，这里采用一种特别初等的。</p>
+<p>小学生都知道，纬线画出一个圆，半径为 \(\sin\theta\)，越接近北极就越趋近于 0。因此用通常的球坐标，就确定了 \(S^2\) 上的测度 \(d\Omega=d\theta\,(d\phi\sin\theta)\)，其中一眼就能认出 \((d\phi\sin\theta)\) 是半径为 \(\sin\theta\) 的圆 \(S^1\) 上的无穷小线元。</p>
+<p>同样，\(S^3\) 上纬度不变的面描出一个半径为 \(\sin\zeta\) 的球面（换句话说，令 \(t=\cos\zeta\)，于是 \(x^2+y^2+z^2=\sin^2\zeta\)）。只需把 \(S^2\) 的那套说法推广一下，就能写出 \(S^3\) 上的测度 \(d\zeta\,(d\Omega\sin^2\zeta)=d\zeta\,d\theta\,d\phi\sin\theta\sin^2\zeta\)。我们又认出 \(d\Omega\sin^2\zeta=d\theta\,d\phi\sin\theta\sin^2\zeta\) 是半径为 \(\sin\zeta\) 的球面上的无穷小面积元。</p>
+<p>为了和这里的记号接上，回想<a href="iv-5.html">第 IV.5 章</a>，在这里用的参数化中，\(U=\cos\zeta+i\sin\zeta\,\sigma_z\) 实际上描述了绕 \(z\) 轴转过角度 \(\psi=2\zeta\) 的旋转。双覆盖，还记得吗？略去 \(d\Omega\)，类函数的积分就是 \(\int_0^\pi d\zeta\sin^2\zeta\,F(\psi)=\int_0^\pi d\psi\sin^2\frac\psi2 F(\psi)\)，与前面式 (8) 的结果完全一致。这里用到了这样一个事实，测度是局部概念，所以对 \(SO(3)\) 和 \(SU(2)\) 应当相同。说到做到，这个办法是迄今最容易的。</p>
+<aside>译注：按 \(\psi=2\zeta\) 直接换元，右边应为 \(\frac12\int_0^{2\pi}d\psi\sin^2(\psi/2)F(\psi)\)。对从 \(SO(3)\) 提升而来的类函数，有 \(F(2\pi-\psi)=F(\psi)\)，才可合并为原文右式。</aside>
+<h2 id="sec17">球面在群论中怎样出现？</h2>
+<p>我们在这里学到，\(SO(2)\) 的群流形是圆 \(S^1\)，\(SO(3)\) 的是个古怪的拓扑空间，而 \(SU(2)\) 的则是三维球面 \(S^3\)。平日常见的普通球面 \(S^2\) 到哪儿去了？</p>
+<p>其实，球面并非群流形，它是陪集流形的一个例子。</p>
+<p>早在<a href="i-2.html">第 I.2 章</a>，我就对有限群介绍过陪集的概念。先快速复习一下。给定群 \(G\) 及其子群 \(H\)，对于 \(G\) 的两个元素 \(g_1\) 和 \(g_2\)，<span class="pageanchor" id="p274"></span>若存在 \(H\) 的元素 \(h\) 使 \(g_1=g_2h\)，我们就把两者视为等同，记作 \(g_1\sim g_2\)。若不存在使 \(g_1=g_2h\) 的 \(h\)，则 \(g_1\nsim g_2\)。这样就把 \(G\) 的元素划分成了各个不同的陪集，以 \(g_1H\) 标记。陪集的全体记作 \(G/H\)。</p>
+<p>从有限群过渡到连续群时，我们多了一个概念，两个元素 \(g_1\) 和 \(g_2\) 之间的距离可以是无穷小。这时我们说陪集 \(g_1H\) 与 \(g_2H\) 之间的距离也是无穷小。有了这种距离概念，陪集的全体就成了陪集流形。</p>
+<p>取 \(G=SO(3)\)，\(H=SO(2)\)。为明确起见，设 \(H\) 由绕 \(z\) 轴的旋转组成，用 \(\vec e_z\) 表示沿 \(z\) 轴正向的单位矢量。那么由 \(g_1\sim g_2\) 就有 \(g_1\vec e_z=g_2h\vec e_z=g_2\vec e_z\)。换句话说，\(g_1\) 和 \(g_2\) 把 \(\vec e_z\) 变成同一个单位矢量，在这个意义上两者完全一样。用大白话说，旋转 \(h\in SO(2)\) 压根儿啥也没干。说得稍微学术一点，旋转 \(g_1\) 和 \(g_2\) 把北极映到同一点。所以每个陪集对应于单位球面上的一点，不同的陪集对应于不同的点。普通球面其实就是 \(S^2=SO(3)/SO(2)\)。</p>
+<p>顺带说一句，这番讨论与<a href="i-2.html">第 I.2 章</a>所说的 \(SO(2)\) 并非 \(SO(3)\) 的正规子群是一致的。</p>
+<h2 id="sec18">\(SO(4)\) 与 \(SU(2)\otimes SU(2)\) 局部同构</h2>
+<p>刚才我们得知，\(SU(2)\) 的元素与四维欧氏空间中的单位矢量一一对应，每个单位矢量确定三维球面 \(S^3\) 上的一点。于是，考虑用四个实数 \((t,x,y,z)\) 参数化的 \(SU(2)\) 元素 \(W=t+i\vec x\cdot\vec\sigma\)，其中 \(t^2+\vec x^2=t^2+x^2+y^2+z^2=1\)。（注意，与<a href="iv-5.html">第 IV.5 章</a>中的 \(X=\vec x\cdot\vec\sigma\) 不同，\(W\) 一般既不无迹，也不厄米。）</p>
+<p>注意，若 \(U\) 和 \(V\) 是 \(SU(2)\) 的任意两个元素，矩阵 \(W'=U^\dagger WV\) 也是 \(SU(2)\) 的元素，理由再简单不过了，\(SU(2)\) 是个群呀！</p>
+<p>既然 \(W'\) 是 \(SU(2)\) 的元素，就能写成 \(W'=(t'+i\vec x'\cdot\vec\sigma)\)，其中 \(t'^2+\vec x'^{\,2}=1\)。于是 \((t,x,y,z)\) 和 \((t',x',y',z')\) 都是单位矢量。变换 \(W\to W'\) 把一个单位矢量变成另一个单位矢量。因而 \(U\) 和 \(V\) 确定一个四维旋转，也就是 \(SO(4)\) 的一个元素。</p>
+<p>由成对的 \(SU(2)\) 元素 \((U,V)\) 定义出群 \(SU(2)\otimes SU(2)\)（你也许觉得这不言自明，但还是请验证一下群公理，例如 \((U_1,V_1)(U_2,V_2)=(U_1U_2,V_1V_2)\)）。我们得出结论，\(SO(4)\) 与 \(SU(2)\otimes SU(2)\) 局部同构<sup>8</sup>。（还记得吗？早在<a href="i-3.html">第 I.3 章</a>，我们考察李代数时就已得到过这个结果。）</p>
+<p>之所以说是局部的，是因为两对 \(SU(2)\) 元素 \((U,V)\) 和 \((-U,-V)\) 对应于同一个 \(SO(4)\) 旋转，这是由于 \(U^\dagger WV=(-U)^\dagger W(-V)\)。因此，\(SU(2)\otimes SU(2)\) 覆盖 \(SO(4)\)。</p>
+<p>这番讨论很可能把我们的朋友糊涂兄给搞糊涂了。诚然，听起来跟<a href="iv-5.html">第 IV.5 章</a>证明 \(SU(2)\) 覆盖 \(SO(3)\) 的那段话相似得出奇。但<span class="pageanchor" id="p275"></span>眼尖的读者应该留意到两者的不同之处，别只盯着相似之处。如前所述，矩阵 \(X\) 厄米且无迹，而 \(W\) 两样都不占。这里涉及两个 \(SU(2)\) 元素 \(U\) 和 \(V\)，不只一个元素 \(U\)。</p>
+<p>不过，这两段讨论在一个方面确实有关联。考虑 \(SU(2)\otimes SU(2)\) 中由元素 \((V,V)\) 所定义的子群。（验证这个子群是一个 \(SU(2)\)，它称为 \(SU(2)\otimes SU(2)\) 的对角子群。）在变换 \(W\to W'=V^\dagger WV=V^\dagger(t+i\vec x\cdot\vec\sigma)V=(t+i\vec x\cdot V^\dagger\vec\sigma V)=(t'+i\vec x'\cdot\vec\sigma)\) 中，显然 \(t'=t\)。只有 \(\vec x\) 变成了 \(\vec x'\)。因此，对角 \(SU(2)\) 子群映入 \(SO(4)\) 的 \(SO(3)\) 子群。注意，\(\vec x'\) 的计算与<a href="iv-5.html">第 IV.5 章</a>相同。</p>
+<p>另一个 \(SU(2)\) 子群由元素 \((V^\dagger,V)\) 组成。验证这确实会改变 \(t\)。这个子群在 \(SO(4)\) 中对应于什么？</p>
+<aside>译注：此处及习题 3 沿用原文的「子群」说法。按上文给出的逐分量乘法，\((V_1^\dagger,V_1)(V_2^\dagger,V_2)=((V_2V_1)^\dagger,V_1V_2)\)，一般不再具有 \((V^\dagger,V)\) 的形式，故这组变换实际上不构成子群。</aside>
+<h2 id="sec19">检验 \(SO(3)\) 和 \(SU(2)\) 表示的实性</h2>
+<p>在<a href="ii-3.html">第 II.3 章</a>，我们推导出了一个实性检验器。计算 \(\eta^{(r)}\equiv\frac1{N(G)}\sum_{g\in G}\chi^{(r)}(g^2)\)。若 \(\eta^{(r)}=1\)，该不可约表示就是实的，若等于 \(-1\)，就是伪实的，若为 0，就是复的。我们预期只要把和式 \(\frac1{N(G)}\sum_{g\in G}(\ldots)\) 换成积分 \(\int_G d\mu(g)(\ldots)\)（将积分测度归一化，使 \(\int_G d\mu(g)\,1=1\)），实性检验器对紧群也管用。</p>
+<p>把紧群 \(SO(3)\) 和 \(SU(2)\) 喂进实性检验器里吧。看着检验器吭哧吭哧地吐出正确答案，一定挺有意思，其实答案我们早就知道了。\(SO(3)\) 的不可约表示都是实的，而 \(SU(2)\) 的不可约表示有一半是伪实的，另一半是实的。</p>
+<p>那么来算一算（像老鹰一样盯紧那些角和半角！）</p>
+\[\begin{aligned}
+\int_0^\pi d\mu(g)\chi(j,2\psi)&=\frac2\pi\int_0^\pi d\psi\left(\sin^2\frac\psi2\right)\frac{\sin((2j+1)\psi)}{\sin\psi}\\
+&=-\frac1{2\pi}\int_0^\pi d\psi(e^{i\psi}-2+e^{-i\psi})\left\{e^{ij2\psi}+e^{i(j-1)2\psi}+\cdots+e^{-ij2\psi}\right\}.
+\end{aligned}\tag{15}\]
+<p>（这里我们特意用了归一化的测度。）</p>
+<p>这个积分很有意思，它的值取决于 \(j\) 是整数还是半整数。要想这台机器管用，理当如此。当 \(j\) 为整数时，大括号里有一项等于 1，却没有一项等于 \(e^{i\psi}\) 或 \(e^{-i\psi}\)，因而积分算出来是 \(+1\)。当 \(j\) 为半整数时，大括号里有 \(e^{i\psi}+e^{-i\psi}\)，却没有等于 1 的项，因而积分算出来是 \(-1\)。数学又一次大获全胜！</p>
+<h2 id="sec20">习题</h2>
+<ol>
+<li>给定旋转矩阵 \(R\)，求旋转角 \(\psi\)。</li>
+<li>给定旋转矩阵 \(R\)，求旋转轴 \(\vec n\)。</li>
+<span class="pageanchor" id="p276"></span>
+<li>\(SO(4)\) 中由元素 \((V^\dagger,V)\) 组成的 \(SU(2)\) 子群对应于什么？验证这些变换确实会改变 \(t\)。</li>
+<li>对 \(U(1)\) 使用实性检验器。</li>
+</ol>
+<h2 id="sec21">注释</h2>
+<ol>
+<li>要看浅显的介绍，可参阅例如《G Nut》第 I.5 至 I.7 章。</li>
+<li>见任意一本狭义相对论教材。例如《G Nut》<a href="iii-2.html">第 III.2 章</a>。</li>
+<li>要是真咬文嚼字，我们会写成 \(d\mu(R)\)。</li>
+<li>有些读者会知道，这句话在微分几何和爱因斯坦引力理论中起着核心作用。参见例如《G Nut》第 I.6 和 V.2 章。</li>
+<li>这个例子是阿哈罗诺夫–玻姆效应的基础。见《QFT Nut》第 251 页。</li>
+<li>关于同伦的文献当然浩如烟海，既有书也有论文。我最喜欢的论文是 D. Ravenel 和 A. Zee，<i>Comm. Math. Phys.</i>（1985），第 239 页。</li>
+<li>例如，如果知道 \(S^3\) 上的度规，只要算出度规的行列式就行了。参见例如《G Nut》第 75 页。</li>
+<li>这个同构在粒子物理学中的一个应用，见 M. Gell-Mann 和 M. Levy 的著名论文，<i>Nuovo Cimento</i> 16（1960），第 45 页。</li>
+</ol>
+<div class="pager"><a href="iv-6.html">← IV.6</a><a href="./">全书目录</a><a href="iv-8.html">IV.8 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>IV.7 Integration over Continuous Groups, Topology, Coset Manifold, and SO(4)</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

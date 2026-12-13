@@ -30,6 +30,9 @@ footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
 @media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
 @media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
 
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
 h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
 nav{scrollbar-width:thin}nav a{font-size:14px}
 .bar b a{color:var(--ink)}
@@ -58,7 +61,7 @@ div.entry span{color:var(--muted)}
 <div class="meta"><b>II.i2</b>　 原书 150–153 页</div><h1>欧拉 φ 函数、费马小定理与威尔逊定理</h1>
 <div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
 
-<!--p1-->
+<span class="pageanchor" id="p150"></span>
 <p>快答！\(10^{10}\) 除以 \(11\)，余数是多少？<sup>1</sup></p>
 <p>问完这道题，我再讲个故事，<sup>2</sup>说的是影响深远的<sup>3</sup>诺贝尔奖得主、物理学家肯·威尔逊。一次，费曼在加州理工学院给研究生上讨论课，逮到肯·威尔逊跟同学说悄悄话。费曼问他在说什么，他说他们在讨论威尔逊定理。费曼当即把威尔逊叫到黑板前，让他陈述并证明威尔逊定理。</p>
 <h2 id="sec1">群 \(G_n\)</h2>
@@ -67,7 +70,7 @@ div.entry span{color:var(--muted)}
 <p>我断言，\(G_n\) 在模 \(n\) 乘法下构成一个群。</p>
 <p>考虑 \(G_n\) 中的两个元素 \(m_1\) 和 \(m_2\)。我们要证明封闭性，即 \(m_1m_2\bmod n\in G_n\)。</p>
 <p>为此，先注意到，按假设 \(m_1\) 与 \(n\) 没有公因数，\(m_2\) 与 \(n\) 也没有公因数，所以 \(m_1m_2\) 与 \(n\) 除了 \(1\) 以外没有公因数。可是 \(m_1m_2\bmod n\) 与 \(n\) 呢？我们来用反证法。假定 \(m_1m_2\bmod n\) 与 \(n\) 的最大公因数为 \(d>1\)。换句话说，存在整数 \(k\) 和 \(j\)，使 \(n=kd\)，\(m_1m_2\bmod n=jd\)。于是对某个整数 \(l\)，有 \(m_1m_2=jd+ln=(j+lk)d\)。（往后，凡是从上下文看得出哪些量是整数的地方，我就不再一一说明了。）这样一来，\(m_1m_2\) 与 \(n\) 的最大公因数就是 \(d>1\)，这与刚才说的矛盾。封闭性得证，即 \(m_1m_2\bmod n=m_3\)。例如，\(G_9\) 由整数 \(m=1,2,4,5,7,8\) 组成，而 \(7\cdot8\bmod9=2\)，\(2\cdot7\bmod9=5\)，等等。</p>
-<!--p2-->
+<span class="pageanchor" id="p151"></span>
 <p>结合律显然成立。</p>
 <p>其次，单位元就是 \(1\)。</p>
 <p>最后，为了证明逆元存在，我们需要一个引理。</p>
@@ -87,7 +90,7 @@ div.entry span{color:var(--muted)}
 <p>证明　当 \(p\) 为素数时，\(G_p=\{1,2,\ldots,p-1\}\)，\(\varphi(p)=p-1\)。用欧拉定理即可。</p>
 <p>特别地，\(10^{10}=10^{11-1}=1\pmod{11}\)，本节开头的问题就有了答案。<sup>7</sup>再者，由 \(a=1\pmod n\) 和 \(b=1\pmod n\) 可推出 \(ab=1\pmod n\)，所以我们还有 \(10^{10^{10}}=1\pmod{11}\)，如此等等。拿这些没用的知识去震一震你的朋友吧！</p>
 <p>费马小定理还可以换个说法。若 \(p\) 为素数，且 \(a\) 不是 \(p\) 的倍数，则 \(a^{p-1}-1\) 能被 \(p\) 整除。</p>
-<!--p3-->
+<span class="pageanchor" id="p152"></span>
 <p>希望这段短短的插曲已经让你相信，群论能在数论中发挥重要作用。</p>
 <h2 id="sec3">附录 1　一个引理的证明</h2>
 <p>先说几条关于模运算的基本事实。</p>
@@ -105,8 +108,8 @@ div.entry span{color:var(--muted)}
 <p>古特弗罗因德和利特尔<sup>9</sup>给出了一个漂亮的、物理学家风格的费马小定理证明。我在这里满足于证明这个定理的一个初级版本，把推广它的挑战留给读者。<sup>10</sup></p>
 <p>我们现在来证明 \(a=2\) 时的式（2）。设 \(p\) 为素数，考虑由 \(p\) 个伊辛自旋排成的一个环。<sup>∗</sup>物理学家把由 \(p\) 个正、负号排成的序列叫作“自旋构型”（例如，\(p=5\) 时，\({+}{+}{-}{-}{+}\) 就是一个构型）。我们按如下方法把 \(2^p\) 个可能的构型划分成等价类。若沿环平移能把一个构型变成另一个，就定义这两个构型等价。（例如，当 \(p=5\) 时，\({+}{+}{-}{-}{+}\)、\({+}{-}{-}{+}{+}\)、\({-}{-}{+}{+}{+}\)、\({-}{+}{+}{+}{-}\) 和 \({+}{+}{+}{-}{-}\) 这 \(5\) 个构型彼此等价。见图 1。）这样的等价类每个都含有 \(p\) 个构型。顺便说一句，这就相当于我们早在<a href="i-1.html">第 I.1 章</a>证明过的那个命题，即 \(p\) 为素数时，\(Z_p\) 没有非平凡的真子群。所有自旋都是 \(+\) 的构型很特殊，它只跟自己等价。所有自旋都是 \(-\) 的构型也一样。</p>
 <aside>∗ 我假定读者知道什么是伊辛自旋，毕竟看这本书的书名，读者多少也在以物理学家自居嘛。要是不知道，总还可以上网查。</aside>
-<!--p4-->
-<figure><img loading="lazy" src="assets/c17-4-126-217.png" alt="原书第 153 页图表或公式" width="740" style="aspect-ratio:612.0/72.072"></figure>
+<span class="pageanchor" id="p153"></span>
+<figure><a href="assets/c17-4-126-217.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c17-4-126-217.png" alt="原书第 153 页图表或公式" width="740" style="aspect-ratio:612.0/72.072"></a></figure>
 <p>图 1</p>
 <p>由此可见，除这两个特殊构型以外的 \(2^p-2\) 个构型，自然而然地分成了若干个等价类，每类有 \(p\) 个构型。因此 \(2^p-2\) 能被 \(p\) 整除。可是 \(2^p-2\) 显然又是个偶数。于是 \(2^p-2\) 能被 \(2p\) 整除，从而 \(2^{p-1}-1\) 能被 \(p\) 整除。换句话说，\(2^{p-1}=1\pmod p\)。</p>
 <aside>译注　这里 \(a=2\)，依式（2）的前提须排除 \(p=2\)，故 \(p\) 与 \(2\) 互素。</aside>
@@ -140,7 +143,7 @@ if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth
 const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
 for(const h of document.querySelectorAll('article h2')){
  if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
- const list=h.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
  [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
  for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
  if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){

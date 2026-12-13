@@ -30,6 +30,9 @@ footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
 @media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
 @media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
 
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
 h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
 nav{scrollbar-width:thin}nav a{font-size:14px}
 .bar b a{color:var(--ink)}
@@ -58,7 +61,7 @@ div.entry span{color:var(--muted)}
 <div class="meta"><b>I.2</b>　 原书 55–69 页</div><h1>有限群</h1>
 <div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
 
-<!--p1-->
+<span class="pageanchor" id="p55"></span>
 <p>这是一篇有限群论入门。先让我给你画一张路线图。我们将讨论等价类、正规子群、单群、陪集、商群等种种重要概念。举例说明时，主要用置换群。这些群最容易理解，结构却足够丰富，大有文章可做。我们还会介绍二面体群和四元数群。</p>
 <h2 id="sec1">置换群与凯莱定理</h2>
 <p>置换群 \(S_n\) 和它的天然子群 \(A_n\) 堪称群论的形象代言人，既容易定义，也容易理解。置换是怎么回事，谁都知道。</p>
@@ -66,7 +69,7 @@ div.entry span{color:var(--muted)}
 <p>照乘法表中单位元所对应的那一行的顺序，把 \(G\) 的 \(n\) 个元素列成 \(\{g_1,g_2,\ldots,g_n\}\)。那么，在乘法表中元素 \(g_i\) 所对应的那一行，依次列着 \(\{g_i g_1,g_i g_2,\ldots,g_i g_n\}\)。由<a href="i-1.html">第 I.1 章</a>我们已熟悉的论证*，这恰好是 \(\{g_1,g_2,\ldots,g_n\}\) 的一个置换。这样，我们就能给 \(g_i\) 配上 \(S_n\) 中的一个元素。这就把 \(G\) 映到了 \(S_n\) 的一个子群上。注意，拉格朗日定理得到了满足。</p>
 <p>当 \(n\) 很大时，\(G\) 只是 \(S_n\) 的一个小得可怜的子群，后者有 \(n!\) 个元素，前者只有 \(n\) 个。可是当 \(n\) 很小时，情形就很不一样了。看看下面的例子。群 \(Z_2\) 其实就是 \(S_2\)。（核实一下，易如反掌。）但有三个元素的群 \(Z_3\) 显然不可能是有 \(3!=6\) 个元素的 \(S_3\)，它倒是和 \(A_3\) 一样。（为什么？）</p>
 <aside>* 说穿了就是“出现一次且只出现一次的规则”。</aside>
-<!--p2-->
+<span class="pageanchor" id="p56"></span>
 <h2 id="sec2">轮换与对换</h2>
 <p>在数学和物理学里，常常有了好记号就成功了一半。具体说来，考虑 \(S_5\)。一个“典型”元素可以是 \(g=\begin{pmatrix}1&2&3&4&5\\4&1&5&2&3\end{pmatrix}\)。这个置换把 \(1\to4,\ 2\to1,\ 3\to5,\ 4\to2,\ 5\to3\)，也就是说，它让 \(1\to4\to2\to1\) 循环一圈，又让 \(3\to5\to3\) 互换位置。一个更紧凑的写法自然就冒出来了，写成 \(g=(142)(35)\) 吧。依我们的约定，\((142)\) 表示 \(1\to4\to2\to1\)，\((35)\) 表示 \(3\to5\to3\)。</p>
 <p>置换 \((a_1a_2\ldots a_k)\) 称为长度为 \(k\) 的轮换，它按 \(a_1\to a_2\to a_3\to\ldots\to a_k\to a_1\) 循环置换。长度为 2 的轮换称为对换，通俗地说就是交换。上例中的 \((35)\) 就交换了 3 和 5。</p>
@@ -78,7 +81,7 @@ div.entry span{color:var(--muted)}
 <p>这不过是把日常生活中的直觉说了出来。一个置换可以分步完成，每次交换两个物件。从某种意义上说，交换就是构成置换的“原子”。</p>
 <p>在我们的例子里，\(g=(142)(35)\) 是一个 3 轮换和一个 2 轮换的乘积。这跟定理矛盾吗？</p>
 <aside>* 这有时叫作把 \(P\) 分解成轮换。</aside>
-<!--p3-->
+<span class="pageanchor" id="p57"></span>
 <p>不矛盾。我们马上就会看到，\((142)\) 本身就可以写成交换的乘积。我们写出</p>
 \[(14)(42)=\begin{pmatrix}1&2&4\\4&2&1\end{pmatrix}\begin{pmatrix}1&2&4\\1&4&2\end{pmatrix}=\begin{pmatrix}1&2&4\\1&4&2\\4&1&2\end{pmatrix}=(142).\tag{1}\]
 <p>第一个等号处，我们只是又用回了更明白的记号，例如 \((14)=\begin{pmatrix}1&2&4\\4&2&1\end{pmatrix}\)。（当然，3 和 5 根本没上场，所以上面一行按“标准顺序”写成 124。）第二个等号处，我们当场发明了一个三层记号。最后一个等号只是把三层记号所指明的两次操作的总效果简明地写了出来。</p>
@@ -96,7 +99,7 @@ div.entry span{color:var(--muted)}
 <p>既然任何置换都可以分解成 2 轮换，有了这些规则，我们就能把置换乘起来了。</p>
 <p>前面提过（没有细说），置换非偶即奇。2 轮换显然是奇的。（冒着被人说成学究的风险，我还是要指出，2 轮换 \((12)\) 可以用矩阵 \(\begin{pmatrix}0&1\\1&0\end{pmatrix}\) 来表示，它的行列式等于 \(-1\)。这里用“表示”*这个词，有点超前了。）3 轮换是偶的，因为它等于两个 2 轮换的乘积。（还要指出，\((123)\) 可以用 \(\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}\) 来表示，行列式等于 \(+1\)。）一个置换若能分解成偶数个或奇数个交换（又称 2 轮换或对换）的乘积，就分别叫作偶置换或奇置换。</p>
 <aside>* <a href="ii-1.html">第 II.1 章</a>将详细讨论。</aside>
-<!--p4-->
+<span class="pageanchor" id="p58"></span>
 <h2 id="sec4">单位元的平方根</h2>
 <p>有限群论内容丰富，有许多漂亮的定理。你已经见识过拉格朗日定理。再给你一个定理练练手。</p>
 <p>当年上学时，我们许多人都吃了一惊，原来除了 1，居然还有一个数的平方也等于 1，那就是 \(-1\)。群里有没有类似的现象呢？</p>
@@ -109,7 +112,7 @@ div.entry span{color:var(--muted)}
 <p>在群 \(G\) 中，如果存在一个元素 \(f\)，使得</p>
 \[g'=f^{-1}gf\tag{2}\]
 <p>就说两个元素 \(g\) 和 \(g'\) 等价（\(g\sim g'\)）。变换 \(g\to g'\) 很像线性代数里的相似变换，我就叫它相似变换。</p>
-<p>等价关系具有传递性（朋友的朋友也是朋友），即由 \(g\sim g'\) 和 \(g'\sim g''\) 可推出 \(g\sim g''\)，因此可以把所有彼此等价的元素归入同一个等价类。<!--p5-->* 给定等价类 \(c\) 中的元素数目记作 \(n_c\)，它在第 II 部分要讨论的表示论里起着至关重要的作用。</p>
+<p>等价关系具有传递性（朋友的朋友也是朋友），即由 \(g\sim g'\) 和 \(g'\sim g''\) 可推出 \(g\sim g''\)，因此可以把所有彼此等价的元素归入同一个等价类。<span class="pageanchor" id="p59"></span>* 给定等价类 \(c\) 中的元素数目记作 \(n_c\)，它在第 II 部分要讨论的表示论里起着至关重要的作用。</p>
 <p>考虑有 \(4!=24\) 个元素的 \(S_4\)。偶置换构成子群 \(A_4\)，共有 \(4!/2=12\) 个元素。根据前面所说的，在这个子群里，偶置换分成四个等价类：</p>
 \[\begin{gathered}
 \{I\},\quad\{(12)(34),(13)(24),(14)(23)\},\\
@@ -126,8 +129,8 @@ div.entry span{color:var(--muted)}
 <p>前面说过，\(S_n\) 中的任何置换都可以写成一串轮换的乘积，其中 \(j\) 轮换有 \(n_j\) 个，且 \(\sum_j jn_j=n\)。举例来说，一个置换的轮换结构若示意地写作 \((xxxxx)(xxxxx)(xxxx)(xx)(xx)(xx)(x)(x)(x)(x)\)，就有 \(n_5=2,\ n_4=1,\ n_3=0,\ n_2=3,\ n_1=4\)（所以 \(n=24\)），它是 \(S_{24}\) 的一个元素。如前所述，通常不把 1 轮换明确写出来，别处我们也都遵循这个惯例。</p>
 <p>问题：给定一组整数 \(n_j\) 所刻画的轮换结构，求 \(S_n\) 中有多少个置换具有这种结构。</p>
 <aside>* 也用“共轭”和“共轭类”这两个术语，不过物理学家大概宁愿避开它们，因为他们常常要谈复共轭和厄米共轭。</aside>
-<!--p6-->
-<figure><img loading="lazy" src="assets/c9-6-121-282.png" alt="原书第 60 页图表或公式" width="740" style="aspect-ratio:612.0/127.512"></figure>
+<span class="pageanchor" id="p60"></span>
+<figure><a href="assets/c9-6-121-282.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c9-6-121-282.png" alt="原书第 60 页图表或公式" width="740" style="aspect-ratio:612.0/127.512"></a></figure>
 <p>图 1　左图中 \(n\) 为偶数，右图中 \(n\) 为奇数。</p>
 <p>练习！所求的数目是</p>
 \[\mathcal N(n_1,\ldots,n_j,\ldots)=\frac{n!}{\prod_j j^{n_j}n_j!}.\tag{4}\]
@@ -140,8 +143,8 @@ div.entry span{color:var(--muted)}
 <p>显然，\(R^n=I\)，\(r^2=I\)。还有，† \(rRr=R^{-1}\)。验证一下！因此，\(D_n\) 有 \(2n\) 个元素，即 \(\{I,R,R^2,\ldots,R^{n-1},r,Rr,R^2r,\ldots,R^{n-1}r\}\)。（请跟<a href="i-1.html">第 I.1 章</a>正三角形的不变群 \(D_3\) 比一比。）</p>
 <aside>* 有限群的名词很容易把人弄糊涂。有些圈子里也把这个群叫作 \(C_{nv}\)。</aside>
 <aside>† 这不过是说一个日常事实，镜子里的旋转转向相反。</aside>
-<!--p7-->
-<figure><img loading="lazy" src="assets/c9-7-121-355.png" alt="原书第 61 页图表或公式" width="740" style="aspect-ratio:612.0/185.328"></figure>
+<span class="pageanchor" id="p61"></span>
+<figure><a href="assets/c9-7-121-355.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c9-7-121-355.png" alt="原书第 61 页图表或公式" width="740" style="aspect-ratio:612.0/185.328"></a></figure>
 <p>图 2　邮票上的题字为“汉密尔顿于 1843 年发现四元数”。</p>
 <p>用<a href="i-1.html">第 I.1 章</a>引入的说法，\(D_n\) 的展示为</p>
 \[D_n=\langle R,r\mid R^n=I,\ r^2=I,\ Rr=rR^{-1}\rangle.\tag{5}\]
@@ -155,7 +158,7 @@ div.entry span{color:var(--muted)}
 <h2 id="sec10">考克斯特群</h2>
 <p>再举一例。考克斯特群的展示为</p>
 \[\langle a_1,a_2,\ldots,a_k\mid (a_i)^2=I,\ (a_i a_j)^{n_{ij}}=I,\ n_{ij}\ge2,\quad i,j=1,2,\ldots,k\rangle.\tag{7}\]
-<!--p8-->
+<span class="pageanchor" id="p62"></span>
 <p>换句话说，每个生成元的平方都等于单位元（注意，这可不意味着每个群元素的平方都等于单位元），而且对每一对生成元，都存在一个整数 \(n_{ij}\ge2\)，使得 \((a_i a_j)^{n_{ij}}=I\)。各个 \(a_i\) 对应于反射。你看得出来，考克斯特群的灵感来自万花筒。</p>
 <p>考克斯特群有很多有趣的性质。例如，我们很容易证明 \(n_{ij}=n_{ji}\)。证明：已知 \((ab)^n=I\)，在左右两边各乘一个 \(b\)。利用结合律，得到 \(I=b^2=b(ab)^n b=b(abab\ldots ab)b=baba\ldots ba=(ba)^n\)。证毕。</p>
 <h2 id="sec11">正规子群</h2>
@@ -173,7 +176,7 @@ div.entry span{color:var(--muted)}
 <h2 id="sec12">导出子群</h2>
 <p>给定一个群 \(G\)，随手抓两个元素 \(a,b\)，算一算</p>
 \[\langle a,b\rangle\equiv a^{-1}b^{-1}ab=(ba)^{-1}(ab).\tag{8}\]
-<!--p9-->
+<span class="pageanchor" id="p63"></span>
 <p>首先注意，\(\langle a,a\rangle=I\)，\(\langle a,b\rangle^{-1}=\langle b,a\rangle\)。让 \(a\) 和 \(b\) 遍取群中所有元素，把所得的 \(\langle a,b\rangle\) 记作 \(\{x_1,x_2,\ldots\}\)。把这些东西连同它们彼此相乘的积，即形如 \(x_i x_j\ldots x_k\) 的群元素，放在一起，就构成了 \(G\) 的一个子群，称为导出子群 \(D\)。</p>
 <p>注意，乘积 \(\langle a,b\rangle\langle c,d\rangle\) 未必能用某两个元素 \(e,f\) 写成 \(\langle e,f\rangle\) 的形式。导出子群 \(D\) 未必等于 \(a,b\) 遍取 \(G\) 中元素时所有形如 \(\langle a,b\rangle\) 的东西组成的集合。</p>
 <p>举个例子，\(S_n\) 的导出子群是 \(A_n\)。\(\langle a,b\rangle=a^{-1}b^{-1}ab\) 是这样四个置换的乘积，必定是偶置换。</p>
@@ -188,7 +191,7 @@ div.entry span{color:var(--muted)}
 <h2 id="sec13">单群不含（非平凡的）正规子群</h2>
 <p>为方便起见，以下说到“正规子群”时，只指非平凡的、严格小于原群的正规子群，即既不算 \(G\) 本身，也不算仅含单位元的平凡子群。</p>
 <p>一个群若没有任何正规子群，就叫作单群。<sup>4</sup></p>
-<!--p10-->
+<span class="pageanchor" id="p64"></span>
 <p>直觉博士溜达过来，解释道：“我们想表达的是，一个群很简单，里面再也没有更小的部件。最先冒出的天真念头是，这个群不该含有任何子群。可子群这东西一毛钱能买一打。<a href="i-1.html">第 I.1 章</a>我们见过，随便拿一个元素 \(g\)，它和它的各个整数次幂就构成一个循环子群。所以，普普通通的循环子群算不得数，任何稍具规模的群里都到处是这种子群。可正规子群就有点特别了。在 \(A_4\) 里发现 \(V\)，有点像物理学家在强子里发现了夸克！”</p>
 <p>身为物理学家，我觉得他说得有点夸张。不过，不管怎么说，这倒是个好记法：没有正规子群的群就是单群。<sup>5</sup> 因此，\(Z_4\)、\(A_4\)* 和 \(\mathcal Q\) 都不是单群。</p>
 <p>顺便说一句，给定群 \(G\)，求它的导出子群有算法可循，这活儿可以打发计算机或者学生去做。要是导出子群非平凡，我们立刻就知道 \(G\) 不是单群。</p>
@@ -207,7 +210,7 @@ div.entry span{color:var(--muted)}
 <p>很自然要问，它们构成一个群吗？</p>
 <aside>† 千万别把集合 \(gH\) 和 \(gHg^{-1}\) 弄混，后者就是 \(H\) 本身，因为 \(H\) 是正规子群。（这里 \(g\) 泛指不在 \(H\) 里的元素。）的确，除非 \(g=I\)，集合 \(gH\) 并不成群，光是 \(gH\) 不含单位元这一点就够了。</aside>
 <aside>译注：一般地，\(gH\) 成群当且仅当 \(g\in H\)，此时 \(gH=H\)。原注把 \(I\) 选作 \(H\) 这个陪集的代表元。</aside>
-<!--p11-->
+<span class="pageanchor" id="p65"></span>
 <p>当然了！事实上，式 (10) 把 \(g_a\) 和 \(g_b\) 这一对元素映到乘积 \(g_a g_b\)。</p>
 <p>于是，这个群的单位元是 \(IH=H\)，即 \(H\) 本身，因为 \((IH)(gH)=gH\)。\(gH\) 的逆元是 \(g^{-1}H\)，因为 \((g^{-1}H)(gH)=(gH)(g^{-1}H)=IH=H\)。结合律就留给你证明吧。</p>
 <p>左陪集构成一个群。</p>
@@ -223,7 +226,7 @@ div.entry span{color:var(--muted)}
 <aside>† 当然，别把商群（quotient group）的 \(Q\) 和四元数群（quaternionic group）的 \(\mathcal Q\) 弄混了。也真不巧，平常倒没那么多以字母 q 打头的词。</aside>
 <h2 id="sec15">预告</h2>
 <p>到<a href="i-3.html">第 I.3 章</a>，我们就开始讨论连续群，比如旋转群。你马上就会看到，连续群在许多方面比有限群容易对付，牛顿和莱布尼茨带着他们那绝妙的微分概念飞身赶来了！于是我们就有了一个群元素靠近另一个群元素，特别是靠近单位元的概念。</p>
-<!--p12-->
+<span class="pageanchor" id="p66"></span>
 <p>本章附录 1 让你稍稍尝一点有限群论的滋味。<sup>7</sup> 事实上，给所有有限单群分类*，是现代数学最辉煌的成就之一。<sup>8</sup></p>
 <aside>* 其中包括发现了拥有约 \(8\times10^{53}\) 个元素的魔群。参见 M. Ronan 的《对称与魔群》（Symmetry and the Monster）。</aside>
 <h2 id="sec16">附录 1　合成列与极大正规子群</h2>
@@ -244,7 +247,7 @@ div.entry span{color:var(--muted)}
 <p>用 \(\mathcal Q\) 来说明这个定理。它有正规子群 \(Z_2=\{1,-1\}\)，但这个子群并非极大。此时 \(\mathcal Q/Z_2\) 是一个有 \(8/2=4\) 个元素的群，元素为 \(\{Z_2,iZ_2,jZ_2,kZ_2\}\)。这是什么群？</p>
 <p>只有两种可能，\(Z_4\) 或者克莱因四元群 \(V=Z_2\otimes Z_2\)。实际上是后者。我们这就来找出 \(\mathcal Q/Z_2\) 和 \(Z_2\otimes Z_2\) 中各元素之间的对应关系。先注意到 \((iZ_2)(iZ_2)=-Z_2=Z_2\)，又有 \((iZ_2)(jZ_2)=kZ_2\)，于是可以作如下对应：\(Z_2\leftrightarrow(+,+)\)，\((iZ_2)\leftrightarrow(-,+)\)，\((jZ_2)\leftrightarrow(+,-)\)，\(kZ_2\leftrightarrow(-,-)\)。可是 \(V\) 有一个由元素 \((+,+)\) 和 \((-,-)\) 组成的正规子群（核实它确实是正规的），这两个元素构成了 \(Z_2\)。因此，刚才已证明等于 \(V\) 的 \(\mathcal Q/Z_2\) 也有一个正规子群 \(Z_2\)。（我承认，这有点绕。列个角色表也许有帮助：\(G=\mathcal Q,\ H=Z_2,\ Q=\mathcal Q/Z_2=V\)。）既然 \(V=\mathcal Q/Z_2\) 确实有正规子群，正规子群 \(Z_2\) 果然不是极大的。</p>
 <aside>† 当然，\(fH\) 指的是 \(f_1H,f_2H,\ldots\)。</aside>
-<!--p13-->
+<span class="pageanchor" id="p67"></span>
 <h2 id="sec17">附录 2　对易子与换位子群</h2>
 <p>这个附录专门来谈术语不统一这件恼人的事。我知道数学家把 \(\langle a,b\rangle\) 称作两个群元素 \(a\) 和 \(b\) 的换位子（commutator）。我想避开这个叫法，因为 commutator（对易子）这个词在量子物理里早已根深蒂固，在那里另有含义。在物理学里，\(A\) 和 \(B\) 的对易子定义为* \([A,B]=AB-BA\)，只有在减号有定义时（比如对量子力学里的矩阵或算符）这样写才有意义。等到<a href="i-3.html">第 I.3 章</a>讨论连续群时，群元素靠近单位元这个概念才有了意义。对靠近单位元的 \(a\simeq I+A,\ b\simeq I+B\)（所谓靠近，是说 \(A\) 和 \(B\) 比起 \(I\) 来很小），就有 \(\langle a,b\rangle=a^{-1}b^{-1}ab\simeq I+[A,B]\)。所以对连续群来说，\(\langle a,b\rangle\) 和 \([A,B]\) 关系密切，但概念上仍然截然不同。</p>
 <p>在正文里，我小心翼翼地避免给 \(\langle a,b\rangle\) 起任何名字。这本书是写给物理学家的。凭我的经验，把 \(\langle a,b\rangle=a^{-1}b^{-1}ab\) 叫作 commutator，总会把一部分学生弄糊涂。还有，学生的一种典型说法是，这俩其实都一样，因为 \(\langle a,b\rangle=a^{-1}b^{-1}ab=I\) 就意味着 \(ab=ba\)，于是 \(ab-ba=0\)。这么一来就更糊涂了，因为群的定义里压根儿就没有 \(-\) 和 \(0\) 这两个符号（想想置换群的例子）。学生接着就会说起环来，可我们眼下又没在谈环。</p>
@@ -266,7 +269,7 @@ div.entry span{color:var(--muted)}
 <li>证明群 \(G\) 到自身的同态映射的核是 \(G\) 的正规子群。</li>
 </ol>
 <aside>† 我忍不住要在这里提一句，也许跟物理有关，在所有交错群 \(A_n\) 中，唯独 \(A_4\) 不是单群。</aside>
-<!--p14-->
+<span class="pageanchor" id="p68"></span>
 <ol start="11">
 <li>计算二面体群的导出子群。</li>
 <li>给定两个群元素 \(f\) 和 \(g\)，证明尽管一般有 \(fg\ne gf\)，但 \(fg\) 与 \(gf\) 等价（即它们在同一个等价类中）。</li>
@@ -292,7 +295,7 @@ div.entry span{color:var(--muted)}
 <li>我偏爱“不变子群”这个说法，胜过“正规子群”。可惜，这就剥夺了我讲一个超级书呆子数学笑话的乐趣。笑话出自保罗·伦特尔恩和艾伦·邓德斯的《万无一失：数学民间幽默选》（Foolproof: A Sampling of Mathematical Folk Humor）。算了，照讲不误。问：什么东西是紫色的，而且子孙后代全给送进精神病院了？答：一颗单葡萄，它连一颗正常的子葡萄都没有。（英语中把 group“群”换成近音的 grape“葡萄”，而 normal 既是“正规的”又是“正常的”。）</li>
 <li>朋友术语通还是不肯罢休，又告诉我们，一个群如果没有阿贝尔正规子群，就叫作半单群。例如，\(S_3\) 不是半单群，因为它含有阿贝尔正规子群 \(A_3\)。</li>
 <li>别跟拓扑学里的同胚映射混淆了。希腊词根 homo 意为“相同”，homeo 意为“相似”。</li>
-<li>过去，有限群似乎跟粒子物理学没多大关系，不过情况或许已经变了。有趣的是，谢尔登·格拉肖在乔治的<!--p15-->《粒子物理学中的李代数》（Lie Algebras in Particle Physics）1982 年第一版的序言里，这样夸奖这本书，说它“开头七页就把有限群论给打发了”。</li>
+<li>过去，有限群似乎跟粒子物理学没多大关系，不过情况或许已经变了。有趣的是，谢尔登·格拉肖在乔治的<span class="pageanchor" id="p69"></span>《粒子物理学中的李代数》（Lie Algebras in Particle Physics）1982 年第一版的序言里，这样夸奖这本书，说它“开头七页就把有限群论给打发了”。</li>
 <li>想读入门介绍，可以看看维基百科等。魔群于 1981 年被发现，1983 年就宣告大功告成，可是整个分类直到 2004 年才真正完成。</li>
 <li>一个天真的物理学家只消把元素数目除一除，看看 \(N(Q)=N(G)/N(H)\) 是否已经是“可能有的”最小数。</li>
 <li>还有人提过 commuter（通勤者），不过听起来太像 commutator 了。它还让我想起一个老掉牙的书呆子笑话：什么东西是紫色的，还天天通勤？一颗阿贝尔葡萄。（英语 commute 既指“通勤”也指“对易”，grape 又谐音 group。）</li>
@@ -310,7 +313,7 @@ if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth
 const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
 for(const h of document.querySelectorAll('article h2')){
  if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
- const list=h.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
  [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
  for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
  if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){

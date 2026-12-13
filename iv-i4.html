@@ -1,0 +1,142 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>覆盖四面体 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="./">全书目录</a>　/　IV.i4</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">双四面体群 \(T'\)</a><a href="#sec2">等价类和不可约表示</a><a href="#sec3">习题</a><a href="#sec4">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>IV.i4</b>　 原书 299–300 页</div><h1>覆盖四面体</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<span class="pageanchor" id="p299"></span>
+<h2 id="sec1">双四面体群 \(T'\)</h2>
+<p>既然知道了 \(SU(2)\) 是 \(SO(3)\) 的二重覆盖，我们自然会想，四面体群 \(T=A_4\) 是不是也能这样覆盖呢？回想<a href="iv-5.html">第 IV.5 章</a>，两个元素 \(U\) 和 \(-U\) 映到同一个旋转 \(R\)。所以，要覆盖 \(T\)，只需逐一考察 \(T\) 中的各个旋转，把 \(SU(2)\) 中映到这些旋转的元素全都写出来。</p>
+<p>从<a href="ii-3.html">第 II.3 章</a>我们知道，\(T\) 的 12 个元素分属四个等价类，即 \(I\)、\(\{r_1,r_2,r_3\}\)、\(\{c,r_1cr_1,r_2cr_2,r_3cr_3\}\) 和 \(\{a,r_1ar_1,r_2ar_2,r_3ar_3\}\)。在这里，这些符号应理解为属于 \(SU(2)\) 的 \(2\times2\) 矩阵。既然 \(U\) 和 \(-U\) 映到同一个旋转 \(R\)，我们就把元素的数目翻一番，得到 24 个元素：</p>
+\[
+\begin{aligned}
+&I,\ r_1,\ r_2,\ r_3,\ c,\ r_1cr_1,\ r_2cr_2,\ r_3cr_3,\ a,\ r_1ar_1,\ r_2ar_2,\ r_3ar_3,\\
+&-I,\ -r_1,\ -r_2,\ -r_3,\ -c,\ -r_1cr_1,\ -r_2cr_2,\ -r_3cr_3,\ -a,\ -r_1ar_1,\ -r_2ar_2,\ -r_3ar_3
+\end{aligned}\tag{1}
+\]
+<p>这 24 个 \(SU(2)\) 矩阵的乘法就定义了 \(T'\)。</p>
+<h2 id="sec2">等价类和不可约表示</h2>
+<p>快说，\(T'\) 有几个等价类？</p>
+<p>你很容易脱口而出，四二得八，八个！可这就错了。<sup>1</sup></p>
+<p>翻回<a href="ii-3.html">第 II.3 章</a>，看看表示 \(r_1\)、\(r_2\) 和 \(r_3\) 的那几个 \(3\times3\) 对角矩阵。举例来说，一眼就能看出 \(r_1^{-1}r_3r_1=r_3\)。我们还学过，三个 \(r_i\) 分别对应于绕三条相互正交的轴旋转 \(\pi\) 角（用几何的语言说，这些轴就是四面体每一对不相邻的棱的中点的连线）。由<a href="iv-5.html">第 IV.5 章</a>可知，绕 \(\vec\varphi\) 方向旋转 \(\varphi=|\vec\varphi|\) 角，可以用 \(SU(2)\) 的元素 \(U=e^{i\vec\varphi\cdot\vec\sigma/2}=\cos\frac{\varphi}{2}\,I+i\,\hat\varphi\cdot\vec\sigma\sin\frac{\varphi}{2}\) 来描述。因此，绕第三轴旋转 \(\pi\) 角对应于 \(i\sigma_3\)。现在，瞧，奇了！</p>
+\[
+r_1^{-1}r_3r_1=(-i\sigma_1)(i\sigma_3)(i\sigma_1)=-i\sigma_3=-r_3\tag{2}
+\]
+<span class="pageanchor" id="p300"></span>
+<p>这表明 \(r_3\) 和 \(-r_3\) 属于同一个等价类。换句话说，\(\{r_1,r_2,r_3,-r_1,-r_2,-r_3\}\) 这六个元素合起来构成一个等价类。</p>
+<p>覆盖群 \(T'\) 只有七个等价类，并没有八个，所以不可约表示也只有七个，并没有八个。于是，\(1^2+1^2+1^2+3^2+2^2+2^2+2^2=24\) 正好满足 \(\sum_r d_r^2=N(G)\) 这一要求。我们用 \(1\)、\(1'\)、\(1''\)、\(3\)、\(2\)、\(2'\) 和 \(2''\) 标记 \(T'\) 的不可约表示。现在你可以算出特征标表了：</p>
+\[
+\begin{array}{ccc|rrrrrrr}
+\hline
+T'&n_c&&1&1'&1''&3&2&2'&2''\\
+\hline
+&1&I&1&1&1&3&2&2&2\\
+Z_2&1&-I&1&1&1&3&-2&-2&-2\\
+Z_4&6&r,-r&1&1&1&-1&0&0&0\\
+Z_6&4&c&1&\omega&\omega^*&0&1&\omega&\omega^*\\
+Z_6&4&a&1&\omega^*&\omega&0&1&\omega^*&\omega\\
+Z_6&4&-c&1&\omega&\omega^*&0&-1&-\omega&-\omega^*\\
+Z_6&4&-a&1&\omega^*&\omega&0&-1&-\omega^*&-\omega\\
+\hline
+\end{array}\tag{3}
+\]
+<p>群 \(T'\) 可能与中微子物理有关。<sup>2</sup></p>
+<h2 id="sec3">习题</h2>
+<ol>
+<li>求循环置换 \(c\) 所属的类在不可约表示 \(2\) 中的特征标。</li>
+<li>明确写出在表示 \(2\) 中代表 \(c\) 的 \(2\times2\) 矩阵。</li>
+<li>算出 \(SU(2)\) 的不可约表示 \(2\)、\(3\)、\(4\)、\(5\)、\(6\) 和 \(7\) 限制到 \(T'\) 上时各自如何分解。</li>
+</ol>
+<h2 id="sec4">注释</h2>
+<aside>
+<ol>
+<li>还真有这么回事。我曾让一个学生构造 \(T'\) 的特征标表，他发现这任务根本没法完成。原来他一上来就认定有八个等价类。</li>
+<li>见 M. C. Chen 和 K. T. Mahanthappa，arXiv: 0904.1721v2 [hep-ph]，以及其中所引文献。较早的工作见 W. M. Feirbairn、T. Fulton 和 W. H. Klink，JMP 5（1964），第 1038 页；K. M. Case、R. Karplus 和 C. N. Yang，Phys. Rev. 101（1956），第 874 页。这里的内容缩编自 Y. Bentov 和 A. Zee，Int. J. Mod. Phys. A 28（2013），1350157。</li>
+</ol>
+</aside>
+<div class="pager"><a href="iv-i3.html">← IV.i3</a><a href="./">全书目录</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>IV.i4 Covering the Tetrahedron</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

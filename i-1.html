@@ -30,6 +30,9 @@ footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
 @media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
 @media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
 
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
 h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
 nav{scrollbar-width:thin}nav a{font-size:14px}
 .bar b a{color:var(--ink)}
@@ -57,14 +60,14 @@ div.entry span{color:var(--muted)}
 <div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
 <div class="meta"><b>I.1</b>　 原书 37–54 页</div><h1>对称性与群</h1>
 <div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
-<h2 id="sec1">对称性与变换</h2>
+<span class="pageanchor" id="p37"></span><h2 id="sec1">对称性与变换</h2>
 <p>对称性在现代理论物理学中占据着核心地位。<sup><a href="#n1">1</a></sup></p>
 <p>词源学家告诉我们，symmetry（对称，本义是“度量相等”）一词源于 geometry（几何，本义是“丈量大地”）。凭直觉，我们觉得等腰三角形比随便画的一个三角形更对称，而等边三角形又比等腰三角形更对称。再往下想，我们觉得正五边形比正方形更对称，正六边形比正五边形更对称，正 \(n+1\) 边形比正 \(n\) 边形更对称。最后，圆比任何正多边形都更对称。</p>
 <p>只要旋转的角度是 \(2\pi/n\) 的整数倍，正 \(n\) 边形就保持不变。这样的旋转一共有 \(n\) 种。\(n\) 越大，这样的旋转就越多。这就是数学家和物理学家觉得正六边形比正五边形更对称的理由。\(6>5\)，证毕。</p>
 <p>可见，要把这种直觉定量化，就该考察所有使几何图形保持原样（即保持不变）的变换所组成的集合。比如，对等腰三角形，我们可以沿着把它平分的那条中线作反射（见图 1a）。</p>
 <p>把这个反射记作 \(r\)，那么使等腰三角形保持不变的变换所组成的集合就是 \(\{I,r\}\)。这里 \(I\) 表示恒等变换，也就是那个什么也不做的变换。反射一次，再反射一次，效果就和恒等变换一样。我们把这句话写成 \(r\cdot r=I\)。</p>
 <p>至于等边三角形，沿着三条中线中的任意一条作反射（图 1b），它都保持不变。绕中心旋转 \(2\pi/3=120^\circ\)（记作 \(R_1\)），或是旋转 \(4\pi/3=240^\circ\)（记作 \(R_2\)），它也保持不变。因此，使等边三角形保持不变的变换所组成的集合就是 \(\{I,r_1,r_2,r_3,R_1,R_2\}\)。这个集合比上一段的集合大。我们觉得等边三角形比等腰三角形更对称，这下就有了定量的说法。注意，\(R_1\cdot R_1=R_2\)，而 \(R_1\cdot R_2=I\)。</p>
-<figure><img width="330" alt="等腰三角形与等边三角形的对称轴" src="assets/fig1.png"><figcaption>图 1　等腰三角形与等边三角形的对称轴</figcaption></figure>
+<span class="pageanchor" id="p38"></span><figure><a href="assets/fig1.png" target="_blank" rel="noopener"><img width="330" alt="等腰三角形与等边三角形的对称轴" src="assets/fig1.png"></a><figcaption>图 1　等腰三角形与等边三角形的对称轴</figcaption></figure>
 <p>使圆保持不变的变换有无穷多个。绕圆心转过任意角度 \(\theta\) 的旋转 \(R(\theta)\) 算在内，沿任意一条过圆心的直线所作的反射也算在内。圆比等边三角形之类的任何正多边形都更对称。</p>
 <h2 id="sec2">物理学中的对称性</h2>
 <p>在物理学中，我们关心给定的物理系统具有哪些对称性。往更抽象的层次上说，我们关心物理学基本定律的对称性。物理学史上最富革命性、最令人惊叹的发现之一，就是物体并非朝着某个固定的“下方”落去，而是朝地心落去。牛顿引力定律没有挑出任何一个特殊的方向，它在旋转下保持不变。</p>
@@ -73,7 +76,7 @@ div.entry span{color:var(--muted)}
 <p>这里我们用离散的指标 \(i\) 给变换编号。一般说来，指标也可以是连续的。事实上，一个变换可以依赖于好几个连续参数。经典的例子就是旋转 \(R(\theta,\phi,\zeta)\)。从写法就能看出，三个角便能把一个旋转完全确定下来。举例来说，在一种标准的参数化方法中，<sup><a href="#n4">4</a></sup>用 \(\theta\) 和 \(\phi\) 这两个角确定沿旋转轴方向的单位矢量，再用 \(\zeta\) 指明绕这根轴要转过多大的角度。</p>
 <h2 id="sec3">群</h2>
 <p>顺着上面的讨论，我们很自然地就能抽象出群的概念来。</p>
-<p>群 \(G\) 由一组对象 \(\{g_\alpha\}\) 构成。这些对象叫作群元素（简称元素），我们可以把它们复合起来（说得通俗些，就是把它们乘起来）。任给两个元素 \(g_\alpha\) 和 \(g_\beta\)，它们的乘积 \(g_\alpha\cdot g_\beta\) 仍然等于 \(G\) 中的某个元素，<sup>∗</sup>姑且叫它 \(g_\gamma\)。换句话说，\(g_\alpha\cdot g_\beta=g_\gamma\)。复合或乘法<sup><a href="#n5">5</a></sup>用一个圆点表示（只要不致混淆，我通常就把它省掉）。形如 \(g_\alpha\cdot g_\beta=g_\gamma\) 的全部关系合在一起，称为这个群的<strong>乘法表</strong>。</p>
+<span class="pageanchor" id="p39"></span><p>群 \(G\) 由一组对象 \(\{g_\alpha\}\) 构成。这些对象叫作群元素（简称元素），我们可以把它们复合起来（说得通俗些，就是把它们乘起来）。任给两个元素 \(g_\alpha\) 和 \(g_\beta\)，它们的乘积 \(g_\alpha\cdot g_\beta\) 仍然等于 \(G\) 中的某个元素，<sup>∗</sup>姑且叫它 \(g_\gamma\)。换句话说，\(g_\alpha\cdot g_\beta=g_\gamma\)。复合或乘法<sup><a href="#n5">5</a></sup>用一个圆点表示（只要不致混淆，我通常就把它省掉）。形如 \(g_\alpha\cdot g_\beta=g_\gamma\) 的全部关系合在一起，称为这个群的<strong>乘法表</strong>。</p>
 <p>复合或乘法（这两个词我们将交替使用）满足以下公理。<sup>†</sup></p>
 <ol>
 <li><strong>结合律。</strong>复合满足结合律，即 \((g_\alpha\cdot g_\beta)\cdot g_\gamma=g_\alpha\cdot(g_\beta\cdot g_\gamma)\)。</li>
@@ -96,12 +99,12 @@ div.entry span{color:var(--muted)}
 <p>‡ 得名于数学家尼尔斯·亨里克·阿贝尔，他是群论的奠基人之一。</p>
 <p>§ 读者也许听说过，在当代物理学中，描述强相互作用、弱相互作用和电磁相互作用的理论以非阿贝尔规范对称性为基础。见第 IX.1 章。</p>
 </aside>
-<h2 id="sec4">群的例子</h2>
+<span class="pageanchor" id="p40"></span><h2 id="sec4">群的例子</h2>
 <p>要想更好地理解群是什么，最好的办法就是多看些例子。对下面每个例子，你都应该亲自验证一下，看看群公理是否都成立。</p>
 <ol>
 <li><p>前面说过，三维欧几里得空间中的旋转是群论的招牌例子，物理学里也几乎离不开它。想象一下，拿一件刚体，比如牛顿的半身像，转上一转。接连旋转两次之后，塑像既然是刚体，就没有发生任何形变，只是朝向变了。因此，两次旋转复合起来仍是一次旋转。</p>
 <p>众所周知，旋转一般不可交换。请看图 2。</p>
-<figure><img width="420" alt="对调两次旋转的次序，书的最终朝向随之改变" src="assets/fig2.png"><figcaption>图 2　对调两次旋转的次序，书的最终朝向随之改变</figcaption></figure>
+<figure><a href="assets/fig2.png" target="_blank" rel="noopener"><img width="420" alt="对调两次旋转的次序，书的最终朝向随之改变" src="assets/fig2.png"></a><figcaption>图 2　对调两次旋转的次序，书的最终朝向随之改变</figcaption></figure>
 <p>笛卡尔教会我们，可以把三维欧几里得空间看成一个线性矢量空间，用三个单位基矢量来建立坐标系。</p>
 \[
 \vec e_x=\begin{pmatrix}1\\0\\0\end{pmatrix},\qquad
@@ -109,10 +112,10 @@ div.entry span{color:var(--muted)}
 \vec e_z=\begin{pmatrix}0\\0\\1\end{pmatrix}.
 \]
 <p>它们分别沿着三个相互正交的方向，习惯上称为 \(x,y,z\) 方向。旋转把每个基矢量变为这三个基矢量的线性组合，因此可以用一个 \(3\times3\) 矩阵来描述。这个旋转群叫作 \(\mathrm{SO}(3)\)。我们会在<a href="i-3.html">第 I.3 章</a>里详细讨论旋转，这里只提一句，旋转矩阵的行列式等于 1。</p></li>
-<li><p>二维欧几里得空间，也就是平面中的旋转，构成一个叫作 \(\mathrm{SO}(2)\) 的群。它由绕垂直于平面的轴所做的所有旋转组成。把转过角度 \(\phi\) 的旋转记作 \(R(\phi)\)，那么</p>
+<span class="pageanchor" id="p41"></span><li><p>二维欧几里得空间，也就是平面中的旋转，构成一个叫作 \(\mathrm{SO}(2)\) 的群。它由绕垂直于平面的轴所做的所有旋转组成。把转过角度 \(\phi\) 的旋转记作 \(R(\phi)\)，那么</p>
 \[R(\phi_1)R(\phi_2)=R(\phi_1+\phi_2)=R(\phi_2)R(\phi_1).\]
 <p>这些旋转彼此可交换。（见图 3。我在剑桥大学圣约翰学院惊奇地发现，这尊狄拉克半身像居然没钉死，可以绕竖直轴旋转。照片里，我正试着给这尊塑像一点半整数的角动量。）</p>
-<figure><img width="270" alt="狄拉克半身像" src="assets/fig3.png"><figcaption>图 3　狄拉克半身像</figcaption></figure>
+<figure><a href="assets/fig3.png" target="_blank" rel="noopener"><img width="270" alt="狄拉克半身像" src="assets/fig3.png"></a><figcaption>图 3　狄拉克半身像</figcaption></figure>
 </li>
 <li><p>置换群 \(S_4\) 把四个排好次序的物体重新排列。这四个物体叫什么都行，比如 \((A,B,C,D)\) 或 \((1,2,3,4)\)。举个例子，一个置换可以把 \(1\to3,\ 2\to4,\ 3\to2,\ 4\to1\)。大家都知道，这样的置换共有 \(4!=24\) 个（因为把 1 变成哪个数有四种选择，轮到 2 就剩三种，轮到 3 就剩两种）。显然，置换群 \(S_n\) 有 \(n!\) 个元素。我们将在<a href="i-2.html">第 I.2 章</a>详细讨论 \(S_n\)。</p></li>
 <li><p>四个物体的偶置换构成群 \(A_4\)。大家也都知道，任一置换要么是偶置换，要么是奇置换（<a href="i-2.html">第 I.2 章</a>会细讲）。\(S_4\) 的 24 个置换中，奇偶各占一半。因此 \(A_4\) 有 12 个元素。那位爱讲术语的老兄告诉我们，\(A\) 代表“交错”（alternating）。</p></li>
@@ -121,7 +124,7 @@ div.entry span{color:var(--muted)}
 <p>顺着这条路走下去，1 的四个四次方根构成群 \(Z_4=\{1,i,-1,-i\}\)，其中就有大名鼎鼎（或说臭名昭著）的 \(i=e^{i\pi/2}\)。</p>
 <p>更一般地，1 的 \(N\) 个 \(N\) 次方根构成群 \(Z_N=\{e^{i2\pi j/N}:j=0,\ldots,N-1\}\)。群元素的复合定义为 \(e^{i2\pi j/N}e^{i2\pi k/N}=e^{i2\pi(j+k)/N}\)。</p>
 <p>来道快问快答题，集合 \(\{1,i,-1\}\) 构成群吗？</p></li>
-<li><p>模为 1 的复数，也就是 \(e^{i\phi}\)，构成一个叫作 \(\mathrm{U}(1)\) 的群，其中 \(e^{i\phi_1}e^{i\phi_2}=e^{i(\phi_1+\phi_2)}\)。由于 \(e^{i(\phi+2\pi)}=e^{i\phi}\)，我们可以把 \(\phi\) 的取值限制在 0 到 \(2\pi\) 之间。按物理学家对严谨性的要求，我们可以把 \(\mathrm{U}(1)\) 看成 \(Z_N\) 的“连续极限”。让 \(N\to\infty\) 且 \(j\to\infty\)，保持比值 \(2\pi j/N=\phi\) 不变，就有 \(e^{i2\pi j/N}\to e^{i\phi}\)。</p></li>
+<span class="pageanchor" id="p42"></span><li><p>模为 1 的复数，也就是 \(e^{i\phi}\)，构成一个叫作 \(\mathrm{U}(1)\) 的群，其中 \(e^{i\phi_1}e^{i\phi_2}=e^{i(\phi_1+\phi_2)}\)。由于 \(e^{i(\phi+2\pi)}=e^{i\phi}\)，我们可以把 \(\phi\) 的取值限制在 0 到 \(2\pi\) 之间。按物理学家对严谨性的要求，我们可以把 \(\mathrm{U}(1)\) 看成 \(Z_N\) 的“连续极限”。让 \(N\to\infty\) 且 \(j\to\infty\)，保持比值 \(2\pi j/N=\phi\) 不变，就有 \(e^{i2\pi j/N}\to e^{i\phi}\)。</p></li>
 <li><p>整数按模 \(N\) 相加，也能得到一个群。例如，在模 5 加法下，集合 \(\{0,1,2,3,4\}\) 构成一个群，其中 \(2+1=3,\ 3+2=0,\ 4+3=2\)，等等。群元素的复合定义为 \(j\cdot k=(j+k)\bmod 5\)。单位元 \(I\) 记作 0。举例来说，2 的逆元是 3，4 的逆元是 1，依此类推。这个群显然是阿贝尔群。</p>
 <p>问一句，你以前见过这个群吗？</p></li>
 <li><p>说来你也许会吃惊，实数在加法下也构成一个群。群元素用实数 \(u\) 表示，\(u\cdot v\equiv u+v\)，这里的符号 \(+\) 就是小学生所说的“加”。你很容易验证各条公理都成立。单位元记作 0，元素 \(u\) 的逆元是 \(-u\)。</p></li>
@@ -150,7 +153,7 @@ z'&=z
 \]
 <p>推动角直接相加。<sup>∗</sup></p>
 <aside>∗ 要证明这一点，请用双曲函数的恒等式。</aside></li>
-<li><p>考虑所有行列式等于 1 的 \(n\times n\) 矩阵 \(M\) 组成的集合。它们在普通矩阵乘法下构成一个群，因为我们在线性代数回顾中已经证明，两个矩阵之积的行列式等于它们各自行列式的乘积，即 \(\det(M_1M_2)=\det(M_1)\det(M_2)\)。于是，若 \(\det(M_1)=1\) 且 \(\det(M_2)=1\)，就有 \(\det(M_1M_2)=1\)，封闭性成立。又因为 \(\det M=1\ne0\)，所以逆矩阵 \(M^{-1}\) 存在。这个群称为 \(\mathrm{SL}(n,\mathbb R)\)，即实特殊线性群。若允许矩阵元取复数，就得到 \(\mathrm{SL}(n,\mathbb C)\)。（行列式为 1 的矩阵称为“特殊”矩阵。）</p></li>
+<span class="pageanchor" id="p43"></span><li><p>考虑所有行列式等于 1 的 \(n\times n\) 矩阵 \(M\) 组成的集合。它们在普通矩阵乘法下构成一个群，因为我们在线性代数回顾中已经证明，两个矩阵之积的行列式等于它们各自行列式的乘积，即 \(\det(M_1M_2)=\det(M_1)\det(M_2)\)。于是，若 \(\det(M_1)=1\) 且 \(\det(M_2)=1\)，就有 \(\det(M_1M_2)=1\)，封闭性成立。又因为 \(\det M=1\ne0\)，所以逆矩阵 \(M^{-1}\) 存在。这个群称为 \(\mathrm{SL}(n,\mathbb R)\)，即实特殊线性群。若允许矩阵元取复数，就得到 \(\mathrm{SL}(n,\mathbb C)\)。（行列式为 1 的矩阵称为“特殊”矩阵。）</p></li>
 </ol>
 <p>从这些例子可以看出，群可以按有限或无限、离散或连续来分类。注意，离散群完全可以有无穷多个元素，整数加法群就是一例。</p>
 <h2 id="sec5">子群的概念</h2>
@@ -168,7 +171,7 @@ z'&=z
 <p>从有限群 \(G\) 中挑一个元素 \(g\)，不断地把它自己乘上去。换句话说，考虑序列 \(\{g,g^2=gg,g^3=g^2g,\ldots\}\)。只要所得的积还不等于单位元，我们就继续乘下去。由于 \(G\) 是有限的，序列迟早会以 \(g^k=I\) 告终。元素的集合 \(\{I,g,g^2,\ldots,g^{k-1}\}\) 构成一个子群 \(Z_k\)。所以，每个有限群都有一批循环子群。如果 \(k\) 恰好等于 \(G\) 的元素个数，那么群 \(G\) 其实就是 \(Z_k\)。</p>
 <h2 id="sec7">拉格朗日定理</h2>
 <p>拉格朗日<sup><a href="#n13">13</a></sup>证明了下面的定理。设有 \(n\) 个元素的群 \(G\) 有一个含 \(m\) 个元素的子群 \(H\)。那么 \(m\) 是 \(n\) 的因数。换句话说，\(n/m\) 是整数。</p>
-<p>证明如下。把 \(H\) 的元素列出来，得到 \(\{h_1,h_2,\ldots,h_m\}\)。（注意，既然 \(H\) 构成一个群，这张清单里必定有 \(I\)。每个元素我们只列一次，所以当 \(a\ne b\) 时，\(h_a\ne h_b\)。）取 \(g_1\in G\) 且 \(g_1\notin H\)（也就是说，\(g_1\) 是 \(G\) 中落在 \(H\) 之外的元素）。考虑清单 \(\{h_1g_1,h_2g_1,\ldots,h_mg_1\}\)，为省笔墨，简记作 \(\{h_1,\ldots,h_m\}g_1\)。注意，这一组元素并不构成群。（你能解释为什么吗？）</p>
+<span class="pageanchor" id="p44"></span><p>证明如下。把 \(H\) 的元素列出来，得到 \(\{h_1,h_2,\ldots,h_m\}\)。（注意，既然 \(H\) 构成一个群，这张清单里必定有 \(I\)。每个元素我们只列一次，所以当 \(a\ne b\) 时，\(h_a\ne h_b\)。）取 \(g_1\in G\) 且 \(g_1\notin H\)（也就是说，\(g_1\) 是 \(G\) 中落在 \(H\) 之外的元素）。考虑清单 \(\{h_1g_1,h_2g_1,\ldots,h_mg_1\}\)，为省笔墨，简记作 \(\{h_1,\ldots,h_m\}g_1\)。注意，这一组元素并不构成群。（你能解释为什么吗？）</p>
 <p>我断言，清单 \(\{h_1g_1,h_2g_1,\ldots,h_mg_1\}\) 上的元素两两不同。用反证法。假如 \(a\ne b\) 却有 \(h_ag_1=h_bg_1\)，那么两边右乘 \((g_1)^{-1}\)（因为 \(G\) 是群，所以逆元存在），便得到 \(h_a=h_b\)。</p>
 <p>我还断言，这张清单上的元素没有一个出现在清单 \(\{h_1,\ldots,h_m\}\) 上。证明很简单。假如对某个 \(a\) 和某个 \(b\) 有 \(h_ag_1=h_b\)，那么 \(g_1=h_a^{-1}h_b\)，这就与 \(g_1\) 不在 \(H\) 中的假设矛盾。注意，\(H\) 是一个群，这一点在这里至关重要。</p>
 <p>接下来，从 \(G\) 中挑一个没在前两张清单上出现过的元素 \(g_2\)，列出 \(\{h_1g_2,h_2g_2,\ldots,h_mg_2\}=\{h_1,h_2,\ldots,h_m\}g_2\)。</p>
@@ -180,18 +183,18 @@ z'&=z
 <p>给定两个群 \(F\) 和 \(G\)（连续的、离散的都行），分别用 \(f\) 和 \(g\) 表示它们的元素。我们可以定义另一个群 \(H\equiv F\otimes G\)，称为 \(F\) 和 \(G\) 的直积，其元素为 \((f,g)\)。你要是愿意，大可把符号 \((f,g)\) 想象成某种古怪字母表里的一个字母。\(H\) 的两个元素 \((f,g)\) 和 \((f',g')\) 的乘积规定为 \((f,g)(f',g')=(ff',gg')\)。\(H\) 的单位元显然是 \((I,I)\)，因为 \((I,I)(f,g)=(If,Ig)=(f,g)\)，而且 \((f,g)(I,I)=(fI,gI)=(f,g)\)。（要是我们迂腐到让人受不了，就会写成 \(I_H=(I_F,I_G)\)，因为三个群 \(H,F,G\) 的单位元 \(I_H,I_F,I_G\) 在概念上截然不同。）</p>
 <p>\((f,g)\) 的逆元是什么？假如 \(F\) 和 \(G\) 分别有 \(m\) 和 \(n\) 个元素，\(F\otimes G\) 有多少个元素？</p>
 <p>显然，\((f,g)\) 的逆元是 \((f^{-1},g^{-1})\)，而 \(F\otimes G\) 有 \(mn\) 个元素。</p>
-<h2 id="sec9">克莱因四元群 V</h2>
+<span class="pageanchor" id="p45"></span><h2 id="sec9">克莱因四元群 V</h2>
 <p>一个简单的例子是 \(Z_2\otimes Z_2\)，它有四个元素，分别为 \(I=(1,1)\)、\(A=(-1,1)\)、\(B=(1,-1)\) 和 \(C=(-1,-1)\)。比如，我们有 \(AB=(-1,-1)=C\)。注意，要把这个群和由 \(1,i,-1,-i\) 这四个元素组成的群 \(Z_4\) 区分开。在 \(Z_2\otimes Z_2\) 中，任何元素的平方都等于单位元，\(Z_4\) 却没有这个性质。特别地，\(i^2=-1\ne 1\)。</p>
 <p>顺便一提，\(Z_2\otimes Z_2\) 又叫克莱因四元群（德语叫 <i>Vierergruppe</i>，就是“四元群”的意思），记作 \(V\)。历史上，它在克莱因的纲领中起过重要作用。</p>
 <p>注意，把 \(F\) 看作 \(F\otimes G\) 的子群时，它的元素写成 \((f,I)\)。同样，\(G\) 的元素写成 \((I,g)\)。显然，\((f,I)\) 与 \((I,g)\) 可交换。</p>
 <p>从小群造出大群，取直积这招似乎有点“取巧”，不过大自然好像也用上了这一招。描述强相互作用、弱相互作用和电磁相互作用的理论，就是以群<sup>∗</sup> \(\mathrm{SU}(3)\otimes\mathrm{SU}(2)\otimes\mathrm{U}(1)\) 为基础的。</p>
-<aside>∗ 记号 \(\mathrm{SU}(n)\) 和 \(\mathrm{U}(n)\) 到第 IV.4 章再详细解释。</aside>
+<aside>∗ 记号 \(\mathrm{SU}(n)\) 和 \(\mathrm{U}(n)\) 到<a href="iv-4.html">第 IV.4 章</a>再详细解释。</aside>
 <h2 id="sec10">一点点<sup><a href="#n14">14</a></sup>历史趣闻：“一股亲切的人情味”</h2>
 <p>“群论创始人”这个令人眼馋的头衔究竟该归谁，数学史家们争论过一番。有力的竞争者包括柯西、拉格朗日、阿贝尔、鲁菲尼和伽罗瓦。早期的一些概念无疑要归功于拉格朗日，但论起感情上最偏爱谁，那就非埃瓦里斯特·伽罗瓦莫属了。谁让他有那么一段浪漫至极的故事呢！年仅二十岁的他，在那场夺去他性命的决斗前夜，奋笔疾书，记下自己的数学思想。引发决斗的究竟是一位名叫迪莫泰尔的年轻女子的名誉，还是伽罗瓦的政治信仰<sup>†</sup>（他曾为此入狱），看来至今还没有定论。无论如何，他是头一个用“群”这个词的人。选得妙。</p>
 <aside>† 伽罗瓦是个热烈的共和派（意思是他反对君主制，可不是说他反对美国民主党）。</aside>
 <p>不过，借用数学家 G. A. 米勒的话来说，争论谁创立了群论，本来就是件傻事。</p>
 <blockquote><p>我们总爱把开创某一宏大理论的荣誉归给一个人，就像我们常把基本定理归在某些人名下一样，而这些人往往只是在定理的发展过程中添了一小笔。因此，听说某人创立了某个宏大理论，一般不必太当真。不过，这样说倒也添了一股亲切的人情味，唤起我们心中那份高尚的敬佩与感激。这样说还有一层好处，能让我们看到历史的背景，感受到种种推动理论发展的力量，免得眼前只剩下一幅冷冰冰、静止不动的画面。看事情时，若处处都能感受到事物的发展，所见便更能给人以启发。<sup><a href="#n15">15</a></sup></p></blockquote>
-<p>尽管物理学向来要考虑对称性，直到量子力学问世，物理学才变得离不开群论。原因留到<a href="iii-1.html">第 III.1 章</a>再讲。尤金·维格纳<sup><a href="#n16">16</a></sup>在 1963 年获得诺贝尔奖，很大程度上正是因为他把群论用到了物理学中。据他回忆，约在 1929 年他刚开始用群论的时候，老一辈物理学家（包括当时五十岁的爱因斯坦）反对得可厉害了。<sup><a href="#n17">17</a></sup>薛定谔对他说，虽说用群论推导原子光谱学中的某些结果挺漂亮，可“五年以后肯定没人再这么干了”。唉，他做理论物理学家可比做预言家高明多了！</p>
+<span class="pageanchor" id="p46"></span><p>尽管物理学向来要考虑对称性，直到量子力学问世，物理学才变得离不开群论。原因留到<a href="iii-1.html">第 III.1 章</a>再讲。尤金·维格纳<sup><a href="#n16">16</a></sup>在 1963 年获得诺贝尔奖，很大程度上正是因为他把群论用到了物理学中。据他回忆，约在 1929 年他刚开始用群论的时候，老一辈物理学家（包括当时五十岁的爱因斯坦）反对得可厉害了。<sup><a href="#n17">17</a></sup>薛定谔对他说，虽说用群论推导原子光谱学中的某些结果挺漂亮，可“五年以后肯定没人再这么干了”。唉，他做理论物理学家可比做预言家高明多了！</p>
 <p>不过，在群论上帮过维格纳的儿时好友约翰·冯·诺伊曼<sup><a href="#n18">18</a></sup>宽慰他说：“嗐，这帮老古董。再过五年，每个学生都会学群论，这会是件再自然不过的事。”<sup><a href="#n19">19</a></sup></p>
 <p>泡利<sup><a href="#n20">20</a></sup>造了个词，叫作“<i>die Gruppenpest</i>”（“群论瘟疫”，也就是“群论这档子烦人的事”），大概颇能传达当时大家的心情。别忘了，那会儿量子力学的古怪劲儿还新鲜着呢，再来这么一大堆数学，年纪大的人恐怕就消化不了了。</p>
 <h2 id="sec11">乘法表：“恰好出现一次”规则</h2>
@@ -208,7 +211,7 @@ g_i&amp;&amp;g_i g_j&amp;\\
 <p>当然，把“行”字换成“列”字，同样的论证还可以再来一遍。</p>
 <p>当 \(n\) 很小时，我们很容易构造出一切可能的乘法表，因而也就能构造出一切可能的 \(n\) 阶有限群。拿 \(n=4\) 来做个示范吧。为了便于教学，我们要用两种不同的办法来做，一种费劲，<sup>∗</sup>另一种“巧妙”。</p>
 <aside>∗ 听我课的一位本科生建议把这个费劲的办法也讲一讲，因为两种办法中，这一种更有启发性。我同意他的看法，教科书里巧妙的证明往往太多了。</aside>
-<h2 id="sec12">四阶有限群：笨办法</h2>
+<span class="pageanchor" id="p47"></span><h2 id="sec12">四阶有限群：笨办法</h2>
 <p>先来用蛮力，慢慢地一步一步算。把四个元素叫作 \(I,A,B,C\)。</p>
 <ol>
 <li><p>根据单位元的定义，第一行和第一列不假思索就能填出来。</p>
@@ -247,7 +250,7 @@ C & C & & & \\\hline
 \]
 </li>
 <li><p>再用一次“恰好出现一次”规则，第 4 格只能填 \(C\) 或 \(I\)。填 \(I\) 就意味着 \(BA=I\)，从而 \(B=A^{-1}\)，但从乘法表的第二行我们已经知道 \(AB=C\ne I\)。所以第 4 格只能填 \(C\)。于是第 5 格填 \(I\)，第 6 格填 \(A\)。</p></li>
-<li><p>最后，根据“恰好出现一次”规则，第四列剩下的三个空格也就唯一确定了。我们得到<sup><a href="#n22">22</a></sup></p>
+<span class="pageanchor" id="p48"></span><li><p>最后，根据“恰好出现一次”规则，第四列剩下的三个空格也就唯一确定了。我们得到<sup><a href="#n22">22</a></sup></p>
 \[
 \begin{array}{c|cccc}\hline
  & I & A & B & C\\\hline
@@ -285,7 +288,7 @@ C & C & B & & \\\hline
 \end{array}
 \]
 </li>
-<li><p>剩下四个空格，看起来可以这样填</p>
+<span class="pageanchor" id="p49"></span><li><p>剩下四个空格，看起来可以这样填</p>
 \[
 \begin{array}{cc}\hline I&A\\ A&I\\\hline\end{array}
 \]
@@ -313,7 +316,7 @@ C & C & B & A & I\\\hline
 <aside><strong>译注</strong>　这里要看的是第几次幂<strong>首次</strong>等于 \(I\)。只要有一个元素的阶为 4，它就生成整个群，群同构于 \(Z_4\)。排除了所有四阶元素后，拉格朗日定理保证每个非单位元的阶都是 2，这才得到另一种群。</aside>
 <p>倘若你精力充沛又有干劲，不妨试着构造出所有可能的 \(n\) 阶有限群，看看自己能把 \(n\) 做到多大。<sup><a href="#n23">23</a></sup>给个小提示：\(n\) 是素数时就容易了。</p>
 <h2 id="sec14">群的展示</h2>
-<p>碰上大群，想把乘法表整个儿写下来，显然是件吃力不讨好的事。要定义一个有限群，我们可以像前面那些例子一样，指明它的性质，也可以给出它的<strong>展示</strong>（presentation）<sup><a href="#n24">24</a></sup>。所谓展示，就是列出一组元素（有时称为<strong>生成元</strong>），群中其余的元素都可以用它们通过群乘法得到，再列出生成元所满足的基本关系。下面这种记法的意思一看就明白了。群 \(Z_4\) 和 \(Z_2\otimes Z_2\) 的展示分别为</p>
+<span class="pageanchor" id="p50"></span><p>碰上大群，想把乘法表整个儿写下来，显然是件吃力不讨好的事。要定义一个有限群，我们可以像前面那些例子一样，指明它的性质，也可以给出它的<strong>展示</strong>（presentation）<sup><a href="#n24">24</a></sup>。所谓展示，就是列出一组元素（有时称为<strong>生成元</strong>），群中其余的元素都可以用它们通过群乘法得到，再列出生成元所满足的基本关系。下面这种记法的意思一看就明白了。群 \(Z_4\) 和 \(Z_2\otimes Z_2\) 的展示分别为</p>
 \[
 Z_4:\ \langle A\mid A^4=I\rangle \tag{4}
 \]
@@ -325,7 +328,7 @@ Z_2\otimes Z_2:\ \langle A,B\mid A^2=B^2=I,\ AB=BA\rangle \tag{5}
 <h2 id="sec15">同态与同构</h2>
 <p>从群 \(G\) 到群 \(G'\) 的映射 \(f:G\to G'\)，如果保持 \(G\) 的乘法结构，也就是说，如果 \(f(g_1)f(g_2)=f(g_1g_2)\)，就称为<strong>同态</strong>。显然，这个条件意味着 \(f(I)=I\)（说得更严格些，\(G\) 的单位元映到 \(G'\) 的单位元）。如果这个映射既是单射又是满射，那么这个同态就是<strong>同构</strong>。</p>
 <p>现在我们可以回答前面提出的问题了。模 \(N\) 的整数加法群确实与 \(Z_N\) 同构。<sup>∗</sup></p>
-<aside>∗ 模 \(N\) 的整数加法群居然也能与乘法群 \(Z_N\) 同构。由此不难预见，到了量子力学里，有些同学会把角动量的加法和乘法混淆。我们将在第 IV.3 章讨论这个问题。</aside>
+<aside>∗ 模 \(N\) 的整数加法群居然也能与乘法群 \(Z_N\) 同构。由此不难预见，到了量子力学里，有些同学会把角动量的加法和乘法混淆。我们将在<a href="iv-3.html">第 IV.3 章</a>讨论这个问题。</aside>
 <p>来看一个更有意思的例子，\(Z_2\otimes Z_4\)。这里我们用加法记号，把元素写成 \((n,m)\)，按下面的规则复合：</p>
 \[
 (n,m)\cdot(n',m')=\big((n+n')\bmod 2,\ (m+m')\bmod 4\big).
@@ -345,7 +348,7 @@ Z_2\otimes Z_2:\ \langle A,B\mid A^2=B^2=I,\ AB=BA\rangle \tag{5}
 \end{aligned}
 \]
 <p>又回到了起点。这样，我们就可以用环面上的一个 \(2\times4\) 的离散矩形点阵来描绘 \(Z_2\otimes Z_4\)（见图 4）。</p>
-<figure><img width="170" alt="环面上的二乘四离散格点" src="assets/fig4.png"><figcaption>图 4　环面上的二乘四离散格点</figcaption></figure>
+<figure><a href="assets/fig4.png" target="_blank" rel="noopener"><img width="170" alt="环面上的二乘四离散格点" src="assets/fig4.png"></a><figcaption>图 4　环面上的二乘四离散格点</figcaption></figure>
 <p>接下来，事情有些出人意料了。考虑由 \((n,m)\) 组成的 \(Z_2\otimes Z_3\)，这回复合的结果是 \(\big((n+n')\bmod 2,\ (m+m')\bmod 3\big)\)。我们仍从 \((0,0)\) 出发，一次次加上 \((1,1)\)：</p>
 \[
 \begin{aligned}
@@ -359,7 +362,7 @@ Z_2\otimes Z_2:\ \langle A,B\mid A^2=B^2=I,\ AB=BA\rangle \tag{5}
 <p>所以，\(Z_2\otimes Z_3\) 与 \(Z_6\) 同构，它们根本就是同一个群。注意，要使 \(Z_p\otimes Z_q\) 与 \(Z_{pq}\) 同构，\(p\) 和 \(q\) 只需互素，不必各自都是素数。（想想 \(Z_4\otimes Z_9\) 这个例子。）</p>
 <p>再举一个同构的例子。本章前面介绍的两个群 \(SO(2)\) 和 \(U(1)\) 就是同构的。映射 \(f:SO(2)\to U(1)\) 的定义很简单，\(f(R(\varphi))=e^{i\varphi}\)。</p>
 
-<h2 id="sec16">附录 1　弱化公理</h2>
+<span class="pageanchor" id="p51"></span><h2 id="sec16">附录 1　弱化公理</h2>
 <p>定义群的三条公理中，有两条其实可以弱化如下。</p>
 <p>\(2'\). <strong>左单位元存在。</strong>存在一个左单位元 \(I\)，对任意元素 \(g\)，都有 \(Ig=g\)。</p>
 <p>\(3'\). <strong>左逆元存在。</strong>对任意元素 \(g\)，都存在一个元素 \(f\)，使得 \(fg=I\)。</p>
@@ -381,7 +384,7 @@ gI=(kI)I=k(II)=kI=g.
 <p>现在考虑 \(g''(g'g)\) 对 \(S\) 的作用。元素 \(g'g\) 把 \(p_j\) 变成 \(p_j''\)，接着元素 \(g''\) 把 \(p_j''\) 变成 \(p_j'''\)。再来对照一下 \((g''g')g\) 对 \(S\) 的作用。元素 \(g\) 把 \(p_j\) 变成 \(p_j'\)，接着元素 \(g''g'\) 把 \(p_j'\) 变成 \(p_j'''\)。最终结果完全一样，结合律就这样得证了。</p>
 <p>我认识的物理学家大概多半会觉得，像这样从根本上去证明一个一目了然的事实，实在让人受不了。</p>
 
-<h2 id="sec18">附录 3　模群</h2>
+<span class="pageanchor" id="p52"></span><h2 id="sec18">附录 3　模群</h2>
 <p>模群在物理学的好几个领域里都已占有重要地位，弦论和凝聚态物理便是两例。考虑下面这组把一个复数变为另一个复数的变换：</p>
 \[
 z\mapsto\frac{az+b}{cz+d}\tag{6}
@@ -417,7 +420,7 @@ PSL(2,\mathbb Z):\ \langle S,T\mid S^2=I,\ (ST)^3=I\rangle.\tag{10}
 <li>设 \(f(g)\) 是定义在有限群 \(G\) 上的函数，考虑求和 \(\sum_{g\in G}f(g)\)。证明对 \(G\) 中任意元素 \(g'\)，都有恒等式
 \[\sum_{g\in G}f(g)=\sum_{g\in G}f(gg')=\sum_{g\in G}f(g'g).\]
 在<a href="ii-1.html">第 II.1 章</a>和<a href="ii-2.html">第 II.2 章</a>中，我们会一再用到这个恒等式。</li>
-<li>证明 \(Z_2\otimes Z_4\ne Z_8\)。</li>
+<span class="pageanchor" id="p53"></span><li>证明 \(Z_2\otimes Z_4\ne Z_8\)。</li>
 <li>找出所有六阶群。</li>
 </ol>
 <h2 id="sec20">注释</h2>
@@ -425,7 +428,7 @@ PSL(2,\mathbb Z):\ \langle S,T\mid S^2=I,\ (ST)^3=I\rangle.\tag{10}
 <li id="n1">参见拙著《可畏的对称性》（<i>Fearful Symmetry</i>，简称 <i>Fearful</i>）。</li>
 <li id="n2">参见第 VII 部分和第 VIII 部分。</li>
 <li id="n3">我们将在<a href="iii-3.html">第 III.3 章</a>中详细讨论这一点。</li>
-<li id="n4">参见第 IV.7 章。</li>
+<li id="n4">参见<a href="iv-7.html">第 IV.7 章</a>。</li>
 <li id="n5">当然，我们也可以说得更抽象些，说群 \(G\) 是一个配备了映射 \((G,G)\to G\) 的结构，等等。</li>
 <li id="n6">G. 约翰逊在为默里·盖尔曼写的传记《奇异之美》（<i>Strange Beauty</i>）中，提到过这样一个解释交换性的故事。盖尔曼申请读研究生，心仪的学校没录取他，只有麻省理工学院录取了他。他下定决心要自杀。可他随即意识到，自杀和去麻省理工上学这两件事不可交换，于是决定先去麻省理工上学，回头再自杀。顺序可不能反过来。</li>
 <li id="n7">他是我以前写的两本书《量子场论简明教程》（<i>Quantum Field Theory in a Nutshell</i>）和《爱因斯坦引力理论简明教程》（<i>Einstein Gravity in a Nutshell</i>）中出场的几个人物之一。下文分别简称这两本书为 <i>QFT Nut</i> 和 <i>G Nut</i>。</li>
@@ -441,7 +444,7 @@ PSL(2,\mathbb Z):\ \langle S,T\mid S^2=I,\ (ST)^3=I\rangle.\tag{10}
 <li id="n17">本章及书中其他地方引用的维格纳讲述的群论早期的故事，都出自《尤金·P. 维格纳回忆录》（<i>The Recollections of Eugene P. Wigner</i>），由维格纳口述，安德鲁·桑顿记录，Plenum Press，1992 年。</li>
 <li id="n18">你也许听说过，利奥·西拉德、尤金·维格纳、约翰·冯·诺伊曼和爱德华·泰勒这四位匈牙利人都是犹太人。他们组成了一个传奇群体，对物理学产生了重大影响。这里按年龄从大到小列出四人的名字，他们出生的时间前后相差不到十年。维格纳自认是四人中反应最慢的。从一些轶事来看，他这么说倒也没有过分自谦。可四人中只有他得过诺贝尔奖。</li>
 <li id="n19">嗯，也不尽然。其实差得远呢。</li>
-<li id="n20">这让我很意外，因为泡利有一项著名的贡献就涉及群论。参见第 VII 部分的插曲。据我读到的材料看，泡利才华横溢，却也性情多变，喜怒无常，随时都乐意开个好玩笑。</li>
+<span class="pageanchor" id="p54"></span><li id="n20">这让我很意外，因为泡利有一项著名的贡献就涉及群论。参见第 VII 部分的插曲。据我读到的材料看，泡利才华横溢，却也性情多变，喜怒无常，随时都乐意开个好玩笑。</li>
 <li id="n21">小时候你背熟了标准的九九乘法表，现在有机会自己编一张了。</li>
 <li id="n22">热衷阴谋论的人或许会注意到，表中出现了美国中央情报局的缩写 CIA，而且足足出现了四次。</li>
 <li id="n23">数学家已经把所有可能的有限群按阶数 \(n\) 一路列了下去，一直列到了大得惊人的 \(n\) 值。</li>
@@ -458,7 +461,7 @@ if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth
 const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
 for(const h of document.querySelectorAll('article h2')){
  if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
- const list=h.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
  [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
  for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
  if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){

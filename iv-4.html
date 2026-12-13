@@ -1,0 +1,316 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>张量与特殊幺正群 SU(N) 的表示 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="./">全书目录</a>　/　IV.4</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">从正交群到幺正群</a><a href="#sec2">量子物理与复数</a><a href="#sec3">群 \(U(N)\)</a><a href="#sec4">作为 \(U(N)\) 子群的 \(SU(N)\)</a><a href="#sec5">\(\Omega^-\) 与掰着指头数数</a><a href="#sec6">\(SU(N)\) 的迹</a><a href="#sec7">搬到楼下去！</a><a href="#sec8">带上下指标的张量</a><a href="#sec9">让指标上楼下楼</a><a href="#sec10">从群到代数</a><a href="#sec11">李代数的结构常数</a><a href="#sec12">\(SU(N)\) 的伴随表示</a><a href="#sec13">把表示乘起来</a><a href="#sec14">理论物理中的 \(U(1)\)</a><a href="#sec15">习题</a><a href="#sec16">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>IV.4</b>　 原书 227–243 页</div><h1>张量与特殊幺正群 SU(N) 的表示</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<span class="pageanchor" id="p227"></span>
+<p>这一章颇为繁复，我先给你画张路线图。既然已经搞定了特殊正交群 \(SO(N)\)，我们就试着把整套做法原封不动地搬到特殊幺正群 \(SU(N)\) 上来。我的教学策略是，凭直觉一路走下去，看看 \(SU(N)\) 的张量是怎么回事。用不了多久，我们就会一头撞上这么个事实，\(SU(N)\) 的张量跟 \(SO(N)\) 的张量不同，必须带两种指标，即上指标和下指标。初学的读者要紧的是明白，这件事并非莫名其妙地从天而降。它只不过反映了一个事实，\(SU(N)\) 里有取复共轭这个基本运算，\(SO(N)\) 里却没有。</p>
+<h2 id="sec1">从正交群到幺正群</h2>
+<p><a href="iv-1.html">第 IV.1 章</a>里我们弄清了特殊正交群 \(SO(N)\) 的张量与表示。现在把那番讨论推广到特殊幺正群 \(SU(N)\) 的张量与表示。粗略地说，这一推广相当于从实数走向复数。</p>
+<p>先来快速回顾一下特殊正交群 \(SO(N)\)。<a href="i-3.html">第 I.3 章</a>讲过，\(SO(N)\) 由 \(N\) 维空间里的旋转组成，<sup>1</sup>也就是所有满足正交条件</p>
+\[O^T O=1\tag{1}\]
+<p>且行列式为 1 的 \(N\times N\) 实矩阵 \(O\)，即</p>
+\[\det O=1\tag{2}\]
+<p>按 \(v\to v'=Ov\) 变换的 \(N\) 分量矢量 \(v\)，由条件 (1) 保证其长度平方 \(v^T v\) 保持不变，或者说是个不变量。<span class="pageanchor" id="p228"></span><a href="iv-3.html">第 IV.3 章</a>提过，\(v^T v\) 不变这个条件，其实蕴含着一个貌似更强的条件，<sup>∗</sup>即任取两个矢量 \(u\) 和 \(v\)，\(u^T v\) 也不变。</p>
+<p>李教给我们解 (1) 的办法，是把单位元附近的旋转写成 \(O\simeq I+A\)。保留到 \(A\) 的最低非零阶，(1) 就变成 \(A^T+A=0\)。于是最一般的 \(A\) 可以写成 \(N(N-1)/2\) 个反对称矩阵的线性组合。</p>
+<aside>译注：原书此处印作 \(A^T-A=0\)，据 (1) 的展开和下文改正。</aside>
+<h2 id="sec2">量子物理与复数</h2>
+<p>做经典物理用的是实数。量子力学一问世，复数就成了物理学不可或缺的一部分。比如，波函数一般就是复的。</p>
+<p>我们想把 \(SO(N)\) 的讨论推广一下，考虑复矢量 \(\psi\) 上的线性变换。原先 \(v=\{v^j,j=1,\ldots,N\}\) 由 \(N\) 个实数组成，现在让 \(\psi=\{\psi^j,j=1,\ldots,N\}\) 由 \(N\) 个复数组成。我们要求线性变换 \(\psi\to\psi'=U\psi\) 使 \(\sum_{j=1}^N\psi^{j*}\psi^j=\psi^{*T}\psi\equiv\psi^\dagger\psi\) 不变。（最后一步定义了复矢量的厄米共轭，即先取复共轭再转置，参见线性代数回顾。）和 \(SO(N)\) 的情形一样，这意味着<sup>†</sup>对任意两个复矢量 \(\zeta\) 和 \(\psi\)，变换 \(\zeta\to U\zeta\) 和 \(\psi\to U\psi\) 使二次型<sup>‡</sup> \(\zeta^\dagger\psi\) 和 \(\psi^\dagger\zeta\) 不变。由于 \(\zeta\) 和 \(\psi\) 是任意的，从 \(\zeta^\dagger U^\dagger U\psi=\zeta^\dagger\psi\) 这个条件就得出要求 \(U^\dagger U=I\)，换句话说，\(U\) 必须是幺正的。</p>
+<h2 id="sec3">群 \(U(N)\)</h2>
+<p>按定义，群 \(U(N)\) 由所有幺正的 \(N\times N\) 矩阵 \(U\) 组成，即</p>
+\[U^\dagger U=I\tag{3}\]
+<p>我们很容易证明 \(U(N)\) 的确是个群。（往下读之前，不妨自己先试试。）</p>
+<p>要证明封闭性，就得证明若 \(U_2\) 和 \(U_1\) 是幺正矩阵，则矩阵 \(U_2U_1\) 也是幺正的。算一下就行，\((U_2U_1)^\dagger U_2U_1=U_1^\dagger U_2^\dagger U_2U_1=U_1^\dagger U_1=I\)。关键在于取厄米共轭会把乘积中各因子的次序颠倒，即 \((U_2U_1)^\dagger=U_1^\dagger U_2^\dagger\)。这又是因为矩阵乘积的转置会颠倒次序，<sup>§</sup>即 \((U_2U_1)^T=U_1^TU_2^T\)。这个事实在证明正交群的封闭性时也起了关键作用。</p>
+<aside>∗ 既然对任意 \(v\)，\(v^T v\) 都不变，就可以把 \(v\) 换成 \(v+\lambda u\)，其中 \(\lambda\) 为任意实数，从而断定 \((v+\lambda u)^T(v+\lambda u)=v^T v+\lambda(u^T v+v^T u)+\lambda^2u^T u\) 不变。由于 \(\lambda\) 是任意的，式中 \(\lambda\) 的系数 \(u^T v+v^T u=2u^T v\) 也不变。</aside>
+<aside>† 和前面一样，把 \(\psi\) 换成 \(\psi+\lambda\zeta\)，这回 \(\lambda\) 是任意复数。</aside>
+<aside>‡ 它们当然互为复共轭。</aside>
+<aside>§ 取复共轭则完全不影响次序。</aside>
+<span class="pageanchor" id="p229"></span>
+<p>至于单位元 \(I\) 的存在，以及每个 \(U\) 都有逆元 \(U^\dagger\)，几乎直接从定义就能看出来。</p>
+<h2 id="sec4">作为 \(U(N)\) 子群的 \(SU(N)\)</h2>
+<p>对正交矩阵，把条件 (1) \(O^TO=1\) 两边取行列式，得到 \((\det O)^2=1\)，所以只有两种可能，\(\det O=\pm1\)。再决定加上条件 (2) \(\det O=1\)，就可以排除一切涉及反射的变换。对幺正矩阵，把条件 (3) \(U^\dagger U=I\) 两边取行列式，得到 \(\det(U^\dagger U)=(\det U^\dagger)(\det U)=(\det U)^*(\det U)=|\det U|^2=1\)，于是可能的取值连成一片，\(\det U=e^{i\alpha}\)，其中 \(0\leq\alpha< 2\pi\)。</p>
+<p>条件</p>
+\[\det U=1\tag{4}\]
+<p>去掉了这个拖在外面的相因子 \(e^{i\alpha}\)。</p>
+<p>与条件 (1) 和 (2) 类似，条件 (3) 和 (4) 定义了群 \(SU(N)\)，它是 \(U(N)\) 的一个很自然的子群。</p>
+<p>也可以换个说法。</p>
+<p>在 \(U(N)\) 这一族群里，有个特别的群 \(U(1)\)，它由所有 \(1\times1\) 幺正矩阵组成，也就是由所有绝对值等于 1 的复数组成。换句话说，\(U(1)\) 由相因子 \(e^{i\varphi}\) 组成，\(0\leq\varphi< 2\pi\)。</p>
+<p>群 \(U(N)\) 里有这么两批群元素。</p>
+<p>第一批是形如 \(e^{i\varphi}I\) 的幺正矩阵，其中 \(I\) 代表 \(N\times N\) 单位矩阵。这些矩阵显然构成 \(U(N)\) 的一个子群，群公理一条不落，全都满足。其实矩阵那一部分（即 \(I\)）平淡无奇，区分各个元素的就是相因子 \(e^{i\varphi}\)。啰嗦了半天，无非是说这个子群跟群 \(U(1)\) 一一对应，索性也叫它 \(U(1)\) 好了。</p>
+<p>\(U(N)\) 的第二批群元素是行列式等于 1 的 \(N\times N\) 幺正矩阵，也就是构成子群 \(SU(N)\) 的特殊幺正矩阵。这一子群的矩阵显然跟形如 \(e^{i\varphi}I\) 的矩阵对易。</p>
+<p>眼下就让我们专心研究由 (3) 和 (4) 定义的群 \(SU(N)\) 吧。（<a href="iv-5.html">第 IV.5 章</a>快结束时，我们会回头再讲 \(U(N)\)。）</p>
+<p>\(SU(N)\) 的故事，情节跟 \(SO(N)\) 的大致相同，关键的差别在于这回打交道的数由实数换成了复数。</p>
+<p>讲正交群时，我从 \(SO(2)\) 和 \(SO(3)\) 讲起，再进到 \(SO(N)\)。我们生活在三维欧几里得空间里，这个顺序当然很有道理。可讲幺正群时，有了研究 \(SO(N)\) 的经验壮胆，我就把教学策略倒过来，从 \(SU(N)\) 讲起。<span class="pageanchor" id="p230"></span>这一章先泛论 \(SU(N)\)，<sup>2</sup>往后几章再专讲 \(SU(2)\) 和 \(SU(3)\)，指出它们有哪些一般的 \(SU(N)\) 所没有的特性。讲过正交群之后，你想必不会惊讶，“低阶”幺正群居然能享有“高阶”幺正群无福享有的特性。跟前面一样，个中缘由就在于相应的反对称符号带有几个指标。</p>
+<h2 id="sec5">\(\Omega^-\) 与掰着指头数数</h2>
+<p>现在咱们高高兴兴地把<a href="iv-1.html">第 IV.1 章</a>里构造 \(SO(N)\) 张量表示的那套做法重来一遍。（你不妨快速复习一下。）从基本表示<sup>∗</sup> \(\psi^i\to\psi'{}^i=U^{ij}\psi^j\) 出发，考虑带 \(m\) 个指标的张量 \(\phi^{i_1i_2\ldots i_m}\)，它按下式变换，\(\phi^{i_1i_2\ldots i_m}\to\phi'{}^{i_1i_2\ldots i_m}=U^{i_1j_1}U^{i_2j_2}\cdots U^{i_mj_m}\phi^{j_1j_2\ldots j_m}\)。你还记得，张量的妙处全在于各个指标独立变换，<sup>†</sup>所以 \(\phi^{i_1i_2\ldots i_m}\) 在指标置换下有什么对称性，\(\phi'{}^{i_1i_2\ldots i_m}\) 就照单全收。（比如，若 \(\phi^{i_1i_2\ldots i_5}\) 对头三个指标全对称，对末两个指标反对称，那么 \(\phi'{}^{i_1i_2\ldots i_5}\) 也对头三个指标全对称，对末两个指标反对称。）</p>
+<p>当当当！就这样，我们构造出了 \(SU(N)\) 的一大堆表示。又一次，要研究 \(SU(N)\) 带 \(m\) 个指标的张量所能呈现的最一般的对称模式，我们就得熬过掌握杨表这一关。也又一次，幸好在许多应用中，甚至也许在大多数应用中（比如粒子物理），我们只需要处理全对称或全反对称之类最简单的对称模式，\(m\) 也很小。（当年别人就这件事给了我一番忠告，如今我转赠给你了，见<a href="iv-1.html">第 IV.1 章</a>。）</p>
+<p>举个例子，来数数 \(SU(3)\) 的三指标全对称张量 \(\phi^{ijk}\) 给出的表示有几维。这一数，可是一项诺贝尔奖获奖工作的一部分呢！</p>
+<p>且不看阔人卖弄花拳绣腿，咱们看穷人一项一项地列出来。<sup>‡</sup>三个指标全等于 3，有 \(\{\phi^{333}\}\)；两个指标等于 3，有 \(\{\phi^{332},\phi^{331}\}\)；一个指标等于 3，有 \(\{\phi^{322},\phi^{321},\phi^{311}\}\)；没有一个指标等于 3，有 \(\{\phi^{222},\phi^{221},\phi^{211},\phi^{111}\}\)。合起来一共有 \(1+2+3+4=10\) 个。所以 \(SU(3)\) 有一个 10 维表示。</p>
+<aside>∗ 当然，这里照例要对重复指标求和，即 \(U^{ij}\psi^j=\sum_j U^{ij}\psi^j\)。</aside>
+<aside>† 如<a href="iv-1.html">第 IV.1 章</a>所说，也许说“平行地变换”更贴切。</aside>
+<aside>‡ 其实，这个办法最保险，别的办法都远远比不上。（读到这里的学生万一还不知道，我就提一句，瑞典人颇有见地，对那些给一般的 \(N\) 和 \(m\) 写出指标置换下具有最一般对称模式的张量维数通式的人，他们通常是不给诺贝尔奖的。）</aside>
+<span class="pageanchor" id="p231"></span>
+<p>20 世纪 60 年代初，实验上已知有九种短命的重子类<sup>∗</sup>粒子，性质相似，质量相近。按<a href="iii-1.html">第 III.1 章</a>的论证，这就暗示九种粒子同属某个对称群的一个不可约表示。盖尔曼猜想强相互作用的对称群是 \(SU(3)\)，又凭着“纯粹的思考”（刚才你就看到了），坚称这类重子一定有十种，九种可不够。第十种重子被取名为 \(\Omega^-\)，它那戏剧性的发现<sup>3</sup>证实了盖尔曼用群论作出的预言。这既是粒子物理史上最激动人心的篇章之一，<sup>†</sup>也揭开了粒子物理学家广泛研究群论的序幕。<sup>4</sup></p>
+<p>其实咱们只是在装穷。你我用归纳法就能轻松算出 \(\{m\}\) 的维数通式，这里 \(\{m\}\) 是 \(SU(N)\) 中带 \(m\) 个指标的全对称张量给出的不可约表示。留作练习！你会发现，到目前为止，数法跟<a href="iv-1.html">第 IV.1 章</a>完全一样。（咱们的手指头哪分得清这是 \(SO(N)\) 的张量还是 \(SU(N)\) 的张量。）</p>
+<h2 id="sec6">\(SU(N)\) 的迹</h2>
+<p>你问了，剔除迹这件事怎么办？</p>
+<p>问得好。<a href="iv-1.html">第 IV.1 章</a>里，我们得减去迹 \(\delta^{ij}\phi^{ijk}\)，所以 \(SO(3)\) 的那个不可约表示有 \(7=(10-3)\) 维，<sup>‡</sup>并没有 10 维。好吧，在这里也如法炮制，不过先看看迹怎么变换，\(\delta^{ij}\phi^{ijk}\to\delta^{ij}(U^{if}U^{jg}U^{kh}\phi^{fgh})=(\delta^{ij}U^{if}U^{jg})(U^{kh}\phi^{fgh})\)。</p>
+<p>咦，坏了！在这个转个不停的世界里，\(\delta^{ij}U^{if}U^{jg}=(U^T)^{fi}\delta^{ij}U^{jg}=(U^TU)^{fg}\) 究竟是个什么东西？它肯定不等于 \(\delta^{fg}\)，可要让 \(\delta^{ij}\phi^{ijk}\) 照我们希望的那样，像带指标 \(k\) 的矢量那样变换，偏偏就得是 \(\delta^{fg}\) 才行。这里讲的是幺正矩阵，\(U^TU\) 这个组合没有什么特殊意义。这样取的“迹”在数学上根本说不通。</p>
+<p>跟正交群的情形不同，我们用不着剔除迹（在那里 \(O^TO\) 当然有特殊意义，它等于单位矩阵）。\(SU(3)\) 的表示 \(\{3\}\) 果然不可约，维数就是 10。盖尔曼说对了。</p>
+<aside>∗ 这只表示它们的质量跟质子和中子相近。详见第 V.2 章。</aside>
+<aside>† 我在第 V.2 章里讲得稍微详细一些。</aside>
+<aside>‡ 回忆一下，\(SO(3)\) 中带 \(j\) 个指标的全对称张量所给出的不可约表示的维数为 \(2j+1\)。特别是，找不到一个整数 \(j\) 使 \(2j+1\) 等于 10。</aside>
+<p>很好，可这又提出了一个更迫切的问题，\(SU(N)\) 的迹该怎么定义呢？线索就在于（有数学头脑的读者一点也不会意外！）等于单位矩阵的那个组合是 \(U^\dagger U\)，不是 \(U^TU\)。<span class="pageanchor" id="p232"></span>除了转置，还得取复共轭。（从物理上说，一个夸克<sup>∗</sup>得跟一个反夸克<sup>†</sup>结合，不能跟另一个夸克结合！）</p>
+<h2 id="sec7">搬到楼下去！</h2>
+<p>现在要讲的是历来让不少初学者犯迷糊的事，怎么突然冒出两种指标来了？我们大可以花里胡哨地大谈什么协变与逆变、矢量空间与对偶矢量空间，诸如此类，用爱因斯坦的话说就是“多少可以省掉的学问”。可咱们不来这一套，咱们跟着爱因斯坦走，来点通俗实用的，紧抓具体问题不放。</p>
+<p>在线性代数回顾里，我已经提过一种常用记法，复矢量带上指标，它的复共轭带下指标。不过，鉴于刚才提到的困惑，还是值得从头说起。</p>
+<p>正如本章开头指出的，二次不变量是 \(\zeta^\dagger\psi=\zeta^{*T}\psi=\sum_{j=1}^N\zeta^{j*}\psi^j\)，不是 \(\zeta^T\psi=\sum_{j=1}^N\zeta^j\psi^j\)。已知 \(\psi^i\to U^{ij}\psi^j\)，取复共轭就得到 \(\psi^{i*}\to(U^{ij})^*\psi^{j*}\)。再注意，这一式可以写成 \(\psi^{i*}\to(U^{T*})^{ji}\psi^{j*}=(U^\dagger)^{ji}\psi^{j*}=\psi^{j*}(U^\dagger)^{ji}\)。最后一步，把 \((U^\dagger)^{ji}\) 和 \(\psi^{j*}\) 这两个复数交换一下位置，当然没问题。现在就能直接验证 \(\psi^{i*}\zeta^i\to\psi^{j*}(U^\dagger)^{ji}U^{ik}\zeta^k=\psi^{j*}\delta^{jk}\zeta^k=\psi^{j*}\zeta^j\) 确实不变。毕竟当初 \(U^\dagger U=I\) 这个条件就是这么来的。</p>
+<p>到这儿，人们发明了一种非常巧妙的记法，写成</p>
+\[\psi_i\equiv\psi^{i*}\tag{5}\]
+<p>一个新东西 \(\psi_i\) 出现了，可它实实在在就是 \(\psi^{i*}\)，丝毫没有神秘之处。起码我们不用再写“\(*\)”了。你也许觉得这么写省不了多少事，“\(*\)”倒是不用写了，却又得写下指标。妙就妙在，不变量 \(\zeta^\dagger\psi=\sum_{j=1}^N\zeta^{j*}\psi^j\) 可以写成 \(\zeta^\dagger\psi=\sum_{j=1}^N\zeta_j\psi^j=\zeta_j\psi^j\)（最后一步采用了重复指标求和约定）。于是，正如这个例子所示，用新记法缩并指标并求和时，应该立下这么一条规矩，只准拿一个上指标和一个下指标缩并求和，决不准拿两个上指标或两个下指标缩并求和。一会儿你就会看到，一般情形下这条规矩怎么用。</p>
+<p>总之，\(SU(N)\) 的定义表示，也叫基本表示，由 \(N\) 个量 \(\psi^j,\ j=1,\ldots,N\) 组成，它们在群元素 \(U\) 作用下按下式变换，</p>
+\[\psi^i\to\psi'{}^i=U^i{}_j\psi^j\tag{6}\]
+<aside>∗ 假如你不知道这个词是什么意思，也许该找本粒子物理的科普书读读了。</aside>
+<aside>† 参看讲 \(SU(3)\) 的第 V.2 章。</aside>
+<span class="pageanchor" id="p233"></span>
+<p>注意，矩阵 \(U\) 的列指标排在行指标的右边，而且降到了楼下，以遵守我们的约定，\(\psi^j\) 上的上指标必须跟一个下指标求和。</p>
+<p>现在我们定义一个记为 \(\psi_i\) 的量，它的变换方式跟 \(\psi^{*i}\) 相同。先前的变换 \(\psi^{i*}\to\psi^{j*}(U^\dagger)^{ji}\) 就译成了 \(\psi_i\to\psi_j(U^\dagger)^j{}_i\)。于是跟 (6) 对应的式子是</p>
+\[\psi_i\to\psi'_i=\psi_j(U^\dagger)^j{}_i\tag{7}\]
+<p>检验一下，\(\zeta_i\psi^i\to\zeta'_i\psi'{}^i=\zeta_j(U^\dagger)^j{}_iU^i{}_k\psi^k=\zeta_j(U^\dagger U)^j{}_k\psi^k=\zeta_j\delta^j{}_k\psi^k=\zeta_j\psi^j\)。一切都很顺当。注意克罗内克 \(\delta\) 带一个上指标和一个下指标。这又一次提醒我们，不能把两个上指标缩并，也不能把两个下指标缩并（一会儿就有例子）。</p>
+<p>总之，上指标用 \(U\) 变换，下指标用 \(U^\dagger\) 变换。</p>
+<h2 id="sec8">带上下指标的张量</h2>
+<p>现在我们明白了，本章前面对 \(SU(N)\) 张量的讨论还不完整。用这套记法，张量既要允许带上指标，也要允许带下指标，先前我们只有上指标。一般来说，\(\phi^{i_1i_2\ldots i_m}_{j_1j_2\ldots j_n}\) 带 \(m\) 个上指标、\(n\) 个下指标。<sup>∗</sup></p>
+<p>本来挺明白的事，泛泛一讲反倒糊涂了，还是举个具体例子看看张量怎么运作吧。张量 \(\phi^{ij}_k\) 按下式变换，</p>
+\[\phi^{ij}_k\to\phi'{}^{ij}_k=U^i{}_lU^j{}_m(U^\dagger)^n{}_k\phi^{lm}_n=U^i{}_lU^j{}_m\phi^{lm}_n(U^\dagger)^n{}_k\tag{8}\]
+<p>正如上节末尾所说，上指标用 \(U\) 变换，下指标用 \(U^\dagger\) 变换。换句话说，变换起来，它就好像等于乘积 \(\psi^i\psi^j\psi_k\) 一样。注意，我没说 \(\phi^{ij}_k\) 等于 \(\psi^i\psi^j\psi_k\)，只说它们的变换方式相同。</p>
+<p>现在知道怎么取迹了，把一个上指标和一个下指标置为相等，再对它们求和。拿眼前的例子来说，考虑 \(\delta^k{}_j\phi^{ij}_k\equiv\phi^{ij}_j\)。（注意，正如前面提到的，克罗内克 \(\delta\) 带一上一下两个指标，提醒我们要拿一个上指标和一个下指标缩并求和。）它的变换是</p>
+\[\phi^{ij}_j\to U^i{}_lU^j{}_m(U^\dagger)^n{}_j\phi^{lm}_n=U^i{}_l\delta^n{}_m\phi^{lm}_n=U^i{}_l\phi^{lm}_m\tag{9}\]
+<p>这里用到了 (3)。换句话说，带指标 \(i=1,2,\ldots,N\) 的 \(\phi^{ij}_j\)（即 \(\phi^{ij}_k\) 的迹）是 \(N\) 个量，它们像矢量的分量一样变换成彼此的线性组合。因此，给定一个张量，总可以减掉它的迹。</p>
+<aside>∗ 咱们的朋友术语老兄告诉我们，上指标叫逆变指标，下指标叫协变指标。上过爱因斯坦引力论课的读者会知道，广义相对论里的张量也带上下指标。</aside>
+<span class="pageanchor" id="p234"></span>
+<p>现在看出先前错在哪儿了。我们误把两个上指标求和定义成了迹，这套形式体系可不允许这样干。</p>
+<p>概括地说，带上下指标的无迹张量给出了 \(SU(N)\) 的表示。往下的讨论你现在应该很熟悉了。群变换不改变张量在指标置换下的对称性。换句话说，给定一个张量 \(\phi^{i_1i_2\ldots i_m}_{j_1j_2\ldots j_n}\)，我们总可以要求它在置换上指标（各个 \(i\)）和置换下指标（各个 \(j\)）时分别具有确定的对称性。注意，上指标和下指标要分开置换。把一个上指标和一个下指标互换毫无意义，打个比方，它们压根儿就不是同一种动物。</p>
+<p>在刚才的具体例子里，可以要求 \(\phi^{ij}_k\) 在交换 \(i\) 和 \(j\) 时对称或者反对称，并且无迹。（这里只有一个下指标，不用操心下指标的对称模式。）因此，对称无迹张量 \(S^{ij}_k=+S^{ji}_k\) 给出的表示维数为 \(\tfrac12 N^2(N+1)-N=\tfrac12 N(N-1)(N+2)\)，反对称无迹张量 \(A^{ij}_k=-A^{ji}_k\) 给出的表示维数为 \(\tfrac12 N^2(N-1)-N=\tfrac12 N(N-2)(N+1)\)。</p>
+<p>总而言之，\(SU(N)\) 的不可约表示由在指标置换下具有确定对称性的无迹张量实现。请你自己核实一下，对 \(SU(N)\) 来说，张量 \(\phi^i\)、\(\phi^{ij}\)（反对称）、\(\phi^{ij}\)（对称）、\(\phi^i_j\) 和 \(\phi^{ij}_k\)（对上指标反对称）所定义的表示，维数依次是 \(N\)、\(N(N-1)/2\)、\(N(N+1)/2\)、\(N^2-1\) 和 \(\tfrac12 N(N-2)(N+1)\)。</p>
+<p>现在，你差不多可以去学强、弱和电磁相互作用的大统一理论了！在广受欢迎的乔治–格拉肖 \(SU(5)\) 理论中，常用的就是这些不可约表示，维数依次是 5、10、15、24 和 45。</p>
+<p>跟讲 \(SO(N)\) 时一样，\(SU(N)\) 的表示也有许多名字。例如，我们可以把带 \(m\) 个上指标和 \(n\) 个下指标的张量给出的表示叫作 \((m,n)\)。也可以用维数来称呼它们，用一个 \(*\) 把下指标居多的表示跟上指标居多的表示区别开来。比如，\((1,0)\) 的别名是 \(\mathbf N\)，\((0,1)\) 的别名是 \(\mathbf N^*\)。当然，两个截然不同的表示碰巧也可能有相同的维数，不过维数比较低的表示通常不会有这种歧义。比如，在流行的 \(SU(5)\) 大统一理论中，已知的夸克和轻子按 \(\mathbf5\) 和 \(\mathbf{10}^*\) 变换。人们常用方括号表示指标反对称，花括号表示指标对称。因此，\(SU(5)\) 的 \(\mathbf{10}\) 又叫作 \([2,0]=[2]\)，如你所见，那个 0（没有下指标）省掉了。同样，\(\mathbf{10}^*\) 又叫作 \([0,2]=[2]^*\)。</p>
+<h2 id="sec9">让指标上楼下楼</h2>
+<p>细心的读者也许已经注意到，我们还没用过条件 (4)，也就是 \(SU(N)\) 里的那个 S。它可以写成</p>
+<span class="pageanchor" id="p235"></span>
+\[\varepsilon_{i_1i_2\ldots i_N}U^{i_1}{}_1U^{i_2}{}_2\cdots U^{i_N}{}_N=1\tag{10}\]
+<p>也可以写成</p>
+\[\varepsilon^{i_1i_2\ldots i_N}U^1{}_{i_1}U^2{}_{i_2}\cdots U^N{}_{i_N}=1\tag{11}\]
+<p>回想一下，这跟<a href="iv-1.html">第 IV.1 章</a>处理 \(SO(N)\) 的办法如出一辙，只不过这里有了上下指标。同样，立刻就能把 (10) 推广为</p>
+\[\varepsilon_{i_1i_2\ldots i_N}U^{i_1}{}_{j_1}U^{i_2}{}_{j_2}\cdots U^{i_N}{}_{j_N}=\varepsilon_{j_1j_2\ldots j_N}\tag{12}\]
+<p>把这个恒等式乘以 \((U^\dagger)^{j_N}{}_{p_N}\) 并对 \(j_N\) 求和，得到</p>
+\[\varepsilon_{i_1i_2\ldots i_{N-1}p_N}U^{i_1}{}_{j_1}U^{i_2}{}_{j_2}\cdots U^{i_{N-1}}{}_{j_{N-1}}=\varepsilon_{j_1j_2\ldots j_N}(U^\dagger)^{j_N}{}_{p_N}\tag{13}\]
+<p>注意，指标 \(p_N\) 是“露在外面”的，不对它求和。显然，反复这么做，想从左边剥下多少个 \(U\) 都行，到了右边就把它们当作 \(U^\dagger\) 放回去。拿 (11) 也可以玩类似的把戏。</p>
+<p>跟 \(SO(N)\) 不同，现在反对称符号有两个了，\(\varepsilon_{i_1i_2\ldots i_N}\) 和 \(\varepsilon^{i_1i_2\ldots i_N}\)，可以用它们随心所欲地升降指标。</p>
+<p>为了不让指标的汪洋大海把咱们淹死，我就不泛论了，举个具体例子来演示怎么升降指标。考虑 \(SU(4)\) 的张量 \(\phi^{ij}_k\)。我们预期张量 \(\phi_{kpq}\equiv\varepsilon_{ijpq}\phi^{ij}_k\) 会像带三个下指标的张量那样变换。两个上指标就可以换成两个下指标了。来检验一下这招到底灵不灵，\(\phi_{kpq}\equiv\varepsilon_{ijpq}\phi^{ij}_k\to\varepsilon_{ijpq}U^i{}_lU^j{}_m(U^\dagger)^n{}_k\phi^{lm}_n=(U^\dagger)^s{}_p(U^\dagger)^t{}_q((U^\dagger)^n{}_k\varepsilon_{lmst}\phi^{lm}_n)=(U^\dagger)^s{}_p(U^\dagger)^t{}_q(U^\dagger)^n{}_k\phi_{nst}\)，果然不出所料。这里用了 (13) 的一种变体，把两个 \(U\) 换成了两个 \(U^\dagger\)。同样，你可以验证 \(\phi^{ijlmn}\equiv\varepsilon^{klmn}\phi^{ij}_k\) 会像带五个上指标的张量那样变换。再多试几个例子，直到掌握窍门为止。</p>
+<p>总之，利用两个（可不是一个！）反对称符号，就能让 \(SU(N)\) 张量的指标上楼下楼。</p>
+<h2 id="sec10">从群到代数</h2>
+<p>跟前面一样，李指点我们，解 (3) 要写出 \(U\simeq I+iH\)，其中 \(H\) 是任意一个“很小”的复矩阵。（把因子 \(i\) 提出来纯粹是图个方便，马上就会看到。）对那个衡量 \(H\) 有多小的参数，只保留到最低非零阶，就有 \(U^\dagger U\simeq(I-iH^\dagger)(I+iH)\simeq I-i(H^\dagger-H)=I\)。于是 (3) 给出 \(H^\dagger=H\)，换句话说，要求 \(H\) 是厄米矩阵。跟 \(SO(N)\) 的情形一样，把无穷小变换反复自乘，一般就可以写成</p>
+\[U=e^{iH}\tag{14}\]
+<p>这就是说，只要 \(H\) 是厄米的，\(U\) 就是幺正的。</p>
+<p>上面的讨论虽已暗含这个结论，还是值得直接检验一下。正如线性代数回顾里所解释的，<span class="pageanchor" id="p236"></span>矩阵的指数可以用幂级数定义，\(U=e^{iH}=\sum_{k=0}^\infty(iH)^k/k!\)。逐项取厄米共轭，得到 \(U^\dagger=\sum_{k=0}^\infty(-iH^\dagger)^k/k!=\sum_{k=0}^\infty(-iH)^k/k!=e^{-iH}\)，所以 \(U^\dagger U=e^{-iH}e^{iH}=I\)。</p>
+<p>接下来，为了施加条件 (4)，得算出 \(\det U\)。利用 \(H\) 总可以对角化这一事实，写出 \(H=W^\dagger\Lambda W\)，其中 \(\Lambda\) 为对角矩阵 \(\operatorname{diag}(\lambda_1,\lambda_2,\ldots,\lambda_N)\)，\(W\) 为幺正矩阵。于是<sup>∗</sup></p>
+\[\begin{aligned}
+\det U&=\det e^{iH}=\det e^{iW^\dagger\Lambda W}=\det(W^\dagger e^{i\Lambda}W)=\det(WW^\dagger)\det e^{i\Lambda}\\
+&=\det e^{i\Lambda}=\prod_{j=1}^Ne^{i\lambda_j}=e^{i\sum_{j=1}^N\lambda_j}=e^{i\operatorname{tr}\Lambda}=e^{i\operatorname{tr}W^\dagger\Lambda W}\\
+&=e^{i\operatorname{tr}H}
+\end{aligned}\tag{15}\]
+<p>（要得到第三个等号，把指数展开成幂级数，再利用 \(W\) 的幺正性。）因此，条件 \(\det U=1\) 意味着<sup>†</sup></p>
+\[\operatorname{tr}H=0\tag{16}\]
+<aside>译注：严格说来，(15) 给出 \(\operatorname{tr}H\in2\pi\mathbb Z\)。在单位元附近取无穷小的 \(H\) 即得 (16)。对一般的 \(U\)，也总可将某个 \(\lambda_j\) 改变 \(2\pi\) 的整数倍，使 \(H\) 无迹而 \(U\) 不变。</aside>
+<p>有了这个关键结果，问题就迎刃而解了。我们只消写出最一般的 \(N\times N\) 无迹厄米矩阵 \(H\)。要看具体怎么做，举例最省事。</p>
+<p>当 \(N=2\) 时，厄米性条件 \(\begin{pmatrix}u&w\\z&v\end{pmatrix}^{\dagger}=\begin{pmatrix}u^*&z^*\\w^*&v^*\end{pmatrix}=\begin{pmatrix}u&w\\z&v\end{pmatrix}\) 意味着 \(u\) 和 \(v\) 是实数，\(w=z^*\)，而无迹条件给出 \(v=-u\)。所以一般地有</p>
+\[H=\begin{pmatrix}u&z^*\\z&-u\end{pmatrix}=\frac12\begin{pmatrix}\theta_3&\theta_1-i\theta_2\\\theta_1+i\theta_2&-\theta_3\end{pmatrix}\tag{17}\]
+<p>其中 \(\theta_1,\theta_2,\theta_3\) 代表三个任意实数。（因子 \(\tfrac12\) 是惯例，部分出于历史原因。我会在<a href="iv-5.html">第 IV.5 章</a>解释为什么要加上它。）</p>
+<p>通常把三个称为泡利矩阵的无迹厄米矩阵定义为</p>
+\[\sigma_1=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad \sigma_2=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\qquad \sigma_3=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\tag{18}\]
+<p>于是最一般的 \(2\times2\) 无迹厄米矩阵 \(H\) 可以写成三个泡利矩阵的线性组合，\(H=\tfrac12(\theta_1\sigma_1+\theta_2\sigma_2+\theta_3\sigma_3)=\sum_{a=1}^3\tfrac12\theta_a\sigma_a\)。这样一来，\(SU(2)\) 的元素就可以写成 \(U=e^{i\theta_a\sigma_a/2}\)（采用重复指标求和约定）。</p>
+<aside>∗ 注意，这是在线性代数回顾里推导的公式 \(\det M=e^{\operatorname{tr}\log M}\) 的一个特例。</aside>
+<aside>† 当然，从无穷小形式 \(U\simeq I+iH\) 也能得到这个结果。保留到 \(H\) 的一阶时，只有 \(H\) 的对角元对 \(\det U\) 有贡献。请验证。</aside>
+<p>对 \(SU(3)\)，照类似的步骤，可以定义八个 \(3\times3\) 无迹厄米矩阵，称为盖尔曼<sup>5</sup>矩阵，</p>
+<span class="pageanchor" id="p237"></span>
+\[\begin{aligned}
+\lambda_1&=\begin{pmatrix}0&1&0\\1&0&0\\0&0&0\end{pmatrix},&
+\lambda_2&=\begin{pmatrix}0&-i&0\\i&0&0\\0&0&0\end{pmatrix},&
+\lambda_3&=\begin{pmatrix}1&0&0\\0&-1&0\\0&0&0\end{pmatrix},\\
+\lambda_4&=\begin{pmatrix}0&0&1\\0&0&0\\1&0&0\end{pmatrix},&
+\lambda_5&=\begin{pmatrix}0&0&-i\\0&0&0\\i&0&0\end{pmatrix},\\
+\lambda_6&=\begin{pmatrix}0&0&0\\0&0&1\\0&1&0\end{pmatrix},&
+\lambda_7&=\begin{pmatrix}0&0&0\\0&0&-i\\0&i&0\end{pmatrix},&
+\lambda_8&=\frac1{\sqrt3}\begin{pmatrix}1&0&0\\0&1&0\\0&0&-2\end{pmatrix}
+\end{aligned}\tag{19}\]
+<p>这样，一般的 \(3\times3\) 无迹厄米矩阵和 \(SU(3)\) 的元素就可以分别写成 \(H=\theta_a\frac{\lambda_a}2\) 和 \(U=e^{i\theta_a\frac{\lambda_a}2}\)，现在指标 \(a\) 从 1 取到 8。注意，泡利矩阵和盖尔曼矩阵的归一化条件分别是 \(\operatorname{tr}\sigma_a\sigma_b=2\delta_{ab}\) 和 \(\operatorname{tr}\lambda_a\lambda_b=2\delta_{ab}\)。</p>
+<p>为了确信自己真懂了，你该动手写出一组线性无关的 \(4\times4\) 无迹厄米矩阵。（不过我很遗憾地通知你，物理学家早已没有拿人名给无迹厄米矩阵命名的习惯了，拿你的名字也不例外。）这样的矩阵有几个？</p>
+<p>说起来，对一般的 \(N\) 又有几个呢？在脑子里把 \(SU(2)\) 的步骤过一遍就行。\(N\) 个对角元（相当于 \(u\) 和 \(v\)）都是实数，加上无迹条件，独立的就有 \(N-1\) 个。对角线下方的 \(\tfrac12N(N-1)\) 个元素（相当于 \(z\)，每个由两个实数确定）等于对角线上方相应元素（相当于 \(w\)）的复共轭。因此，确定一般的 \(N\times N\) 无迹厄米矩阵所需的实数（即相当于 \(\theta_a\) 的那些数）的个数为 \((N-1)+2\cdot\tfrac12N(N-1)=N^2-1\)，这当然也就是线性无关的 \(N\times N\) 无迹厄米矩阵的个数。</p>
+<p>所以，群 \(SU(N)\) 由 \(N^2-1\) 个实参数（相当于那些 \(\theta_a\)）刻画，\(N=2,3,4,5,6,\ldots\) 时，参数的个数依次为 \(3,8,15,24,35,\ldots\)。对照一下，群 \(SO(N)\) 由 \(\tfrac12N(N-1)\) 个实参数刻画，\(N=2,3,4,5,6,\ldots\) 时，参数的个数依次为 \(1,3,6,10,15,\ldots\)。</p>
+<p>注意，刻画 \(SU(2)\) 和 \(SO(3)\) 所需的参数一样多。把这件事记在心里。以后我们还要回头来谈这个重要的观察。<sup>∗</sup></p>
+<aside>∗ 你看出数字上还有哪一处相等，也许颇有意思吗？</aside>
+<p>我说过，我的教学计划是在这一章里接着讲 \(SU(N)\)，介绍对一般的 \(N\) 都成立的那些方面。接下来两章再依次讨论 \(SU(2)\) 和 \(SU(3)\)，着重讲这两个群各自独有的特性。</p>
+<p>有个小得不能再小的问题，可能会让一些学生犯糊涂。刚才我们大费唇舌，讲了区分张量上下指标有多重要。在 \(SU(N)\) 变换下，上指标和下指标的变换方式大不相同（甚至可以说<span class="pageanchor" id="p238"></span>正好相反）。泡利矩阵上的指标 \(a\) 却只是个标签，告诉我们说的是三个泡利矩阵中的哪一个。写成 \(\sigma_a\) 还是 \(\sigma^a\) 全凭高兴。同样，盖尔曼矩阵 \(\lambda_a\) 上的指标 \(a\)，爱写在下面还是上面都行。相应地，“角度” \(\theta^a,\ a=1,\ldots,N^2-1\) 也可以用上标或下标。为了强调这一点，我会故意不遵循统一的约定。<sup>∗</sup></p>
+<h2 id="sec11">李代数的结构常数</h2>
+<p>刚才讲了，\(SU(N)\) 的任意元素都可以写成 \(U=e^{iH}\)，其中 \(H\) 是 \(N^2-1\) 个线性无关的 \(N\times N\) 厄米无迹矩阵 \(T^a\)（\(a=1,2,\ldots,N^2-1\)）的线性组合，所以</p>
+\[U=e^{i\theta^aT^a}\tag{20}\]
+<p>其中 \(\theta^a\) 为实数，对指标 \(a\) 求和。各个 \(T^a\) 称为 \(SU(N)\) 的生成元。指标 \(a\) 有 \(N^2-1\) 个取值，显然不能跟有 \(N\) 个取值的指标 \(i\) 混为一谈。</p>
+<p>现在的讨论跟<a href="i-3.html">第 I.3 章</a>讲正交群时平行。<a href="i-1.html">第 I.1 章</a>里提过，群元素一般不对易。李提议把注意力放在无穷小元素上，以便抓住群乘法的这个本质特征。于是我们就来考虑单位元附近两个简单的幺正矩阵 \(U_1\simeq I+A\) 和 \(U_2\simeq I+B\)。跟<a href="i-3.html">第 I.3 章</a>一样，要度量不对易的程度，就看下面这个量</p>
+\[\begin{aligned}
+U_2^{-1}U_1U_2&\simeq(I-B)(I+A)(I+B)\simeq I+A+AB-BA\\
+&=I+A+[A,B]
+\end{aligned}\tag{21}\]
+<p>偏离 \(U_1\simeq I+A\) 多少，也就是看对易子 \([A,B]\)。你应该注意到，这在形式上跟<a href="i-3.html">第 I.3 章</a>的运算一模一样。其实，唯一的区别是 \(SO(N)\) 的生成元叫 \(J\)，而 \(SU(N)\) 的生成元叫 \(T\)。所以写出 \(A=i\sum_a\theta^aT^a\)，同样地，\(B=i\sum_b\theta'{}^bT^b\)，其中 \(\theta\) 和 \(\theta'\) 很小。于是 \([A,B]=i^2\sum_{ab}\theta^a\theta'{}^b[T^a,T^b]\)，只要算出对易子 \([T^a,T^b]\) 就够了。</p>
+<p>回想线性代数回顾里的内容，两个厄米矩阵 \(H\) 和 \(K\) 的对易子 \([H,K]\) 是反厄米且无迹的（因为 \(([H,K])^\dagger=[K^\dagger,H^\dagger]=[K,H]=-[H,K]\)，且 \(\operatorname{tr}[H,K]=\operatorname{tr}HK-\operatorname{tr}KH=0\)）。</p>
+<p>既然对易子 \([T^a,T^b]\) 是反厄米且无迹的，它也可以写成各个 \(T^c\) 的线性组合乘以 \(i\)，</p>
+\[[T^a,T^b]=if^{abc}T^c\tag{22}\]
+<p>（对指标 \(c\) 求和）。</p>
+<aside>∗ 往后到第 VI.2 章，从更数学化的角度讨论李代数时，我会引入另一套指标，那时指标在上还是在下就真有讲究了。</aside>
+<span class="pageanchor" id="p239"></span>
+<p>还有一种推导 (22) 的办法。想一想，既然 \((U_2U_1)^{-1}U_1U_2\) 是 \(SU(N)\) 的元素，就一定存在某些 \(\varphi^c\)，使它等于 \(I+i\varphi^cT^c+\ldots\)。</p>
+<p>对易关系 (22) 定义了 \(SU(N)\) 的李代数，早在<a href="i-3.html">第 I.3 章</a>就讲过，实数 \(f^{abc}\) 称为这个代数的结构常数。注意，按构造就有 \(f^{abc}=-f^{bac}\)。第 VI.3 章里我们会给出一般性的证明，说明结构常数其实是全反对称的，三个指标中任意两个一交换，它就变号。</p>
+<p>有了泡利矩阵 (18) 和盖尔曼矩阵 (19)，你很容易就能算出 \(SU(2)\) 和 \(SU(3)\) 的结构常数 \(f^{abc}\)。留作练习！</p>
+<p>物理学家把脑袋塞满一个个具体的矩阵，数学家则开动脑筋想象满足<sup>∗</sup> (22) 的抽象对象 \(T^a\)。本章开头，我们把 \(SU(N)\) 定义为行列式等于 1 的幺正矩阵所组成的群。换句话说，我们心目中的群元素，在基本表示中由 \(N\times N\) 矩阵表示。借助张量，我们构造了更高维的表示，在这些表示中，群元素 \(U\) 由更高维的矩阵表示。（例如，对 \(SU(5)\)，除了 \(5\times5\) 矩阵，还可以用 \(10\times10\)、\(15\times15\)、\(24\times24\) 等矩阵来表示 \(U\)。）在每一个这样的表示中，考察单位元附近的元素 \(U\simeq I+i\theta^aT^a\)，就得到 \(T^a\) 的一个相应的表示，\(a=1,\ldots,N^2-1\)。</p>
+<p>说得更琐碎、更明确些，考虑一个 \(d\) 维表示。群元素 \(U\simeq I+i\theta^aT^a\) 由 \(d\times d\) 矩阵 \(D(I+i\theta^aT^a)\) 表示。令 \(\theta\) 为 0，得到 \(D(I)=I_d\)，即 \(d\times d\) 单位矩阵。这有什么稀奇的！相减，或者等价地，对 \(\theta^a\) 求导，就得到<sup>†</sup> \(D(T^a)\)，即表示 \(T^a\) 的 \(d\times d\) 矩阵。例如，在 \(SU(2)\) 的基本表示中，各个 \(D(T^a)\) 就是 \(2\times2\) 泡利矩阵（带上那个“古怪的因子”二分之一）\(\tfrac12\sigma_a\)。</p>
+<p>所以，对 \(SU(5)\)，我们有一组 24 个 \(10\times10\) 矩阵 \(T^a\)，构造出来就满足 (22)。（也可以是 \(15\times15\) 矩阵，或 \(24\times24\) 矩阵，等等。）特别地，在基本表示中，把矩阵 \(T^a\) 第 \(i\) 行第 \(j\) 列的元素记为 \((T^a)^i{}_j\)。</p>
+<p>冒着把一句话说上一万遍的风险，我还要提醒你，\(a\) 和 \(i\) 完全是两码事。标签 \(a\) 的取值是 \(a=1,\ldots,N^2-1\)，它告诉我们说的是 \(N^2-1\) 个矩阵中的哪一个，而取值从 1 到 \(N\) 的指标 \(i\) 和 \(j\) 是矩阵指标。有鉴于此，处理某个具体表示时，有时引入另一套指标 \(p,q,r,\ldots\) 会很方便，它们从 1 取到 \(d=\) 所讨论的表示的维数。</p>
+<p>比如，对 \(SU(5)\) 的表示 \(\mathbf{15}\)，我们可以写下 24 个 \(15\times15\) 矩阵 \((T^a)^p{}_q\)（因此 \(a=1,\ldots,24,\ p,q=1,\ldots,15\)）。注意，除了指明表示，还得指明群（那当然），这一点很要紧。比如，<span class="pageanchor" id="p240"></span>\(SU(15)\) 的基本表示 \(\mathbf{15}\) 就有 224 个 \(15\times15\) 矩阵 \((T^a)^i{}_j\)（因此 \(a=1,\ldots,224,\ i,j=1,\ldots,15\)）。这两组 \(15\times15\) 矩阵彼此毫不相干。</p>
+<aside>∗ 第 VI.2 章里，我们会看看从 (22) 出发能走多远。</aside>
+<aside>† 严格说来，这是物理学家滥用记号。\(D\) 本应是以群元素为自变量的矩阵值函数，怎么拿李代数的生成元当自变量了呢？</aside>
+<p>从某种意义上说，这既不新鲜也不稀奇。比如，对 \(SO(3)\)，我们早就知道，三个生成元 \(J_x,J_y,J_z\) 可以用三个 \((2j+1)\times(2j+1)\) 矩阵表示，其中 \(j=0,1,2,\ldots\)。</p>
+<p>今后我们就遵照物理文献里的通行用法，不再区分生成元 \(T^a\) 和表示这些生成元的矩阵 \(D(T^a)\)。</p>
+<p>考虑任意一个 \(d\) 维不可约表示中的张量 \(\phi\)。在与单位元只差无穷小量的群变换下，它变成 \(\phi\to(I+i\theta^aT^a)\phi\)，所以它的变分为 \(i\theta^aT^a\phi\)，其中 \(T^a\) 取在那个不可约表示中，也就是 \(d\times d\) 矩阵 \((T^a)^p{}_q\)，\(p,q=1,\ldots,d\)。又要冒啰嗦的风险了，可每回到了这里总有学生犯迷糊。把张量 \(\phi\) 明写出来就是 \(\phi^{i_1i_2\ldots i_m}_{j_1j_2\ldots j_n}\)，它带 \(m\) 个上指标和 \(n\) 个下指标，每个指标从 1 取到 \(N\)。但由于种种对称性限制和无迹条件，张量 \(\phi\) 的这些分量并不独立，所以我们常常觉得把 \(\phi\) 的分量标成 \(\phi^p\) 更方便，\(p\) 从 1 取到 \(d\)，即 \(\phi\) 给出的不可约表示的维数。变换导致的变化量就可以写成</p>
+\[\delta\phi^p=i\theta^a(T^a)^p{}_q\phi^q\tag{23}\]
+<p>注意，\(N,m,n\) 稍微大一点，维数 \(d\) 就可能相当大了。</p>
+<h2 id="sec12">\(SU(N)\) 的伴随表示</h2>
+<p>我们在<a href="i-3.html">第 I.3 章</a>和<a href="iv-1.html">第 IV.1 章</a>里已经谈过伴随表示，不过这回讲 \(SU(N)\) 的伴随表示，开头先把以前知道的都撇在一边，稍微换个路子。到头来你会发现，这里和<a href="iv-1.html">第 IV.1 章</a>的讨论在概念上完全相同。</p>
+<p>对 \(SU(N)\) 来说，基本（或定义）不可约表示 \(\mathbf N\) 和它的共轭表示 \(\mathbf N^*\)（分别由 \(\phi^i\) 和 \(\phi_i\) 定义）当然具有，嗯，基本的重要性。还有一个极重要的不可约表示，即无迹张量 \(\phi^i_j\) 定义的表示，称为伴随表示，简称伴随。前面解释过，它的维数是 \(N^2-1\)。</p>
+<p>穷人到这儿就会放胆一猜。照前面的讨论，我们要找 \(N^2-1\) 个 \((N^2-1)\times(N^2-1)\) 矩阵 \((T^a)^p{}_q\)，其中 \(p,q=1,\ldots,N^2-1\)。穷人注意到，指标 \(p,q\) 和指标 \(a\) 的取值范围相同。他猜它们大概都是一类东西，便四下张望，想找个带三个指标 \(a,b,c\) 的家伙，抓来充当 \((T^a)^b{}_c\)。</p>
+<p>猜得漂亮！结构常数 \(f^{abc}\) 简直就在瞪着你呢。</p>
+<p>阔人办事更有条理。刚才那一猜虽说颇有灵气，毕竟还是瞎猜。阔人注意到，按照定义，伴随表示的变换规律是<span class="pageanchor" id="p241"></span> \(\phi^i_j\to\phi'{}^i_j=U^i{}_l(U^\dagger)^n{}_j\phi^l_n=U^i{}_l\phi^l_n(U^\dagger)^n{}_j\)。这就提示我们把 \(\phi^i_j\) 看作按下式变换的矩阵，</p>
+\[\phi\to\phi'=U\phi U^\dagger\tag{24}\]
+<p>注意，若 \(\phi\) 厄米且无迹，它就仍旧厄米且无迹（因为 \(\phi'{}^\dagger=(U\phi U^\dagger)^\dagger=U\phi^\dagger U^\dagger=U\phi U^\dagger=\phi'\)，且 \(\operatorname{tr}\phi'=\operatorname{tr}U\phi U^\dagger=\operatorname{tr}\phi U^\dagger U=\operatorname{tr}\phi\)）。所以不失一般性，可以取 \(\phi\) 为厄米无迹矩阵。（如果 \(\phi\) 是反厄米的，乘上 \(i\) 就行了。）换个说法，给定厄米无迹矩阵 \(X\)，若 \(U\) 是 \(SU(N)\) 的元素，则 \(UXU^\dagger\) 也厄米且无迹。</p>
+<p>可是，一旦把 \(\phi^i_j\) 看作厄米无迹矩阵，就能把它写成一组完备的矩阵 \(T^a,\ a=1,2,\ldots,N^2-1\) 的线性组合，</p>
+\[\phi^i_j=\sum_{a=1}^{N^2-1}A^a(T^a)^i{}_j=A^a(T^a)^i{}_j\tag{25}\]
+<p>这里各个 \(A^a\) 代表 \(N^2-1\) 个实系数。（最后一步只是提醒你，除非另有说明，我们一律采用重复指标求和约定。）比如，对 \(SU(2)\)，这无非是把 \(2\times2\) 厄米无迹矩阵 \(\phi^i_j\) 写成三个泡利矩阵的线性组合。</p>
+<p>我们完全可以认为，给出 \(N^2-1\) 维伴随表示的是这 \(N^2-1\) 个量<sup>∗</sup> \(A^a\)。毕竟，各个 \(A^a\) 无非是那 \(N^2-1\) 个量 \(\phi^i_j\) 的线性组合。（的确，这一切跟<a href="iv-1.html">第 IV.1 章</a>对 \(SO(N)\) 的讨论完全平行。）</p>
+<p>算一算 \(A^a\) 怎么变换，很有启发。把无穷小变换 \(U\simeq1+i\theta^aT^a\) 代入变换律 (24)，有</p>
+\[\phi\to\phi'\simeq(1+i\theta^aT^a)\phi(1+i\theta^aT^a)^\dagger\simeq\phi+i\theta^aT^a\phi-\phi i\theta^aT^a=\phi+i\theta^a[T^a,\phi]\tag{26}\]
+<p>换句话说，第 \(a\) 个生成元作用在伴随表示上给出 \([T^a,\phi]\)。为方便起见，把 (26) 写成无穷小变换引起的 \(\phi\) 的无穷小变化，</p>
+\[\delta\phi=i\theta^a[T^a,\phi]\tag{27}\]
+<p>要知道 \(A^a\) 怎么变换，只要把 \(\phi=A^aT^a\)（即 (25)）代入 (27)，再用 (22)，</p>
+\[(\delta A^b)T^b=\delta(A^bT^b)=i\theta^a[T^a,A^cT^c]=i\theta^a A^c[T^a,T^c]=i\theta^a A^c\,if^{acb}T^b\tag{28}\]
+<p>令 \(T^b\) 的系数相等，得到 \(\delta A^b=-\theta^a f^{acb}A^c\)。跟定义 \(\delta A^b=i\theta^a(T^a)^b{}_cA^c\) 比较，得到</p>
+\[(T^a)^{bc}=-if^{abc}\tag{29}\]
+<aside>∗ 伴随表示在粒子物理中特别重要。在杨–米尔斯理论中，规范玻色子，也就是跟大家熟悉的光子相当的粒子，属于伴随表示。以规范群 \(SU(3)\) 为基础的量子色动力学有 8 个规范玻色子，以 \(SU(2)\otimes U(1)\) 为基础的电弱相互作用有 4 个，以 \(SU(5)\) 为基础的大统一理论有 24 个。见第 IX 部分。</aside>
+<span class="pageanchor" id="p242"></span>
+<p>（前面强调过，指标 \(a,b,c\) 写成上标还是下标都没有什么特殊含义。）这里的结果当然和<a href="iv-1.html">第 IV.1 章</a>的一致。</p>
+<h2 id="sec13">把表示乘起来</h2>
+<p>给定 \(SU(N)\) 的两个张量 \(\phi\) 和 \(\eta\)，前者有 \(m\) 个上指标和 \(n\) 个下指标，后者有 \(m'\) 个上指标和 \(n'\) 个下指标，我们可以考虑一个带 \(m+m'\) 个上指标和 \(n+n'\) 个下指标的张量 \(T\)，其变换方式与乘积 \(\phi\eta\) 相同。然后利用前面讲过的种种运算，即取迹和与反对称符号缩并，把 \(T\) 约化。两个表示相乘在物理中当然具有根本的重要性。<sup>6</sup>第 V.2 章里我们会拿 \(SU(3)\) 来详细做一遍。</p>
+<h2 id="sec14">理论物理中的 \(U(1)\)</h2>
+<p>最后提一句，群 \(U(1)\) 虽然简单到了极点，在理论物理中却至关重要。它由元素 \(e^{i\theta}\)（\(2\pi>\theta\geq0\)）组成，乘法规则为 \(e^{i\theta}e^{i\theta'}=e^{i(\theta+\theta')}\)，因此各元素彼此对易。群论再简单也不过如此了。可是，宇宙的基本事实之一，电荷守恒，对应于这样一种不变性<sup>∗</sup>，把各个带电场乘以 \(e^{i\theta(x)}\) 的某个适当次幂，物理定律保持不变，这里角度 \(\theta\) 是时空坐标 \(x\) 的函数。早在<a href="iii-3.html">第 III.3 章</a>，我就提到过埃米·诺特那影响深远的洞见，守恒定律与对称性相联系。电荷守恒正是其中最著名的例子之一。</p>
+<aside>∗ 随便找本量子场论教科书，查查“规范不变性”这个词，就能找到对这句话的解释。</aside>
+<h2 id="sec15">习题</h2>
+<ol>
+<li>求 \(SU(3)\) 的 \(\{m\}\) 的维数。</li>
+<li>计算 \(SU(2)\) 和 \(SU(3)\) 的结构常数 \(f^{abc}\)。</li>
+<li><a href="ii-4.html">第 II.4 章</a>里我们用到了一个引理，说的是给定幺正对称矩阵 \(U\)，就存在幺正对称矩阵 \(W\)，使得 \(W^2=U\)。证明这个引理。</li>
+</ol>
+<h2 id="sec16">注释</h2>
+<ol>
+<li>记号稍有变动而已，用 \(N\) 和 \(O\) 代替 \(D\) 和 \(R\)。爱默生说过，“一味求一致乃是……”</li>
+<li>写到这里，我在维基百科上碰到这么一则小知识。“奈尔人（Nair，又称 Nayar）是印度的一组种姓，人类学家凯瑟琳·高夫说他们‘并非一个统一的群体（unitary group），而是一类有共同名称的种姓’。”</li>
+<span class="pageanchor" id="p243"></span>
+<li>M. 盖尔曼和 Y. 内埃曼著，《八重道》（<i>The Eightfold Way</i>）。</li>
+<li>几年后，我念研究生时，有位教授告诉我，千万别浪费时间去学贝塞尔函数之类的东西。将来是群论的天下，而群论当时就以这里这种数数的面貌出现。其实，贝塞尔函数跟群论渊源很深。参看本部分的一篇插曲。</li>
+<li>很久以前，我听默里·盖尔曼讲过他发现那些矩阵的故事。故事讲起来有趣，我听着却觉得纯属杜撰。按盖尔曼的说法，他在法国访问时，忽然想到要把泡利矩阵推广一下。每天早上他都从 \(\lambda_{1,2,3}\) 出发，加上 \(\lambda_4\)，算它们的对易子，得到更多的 \(3\times3\) 矩阵，试着让代数封闭起来。可每天手里刚凑齐七个矩阵，就有一位法国同行来拉他去吃午饭。别忘了，“午饭”这个词在法国的意思跟世界上其他地方不同，尤其是在咱们说的那个年代。等到下午老晚了，盖尔曼踉踉跄跄地回到办公室，早就忘了自己干过些什么，至少他是这么说的。第二天早上，一切又得从头来过。盖尔曼把包袱留到最后才抖开，跟他一道吃午饭的那个法国人，正是全世界最权威的李代数专家。物理上的事，事后回头看，样样听起来都简单，甚至不值一提。即便把这一层也算进去，想想盖尔曼的脑力，这故事我还是难以置信。</li>
+<li>例如，在量子场论里，我们把场乘起来构造拉格朗日量。可参看本书第 VII 部分。</li>
+</ol>
+<div class="pager"><a href="iv-3.html">← IV.3</a><a href="./">全书目录</a><a href="iv-5.html">IV.5 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>IV.4 Tensors and Representations of the Special Unitary Groups SU(N)</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

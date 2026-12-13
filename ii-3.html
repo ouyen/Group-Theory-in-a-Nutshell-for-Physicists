@@ -30,6 +30,9 @@ footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
 @media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
 @media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
 
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
 h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
 nav{scrollbar-width:thin}nav a{font-size:14px}
 .bar b a{color:var(--ink)}
@@ -58,7 +61,7 @@ div.entry span{color:var(--muted)}
 <div class="meta"><b>II.3</b>　 原书 114–135 页</div><h1>特征标是类的函数</h1>
 <div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
 
-<!--p1-->
+<span class="pageanchor" id="p114"></span>
 <p>这一章<sup>∗</sup>我要用上一章的结果构造各种有限群的特征标表。我强烈建议你别往椅背上一靠，就像读一本人物众多的小说似的读下去。构造特征标表是项得亲自上场的运动。相信我，对喜欢数学的人来说，构造特征标表可是相当有趣的。</p>
 <p>动手之前，先来归纳一下已经得到的几个重要结果。</p>
 <p>不可约表示的维数满足</p>
@@ -74,7 +77,7 @@ div.entry span{color:var(--muted)}
 \[\sum_g D^{(r)\dagger}(g)^i{}_jD^{(s)}(g)^k{}_l=\frac{N(G)}{d_r}\delta^{rs}\delta^i_l\delta^k_j\tag{5}\]
 <aside>∗ 想必用不着我提醒，学群论能让你更好地把握品格，更懂得欣赏格调。（译注：英文 character 兼有“特征标”“人物”和“品格”之意，class 既指“类”，又指“格调”。）</aside>
 <aside>† 注意，令 \(c\) 和 \(c'\) 都等于只含单位元的那个类，就从 (3) 得到特例 (1)。</aside>
-<!--p2-->
+<span class="pageanchor" id="p115"></span>
 <p>我们还从 (2) 导出了两个结果，给出了不可约表示 \(r\) 在一个给定的（可能可约的）表示中出现的次数 \(n_r\)。</p>
 \[\sum_c n_c\chi^*(c)\chi(c)=N(G)\sum_r n_r^2\tag{6}\]
 <p>以及</p>
@@ -87,7 +90,7 @@ div.entry span{color:var(--muted)}
 \[\begin{array}{ccc|ccc}\hline A_3&n_c&&\mathbf1&\mathbf1'&\mathbf1''\\\hline &1&I&1&1&1\\Z_3&1&c=(123)&1&\omega&\omega^*\\Z_3&1&a=(132)&1&\omega^*&\omega\\\hline\end{array}\tag{8}\]
 <p>注意，列正交性和行正交性都满足了，因为 \(1+\omega+\omega^*=0\)，也就是说，三个三次单位根的和为 \(0\)。</p>
 <aside>∗ <a href="ii-2.html">第 II.2 章</a>已经解释过本书的约定。等价类从上往下排，不可约表示从左往右排。对每个类 \(c\)，表中列出成员数 \(n_c\)、一个代表元，以及该类中一个成员会生成的循环子群 \(Z_?\)。</aside>
-<!--p3-->
+<span class="pageanchor" id="p116"></span>
 <h2 id="sec2">循环群</h2>
 <p>对 \(A_3\) 的许多考量都适用于任一有 \(N\) 个元素的有限阿贝尔群。有 \(N\) 个等价类就有 \(N\) 个不可约表示，而且全是一维的，才能满足 \(1^2+1^2+\cdots+1^2=N\)。这当然合情合理，因为 \(1\times1\) 矩阵（也就是数）全都彼此对易。再说，我们知道所有不可约表示都是幺正的，所以每个不可约表示给出的无非是某个适当的单位根。</p>
 <p>事实上，由于 \(A_3\) 同构于 \(Z_3\)，这里对 \(A_3\) 的讨论只是 \(Z_N\) 的表示问题的一个特例。<a href="ii-2.html">第 II.2 章</a>已经提过，\(Z_N\) 的 \(N\) 个一维不可约表示用整数 \(k=0,1,2,\ldots,N-1\) 标记。群元素 \(e^{i2\pi j/N}\) 由 \(D^{(k)}(e^{i2\pi j/N})=e^{i2\pi kj/N}\) 表示（所以 \(k=0\) 给出平凡的恒等表示）。那里还提到，对 \(Z_N\)，特征标正交性 (2) 给出</p>
@@ -101,7 +104,7 @@ div.entry span{color:var(--muted)}
 <p>亲爱的读者，先别往下读，你能看出哪里错了吗？</p>
 <p>糊涂君不知不觉中犯了个粗心的错误。你我委婉地指出，既然现在群里有了 \((23)\)，\(c=(123)\) 和 \(a=(132)\) 就等价了，它们在 \(A_3\) 中分属的两个类也就合并了。</p>
 <p>所以，\(S_3\) 跟 \(A_3\) 一样，也只有三个等价类。不可约表示只有三个，哪来四个！现在一切都对上了，\(1^2+1^2+2^2=6\)。按维数称这几个不可约表示为 \(\mathbf1,\bar{\mathbf1},\mathbf2\)。</p>
-<!--p4-->
+<span class="pageanchor" id="p117"></span>
 <p>现在来构造特征标表。注意，照例可以不假思索地填好第一列和第一行。</p>
 \[\begin{array}{ccc|ccc}\hline S_3&n_c&&\mathbf1&\bar{\mathbf1}&\mathbf2\\\hline &1&I&1&1&2\\Z_3&2&(123),(132)&1&1&-1_{\,x}\\Z_2&3&(12),(23),(31)&1&-1&0_{\,y}\\\hline\end{array}\tag{10}\]
 <p>这里 \(\bar{\mathbf1}\) 表示符号表示，置换为偶或奇，取值就相应为 \(+1\) 或 \(-1\)。这也解释了它为什么没有出现在 \(A_3\) 里。的确，把 \(S_3\) 限制到 \(A_3\) 上，\(\bar{\mathbf1}\) 就变成了 \(\mathbf1\)。</p>
@@ -112,7 +115,7 @@ div.entry span{color:var(--muted)}
 <p>特征标表既已构造出来，我们也许想把二维表示矩阵明确写出来。事实上，特征标表包含的信息足以确定具体的表示矩阵，对较小的群尤其如此。</p>
 <p>单位元 \(I\) 当然用 \(2\times2\) 单位矩阵表示。要明确写出表示矩阵，就得选定一组基。我们选一组使 \((123)\) 和 \((132)\) 都对角化的基。根据这些表示矩阵必为幺正矩阵的定理，以及这两个元素生成一个 \(Z_3\) 子群的事实，我们确定<sup>∗</sup> \((123)\sim\begin{pmatrix}\omega&0\\0&\omega^*\end{pmatrix}\)，\((132)\sim\begin{pmatrix}\omega^*&0\\0&\omega\end{pmatrix}\)。（哪个配哪个全凭约定。）两个矩阵的迹都等于 \(\omega+\omega^*=-1\)，跟特征标表一致。</p>
 <aside>∗ 从现在起，用 \(\sim\) 表示“由……表示”。</aside>
-<!--p5-->
+<span class="pageanchor" id="p118"></span>
 <p>接下来，\((12),(23),(31)\) 呢？糊涂君凑过来，有根有据地猜了一把，表示它们的准是三个泡利矩阵 \(\begin{pmatrix}0&1\\1&0\end{pmatrix},\begin{pmatrix}0&-i\\i&0\end{pmatrix},\begin{pmatrix}1&0\\0&-1\end{pmatrix}\)。听来很在理，既无迹（符合特征标表），又幺正。</p>
 <p>可是，糊涂君，表示矩阵得满足乘法表呀。让 \(\begin{pmatrix}0&1\\1&0\end{pmatrix}\) 表示 \((12)\)。既然 \((12)(123)=(12)(12)(23)=(23)\)，表示 \((23)\) 的就是 \(\begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}\omega&0\\0&\omega^*\end{pmatrix}=\begin{pmatrix}0&\omega^*\\\omega&0\end{pmatrix}\)。所以糊涂君猜错了。表示三个对换 \((12),(23),(31)\) 的分别是 \(\begin{pmatrix}0&1\\1&0\end{pmatrix},\begin{pmatrix}0&\omega^*\\\omega&0\end{pmatrix},\begin{pmatrix}0&\omega\\\omega^*&0\end{pmatrix}\)。</p>
 <p>做几个简单的检验。它们幺正、无迹，而且各自生成 \(Z_2\)，因为比方说 \(\begin{pmatrix}0&\omega^*\\\omega&0\end{pmatrix}\begin{pmatrix}0&\omega^*\\\omega&0\end{pmatrix}=\begin{pmatrix}1&0\\0&1\end{pmatrix}\)。还可以多核对几项乘法表，譬如 \((23)(31)=(231)=(123)\)，果然有 \(\begin{pmatrix}0&\omega^*\\\omega&0\end{pmatrix}\begin{pmatrix}0&\omega\\\omega^*&0\end{pmatrix}=\begin{pmatrix}\omega&0\\0&\omega^*\end{pmatrix}\)。也可以核对行正交性，比如头两行，\(1\cdot1+1\cdot1+2\cdot(-1)=1+1-2=0\)，正合要求。</p>
@@ -124,7 +127,7 @@ div.entry span{color:var(--muted)}
 <p>你也许还记得<a href="i-1.html">第 I.1 章</a>讲过，\(S_3\) 也是等边三角形的不变群。两个元素 \((123)\) 和 \((132)\) 分别对应于转过 \(2\pi/3\) 和 \(4\pi/3\) 的旋转，三个对换 \((12),(23),(31)\) 对应于关于三条中线的反射。如果把三角形的三个顶点标为 \(a,b,c\) 或 \(1,2,3\)，就可以把它们看成 \(S_3\) 所置换的物件。</p>
 <p>这一点把群论和几何巧妙地联系了起来。</p>
 <p>糊涂君问：“你是说把 \(1,2,3\) 写在三个顶点上？那顶点就能区分开了，转过 \(2\pi/3\) 就不能让三角形保持不变了呀。”</p>
-<p>不，糊涂君。标号只是为了让我们弄清楚在说哪个顶点。三个顶点得看成完全一样。这里说的是你心目中的数学三角形，并非实物。比如，你在一面有横线、背面空白的纸上画个三角形。<!--p6-->那么做一次交换，比如 \((12)\)，就会把纸翻过来，你就能看出这个三角形跟先前的不大一样了。</p>
+<p>不，糊涂君。标号只是为了让我们弄清楚在说哪个顶点。三个顶点得看成完全一样。这里说的是你心目中的数学三角形，并非实物。比如，你在一面有横线、背面空白的纸上画个三角形。<span class="pageanchor" id="p119"></span>那么做一次交换，比如 \((12)\)，就会把纸翻过来，你就能看出这个三角形跟先前的不大一样了。</p>
 <p><a href="ii-1.html">第 II.1 章</a>我说过，\(S_n\) 有个 \(n\) 维表示，就是它的定义表示<sup>1</sup>或基本表示。\(S_3\) 的不可约表示中显然容不下一个三维表示，因而这个定义表示（我们称之为 \(\mathbf3\)）必定可约。</p>
 <p>现在正交定理又要大显身手了。先把 \(\mathbf3\) 的特征标写下来，得到 \(\begin{array}{|c|}\hline3\\\hline0\\\hline1\\\hline\end{array}\)。</p>
 <p>把它看作可以附加在 (10) 的特征标表上的一列。最上面当然是 \(3\)，单位元的特征标总是等于表示的维数。要看懂最下面那一项，注意在 \(\mathbf3\) 中，像 \((12)\) 这样的元素由 \(\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}\) 表示。第三个基矢量纹丝不动，借用拓扑映射的术语，它是个“不动点”。所以迹（也就是特征标）恰为 \(1\)。相比之下，\((123)\) 由 \(\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}\) 表示，没有不动点，所以特征标为零。<sup>2</sup></p>
@@ -133,7 +136,7 @@ div.entry span{color:var(--muted)}
 <p>读者也许已经认出来了，这跟我们开始复习线性代数时碰到的矢量分解是同一个问题。令 \(\begin{pmatrix}3\\0\\1\end{pmatrix}=x\begin{pmatrix}1\\1\\1\end{pmatrix}+y\begin{pmatrix}1\\1\\-1\end{pmatrix}+z\begin{pmatrix}2\\-1\\0\end{pmatrix}\)，求 \(x,y,z\)。（为书写方便，把方格换成了“矢量”记号。）把它写成矩阵方程 \(C\begin{pmatrix}x\\y\\z\end{pmatrix}=\begin{pmatrix}3\\0\\1\end{pmatrix}\)，这里把 (10) 中 \(S_3\) 的特征标表看成矩阵 \(C=\begin{pmatrix}1&1&2\\1&1&-1\\1&-1&0\end{pmatrix}\)。用你的线性代数知识求出 \(C^{-1}\)，验证 \(C^{-1}\begin{pmatrix}3\\0\\1\end{pmatrix}\) 给出上面列出的解。若群的等价类数目很大，就可以把这套手续交给机器去做。</p>
 <p>还可以多做几个检验，例如 \(\mathbf3\) 和 \(\bar{\mathbf1}\) 的正交性给出 \(1\cdot1\cdot3+2\cdot1\cdot0+3\cdot(-1)\cdot1=0\)，正如预期（\(\mathbf3\) 不含 \(\bar{\mathbf1}\)）。另外，由 (6) 得到 \(1\cdot3^2+2\cdot0^2+3\cdot1^2=12=2\cdot6\)，这告诉我们 \(\mathbf3\) 包含两个不可约表示。</p>
 <p>看到了吧，玩这个游戏，粗心算错了还想自己发现不了，可真难。正交定理给出了一整套环环相扣的检验。</p>
-<!--p7-->
+<span class="pageanchor" id="p120"></span>
 <h2 id="sec6">逆元组成的类——实特征标与复特征标</h2>
 <p>给定类 \(c\)，我们（在<a href="i-2.html">第 I.2 章</a>）把 \(c\) 中所有元素的逆元组成的类定义为 \(\bar c\)。由于 \(D(g)\) 幺正，有 \(D(g^{-1})=(D(g))^{-1}=D(g)^\dagger\)。取迹，得到</p>
 \[\chi(\bar c)=\chi(c)^*\tag{12}\]
@@ -149,7 +152,7 @@ div.entry span{color:var(--muted)}
 <li>利用正交定理
 \[\begin{array}{ccc}1&1&1\\1&x&u\\1&y&v\end{array}\tag{14}\]
 <p>利用种种正交约束，如 \(1+x+y=0\)，\(1+|x|^2+|y|^2=3\Rightarrow |x|=|y|=1\) 等等，很快就能定出 \(x=v=\omega,\ y=u=\omega^*\)。</p></li></ol>
-<!--p8-->
+<span class="pageanchor" id="p121"></span>
 <h2 id="sec8">正四面体的不变群 \(T\) 与 \(A_4\)</h2>
 <p>柏拉图特别喜欢正四面体，把它同火联系起来。<sup>4</sup>来求求它的不变群（称作 \(T\)）的特征标吧。我们把几何直觉、正交定理和有根据的猜测混在一起用。</p>
 <p>到了这一步，不必多么聪明也能想到，在心里给正四面体<sup>∗</sup>的四个顶点标上 \(1,2,3,4\)，就能看出 \(T\) 同构于 \(A_4\)，有 \(4!/2=12\) 个元素。回想<a href="i-2.html">第 I.2 章</a>，我们已经列出了 \(A_4\) 的等价类。一共有四个，代表元分别是 \(I,(12)(34),(123),(132)\)。所以应该有四个不可约表示。</p>
@@ -161,7 +164,7 @@ div.entry span{color:var(--muted)}
 <p>第一列（全是 \(1\)）和第一行（就是各维数）立刻就定下来了。两个一维表示 \(\mathbf1'\) 和 \(\mathbf1''\) 既是一维的，又是幺正的，还得表示生成 \(Z_3\) 的元素，凭这几条也很容易确定。行列正交性的限制当然强到了几乎能决定一切的地步。</p>
 <aside>∗ 我们想的是一个实心的正四面体。如果还允许反射，那打交道的就是 \(S_4\) 了。</aside>
 <aside>† 再来点台球手说的“扭身子”或“用身子给球加塞儿”。</aside>
-<!--p9-->
+<span class="pageanchor" id="p122"></span>
 <p>比如，不可约表示 \(\mathbf3\) 那一列最下面的两项，从 \(\mathbf3\) 与 \(\mathbf1\) 之间、\(\mathbf1'\) 与 \(\mathbf1''\) 之间的正交性马上就能得出。</p>
 <p>你或许以为 \(A_4\) 的特征标表里该出现四次单位根，怎么会是三次呢？要看出 \(\omega\) 和 \(\omega^*\) 的来历，有个办法是把 \(A_4\) 限制到 \(A_3\)。擦掉第二行（对应于 \((12)(34)\)）和第四列，再去掉几项，必定得还原出已知的 \(A_3\) 的特征标表。</p>
 <p>初学者有时还会奇怪，\(A_4\) 竟没有四维不可约表示。在习题 1 中你将证明，\(A_4\) 的定义表示其实可约，\(\mathbf4\to\mathbf1+\mathbf3\)。</p>
@@ -177,8 +180,8 @@ div.entry span{color:var(--muted)}
 \[((12)(34))((13)(24))=\begin{pmatrix}1&2&3&4\\2&1&4&3\end{pmatrix}\begin{pmatrix}1&2&3&4\\3&4&1&2\end{pmatrix}=\begin{pmatrix}1&2&3&4\\3&4&1&2\\4&3&2&1\end{pmatrix}=\begin{pmatrix}1&2&3&4\\4&3&2&1\end{pmatrix}\]
 和
 \[((13)(24))((12)(34))=\begin{pmatrix}1&2&3&4\\3&4&1&2\end{pmatrix}\begin{pmatrix}1&2&3&4\\2&1&4&3\end{pmatrix}=\begin{pmatrix}1&2&3&4\\2&1&4&3\\4&3&2&1\end{pmatrix}=\begin{pmatrix}1&2&3&4\\4&3&2&1\end{pmatrix}.\]</aside>
-<!--p10-->
-<figure><img loading="lazy" src="assets/c14-10-122-180.png" alt="原书第 123 页图表或公式" width="740" style="aspect-ratio:612.0/45.936"></figure>
+<span class="pageanchor" id="p123"></span>
+<figure><a href="assets/c14-10-122-180.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c14-10-122-180.png" alt="原书第 123 页图表或公式" width="740" style="aspect-ratio:612.0/45.936"></a></figure>
 <p>图 1</p>
 <h2 id="sec10">托盘法</h2>
 <p>为了再练练表示，我来教你一种构造 \(A_4\) 的较大（因而可约的）表示的办法。具体说，把 \(A_4\) 置换的四个物件想成标有 \(1,2,3,4\) 的四个球。用 \(\langle12\rangle\) 表示放了一个 1 号球和一个 2 号球的托盘（这叫法的意思不言自明）。规定每个盘里的两个球不能同号，就可以有 \(6=4\cdot3/2\) 种不同的托盘，即 \(\langle12\rangle,\langle13\rangle,\langle14\rangle,\langle23\rangle,\langle24\rangle,\langle34\rangle\)。这就给出 \(A_4\) 的一个六维表示，群中的每个元素都把一种托盘变成某种托盘。见图 1。</p>
@@ -187,16 +190,16 @@ div.entry span{color:var(--muted)}
 <p>结论是 \(\mathbf6\to\mathbf1+\mathbf1'+\mathbf1''+\mathbf3\)（当然，\(6=1+1+1+3\) 又给了一项检验）。果然，\(\begin{pmatrix}6\\2\\0\\0\end{pmatrix}=\begin{pmatrix}1\\1\\1\\1\end{pmatrix}+\begin{pmatrix}1\\1\\\omega\\\omega^*\end{pmatrix}+\begin{pmatrix}1\\1\\\omega^*\\\omega\end{pmatrix}+\begin{pmatrix}3\\-1\\0\\0\end{pmatrix}\)。注意，\(\mathbf1'\) 和 \(\mathbf1''\) 互为复共轭，因而它们在 \(\mathbf6\) 中出现的权重必须相等，因为 \(\mathbf6\) 的表示矩阵显然是实的。</p>
 <h2 id="sec11">一个几何事实</h2>
 <p>往下讲之前，我要提一件乍看之下挺奇怪的事。考虑元素 \((12)(34)\)，靠旋转真的能同时交换一个实心正四面体的顶点 1 和 2、顶点 3 和 4 吗？群论向我们保证，能，确实能。</p>
-<p>如图 2 所示，用 \(m_{12}\) 表示连接 1 和 2 的棱的中点，用 \(m_{34}\) 表示连接 3 和 4 的棱的中点。想象有条直线连接 \(m_{12}\) 和 \(m_{34}\)。<!--p11-->把正四面体绕这条直线旋转 \(180^\circ\)。你应该能看出，这就把顶点 1 和 2、顶点 3 和 4 交换了。</p>
-<figure><img loading="lazy" src="assets/c14-11-120-284.png" alt="原书第 124 页图表或公式" width="740" style="aspect-ratio:612.0/129.888"></figure>
+<p>如图 2 所示，用 \(m_{12}\) 表示连接 1 和 2 的棱的中点，用 \(m_{34}\) 表示连接 3 和 4 的棱的中点。想象有条直线连接 \(m_{12}\) 和 \(m_{34}\)。<span class="pageanchor" id="p124"></span>把正四面体绕这条直线旋转 \(180^\circ\)。你应该能看出，这就把顶点 1 和 2、顶点 3 和 4 交换了。</p>
+<figure><a href="assets/c14-11-120-284.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c14-11-120-284.png" alt="原书第 124 页图表或公式" width="740" style="aspect-ratio:612.0/129.888"></a></figure>
 <p>图 2</p>
-<figure><img loading="lazy" src="assets/c14-11-329-465.png" alt="原书第 124 页图表或公式" width="740" style="aspect-ratio:612.0/107.712"></figure>
+<figure><a href="assets/c14-11-329-465.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c14-11-329-465.png" alt="原书第 124 页图表或公式" width="740" style="aspect-ratio:612.0/107.712"></a></figure>
 <p>图 3</p>
 <p>连接对棱中点的直线共有三条，所以有三个 \(180^\circ\) 旋转，各绕其中一条直线，分别对应于 \((12)(34),(13)(24),(14)(23)\)。</p>
 <p>还有一种看法。先把正四面体的底面旋转 \(2\pi/3\)，再绕底面上的一个顶点旋转 \(2\pi/3\)，如图 3。总的效果果然是同时交换顶点 1 和 2、顶点 3 和 4。也许你已经意识到，这正是 \((12)(34)=(12)(23)(23)(34)=(123)(234)\)（回想<a href="i-2.html">第 I.2 章</a>学的规则）。</p>
 <h2 id="sec12">玩转特征标表</h2>
 <p>从 \(A_4\) 走到 \(S_4\) 也很有启发。等价类从四个变成五个（代表元分别是 \(I,(12)(34),(123),(12),(1234)\)），现在该有五个不可约表示了，它们的维数只有一个解 \(1^2+1^2+2^2+3^2+3^2=24\)。接下来确定各等价类的成员数，依次为 \(1,3,8,6,6\)，加起来当然是 \(24\)。注意，正如前面说过的，在 \(S_4\to A_4\) 时，\((123)\) 所属的等价类分裂为两个等价类，\(8\to4+4\)。</p>
-<!--p12-->
+<span class="pageanchor" id="p125"></span>
 <p>特征标表留给你推导。</p>
 <p>答案在这里。</p>
 \[\begin{array}{ccc|ccccc}\hline S_4&n_c&&\mathbf1&\bar{\mathbf1}&\mathbf2&\mathbf3&\bar{\mathbf3}\\\hline &1&I&1&1&2&3&3\\Z_2&3&(12)(34)&1&1&2&-1&-1\\Z_3&8&(123)&1&1&-1&0&0\\Z_2&6&(12)&1&-1&0&1&-1\\Z_4&6&(1234)&1&-1&0&-1&1\\\hline\end{array}\tag{17}\]
@@ -211,14 +214,14 @@ R&=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\quad R^2=\begin{pmatrix}-1&0\\0&-1\end
 r_x&=\begin{pmatrix}-1&0\\0&1\end{pmatrix},\quad r_y=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\\
 d_1&=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad d_2=\begin{pmatrix}0&-1\\-1&0\end{pmatrix}
 \end{aligned}\tag{18}\]
-<p>我想停一下，澄清一个容易引起混淆的地方。在群里，负的单位元（即 \(-I\)）并不存在，跟对群元素 \(g\) 写 \(3g\) 或 \(-g\) 一样没有意义。抽象地说，群是用某种合成法则定义的，平常我们往往管它叫乘法。<!--p13-->一般说来，把群元素 \(g\) 乘上某个数是没有意义的。这里 \(R\) 代表转过 \(90^\circ\) 的旋转，而 \(R^2\) 是转过 \(180^\circ\) 的旋转，表示它的矩阵在数值上恰巧是单位矩阵的 \((-1)\) 倍。你愿意的话，可以把 \(-I\) 当作 \(R^2\) 的简便记号。或者干脆另用一个符号，完全别引入 \(-I\)。同样，有些书把 \(r_y\) 写成 \(-r_x\)，也可能令人困惑。</p>
-<figure><img loading="lazy" src="assets/c14-13-123-279.png" alt="原书第 126 页图表或公式" width="740" style="aspect-ratio:612.0/123.552"></figure>
+<p>我想停一下，澄清一个容易引起混淆的地方。在群里，负的单位元（即 \(-I\)）并不存在，跟对群元素 \(g\) 写 \(3g\) 或 \(-g\) 一样没有意义。抽象地说，群是用某种合成法则定义的，平常我们往往管它叫乘法。<span class="pageanchor" id="p126"></span>一般说来，把群元素 \(g\) 乘上某个数是没有意义的。这里 \(R\) 代表转过 \(90^\circ\) 的旋转，而 \(R^2\) 是转过 \(180^\circ\) 的旋转，表示它的矩阵在数值上恰巧是单位矩阵的 \((-1)\) 倍。你愿意的话，可以把 \(-I\) 当作 \(R^2\) 的简便记号。或者干脆另用一个符号，完全别引入 \(-I\)。同样，有些书把 \(r_y\) 写成 \(-r_x\)，也可能令人困惑。</p>
+<figure><a href="assets/c14-13-123-279.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c14-13-123-279.png" alt="原书第 126 页图表或公式" width="740" style="aspect-ratio:612.0/123.552"></a></figure>
 <p>图 4</p>
-<figure><img loading="lazy" src="assets/c14-13-325-546.png" alt="原书第 126 页图表或公式" width="740" style="aspect-ratio:612.0/175.032"></figure>
+<figure><a href="assets/c14-13-325-546.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c14-13-325-546.png" alt="原书第 126 页图表或公式" width="740" style="aspect-ratio:612.0/175.032"></a></figure>
 <p>图 5</p>
 <p>顺便一提，要说明群元素的合成不可交换，经典例子是<a href="i-1.html">第 I.1 章</a>给出的旋转群 \(SO(3)\)，但 \(D_4\) 提供的例子更简单。在 \(r_yR\) 作用下，正方形的西北角跑到东南角，而在 \(Rr_y\) 作用下，西北角原地不动。见图 5。</p>
 <p>\(D\) 的八个元素分为五个等价类，\(\{I\},\{-I\},\{R,R^3\},\{r_x,r_y\},\{d_1,d_2\}\)。（验证一下！）所以有五个不可约表示。再说，\(8=1^2+1^2+1^2+1^2+2^2\) 是 \(8\) 唯一的这种分法。二维表示我们早就知道了，就是定义表示。数数看，足足四个一维表示！</p>
-<!--p14-->
+<span class="pageanchor" id="p127"></span>
 <p>这样，\(D_4\) 的特征标表一下子就填好了一大半。</p>
 \[\begin{array}{ccc|ccccc}\hline D_4&n_c&&\mathbf1&\mathbf1'&\mathbf1''&\mathbf1'''&\mathbf2\\\hline &1&I&1&1&1&1&2\\Z_2&1&-I&1&1&1&1&-2\\Z_4&2&R,R^3&1&a&d&g&0\\Z_2&2&r_x,r_y&1&b&e&h&0\\Z_2&2&d_1,d_2&1&c&f&i&0\\\hline\end{array}\tag{19}\]
 <p>第一、二行的行正交性，\(1^2+1^2+1^2+1^2+2\cdot(-2)=0\)，没错。第一、五列的列正交性，\(1\cdot2+1\cdot(-2)+0+0+0=0\)，没错。</p>
@@ -232,7 +235,7 @@ d_1&=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad d_2=\begin{pmatrix}0&-1\\-1&0\en
 <p><a href="i-2.html">第 I.2 章</a>我介绍过四元数群 \(Q\)，有八个元素 \(1,-1,i,-i,j,-j,k,-k\)，乘法表由规则 \(i^2=j^2=k^2=-1\) 和 \(ij=-ji=k,\ jk=-kj=i,\ ki=-ik=j\) 确定。练习一下，先构造特征标表再往下读。</p>
 <p>照例，\(1\) 和 \(-1\) 跟谁都对易，各自独占一个等价类，每类只有一个成员。直觉告诉我们，\(i\) 和 \(-i\) 组成一个等价类。\(j\) 和 \(-j\) 也一样。\(k\) 和 \(-k\) 也一样。（要明确验证，算一下 \((-j)ij=-jk=-i\)，所以果真 \(i\sim-i\)。再把这个计算里的字母循环置换就行了。）总共五个等价类，也就是说有五个不可约表示。</p>
 <p>四个非平凡不可约表示的维数由 \(1^2+a^2+b^2+c^2+d^2=8\) 确定，唯一解为 \(a=b=c=1,\ d=2\)。</p>
-<!--p15-->
+<span class="pageanchor" id="p128"></span>
 <p>剩下的还是留给你填。</p>
 \[\begin{array}{ccc|ccccc}\hline Q&n_c&&\mathbf1&\mathbf1'&\mathbf1''&\mathbf1'''&\mathbf2\\\hline &1&1&1&1&1&1&2\\Z_2&1&-1&1&1&1&1&-2\\Z_4&2&i,-i&1&1&-1&-1&0\\Z_4&2&j,-j&1&-1&1&-1&0\\Z_4&2&k,-k&1&-1&-1&1&0\\\hline\end{array}\tag{21}\]
 <p>大致讲讲可以怎样构造。不假思索地填好第一列和第一行后，来看第二行。对一维表示 \(\mathbf1',\mathbf1'',\mathbf1'''\)，各项只能是 \(\pm1\)，因为相应的循环群是 \(Z_2\)。最后一列那一项只有取 \(\pm2\)，行正交归一性 (3) 才能成立。再要头两行之间的行正交性 (3) 成立，就只有照表上那样填。最后一列的列正交归一性 (2) 给出 \(2^2+(-2)^2+|a|^2+|b|^2+|c|^2=8\)，唯一解为 \(a=b=c=0\)。（这里的记号不言自明。）第三行的行正交归一性 (3)，即 \(1^2+|x|^2+|y|^2+|z|^2+0^2=8/2=4\)，只有在 \(|x|=|y|=|z|=1\) 时才成立。第三行对应的循环群还要求 \(x^4=y^4=z^4=1\)。再用第一、三行间的行正交性 (3)，就确定了 \(x,y,z\) 中一个是 \(1\)，其余两个是 \(-1\)。（哪个是哪个无所谓，因为 \(\mathbf1',\mathbf1'',\mathbf1'''\) 的标记是随意的。再让 \(i,j,k\) 享有平等的民主权利，就定下了表里的格局。）</p>
@@ -242,7 +245,7 @@ d_1&=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad d_2=\begin{pmatrix}0&-1\\-1&0\en
 <p>我在前言中已经提过 G. H. 哈代衡量伟大数学的标准。特征标理论漂亮地满足了他的三条标准——出人意料、势所必然、简洁精练。</p>
 <h2 id="sec16">附录 1　\(S_5\)</h2>
 <p>这里我们来构造 \(S_5\) 和 \(A_5\) 的特征标表。在习题 (I.2.4) 中，你求出了 \(5\) 的七种分拆，对应于七个等价类，这里用代表元 \(I,(12)(34),(123),(12345),(12),(1234),(12)(345)\) 来指称它们。（注意，最后三个置换是奇置换，所以不在 \(A_5\) 中出现。）用你在 (I.2.4) 中导出的公式，求得 \(n_c\) 依次为 \(1,15,20,24,10,30,20\)，验算一下，加起来正好是 \(N(G)=5!=120\)。于是我们知道，必有七个不可约表示。</p>
-<!--p16-->
+<span class="pageanchor" id="p129"></span>
 <p>其中恒等表示我们当然知道，还有个一维符号表示，对偶置换取 \(+1\)，对奇置换取 \(-1\)。这样就白得了特征标表的头两列。</p>
 <p>要再往下走，又要请出正则表示，它的特征标为 \((5,1,2,0,3,1,0)^T\)，这里跟正文讨论 \(A_4\) 时一样，把方格换成了矢量记号。（等价类的次序自然跟特征标表中一样。）到了现在，你应该一眼就能写出这列特征标了，特征标就是不动点的数目。例如 \((12)\) 由 \(\begin{pmatrix}0&1&0&0&0\\1&0&0&0&0\\0&0&1&0&0\\0&0&0&1&0\\0&0&0&0&1\end{pmatrix}\) 表示，迹为 \(3\)。</p>
 <aside>译注：作者在这里和附录 2 中所称的“正则表示”指五个物件上的自然置换表示，即定义表示。按通常术语，\(S_5\) 和 \(A_5\) 的正则表示分别为 120 维和 60 维。</aside>
@@ -254,7 +257,7 @@ d_1&=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad d_2=\begin{pmatrix}0&-1\\-1&0\en
 <p>果然有个五维不可约表示。从 \(\mathbf{10}\) 的特征标中减去 \(\mathbf1\) 和 \(\mathbf4\) 的特征标，就确定了它的特征标。</p>
 \[\begin{pmatrix}10\\2\\1\\0\\4\\0\\1\end{pmatrix}-\begin{pmatrix}1\\1\\1\\1\\1\\1\\1\end{pmatrix}-\begin{pmatrix}4\\0\\1\\-1\\2\\0\\-1\end{pmatrix}=\begin{pmatrix}5\\1\\-1\\0\\1\\-1\\1\end{pmatrix}\tag{22}\]
 <p>由先前的论证，还有一个 \(\bar{\mathbf5}\)。</p>
-<!--p17-->
+<span class="pageanchor" id="p130"></span>
 <p>最后，剩下那个六维不可约表示的特征标很容易用正交性确定。于是得到下表。</p>
 \[\begin{array}{ccc|ccccccc}\hline S_5&n_c&&\mathbf1&\bar{\mathbf1}&\mathbf4&\bar{\mathbf4}&\mathbf5&\bar{\mathbf5}&\mathbf6\\\hline &1&I&1&1&4&4&5&5&6\\Z_2&15&(12)(34)&1&1&0&0&1&1&-2\\Z_3&20&(123)&1&1&1&1&-1&0&0\\Z_5&24&(12345)&1&1&-1&-1&0&0&1\\Z_2&10&(12)&1&-1&2&-2&1&-1&0\\Z_4&30&(1234)&1&-1&0&0&-1&1&0\\Z_6&20&(12)(345)&1&-1&-1&1&1&-1&0\\\hline\end{array}\tag{23}\]
 <aside>译注：表 (23) 照录原书。因 \((123)\) 是偶置换，该行 \(\bar{\mathbf5}\) 列的 \(0\) 应为 \(-1\)，与 \(\mathbf5\) 列相同。</aside>
@@ -275,7 +278,7 @@ d_1&=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad d_2=\begin{pmatrix}0&-1\\-1&0\en
 <p>从 \(S_5\) 的特征标表中砍去最后三项（因为那三个类消失了），再记住有一个类分成了两个，就能读出 \(\mathbf4\) 和 \(\mathbf5\) 的特征标。这样，\((4,0,1,-1)^T\) 和 \((5,1,-1,0)^T\) 分别变成 \((4,0,1,-1,-1)^T\) 和 \((5,1,-1,0,0)^T\)。</p>
 <p>求 \(\mathbf4\) 和 \(\mathbf5\) 的特征标还有一条路。假设我们还没构造出 \(S_5\) 的特征标表，或者只对 \(A_5\) 有兴趣。可以照老办法，从五维正则表示 \((5,1,2,0,0)^T\) 出发，减去一维平凡表示的特征标，就得到 \(\mathbf4\) 的特征标。（注意，别把五维不可约表示跟可约的正则表示混为一谈。）</p>
 <p>我们又可以用“托盘妙招”写出一个 \(10=5\cdot4/2\) 维可约表示的特征标 \((10,2,1,0,0)^T\)。由列正交性，得知 \(\mathbf{10}\to\mathbf1+\mathbf4+\mathbf5\)。既然知道 \(\mathbf1\) 和 \(\mathbf4\) 的特征标，就能用减法求得 \(\mathbf5\) 的特征标为 \((5,1,-1,0,0)^T\)，跟上面所得一致。</p>
-<!--p18-->
+<span class="pageanchor" id="p131"></span>
 <p>到这一步，我们有了</p>
 \[\begin{array}{ccc|ccccc}\hline A_5&n_c&&\mathbf1&\mathbf3&\mathbf3&\mathbf4&\mathbf5\\\hline &1&I&1&3&3&4&5\\Z_2&15&(12)(34)&1&x&y&0&1\\Z_3&20&(123)&1&z&w&1&-1\\Z_5&12&(12345)&1&u&v&-1&0\\Z_5&12&(12354)&1&r&s&-1&0\\\hline\end{array}\]
 <p>两个三维表示的特征标还有待确定。利用第一行（单位元 \(I\) 所在行）和第二行之间的行正交性，以及第二行的行正交归一性，得到 \(x=y=-1\)。同理，\(z=w=0\)。</p>
@@ -290,7 +293,7 @@ d_1&=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad d_2=\begin{pmatrix}0&-1\\-1&0\en
 <p>三个左陪集是 \(V,cV,aV\)。虽有 \(12-4=8\) 个元素不在 \(V\) 中，它们却分属两个等价类。例如 \(r_1cr_1\{I,r_1,r_2,r_3\}=c\{I,r_1,r_2,r_3\}\)。从几何上说，如果把 \(c\) 看成绕顶点 1 与顶点 2、3、4 所成三角形的中心的连线旋转 \(2\pi/3\)，那么与它同属一个等价类的伙伴（即 \(r_1cr_1,r_2cr_2,r_3cr_3\)）也是旋转 \(2\pi/3\)，让其余顶点 2、3、4 也都有平等的机会轮上一“转”。</p>
 <p>说过了，商群 \(Q\) 有三个元素，所以由拉格朗日定理，只能是 \(Z_3\)。也可以直接验证，\(cV\cdot cV=aV,\ cV\cdot aV=V\)，等等。</p>
 <p>群论在几何与代数之间架起了一座桥。</p>
-<!--p19-->
+<span class="pageanchor" id="p132"></span>
 <h2 id="sec19">附录 4　\(A_5\) 是单群——一个简单的证明</h2>
 <p>在证明 \(A_5\) 是单群的各种办法中，我颇喜欢下面这个简单（取日常意义）的“物理学家式”证明。</p>
 <p>从一个自己就能证明自己的引理开始。设 \(H\subset G\)。若一个元素在 \(H\) 中，那么它所在等价类的所有元素也都在 \(H\) 中。证明如下。若 \(h\in H\)，则由定义有 \(g^{-1}hg\in H\)。（你见过比这更容易证明的事吗？）</p>
@@ -307,10 +310,10 @@ d_1&=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad d_2=\begin{pmatrix}0&-1\\-1&0\en
 <p>接下来，想象一条从顶点 \((1,1,1)\) 穿过立方体中心通往最远的顶点 \((-1,-1,-1)\) 的直线。这叫立方体的一条体对角线（长度为 \(2\sqrt3\)，提一句，看看你还跟得上不）。旋转 \(2\pi/3\) 和 \(4\pi/3\) 都使立方体保持不变。因为体对角线有四条，数得 \(4\cdot2=8\) 个元素。</p>
 <p>最后，考虑立方体顶面四条棱中一条的中点 \(m=(1,0,1)\)。从它作一条直线，穿过立方体中心，通往底面四条棱的中点中离 \(m\) 最远的那一个，即 \(m'=(-1,0,-1)\)。旋转 \(\pi\) 使立方体保持不变。这样的棱共有 \(4+2=6\) 对（别忘了侧面的！），这就算进了 \(6\cdot1=6\) 个元素。</p>
 <p>所以 \(G\) 总共有 \(9+8+6+1=24\) 个元素。（我们没把单位元忘掉！）凯莱定理保证 \(G\) 是 \(S_{24}\) 的子群，不过真是个微不足道的小子群。最初也许会天真地想，立方体有 8 个顶点，何不推广正四面体的讨论，考虑 \(A_8\) 呢？可 \(8!/2\) 依然远大于 24，显然 \(A_8\) 中有许多置换无法在立方体的八个顶点上实现。正确的思路是看出上面所说的每一个旋转都置换立方体的四条体对角线。于是物理学家会猜 \(G=S_4\)，它恰好有 \(4!=24\) 个元素。</p>
-<p>由立方体很容易按下述方法构造出正八面体。见图 7。我们已经把立方体顶面和底面的中心分别叫作 \(c_t\) 和 \(c_b\)。现在把立方体四个侧面的中心<!--p20-->依次叫作 \(c_1,c_2,c_3,c_4\)。（当然总共是六个面。）用直线依次连接 \(c_1\) 与 \(c_2\)、\(c_2\) 与 \(c_3\)、\(c_3\) 与 \(c_4\)、\(c_4\) 与 \(c_1\)，就得到一个正方形。再用直线把 \(c_1,c_2,c_3,c_4\) 分别连到 \(c_t\)，就得到一座底面为正方形的正四棱锥。接着把 \(c_1,c_2,c_3,c_4\) 分别用直线连到 \(c_b\)，又得到一座正四棱锥，跟已有的那座相比，是倒过来的。两座棱锥粘在一起就组成正八面体。</p>
-<figure><img loading="lazy" src="assets/c14-20-119-342.png" alt="原书第 133 页图表或公式" width="740" style="aspect-ratio:612.0/176.616"></figure>
+<p>由立方体很容易按下述方法构造出正八面体。见图 7。我们已经把立方体顶面和底面的中心分别叫作 \(c_t\) 和 \(c_b\)。现在把立方体四个侧面的中心<span class="pageanchor" id="p133"></span>依次叫作 \(c_1,c_2,c_3,c_4\)。（当然总共是六个面。）用直线依次连接 \(c_1\) 与 \(c_2\)、\(c_2\) 与 \(c_3\)、\(c_3\) 与 \(c_4\)、\(c_4\) 与 \(c_1\)，就得到一个正方形。再用直线把 \(c_1,c_2,c_3,c_4\) 分别连到 \(c_t\)，就得到一座底面为正方形的正四棱锥。接着把 \(c_1,c_2,c_3,c_4\) 分别用直线连到 \(c_b\)，又得到一座正四棱锥，跟已有的那座相比，是倒过来的。两座棱锥粘在一起就组成正八面体。</p>
+<figure><a href="assets/c14-20-119-342.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c14-20-119-342.png" alt="原书第 133 页图表或公式" width="740" style="aspect-ratio:612.0/176.616"></a></figure>
 <p>图 6</p>
-<figure><img loading="lazy" src="assets/c14-20-389-531.png" alt="原书第 133 页图表或公式" width="740" style="aspect-ratio:612.0/112.464"></figure>
+<figure><a href="assets/c14-20-389-531.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c14-20-389-531.png" alt="原书第 133 页图表或公式" width="740" style="aspect-ratio:612.0/112.464"></a></figure>
 <p>图 7</p>
 <p>正八面体内接于立方体。因此，使立方体保持不变的任何旋转也让正八面体保持不变。正八面体的不变群也是 \(S_4\)。</p>
 <p>注意，正八面体有 \(V=6\) 个顶点、\(E=12\) 条棱、\(F=8\) 个面，而立方体有 \(V=8\) 个顶点、\(E=12\) 条棱、\(F=6\) 个面。顶点数与面数互换，所以立方体和正八面体的欧拉示性数<sup>14</sup> \(\chi\equiv V-E+F\) 都等于<sup>15</sup> \(2\)。</p>
@@ -318,7 +321,7 @@ d_1&=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad d_2=\begin{pmatrix}0&-1\\-1&0\en
 <p>要数立方体的旋转不变群 \(G\) 的元素，有个快捷办法。想象把一个立方体放在桌上。六个面里任选一个当底面跟桌面接触。每选定一次，都可以绕连接顶面中心和底面中心的竖直轴转过 \(0,\pi/2,\pi,3\pi/2\)。所以 \(G\) 有 \(6\cdot4=24\) 个元素，与上面的结果一致。</p>
 <p>同样的论证可以用于正二十面体。从 20 个三角形中选一个作底面，每选定一次，可以转过 \(0,2\pi/3,4\pi/3\)，因此它的旋转不变群 \(G\) 有 \(20\cdot3=60=5!/2\) 个元素。你也许会猜 \(G=A_5\)。</p>
 <p>同样的数法也适用于有四个三角形面的正四面体，得到旋转不变群 \(G\) 有 \(4\cdot3=12=4!/2\) 个元素，我们再清楚不过了，这个群就是 \(A_4\)。</p>
-<!--p21-->
+<span class="pageanchor" id="p134"></span>
 <h2 id="sec21">习题</h2>
 <ol>
 <li>\(A_4\) 的四维正则表示怎样分解？</li>
@@ -347,7 +350,7 @@ d_1&=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad d_2=\begin{pmatrix}0&-1\\-1&0\en
 <li>柏拉图（公元前 427—前 347 年）在《蒂迈欧篇》中列出了它们。</li>
 <li>关于欧拉示性数和笛卡尔角亏的初等讨论，见 <i>G Nut</i>，第 725—727 页。</li>
 <li>有个适合小学生的简易证明。把小四面体一个个粘在一起，构成任何在拓扑上像一团泥巴的物体，并证明 \(\Delta\chi=\Delta V-\Delta E+\Delta F=1-3+2=0\)。</li>
-<li>对拓扑上与球面相同的物体，欧拉示性数 \(\chi=V-E+F=2\)。利用这个事实，再作一个简化假设，<!--p22-->假定每个多面体都由 \(N\) 个正 \(s\) 边形组成，就很容易推导出有哪些正多面体。例如立方体有 \(N=6,\ s=4\)，也就是说，立方体由六个正方形组成。（这个假设排除了多面体由不同种类的多边形组成的可能性。）令 \(\zeta\) 表示在一个顶点会合的多边形数目（例如立方体有 \(\zeta=3\)）。那么 \(V=sN/\zeta,\ E=sN/2,\ F=N\)。代入欧拉公式 \(V-E+F=2\)，得到
+<li>对拓扑上与球面相同的物体，欧拉示性数 \(\chi=V-E+F=2\)。利用这个事实，再作一个简化假设，<span class="pageanchor" id="p135"></span>假定每个多面体都由 \(N\) 个正 \(s\) 边形组成，就很容易推导出有哪些正多面体。例如立方体有 \(N=6,\ s=4\)，也就是说，立方体由六个正方形组成。（这个假设排除了多面体由不同种类的多边形组成的可能性。）令 \(\zeta\) 表示在一个顶点会合的多边形数目（例如立方体有 \(\zeta=3\)）。那么 \(V=sN/\zeta,\ E=sN/2,\ F=N\)。代入欧拉公式 \(V-E+F=2\)，得到
 \[N=\frac{4\zeta}{2s-(s-2)\zeta}\]
 <p>对每个 \(s\)，正值条件给 \(\zeta\) 的可能取值定了上界，当然，要合乎情理，还必须有 \(\zeta\ge3\)。所以把各种可能一一列出即可。</p>
 <p>当 \(s=3\) 时，\(N=4\zeta/(6-\zeta)\)。取 \(\zeta=3\)，有 \(N=4\)，是正四面体。取 \(\zeta=4\)，有 \(N=8\)，是正八面体。取 \(\zeta=5\)，有 \(N=20\)，是正二十面体。</p>
@@ -366,7 +369,7 @@ if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth
 const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
 for(const h of document.querySelectorAll('article h2')){
  if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
- const list=h.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
  [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
  for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
  if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){

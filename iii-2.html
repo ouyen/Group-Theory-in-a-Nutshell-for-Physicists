@@ -30,6 +30,9 @@ footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
 @media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
 @media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
 
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
 h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
 nav{scrollbar-width:thin}nav a{font-size:14px}
 .bar b a{color:var(--ink)}
@@ -58,14 +61,14 @@ div.entry span{color:var(--muted)}
 <div class="meta"><b>III.2</b>　 原书 168–175 页</div><h1>群论与简谐运动：零模</h1>
 <div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
 
-<!--p1-->
+<span class="pageanchor" id="p168"></span>
 <h2 id="sec1">群论在量子力学中的作用比在经典力学中更重要</h2>
 <p>许多初学物理的学生没有意识到，从数学上说，量子力学可以说比经典力学简单。量子力学是线性的，经典力学却是非线性的。</p>
 <p>就拿单个粒子的 \(F=ma\) 来说，即 \(m\dfrac{d^2\vec x}{dt^2}=-\vec\nabla V(\vec x)\)。设 \(\vec x_1(t)\) 和 \(\vec x_2(t)\) 是两个解。取两个数 \(a_1,a_2\)，毫无道理说线性组合 \(\vec x(t)=a_1\vec x_1(t)+a_2\vec x_2(t)\) 也是解。譬如在中心力问题中，你可不能把两条椭圆轨道相加，得到另一条轨道。反过来，若 \(\psi_1(t)\) 和 \(\psi_2(t)\) 是薛定谔方程 \(i\hbar\dfrac{\partial}{\partial t}\psi=H\psi\) 的解，那么 \(\psi(t)=a_1\psi_1(t)+a_2\psi_2(t)\) 也是解。由此看来，在某种意义上，经典力学比量子力学难得多。<sup>∗</sup></p>
 <p>正如<a href="iii-1.html">第 III.1 章</a>所解释的，正是由于线性叠加原理，群论在量子力学中的作用才比在经典力学中重要得多。对于使 \(H\) 保持不变的那些对称变换，波函数给出了它们的一个表示。</p>
 <aside>∗ 当然，经典力学更容易领会，因为它更贴近我们的日常经验。我们甚至还可以说，谁也不懂量子力学，恰恰因为它离我们的日常经验和逻辑实在太远了。</aside>
 <h2 id="sec2">弹簧和质点组成的简谐系统</h2>
-<p>经典力学中有个例外，那就是力 \(\vec\nabla V(\vec x)\) 对 \(\vec x\) 呈线性的情形，也就是经典力学中大名鼎鼎的简谐振动。考虑一个典型的例子<sup>†</sup>，\(N\) 个质量相等的粒子由理想弹簧连在一起，在<!--p2-->\(D\) 维空间中运动。我们所要用的坐标，就是各粒子相对于平衡位置的位移。用 \(x_a^i\)（\(i=1,2,\ldots,D\)）表示第 \(a\) 个粒子（\(a=1,\ldots,N\)）的坐标。把各粒子共有的质量吸收到弹簧常数里，将牛顿定律写成如下形式<sup>∗</sup></p>
+<p>经典力学中有个例外，那就是力 \(\vec\nabla V(\vec x)\) 对 \(\vec x\) 呈线性的情形，也就是经典力学中大名鼎鼎的简谐振动。考虑一个典型的例子<sup>†</sup>，\(N\) 个质量相等的粒子由理想弹簧连在一起，在<span class="pageanchor" id="p169"></span>\(D\) 维空间中运动。我们所要用的坐标，就是各粒子相对于平衡位置的位移。用 \(x_a^i\)（\(i=1,2,\ldots,D\)）表示第 \(a\) 个粒子（\(a=1,\ldots,N\)）的坐标。把各粒子共有的质量吸收到弹簧常数里，将牛顿定律写成如下形式<sup>∗</sup></p>
 \[\frac{d^2x_a^i}{dt^2}=-\sum_{b=1}^N\sum_{j=1}^D H^{ia,jb}x_b^j \tag{1}\]
 <aside>† 人们常用这个模型来研究分子振动。</aside>
 <aside>∗ 特别地，对于在一维空间中运动的单个粒子，我们就得到熟悉的 \(\dfrac{d^2x}{dt^2}=-Hx\)。</aside>
@@ -78,7 +81,7 @@ div.entry span{color:var(--muted)}
 <p>举两个例子，这一切就都清楚了。</p>
 <h2 id="sec3">群论的威力</h2>
 <p>即使在比较简单的情形下，要把 \(DN\times DN\) 矩阵 \(H^{AB}\) 写出来也可能相当麻烦（见<a href="iii-3.html">第 III.3 章</a>附录），写出来了还叫人不忍卒睹。可是，假如弹簧和质点组成的系统，也就是这个“分子”，具有某种对称性，\(H\) 就会在某个变换群下保持不变。群论的惊人威力这时就显现出来了。只需一张特征标表，再加上一点物理直觉，我们往往连 \(H\) 都不必写出来，就能弄清楚有哪些简谐振动模式。运气好的话，甚至还能知道不少有关本征频率的事。</p>
-<p>先来勾勒一下这里要用的方法，说到底就是应用舒尔引理及其推论。对称变换作用于各质点，就给出了对称群 \(G\) 的一个 \(DN\) 维表示 \(D(g)\)。既然知道坐标 \(x_a^i\) 在变换 \(g\) 下如何变化，原则上就很容易写出 \(D(g)\)，尽管实际动手时还得费些琐碎的工夫。好在我们已经学过，往往只要知道表示的特征标就够了。一旦知道特征标，<!--p3-->我们就知道 \(D(g)\) 如何分解成 \(G\) 的不可约表示，情形如式（II.2.7）所示。为了方便大家，我把它再抄一遍：</p>
+<p>先来勾勒一下这里要用的方法，说到底就是应用舒尔引理及其推论。对称变换作用于各质点，就给出了对称群 \(G\) 的一个 \(DN\) 维表示 \(D(g)\)。既然知道坐标 \(x_a^i\) 在变换 \(g\) 下如何变化，原则上就很容易写出 \(D(g)\)，尽管实际动手时还得费些琐碎的工夫。好在我们已经学过，往往只要知道表示的特征标就够了。一旦知道特征标，<span class="pageanchor" id="p170"></span>我们就知道 \(D(g)\) 如何分解成 \(G\) 的不可约表示，情形如式（II.2.7）所示。为了方便大家，我把它再抄一遍：</p>
 \[D(g)=\begin{pmatrix}\ddots&0&0&0&0\\0&D^{(r)}(g)&0&0&0\\0&0&\ddots&0&0\\0&0&0&D^{(s)}(g)&0\\0&0&0&0&\ddots\end{pmatrix}\qquad \forall\,g\in G \tag{3}\]
 <p>还记得吧，不可约表示 \(r\) 出现的次数 \(n_r\) 可由下面两式确定：</p>
 \[\begin{aligned}\sum_c n_c\chi^*(c)\chi(c)&=\sum_c n_c\sum_{r,s} n_rn_s\chi^{*(r)}(c)\chi^{(s)}(c)\\&=N(G)\sum_{r,s}n_rn_s\delta^{rs}=N(G)\sum_r(n_r)^2\end{aligned}\tag{4}\]
@@ -90,8 +93,8 @@ div.entry span{color:var(--muted)}
 <p>群论不能告诉我们本征频率 \(\omega_{(r)}\) 是多少，这显然与系统的细节有关，也就是物理学中有时所谓的动力学问题。不过，群论确实能告诉我们有多少个模式具有本征频率 \(\omega_{(r)}\)。这个数就是不可约表示 \(r\) 的维数 \(d_r\)。这与量子力学里的情形完全类似。群论能确定能谱中各能级的简并情况，却不能告诉我们这些能级的能量是多少。</p>
 <h2 id="sec4">零模</h2>
 <p>讲了这么一大套形式理论，大家想必很欢迎我兑现先前的诺言，举几个例子。教学中有个问题，就是例子该选得多简单（我在<a href="ii-3.html">第 II.3 章</a>已经谈过）。例子太简单，容易叫人打哈欠，更糟的是，还可能让人看不出，甚至怀疑刚刚建立的这套理论有什么威力。可要是例子太复杂，又可能既见不到树木，也见不到森林。不管怎样，我们还是从一个简单得近乎可笑的例子开始吧。两个质点（质量相等）用一根弹簧连起来，在一维空间里运动。见图 1。</p>
-<!--p4-->
-<figure><img loading="lazy" src="assets/c21-4-119-153.png" alt="原书第 171 页图表或公式" width="740" style="aspect-ratio:612.0/26.928"></figure>
+<span class="pageanchor" id="p171"></span>
+<figure><a href="assets/c21-4-119-153.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c21-4-119-153.png" alt="原书第 171 页图表或公式" width="740" style="aspect-ratio:612.0/26.928"></a></figure>
 <p>图 1</p>
 <p>一看就能写出牛顿运动方程 \(\dfrac{d^2x_1}{dt^2}=-(x_1-x_2)\) 和 \(\dfrac{d^2x_2}{dt^2}=-(x_2-x_1)\)，当然也马上就能解出来。不过这可不是我们的目的，我们想看看群论这套方法是怎样运作的。</p>
 <p>由运动方程可以直接读出<sup>1</sup></p>
@@ -106,8 +109,8 @@ div.entry span{color:var(--muted)}
 <p>换到使 \(D(g)\) 对角化、分成两个 \(1\times1\) 矩阵块的基底，也就是说，在这个基底下 \(D((12))=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\)，舒尔引理就迫使 \(H\) 取式（6）的对角形式，即<sup>†</sup> \(H=\begin{pmatrix}0&0\\0&2\end{pmatrix}\)。</p>
 <aside>† 注意到式（7）中 \(\operatorname{tr}H=2\)，\(\det H=0\)，就很容易确定 \(H\) 的形式。</aside>
 <p>我们看到有个模式的 \(\omega=0\)，这就叫作零模。<sup>2</sup> 要明白它的含义，回想一下，我们求解随时间的变化时，曾令 \(x^A(t)=x^A\sin(\omega t+\phi)\)。频率为零，即 \(\omega=0\)，其实并不意味着 \(x^A(t)\) 与时间无关。牛顿方程与薛定谔方程不同，它含有对时间的二阶导数，所以当 \(\omega=0\) 时，\(x^A(t)\) 完全可以是时间的一次函数。现在我们认出来了，这个零模就是整个系统的质心以某个恒定速度所做的运动。本征频率之所以为零，恰恰是因为两个质点以相同的速度运动，弹簧一点儿也没被拉伸。</p>
-<!--p5-->
-<figure><img loading="lazy" src="assets/c21-5-120-234.png" alt="原书第 172 页图表或公式" width="740" style="aspect-ratio:612.0/90.288"></figure>
+<span class="pageanchor" id="p172"></span>
+<figure><a href="assets/c21-5-120-234.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c21-5-120-234.png" alt="原书第 172 页图表或公式" width="740" style="aspect-ratio:612.0/90.288"></a></figure>
 <p>图 2</p>
 <p>当然，要知道这些，哪儿用得着搬出群论这套花里胡哨的玩意儿！只消看一眼式（7）中的 \(H\)，就能看出有个本征值为零。事实上，这由 \(\det H=0\) 立刻就能推出。相应的本征矢量为 \(x^A=(1,1)\)，说的还是那回事，两个质点并驾齐驱。</p>
 <p>我们再三强调过，单凭群论是没法知道非零本征频率是多少的。不过，线性代数告诉我们，既然 \(H\) 是实对称矩阵，另一个本征矢量就必定与已有的本征矢量 \((1,1)\) 正交，因而只能取 \(x^A=(1,-1)\)。让 \(H\) 作用在它上面，一看便知 \(\omega^2=2\)。这叫作呼吸模，叫这个名字的道理一目了然。两个质点朝相反的方向运动，整个系统一胀一缩，就跟呼吸一样。</p>
@@ -118,7 +121,7 @@ div.entry span{color:var(--muted)}
 <p>这里的不变群是 \(S_3\)，我们在<a href="ii-3.html">第 II.3 章</a>已经构造过它的特征标表：</p>
 \[\begin{array}{ccc|ccc}S_3&n_c&&1&\bar1&2\\\hline &1&I&1&1&2\\Z_3&2&(123),(132)&1&1&-1\\Z_2&3&(12),(23),(31)&1&-1&0\end{array}\tag{9}\]
 <p>这个群由六个元素组成，分成三个等价类。不可约表示只有三个，按维数分别称为 \(1\)、\(\bar1\) 和 \(2\)。</p>
-<!--p6-->
+<span class="pageanchor" id="p173"></span>
 <p>三角形分子给了我们一个 \(DN=3\cdot2=6\) 维表示，它的特征标我们几乎立刻就能写出来，\(\chi(c)=\begin{pmatrix}6\\0\\2\end{pmatrix}\)。为照顾一部分读者，咱们回想一下这是怎么来的。那个 6 就是表示的维数。之所以有 \(\chi((123))=0\)，是因为这个变换把每个质点，也就是每个“原子”，都挪了位置，因而表示矩阵的对角元全为零。最后，\(\chi((12))=2\)，因为原子 3 的 \(x\) 和 \(y\) 坐标都原封未动。</p>
 <aside>译注：原书这里仅置换原子编号。若考虑图 2 中分子在平面内的实际对称变换，交换原子 1 和 2 的反射也会作用于原子 3 的位移矢量。沿反射轴的分量不变，垂直分量反号，故 \(\chi((12))=0\)。此时 \(\sum_r n_r^2=6\)，\(n_1=n_{\bar1}=1\)，\(n_2=2\)。下文的呼吸模属 \(1\)，旋转零模属 \(\bar1\)。正文计算照录原书。</aside>
 <p>代入式（4），得 \(1\cdot6^2+2\cdot0^2+3\cdot2^2=6\sum_r n_r^2\)，所以 \(\sum_r n_r^2=8\)。可能的解有（i）\(1^2+1^2+1^2+1^2+1^2+1^2+1^2+1^2=8\)，（ii）\(1^2+1^2+1^2+1^2+2^2=8\)，以及（iii）\(2^2+2^2=8\)。</p>
@@ -141,8 +144,8 @@ n_2&=(1\cdot2\cdot6+2\cdot(-1)\cdot0+3\cdot0\cdot2)/6=2
 \end{pmatrix}\tag{11}\]
 <p>把物理直觉和数学洞察力结合起来，就不难弄清这些简谐振动模式。我们已经知道有两个平移零模，如图 3a 所示。还有一个旋转零模，如图 3b 所示。</p>
 <p>糊涂虫（Confusio）嘀咕道：“不该有两个吗，一个顺时针，一个逆时针？”</p>
-<p>不对，牛顿方程里出现的是对时间的二阶导数，因此具有时间反演不变性。逆时针运动就是把顺时针运动的时间反过来。换个说法，注意式（2）确定的是 \(\omega^2\)，而非 \(\omega\)。再说，糊涂虫也不可能说得对，<!--p7-->因为照他的算法，平移零模也得算出四个来，沿 \(\pm x\) 和 \(\pm y\) 方向各一个，哪儿还会只有两个！</p>
-<figure><img loading="lazy" src="assets/c21-7-120-419.png" alt="原书第 174 页图表或公式" width="740" style="aspect-ratio:612.0/236.808"></figure>
+<p>不对，牛顿方程里出现的是对时间的二阶导数，因此具有时间反演不变性。逆时针运动就是把顺时针运动的时间反过来。换个说法，注意式（2）确定的是 \(\omega^2\)，而非 \(\omega\)。再说，糊涂虫也不可能说得对，<span class="pageanchor" id="p174"></span>因为照他的算法，平移零模也得算出四个来，沿 \(\pm x\) 和 \(\pm y\) 方向各一个，哪儿还会只有两个！</p>
+<figure><a href="assets/c21-7-120-419.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c21-7-120-419.png" alt="原书第 174 页图表或公式" width="740" style="aspect-ratio:612.0/236.808"></a></figure>
 <p>图 3</p>
 <p>这样，两个一维表示中的一个就有着落了。从物理上看，我们认得出呼吸模，它在 \(S_3\) 下不变，因而给出一个一维表示。见图 3c。</p>
 <p>另一个二维表示呢？线性代数告诉我们，实对称矩阵的本征矢量可以取成两两正交的。六个本征矢量中我们已经知道了四个（两个平移、一个旋转、一个呼吸），余下的二维子空间就很容易确定了。这两个模式如图 3d 所示。</p>
@@ -152,7 +155,7 @@ n_2&=(1\cdot2\cdot6+2\cdot(-1)\cdot0+3\cdot0\cdot2)/6=2
 <li>两个质点用一根弹簧连起来，在一维空间里运动。让我们把这个“简单得近乎可笑”的例子弄得稍微复杂一点，让两个质点的质量不相等。先别写任何方程，你觉得还会有零模吗？</li>
 <li>用大正交定理（II.2.2）推导出投影到所需模式上的投影算符。</li>
 </ol>
-<!--p8-->
+<span class="pageanchor" id="p175"></span>
 <h2 id="sec7">注释</h2>
 <ol>
 <li>用<a href="iii-3.html">第 III.3 章</a>附录给出的方法推导这个结果也很有启发性。当 \(D=1\) 时，所有矢量都只是数，特别地，\(\hat X_{12}^0=1\)，且 \(V=\frac12 x_{12}^2=\frac12(x_1-x_2)^2=\frac12\sum_{a,b}x_a H^{ab}x_b\)。</li>
@@ -171,7 +174,7 @@ if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth
 const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
 for(const h of document.querySelectorAll('article h2')){
  if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
- const list=h.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
  [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
  for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
  if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){

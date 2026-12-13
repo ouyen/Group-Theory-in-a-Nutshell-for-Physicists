@@ -30,6 +30,9 @@ footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
 @media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
 @media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
 
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
 h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
 nav{scrollbar-width:thin}nav a{font-size:14px}
 .bar b a{color:var(--ink)}
@@ -58,7 +61,7 @@ div.entry span{color:var(--muted)}
 <div class="meta"><b>II.1</b>　 原书 89–100 页</div><h1>表示论</h1>
 <div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
 
-<!--p1-->
+<span class="pageanchor" id="p89"></span>
 <p>扬奇琢磨了我的群论问题大约半个钟头。然后他说：“耶诺，这牵涉到表示论。”扬奇给了我一份抽印本，是弗罗贝尼乌斯和舒尔于 1905 年发表的一篇举足轻重的论文。……他说：“……老弗罗贝尼乌斯就是靠这几样东西成的名。所以这事儿容易不了。”</p>
 <p>——维格纳自传<sup>1</sup></p>
 <h2 id="sec1">什么是表示？</h2>
@@ -72,7 +75,7 @@ g_1&\cdot&g_2&=&g_1\cdot g_2\\
 \downarrow&\downarrow&\downarrow&\downarrow&\downarrow\\
 D(g_1)&\cdot&D(g_2)&=&D(g_1\cdot g_2)
 \end{array}\tag{2}\]
-<p>注意，符号 \(\cdot\) 表示两个不同的概念。上面一行里它表示两个群元素的复合，或者用更通俗的话说，表示两个群元素相乘。下面一行里它表示两个矩阵相乘。（正如<a href="i-1.html">第 I.1 章</a>已提到的，我们常常省去<!--p2-->这个点，例如 (1) 里就是如此。）看过接下来这些例子，一切都会更清楚。</p>
+<p>注意，符号 \(\cdot\) 表示两个不同的概念。上面一行里它表示两个群元素的复合，或者用更通俗的话说，表示两个群元素相乘。下面一行里它表示两个矩阵相乘。（正如<a href="i-1.html">第 I.1 章</a>已提到的，我们常常省去<span class="pageanchor" id="p90"></span>这个点，例如 (1) 里就是如此。）看过接下来这些例子，一切都会更清楚。</p>
 <p>考虑四个物体的置换群 \(S_4\)。把四个物体想成四个矢量<sup>∗</sup></p>
 \[v_1=\begin{pmatrix}1\\0\\0\\0\end{pmatrix},\quad
 v_2=\begin{pmatrix}0\\1\\0\\0\end{pmatrix},\quad
@@ -90,7 +93,7 @@ v_4=\begin{pmatrix}0\\0\\0\\1\end{pmatrix}.\]
 <h2 id="sec2">群元素和表示它们的矩阵</h2>
 <p>在我们的例子里，矩阵 \(D(34)\) 表示置换 \((34)\)，不过物理学家也许会说，他们所谓的 \((34)\) 基本上就是 \(D(34)\)。事实上，物理学家常常把群元素和表示它们的矩阵混为一谈。例如，一位物理学家想到旋转，脑子里通常浮现的是一个 \(3\times3\) 矩阵。数学家则可能把旋转想成居于某个抽象空间中的抽象实体，完全由它们彼此相乘的方式来定义。实际中，理论物理用到的许多群就是用表示它们的矩阵来定义的，例如<a href="i-1.html">第 I.1 章</a>介绍的洛伦兹群。</p>
 <p>打个很粗略的比方，就表示保存了群的乘法结构这一点而言，群的表示好比给群拍的一张照片，或画的一幅地图。一个村庄的照片或地图当然并非村庄本身，但它能准确地显示各种建筑和地貌彼此间的位置关系。</p>
-<!--p3-->
+<span class="pageanchor" id="p91"></span>
 <p>从实用的角度说，叫计算机把矩阵乘起来，可比把一个群的乘法表输给它容易多了。</p>
 <p>注意，(1) 蕴含 \(D(I)=I_d\)。这里我特意把左边的 \(I\)（表示称为单位元的那个特殊群元素）和右边的 \(I_d\)（表示 \(d\times d\) 单位矩阵）仔细区分开来。\(I_d\) 的含义取决于具体在谈哪个表示。另一个 \(I\) 则是个抽象实体，群一指定，它也就定下来了。要是随便一些，我也可以稍稍滥用一下记号，写成看上去更玄乎却又相当不言自明的 \(D(I)=I\)。</p>
 <p>要证 \(D(I)=I_d\)，注意对任意 \(g\) 都有 \(D(I)D(g)=D(Ig)=D(g)\)。右乘 \(D(g^{-1})\)，我们得到 \((D(I)D(g))D(g^{-1})=D(I)(D(g)D(g^{-1}))\)，据 (1) 可简化为 \(D(I)D(I)=D(I)\)。再乘以 \((D(I))^{-1}\)，就得到 \(D(I)=I_d\)。这也告诉我们 \(D(g^{-1})=D(g)^{-1}\)，正合我们的预期，毕竟表示本该反映出群的乘法结构。</p>
@@ -102,7 +105,7 @@ v_4=\begin{pmatrix}0\\0\\0\\1\end{pmatrix}.\]
 \[D(u)=\begin{pmatrix}1&0\\u&1\end{pmatrix}\tag{3}\]
 <p>请验证 \(D(u)D(v)=D(u+v)\) 且 \(D(0)=I\)。（注意，\(0\) 表示加法群的单位元。）</p>
 <p>我敢打赌，你原先不知道把两个 \(2\times2\) 矩阵乘起来竟可以表示加法。再问你一句，(3) 描述的群在物理学里出现过吗？不知道答案的读者请稍候，到第 VII.2 章就揭晓了。</p>
-<!--p4-->
+<span class="pageanchor" id="p92"></span>
 <p>其实，<a href="i-1.html">第 I.1 章</a>提到的洛伦兹群也给加法群定义了一个二维表示，因为 \(D(\phi_1)D(\phi_2)=D(\phi_1+\phi_2)\)。（还记得吧，\(\phi\) 表示推进角。）你也许已经看出，加法的这个表示暗地里也用到了指数函数。</p>
 <p>所以，按物理学家那套可笑的严谨标准（还记得那只黑羊吗），看来你在物理中可能碰到的群，确实都能用矩阵表示。</p>
 <p>要回答本节开头的第二个问题，即一个群可能有多少个表示，我们得先交代一下，在表示论里，对每个 \(g\in G\) 都取 \(D(g)=1\) 的平凡表示，也算一个完全合格的表示。作为表示的基本条件 (1) 当然成立，因为 \(D(g_1)D(g_2)=1\cdot1=1=D(g_1g_2)\)。</p>
@@ -118,7 +121,7 @@ D(e^{i2\pi j_1/N})D(e^{i2\pi j_2/N})&=e^{i2\pi kj_1/N}e^{i2\pi kj_2/N}\\
 <p>（我这里迂腐得格外起劲。）</p>
 <p>因此，\(Z_N\) 其实有 \(N\) 个不同的一维表示，用整数 \(k\) 标记。\(k=0\) 对应哪个表示？（没错，就是平凡表示。）</p>
 <p>具体地说，群 \(Z_3\) 除了一维表示 \(\{1,\omega,\omega^2\}\)（其中 \(\omega\equiv e^{2\pi i/3}\) 是 \(1\) 的立方根<sup>3</sup>），还有非平凡的一维表示 \(\{1,\omega^2,\omega\}\)。（往下读之前，你应该验证一下这确实给出了一个表示。例如，\(\omega^2\omega^2=\omega^4=\omega\)。）且慢，你刚才读到 \(Z_3\) 有三个不同的不可约表示。第三个是什么？<sup>4</sup></p>
-<!--p5-->
+<span class="pageanchor" id="p93"></span>
 <h2 id="sec4">特征标是类函数</h2>
 <p>既然知道一个给定的群可以有许多不同的表示，我们就用上标 \(r,s,\ldots\) 来标记各个表示，把在表示 \(r\) 中表示元素 \(g\) 的矩阵记作 \(D^{(r)}(g)\)。</p>
 <p>给定表示 \(D^{(r)}(g)\)，我们用 \(\chi^{(r)}(g)\equiv\operatorname{tr}D^{(r)}(g)\) 来定义一个重要的概念，即这个表示的特征标 \(\chi^{(r)}\)。顾名思义，特征标有助于刻画表示的特征。</p>
@@ -142,7 +145,7 @@ D(e^{i2\pi j_1/N})D(e^{i2\pi j_2/N})&=e^{i2\pi kj_1/N}e^{i2\pi kj_2/N}\\
 \[D'(g)=S^{-1}D(g)S.\tag{7}\]
 <aside>∗ 线性代数回顾里讨论了相似变换。</aside>
 <aside>† 别跟 (4) 混淆。这里说的是表示同一个群元素的两个不同矩阵。</aside>
-<!--p6-->
+<span class="pageanchor" id="p94"></span>
 <p>正如线性代数回顾里解释的，\(D(g)\) 和 \(D'(g)\) 实质上是同一个矩阵，只是写在两组不同的基底下，矩阵 \(S\) 把一组基矢和另一组联系起来。换句话说，给定一个表示 \(D(g)\)，选某个逆矩阵存在的 \(S\)，用 (7) 定义 \(D'(g)\)。那么 \(D'(g)\) 也是一个表示，因为</p>
 \[\begin{aligned}
 D'(g_1)D'(g_2)&=(S^{-1}D(g_1)S)(S^{-1}D(g_2)S)\\
@@ -164,7 +167,7 @@ D^{(1)}(g)&0&0&0\\\hline
 0&0&D^{(3)}(g)&0\\\hline
 0&0&0&D^{(3)}(g)
 \end{array}\right)\tag{9}\]
-<!--p7-->
+<span class="pageanchor" id="p95"></span>
 <p>（横线和竖线只是为了方便看。顺便说一句，这种形式的矩阵称为分块对角矩阵，沿对角线排着一些较小的矩阵，其余各项全为零。注意，(9) 中的符号 \(0\) 兼有好几种不同的含义。它可以表示唯一一项为零的 \(1\times1\) 矩阵，也可以表示各项全为零的 \(1\times3\) 矩形矩阵、\(3\times1\) 矩形矩阵，或 \(3\times3\) 方阵。）</p>
 <p>每个元素 \(g\) 都用一个 \(8\times8\) 矩阵 \(D(g)\) 来表示（之所以是 \(8\)，是因为 \(1+1+3+3=8\)）。请证明这的确是一个表示，也就是说，它满足 (1)。</p>
 <p>啊，你把两份 \(D^{(1)}(g)\) 和两份 \(D^{(3)}(g)\) 摞在了一起。的确，靠这个小把戏，你要多少维的表示都能造出来。你我都是讲道理的人，想必都同意这个 \(D(g)\) 算不上一个“新”表示。</p>
@@ -175,7 +178,7 @@ D^{(1)}(g)&0&0&0\\\hline
 <p>表示论的目标之一，就是找出判定一个给定表示是否不可约的准则，并列举所有可能的不可约表示。既然每个群都有无穷多个可约表示，真正的问题就是弄清它有多少个不可约表示。</p>
 <h2 id="sec7">限制到子群</h2>
 <p>群 \(G\) 的一个表示显然也给出了它的任一子群的一个表示。用 \(h\) 表示子群 \(H\) 的元素。如果对 \(G\) 中任意两个群元素 \(g_1\) 和 \(g_2\) 都有 \(D(g_1)D(g_2)=D(g_1g_2)\)，那么对 \(H\) 中任意两个群元素 \(h_1\) 和 \(h_2\) 当然更有 \(D(h_1)D(h_2)=D(h_1h_2)\)。我们把 \(H\) 的这个表示称为 \(G\) 的表示在子群 \(H\) 上的限制。</p>
-<p>把 \(G\) 的一个不可约表示限制到子群 \(H\) 上，得到的一般就不再是 \(H\) 的不可约表示了。它十有八九会分解，或者说散成 \(H\) 的一堆不可约表示。道理很清楚，完全可能存在这样一组基，使得对 \(H\) 中所有 \(h\)，\(D(h)\) 都是分块对角的（即具有类似 (9) 所示的形式），但一般没有理由指望对所有属于 \(G\) <!--p8-->却不属于 \(H\) 的 \(g\)，\(D(g)\) 也都是分块对角的。简单地说，按定义，\(H\) 里的元素比 \(G\) 里的少。</p>
+<p>把 \(G\) 的一个不可约表示限制到子群 \(H\) 上，得到的一般就不再是 \(H\) 的不可约表示了。它十有八九会分解，或者说散成 \(H\) 的一堆不可约表示。道理很清楚，完全可能存在这样一组基，使得对 \(H\) 中所有 \(h\)，\(D(h)\) 都是分块对角的（即具有类似 (9) 所示的形式），但一般没有理由指望对所有属于 \(G\) <span class="pageanchor" id="p96"></span>却不属于 \(H\) 的 \(g\)，\(D(g)\) 也都是分块对角的。简单地说，按定义，\(H\) 里的元素比 \(G\) 里的少。</p>
 <p>把群 \(G\) 限制到子群 \(H\) 上时，\(G\) 的不可约表示如何分解，将是本书反复出现的一个主题。</p>
 <h2 id="sec8">幺正表示</h2>
 <p>至关重要的幺正性定理说，有限群有幺正表示，也就是说，对所有 \(g\) 和所有表示，都有 \(D^\dagger(g)D(g)=I\)。</p>
@@ -196,7 +199,7 @@ D^{(1)}(g)&0&0&0\\\hline
 &=\sum_g(\widetilde D(gg'))^\dagger\widetilde D(gg')=H
 \end{aligned}\tag{12}\]
 <p>最后一个等号由重排引理而来。矩阵 \(H\) 的“不变性”真了不得。</p>
-<p>因为 \(H\) 是厄米矩阵，存在一个幺正矩阵 \(W\)，使得 \(\rho^2=W^\dagger HW\) 是实对角矩阵。现在我们进一步证明，对角元不仅是实数，而且<!--p9-->都是正数。（所以用了 \(\rho^2\) 这个记号。我们可以给对角矩阵 \(\rho^2\) 开平方，得到实对角矩阵 \(\rho\)。）为此，我们援引线性代数回顾里提到的一个定理，对任意矩阵 \(M\)，矩阵 \(M^\dagger M\) 的特征值都非负。令 \(\psi\) 为第 \(j\) 项是 \(1\)、其余各项全为 \(0\) 的列矢量。那么</p>
+<p>因为 \(H\) 是厄米矩阵，存在一个幺正矩阵 \(W\)，使得 \(\rho^2=W^\dagger HW\) 是实对角矩阵。现在我们进一步证明，对角元不仅是实数，而且<span class="pageanchor" id="p97"></span>都是正数。（所以用了 \(\rho^2\) 这个记号。我们可以给对角矩阵 \(\rho^2\) 开平方，得到实对角矩阵 \(\rho\)。）为此，我们援引线性代数回顾里提到的一个定理，对任意矩阵 \(M\)，矩阵 \(M^\dagger M\) 的特征值都非负。令 \(\psi\) 为第 \(j\) 项是 \(1\)、其余各项全为 \(0\) 的列矢量。那么</p>
 \[\begin{aligned}
 (\rho^2)_{jj}&=\psi^\dagger\rho^2\psi=\psi^\dagger W^\dagger HW\psi\\
 &=\sum_g(\psi^\dagger W^\dagger)\widetilde D(g)^\dagger\widetilde D(g)(W\psi)
@@ -219,7 +222,7 @@ D^\dagger(g)D(g)&=\rho^{-1}W^\dagger\widetilde D(g)^\dagger W\rho^2W^\dagger\wid
 \[L(\varphi)=\begin{pmatrix}\cosh\varphi&\sinh\varphi\\\sinh\varphi&\cosh\varphi\end{pmatrix},\]
 <p>显然 \(L(\varphi)^TL(\varphi)\) 不等于单位矩阵。其实要举反例，根本用不着洛伦兹群这么高级的东西。前面提过的加法群的表示 \(D(x)=\begin{pmatrix}1&0\\x&1\end{pmatrix}\) 怎么样？显然，</p>
 \[D(x)^TD(x)=\begin{pmatrix}1+x^2&x\\x&1\end{pmatrix}\ne I.\]
-<!--p10-->
+<span class="pageanchor" id="p98"></span>
 <p>事实上，把 \(x\) 限制为整数，所谓的“物理学家定理”在离散群上也失灵了。<sup>5</sup>所以问题的关键不在于群是离散的还是连续的，而在于它是否紧致。</p>
 <p>在这里，紧致性的概念很自然地就冒了出来。那位马虎的物理学家会说，表示是幺正的这个定理对连续群也该成立。从有限群一跃而至连续群，无非是跟着牛顿和莱布尼茨，把对有限群元素的求和 \(\sum_g\) 换成在连续群上的某种积分 \(\int d\mu(g)\)（其中 \(d\mu(g)\) 是某种积分测度）。</p>
 <p>于是，如果有关的积分 \(\int d\mu(g)(\ldots)\) 收敛，这个群就称为紧致群，上面为有限群所作的证明形式上仍然行得通。紧致群的表示是幺正的。但要是积分发散呢？</p>
@@ -231,7 +234,7 @@ D^\dagger(g)D(g)&=\rho^{-1}W^\dagger\widetilde D(g)^\dagger W\rho^2W^\dagger\wid
 <p>给定两个表示，维数分别为 \(d_r\) 和 \(d_s\)，表示矩阵分别为 \(D^{(r)}(g)\) 和 \(D^{(s)}(g)\)，可以用直积矩阵 \(D(g)=D^{(r)}(g)\otimes D^{(s)}(g)\) 来定义直积表示。这是一个 \(d_rd_s\times d_rd_s\) 矩阵，其矩阵元为</p>
 \[D(g)_{a\alpha,\,b\beta}=D^{(r)}(g)_{ab}D^{(s)}(g)_{\alpha\beta}\tag{15}\]
 <p>我们特意用不同的字母来标记 \(D^{(r)}(g)\) 和 \(D^{(s)}(g)\) 的指标，强调它们完全是两码事，取值范围也各不相同。具体说来，\(a,b=1,\ldots,d_r\)，而 \(\alpha,\beta=1,\ldots,d_s\)。</p>
-<!--p11-->
+<span class="pageanchor" id="p99"></span>
 <p>直积矩阵的乘法规则（已在线性代数回顾中推导过）</p>
 \[\begin{aligned}
 D(g)D(g')&=(D^{(r)}(g)\otimes D^{(s)}(g))(D^{(r)}(g')\otimes D^{(s)}(g'))\\
@@ -249,7 +252,7 @@ D(g)D(g')&=(D^{(r)}(g)\otimes D^{(s)}(g))(D^{(r)}(g')\otimes D^{(s)}(g'))\\
 <ol>
 <li>证明单位元自成一类。</li>
 <li>证明在阿贝尔群中，每个元素都自成一类。</li>
-<li>如今，要随心所欲地生成有限群很容易。先列一张表，包括几个可逆的 \(d\times d\) 矩阵以及它们的逆矩阵。把这些矩阵两两相乘所得的一切可能的乘积加到旧表里，生成一张新表。如此反复。等到没有新矩阵出现时就停下来。请写一个这样的程序。（事实上，曾有个学生真给我写过这么一个程序。）问题当然在于，你无法预料这个过程什么时候<!--p12-->会结束（甚至不知道它到底会不会结束）。不过，只要它结束了，你就得到了一个有限群，连同它的一个 \(d\) 维表示。</li>
+<li>如今，要随心所欲地生成有限群很容易。先列一张表，包括几个可逆的 \(d\times d\) 矩阵以及它们的逆矩阵。把这些矩阵两两相乘所得的一切可能的乘积加到旧表里，生成一张新表。如此反复。等到没有新矩阵出现时就停下来。请写一个这样的程序。（事实上，曾有个学生真给我写过这么一个程序。）问题当然在于，你无法预料这个过程什么时候<span class="pageanchor" id="p100"></span>会结束（甚至不知道它到底会不会结束）。不过，只要它结束了，你就得到了一个有限群，连同它的一个 \(d\) 维表示。</li>
 <li>我们在<a href="i-2.html">第 I.2 章</a>求出了 \(S_4\) 的各个等价类。请以这些类为自变量，算出 \(S_4\) 的四维表示的特征标。</li>
 </ol>
 <h2 id="sec13">注释</h2>
@@ -271,7 +274,7 @@ if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth
 const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
 for(const h of document.querySelectorAll('article h2')){
  if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
- const list=h.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
  [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
  for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
  if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){

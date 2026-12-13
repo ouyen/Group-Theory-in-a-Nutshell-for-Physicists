@@ -30,6 +30,9 @@ footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
 @media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
 @media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
 
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
 h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
 nav{scrollbar-width:thin}nav a{font-size:14px}
 .bar b a{color:var(--ink)}
@@ -58,7 +61,7 @@ div.entry span{color:var(--muted)}
 <div class="meta"><b>II.4</b>　 原书 136–145 页</div><h1>实表示、伪实表示、复表示与平方根的个数</h1>
 <div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
 
-<!--p1-->
+<span class="pageanchor" id="p136"></span>
 <h2 id="sec1">复不复？</h2>
 <p>有人给我们一个数 \(z\)，一眼就能看出它是不是复的。（正式说来，我们得看看 \(z\) 是否等于它的复共轭 \(z^*\)。）可要是有人给我们一堆矩阵 \(D(g)\)，它们给出了群 \(G\) 的一个不可约表示<sup>∗</sup> \(r\)，那么这个不可约表示是不是复的，也许就没法一眼看出来了。</p>
 <p>即便 \(D(g)\) 的元素有一部分甚至全部是复的，也未必就意味着表示 \(r\) 是复的。一堆看上去是复的表示矩阵，说不定跟它们的复共轭等价。换句话说，即便 \(D(g)^*\ne D(g)\)，也有可能存在一个 \(S\)，使得</p>
@@ -68,7 +71,7 @@ div.entry span{color:var(--muted)}
 <p>往下讲之前，先来确认一下 \(D(g)^*\) 的确构成一个表示。我们把它记作 \(r^*\)，称为 \(r\) 的共轭表示。这很容易，只消对 \(D(g_1)D(g_2)=D(g_1g_2)\) 取复共轭，就得到 \(D(g_1)^*D(g_2)^*=D(g_1g_2)^*\)。</p>
 <p>还有一点也几乎不言自明。表示 \(r^*\) 的特征标为 \(\chi^{(r^*)}(c)=\operatorname{tr}D(g)^*=(\operatorname{tr}D(g))^*=\chi^{(r)}(c)^*\)，也就是 \(r\) 的特征标的复共轭。这里用 \(c\) 表示 \(g\) 所属的共轭类。</p>
 <aside>∗ 为了让式子清爽些，我把 \(D(g)\) 的上标 \((r)\) 略去了。除非另行说明，接下来我们都只关注某个特定的表示。</aside>
-<!--p2-->
+<span class="pageanchor" id="p137"></span>
 <p>我们面对的问题是，\(r\) 和 \(r^*\) 这两个表示究竟等不等价？</p>
 <p>学到这里，你已经知道该对式（1）取迹，把未知的 \(S\) 消掉。于是，若 \(r\) 与 \(r^*\) 等价，就有 \(\chi^{(r^*)}(c)=\chi^{(r)}(c)\)。换句话说，特征标都是实的。</p>
 <p>由此可见，只要有一个特征标 \(\chi^{(r)}(c)\) 是复的，\(r^*\) 与 \(r\) 就不等价。我们称表示 \(r\) 和 \(r^*\) 为复表示。举个再简单不过的例子，\(A_4\) 的两个一维表示 \(\mathbf{1}'\) 和 \(\mathbf{1}''\) 都是复表示，且互为共轭。</p>
@@ -84,11 +87,11 @@ div.entry span{color:var(--muted)}
 <p>若 \(S\) 反对称，我们就称 \(r\) 为伪实表示。</p>
 <p>由线性代数复习部分习题 8 的结果可知，表示 \(r\) 只有在维数为偶数时才可能是伪实的。</p>
 <p>当然，我们见过的许多表示明摆着就是实的，也就是说，矩阵 \(D(g)\) 的元素全是实数。在这种情形下，\(S\) 就是单位矩阵。</p>
-<!--p3-->
+<span class="pageanchor" id="p138"></span>
 <p>下面我们来证明，除去式（1）未能确定的一个整体常数因子，\(S\) 还是幺正的。由式（1）有 \(SD(g)=D(g)^*S=(D(g)^{-1})^T S\)，所以 \(S=D(g)^T SD(g)\)。取厄米共轭，得到 \(S^\dagger=D(g)^\dagger S^\dagger D(g)^*\)。现在把 \(S^\dagger\) 和 \(S\) 乘起来，检验一下幺正性。我们有 \(S^\dagger S=D(g)^\dagger S^\dagger D(g)^*D(g)^T SD(g)=D(g)^\dagger S^\dagger SD(g)\)，因而 \(DS^\dagger S=S^\dagger SD\)。这样，\(S^\dagger S\) 就与所有 \(g\) 的 \(D(g)\) 都对易，因而必定正比于单位矩阵。你也许已经注意到，至今还没有什么条件能把 \(S\) 的尺度定下来。换句话说，我们可以给 \(S\) 乘上一个常数，使 \(S^\dagger S=I\)。</p>
 <h2 id="sec4">实表示当真是实的</h2>
 <p>直觉博士溜达过来，说道：“难道你不觉得，要是一个表示是实的，它就真该是实的吗？也就是说，在某组基底下，矩阵 \(D(g)\) 的元素应该全是实数，甭来什么‘它跟自己的复共轭通过一个相似变换联系起来’那一套。咱们见过的例子，哪一个不是这样！”</p>
-<p>要证明这一点，我们需要一条引理。给定一个幺正对称矩阵 \(U\)（也就是说，一个恰好又是对称的幺正矩阵），就存在一个幺正对称矩阵 \(W\)，使 \(W^2=U\)。说得宽松一点，幺正对称矩阵的平方根也是幺正对称的。请容我把这条引理的证明推到第 IV.4 章，留作习题。</p>
+<p>要证明这一点，我们需要一条引理。给定一个幺正对称矩阵 \(U\)（也就是说，一个恰好又是对称的幺正矩阵），就存在一个幺正对称矩阵 \(W\)，使 \(W^2=U\)。说得宽松一点，幺正对称矩阵的平方根也是幺正对称的。请容我把这条引理的证明推到<a href="iv-4.html">第 IV.4 章</a>，留作习题。</p>
 <p>有了这条引理，又已知 \(S\) 是幺正对称的，我们就可以写 \(S=W^2\)，其中 \(W\) 幺正对称，这意味着 \(W^{-1}=W^\dagger=W^*\)。于是式（1）给出</p>
 \[\begin{aligned}&W^2D(g)W^{-2}=D(g)^*\\
 \Rightarrow\quad &WD(g)W^{-1}=W^{-1}D(g)^*W\\
@@ -103,7 +106,7 @@ div.entry span{color:var(--muted)}
 \[y^T Sx\to y^T D(g)^T SD(g)x=y^T SD^\dagger(g)S^{-1}SD(g)x=y^T Sx\tag{4}\]
 <p>果然不变。</p>
 <p>反过来，若 \(y^T Sx\) 不变，就意味着 \(D(g)^T SD(g)=S\)，从而 \(SD(g)=D(g)^*S\)，于是 \(D\) 与 \(D^*\) 等价。</p>
-<!--p4-->
+<span class="pageanchor" id="p139"></span>
 <p>总之，当且仅当不可约表示是实的或伪实的，才存在不变双线性型。</p>
 <h2 id="sec6">验实器</h2>
 <p>给定一个不可约表示，怎么才能知道它是实的、伪实的，还是复的呢？</p>
@@ -120,7 +123,7 @@ div.entry span{color:var(--muted)}
 <p>那么，正如我们先前所发现的，\(S^T=\eta S\)，其中 \(\eta=\pm1\)。对 \(S=\sum_{g\in G}D(g)^T XD(g)\) 取转置，得到 \(S^T=\sum_{g\in G}D(g)^T X^T D(g)=\eta\sum_{g\in G}D(g)^T XD(g)\)。再一次，令 \(X\) 只有第 \(i\) 行第 \(l\) 列的元素非零。于是第二个等号两边的第 \(jk\) 个矩阵元给出 \(\sum_{g\in G}D(g)^{lj}D(g)^{ik}=\eta\sum_{g\in G}D(g)^{ij}D(g)^{lk}\)。令 \(i=j\)、\(k=l\) 并求和，得到</p>
 \[\sum_{g\in G}\chi(g^2)=\eta\sum_{g\in G}\chi(g)\chi(g)=\eta N(G)\tag{6}\]
 <p>最后一步用到了特征标的正交性（别忘了，我们已假定 \(\chi\) 不是复的）。</p>
-<!--p5-->
+<span class="pageanchor" id="p140"></span>
 <p>这样，我们那台靠得住的验实器就造好了。对于不可约表示 \(r\)（这里恢复上标 \((r)\)），有</p>
 \[\sum_{g\in G}\chi^{(r)}(g^2)=\eta^{(r)}N(G),\qquad
 \eta^{(r)}=\begin{cases}1&\text{实表示}\\-1&\text{伪实表示}\\0&\text{复表示}\end{cases}\tag{7}\]
@@ -142,7 +145,7 @@ I&\approx\begin{pmatrix}1&0\\0&1\end{pmatrix},&
 (31)&\approx\begin{pmatrix}0&\omega\\\omega^*&0\end{pmatrix}.
 \end{aligned}\]
 <p>糊涂虫说得没错，它们当中确有几个是复的，可他忘了我们随时都可以作一个相似变换。考虑幺正矩阵 \(V=\frac{1}{\sqrt{2}}\begin{pmatrix}1&i\\i&1\end{pmatrix}\)。</p>
-<!--p6-->
+<span class="pageanchor" id="p141"></span>
 <p>把这里列出的矩阵记作 \(D^{(\mathbf{2})}(g)\)。请验证 \(V^\dagger D^{(\mathbf{2})}(g)V\) 都是实矩阵。我在<a href="ii-3.html">第 II.3 章</a>故意没点破这一点，就是为了在这里给大家上一课。</p>
 <p>下一个例子是 \(A_4\) 的 \(\mathbf{1}'\)，它显然是复的。回想一下，\(A_4\) 有四个共轭类，除单位元外，各类代表元的平方如下：\(((12)(34))^2=I\)、\((123)^2=(132)\)、\((132)^2=(123)\)。所以式（7）中的和给出 \(1\cdot1+3\cdot1+4\cdot(\omega+\omega^*)=4(1+\omega+\omega^*)=0\)。</p>
 <h2 id="sec8">平方根的个数</h2>
@@ -160,7 +163,7 @@ I&\approx\begin{pmatrix}1&0\\0&1\end{pmatrix},&
 <p>第一个等号来自式（8）。第三个等号来自行正交性，其中 \(c\) 和 \(c'\) 分别表示 \(f\) 和 \(f'\) 所属的共轭类。我们在记号上稍微偷了点懒，\(\delta_{cc'}\) 的意思是，只有 \(f\) 和 \(f'\) 属于同一类时才有贡献，第四个等号也就随之成立了。因子 \(n_c\) 约掉了。于是我们得到一个有趣的结果</p>
 \[\sigma_f=\sum_r\eta^{(r)}\chi^{(r)}(f)\tag{10}\]
 <p>我们去掉了 \(\chi^{(r)}\) 上的复共轭符号 \(*\)，因为对于复表示，\(\eta^{(r)}=0\)，所以复的特征标横竖不会对这个和有贡献。</p>
-<!--p7-->
+<span class="pageanchor" id="p142"></span>
 <p>妙就妙在，手头有了特征标表，只要知道每一个不可约表示是实的、伪实的还是复的（也就是说，知道所有 \(r\) 的 \(\eta^{(r)}\)），我们就能确定任意群元素有多少个平方根。特别地，单位元<sup>∗</sup> \(I\) 的平方根个数为</p>
 \[\sigma_I=\sum_r\eta^{(r)}d_r=\sum_{r=\text{实}}d_r-\sum_{r=\text{伪实}}d_r\tag{11}\]
 <p>换句话说，就是所有实不可约表示的维数之和减去所有伪实不可约表示的维数之和。</p>
@@ -174,7 +177,7 @@ I&\approx\begin{pmatrix}1&0\\0&1\end{pmatrix},&
 <p>数学的威力万岁！</p>
 <p>再来数数 \(A_4\) 中 \((12)(34)\) 的平方根。应该有 0 个。根据式（10），\(\sigma_f\) 等于实不可约表示的特征标之和减去伪实不可约表示的特征标之和，可这里一个伪实不可约表示也没有。所以 \(\sigma_{(12)(34)}=1+(-1)=0\)，对了。至于 \((123)\) 有几个平方根，就留给你算吧。</p>
 <p>接下来，\(S_4\) 的单位元有几个平方根？代入公式，得到 \(\sigma_I=1+1+2+3+3=10\) 个。把它们一个个数过来很有启发性。我把每个共轭类的一个代表元列出来，后面跟着该类中的元素个数，得到 \(\{I\to1;\ (12)(34)\to3;\ (12)\to6\}\)，合计 \(1+3+6=10\)。这 10 个元素的平方的确都是单位元。</p>
-<!--p8-->
+<span class="pageanchor" id="p143"></span>
 <h2 id="sec9">各元素平方的表示矩阵之和</h2>
 <p>既然已有式（7）给出了各元素平方的特征标之和，我们不妨把志向放得更高些，问问关于各元素平方的表示矩阵之和，我们能说些什么。</p>
 <p>给定一个不可约表示，定义 \(A\equiv\sum_g D(g^2)\)。我们来玩一个如今早已熟得不能再熟的游戏。考虑</p>
@@ -194,7 +197,7 @@ I&\approx\begin{pmatrix}1&0\\0&1\end{pmatrix},&
 <p>现在对 \(f\) 求和：</p>
 \[\sum_f\sum_g\chi^{(r)}(f^2g^2)=N(G)\frac{\eta^{(r)}}{d_r}\sum_f\chi^{(r)}(f^2)=\frac{(N(G)\eta^{(r)})^2}{d_r}\tag{14}\]
 <p>第二个等号我用到了式（7）。要再往下走，就得使出和先前一样的“花招”。给定 \(G\) 的一个元素 \(h\)，用 \(\tau_h\) 表示方程 \(f^2g^2=h\) 的解的个数。于是式（14）可写为 \(\sum_h\tau_h\chi^{(r)}(h)=(N(G)\eta^{(r)})^2/d_r\)。任取 \(G\) 中的一个元素 \(h'\)，用 \(\chi^{(r)*}(h')\) 乘上式，再对 \(r\) 求和，得到</p>
-<!--p9-->
+<span class="pageanchor" id="p144"></span>
 \[\begin{aligned}
 \sum_r\left(\sum_h\tau_h\chi^{(r)}(h)\right)\chi^{(r)*}(h')
 &=N(G)^2\sum_r\frac{(\eta^{(r)})^2}{d_r}\chi^{(r)*}(h')\\
@@ -216,7 +219,7 @@ I&\approx\begin{pmatrix}1&0\\0&1\end{pmatrix},&
 <li>证明，矩阵 \(D(g)^T\) 和 \(D(g)^*\) 不同，前者并不构成一个表示。</li>
 <li>证明，彼此共轭的元素，其平方也彼此共轭。</li>
 <li>验证正方形的不变群 \(D_4\) 的二维不可约表示是实的。从几何上看，这一点几乎不言自明。</li>
-<!--p10-->
+<span class="pageanchor" id="p145"></span>
 <li>给 \(A_4\) 的 \(\mathbf{3}\) 验验实。</li>
 <li>给 \(S_4\) 的 \(\mathbf{3}\) 验验实。</li>
 <li>证明四元数群的 \(\mathbf{2}\) 是伪实的。</li>
@@ -244,7 +247,7 @@ if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth
 const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
 for(const h of document.querySelectorAll('article h2')){
  if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
- const list=h.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
  [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
  for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
  if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){

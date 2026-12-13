@@ -1,0 +1,259 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>角动量与克莱布施–戈尔丹分解 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="./">全书目录</a>　/　IV.3</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">量子化的角动量</a><a href="#sec2">角动量的相加</a><a href="#sec3">把两架梯子乘起来</a><a href="#sec4">克莱布施–戈尔丹分解</a><a href="#sec5">例（A）　\(j=\tfrac12,\ j'=\tfrac12\)</a><a href="#sec6">例（B）　\(j=1,\ j'=1\)</a><a href="#sec7">例（C）　\(j=2,\ j'=1\)</a><a href="#sec8">克莱布施–戈尔丹分解与系数</a><a href="#sec9">维格纳–埃卡特定理</a><a href="#sec10">习题</a><a href="#sec11">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>IV.3</b>　 原书 216–226 页</div><h1>角动量与克莱布施–戈尔丹分解</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<span class="pageanchor" id="p216"></span>
+<h2 id="sec1">量子化的角动量</h2>
+<p>氢原子的行星模型给早期的量子理论家出了一道大难题。先撇开经典电子会辐射电磁波、沿螺旋线落入质子这一困难不谈，光是方程就不够用。离心“力”和静电力势均力敌，\(mv^2/r\sim\alpha/r^2\)，可要确定 \(v\) 和 \(r\) 这两个未知数，只有这么一个方程。在经典物理学里，\(v\) 和 \(r\) 的初值确定了守恒的角动量 \(L=mvr\)，给定 \(L\)，问题就有解了。</p>
+<p>1913 年，尼尔斯·玻尔大胆地假定角动量 \(L\) 以 \(\hbar\) 为单位量子化，打破了僵局。当时人们已经知道，普朗克常量的量纲是动量乘以距离。有了 \(mvr=\hbar\) 这个额外的方程，玻尔就能解出 \(r\)，即玻尔半径，进而求出束缚态能量。</p>
+<p>在<a href="iv-2.html">第 IV.2 章</a>讨论球谐函数时，我们引进了 \(SO(3)\) 的李代数的一组无量纲生成元 \(\vec L_{\mathrm{Lie}}\)，并顺便提到，量子力学中的角动量算符由 \(\vec L=\hbar\vec L_{\mathrm{Lie}}\) 给出。因此，角动量算符满足对易关系</p>
+\[[L_i,L_j]=i\hbar\varepsilon_{ijk}L_k\tag{1}\]
+<p>固定<sup>1</sup> \(\vec L\)，令 \(\hbar\to0\)，角动量就变成了各分量彼此对易的经典变量，正如我们所料。此外，\(\vec L^2|l,m\rangle=\hbar^2l(l+1)|l,m\rangle\)，而 \(L_z|l,m\rangle=\hbar m|l,m\rangle\)。可见，在算符 \(\vec L\) 固定时，要使这两个关系式的右端不趋于零，两个非零量子数 \(l,m\) 就必须随 \(\hbar\to0\) 而变得很大。</p>
+<aside>译注　原书在 \(\vec L^2\) 的本征值中把 \(\hbar^2\) 印成了 \(\hbar\)，此处已订正。</aside>
+<p>也许值得再强调一遍，尽管球谐函数所满足的方程是从薛定谔方程里分离出来的，它本身却与量子物理毫无关系。</p>
+<p>再说说记号。字母 \(J\) 用来泛指角动量，按惯例，\(L\) 表示轨道角动量，\(S\) 表示自旋角动量。<span class="pageanchor" id="p217"></span>当然，在群论讨论中，这几个字母可以互换。</p>
+<p>顺便说一句，本章的写法绝对属于“边做边学”一派，跟“边读边学”那一派可不一样。里头有些计算，想起来挺绕，做起来其实很简单。</p>
+<h2 id="sec2">角动量的相加</h2>
+<p>有这么一个典型的量子力学问题。两个粒子在球对称势中做轨道运动。不带撇的粒子可以处于态 \(|l,m\rangle\)，带撇的粒子可以处于态 \(|l',m'\rangle\)。如果粒子之间没有相互作用，就可以用乘积态 \(|l,m\rangle\otimes|l',m'\rangle\) 写出哈密顿量的本征态。可粒子之间确实存在相互作用，于是哈密顿量 \(H\) 里就有一个相互作用项 \(H_I\)（我们假定它只依赖两粒子之间的距离）。显然，要让 \(H\) 保持不变，就得把两个粒子一起旋转。我们想知道，关于这两个粒子的波函数，群论能告诉我们些什么。</p>
+<p>这里的数学问题恰好就是<a href="iv-2.html">第 IV.2 章</a>里把两个张量乘起来时我们做过的那个问题。说具体些，假设不带撇的粒子处于 \(l=2\) 的角动量态。换句话说，它的波函数是一个径向波函数与一个角向波函数的乘积。前者只依赖径向变量 \(r\)（我们不关心它），后者依赖角变量 \(\theta\) 和 \(\phi\)，在旋转下的变换方式跟对称无迹张量 \(S^{ij}\) 完全一样。如上一章所述，\(S^{ij}\) 的五个分量是 \(\theta\) 和 \(\phi\) 的不同函数，对应于 \((2l+1)=5\) 个态 \(|l=2,m\rangle\)。同样，假设带撇的粒子处于 \(l'=1\) 的角动量态，它的波函数也是一个径向波函数与一个角向波函数的乘积，后者依赖角变量 \(\theta\) 和 \(\phi\)，在旋转下的变换方式跟矢量 \(T^k\) 完全一样。\(T^k\) 的三个分量对应于 \((2l'+1)=3\) 个态 \(|l'=1,m'\rangle\)。</p>
+<p>两个波函数，一个属于不带撇的粒子，一个属于带撇的粒子，它们的乘积在旋转下如何变换？我们已经算过了，答案见式 (IV.2.11)。为方便起见，我把它抄在这里，只把 \(j\) 换成 \(l\)</p>
+\[l\otimes l'=(l+l')\oplus(l+l'-1)\oplus(l+l'-2)\oplus\cdots\oplus(|l-l'|+1)\oplus|l-l'|\tag{2}\]
+<p>在上面这个特例中，\(2\otimes1=3\oplus2\oplus1\)。两个粒子合起来的角动量可以是 3、2 或 1。单凭群论就知道，一开始的 \(5\cdot3=15\) 个态分裂成三组简并态，简并度分别为 7、5 和 3。</p>
+<h2 id="sec3">把两架梯子乘起来</h2>
+<p>用张量的办法，我们把张量乘起来，得到更大的不可约表示，如式 (2) 所述。（其实，细心的读者也许已经意识到，<span class="pageanchor" id="p218"></span>早在<a href="ii-3.html">第 II.3 章</a>讨论有限群时，我们玩“往盘子里放球”的那一套，跟这儿的做法就如出一辙。）用李代数的办法，我们应该可以把右矢乘起来，得到更大的不可约表示。马上就会看到，事情的确如此。下面的讨论最终将证实式 (2)。由于这番讨论完全是一般性的，丝毫不涉及轨道运动，我就把 \(l\) 换回 \(j\) 了。</p>
+<p>假设给定 \(SO(3)\) 的李代数的两个不可约表示，分别用 \(j\) 和 \(j'\) 标记。我们有两组右矢，一组是 \(|j,m\rangle\)，其中 \(m=-j,-j+1,\ldots,j-1,j\)，另一组是 \(|j',m'\rangle\)，其中 \(m'=-j',-j'+1,\ldots,j'-1,j'\)。在生成元 \(J_i\) 的作用下，\(2j+1\) 个右矢 \(|j,m\rangle\) 各自变成这组右矢的线性组合。同样，在生成元 \(J_i\) 的作用下，\(2j'+1\) 个右矢 \(|j',m'\rangle\) 也各自变成这组右矢的线性组合。</p>
+<p>现在写下乘积右矢 \(|j,m\rangle\otimes|j',m'\rangle\)。这样的态共有 \((2j+1)(2j'+1)\) 个。在生成元 \(J_i\) 的作用下，这些右矢自然也各自变成它们彼此的线性组合，从而给出 \(SO(3)\) 的一个 \((2j+1)(2j'+1)\) 维表示。我们预料这个表示是可约的。</p>
+<p>不可约性的概念可以很自然地从李群的表示移植到李代数的表示上来。如果代表各个 \(J_i\) 的矩阵可以同时化为分块对角形，我们就说这个表示是可约的。</p>
+<p>到现在你应该看出来了，从概念上讲，这种构造其实跟把张量乘起来毫无区别。\(2j+1\) 个右矢 \(|j,m\rangle\) 与带有 \(j\) 个指标的对称无迹张量 \(T^{i_1\cdots i_j}\) 的 \(2j+1\) 个分量一一对应。</p>
+<p>生成元 \(J_i\) 作用于乘积右矢 \(|j,m\rangle\otimes|j',m'\rangle\) 时，轮流作用于 \(|j,m\rangle\) 和 \(|j',m'\rangle\)。这个事实差不多是不言而喻的，我们可以把乘积右矢旋转一下来验证。绕 \(z\) 轴做无穷小旋转 \(R\simeq I+i\theta J_z\) 时，\(|j,m\rangle\) 和 \(|j',m'\rangle\) 当然都要旋转。<sup>∗</sup>于是</p>
+\[\begin{aligned}
+|j,m\rangle\otimes|j',m'\rangle&\to R|j,m\rangle\otimes R|j',m'\rangle\\
+&\simeq(I+i\theta J_z)|j,m\rangle\otimes(I+i\theta J_z)|j',m'\rangle\\
+&=(I+i\theta m)|j,m\rangle\otimes(I+i\theta m')|j',m'\rangle\\
+&\simeq(1+i\theta(m+m'))|j,m\rangle\otimes|j',m'\rangle+O(\theta^2)
+\end{aligned}\tag{3}\]
+<p>换句话说，</p>
+\[\begin{aligned}
+J_z(|j,m\rangle\otimes|j',m'\rangle)&=(J_z|j,m\rangle)\otimes|j',m'\rangle+|j,m\rangle\otimes(J_z|j',m'\rangle)\\
+&=(m+m')(|j,m\rangle\otimes|j',m'\rangle)
+\end{aligned}\tag{4}\]
+<p>算符 \(J_z\) 轮流作用于 \(|j,m\rangle\) 和 \(|j',m'\rangle\)。因此，\(|j,m\rangle\otimes|j',m'\rangle\) 是 \(J_z\) 的本征态，本征值为 \(m+m'\)。把 \(J_z\) 的本征值直接加起来就行了。</p>
+<aside>∗ 正如前面那个例子从物理上所说明的，要让物理规律保持不变，就得把两个粒子一起旋转。光转一个，另一个碰也不碰，实在说不通，除非它们根本没有相互作用，因而谁也不知道对方的存在。</aside>
+<span class="pageanchor" id="p219"></span>
+<p>为了免得老写 \(\otimes\)，我们把 \(|j,m\rangle\otimes|j',m'\rangle\) 记作 \(|j,j',m,m'\rangle\)。刚才我们已经知道，\(|j,j',m,m'\rangle\) 是 \(J_z\) 的本征态，本征值为 \(m+m'\)。</p>
+<p>我们知道，\(m\) 和 \(m'\) 所能取的最大值分别是 \(j\) 和 \(j'\)，因此 \(J_z\) 所能有的最大本征值是 \(j+j'\)，由态 \(|j,j',j,j'\rangle\) 取得。</p>
+<p>好啦，我知道，这越来越难跟上了。我马上就讲几个具体的例子。</p>
+<h2 id="sec4">克莱布施–戈尔丹分解</h2>
+<p>我们的作战计划是把降算符 \(J_-\) 反复作用到 \(|j,j',j,j'\rangle\) 上。为了看清究竟是怎么回事，我要带大家做三个例子。例（A）取 \(j=\tfrac12\)，\(j'=\tfrac12\)。虽说我们还没有揭开 \(j=\tfrac12\) 表示的神秘面纱，却知道作为李代数的表示，它确实存在。（不知怎么的，它却算不上旋转群的表示，到<a href="iv-5.html">第 IV.5 章</a>就清楚了。）例（B）取 \(j=1\)，\(j'=1\)。最后，例（C）取 \(j=2\)，\(j'=1\)，这样就可以和前面用张量得到的结果核对一下。</p>
+<h2 id="sec5">例（A）　\(j=\tfrac12,\ j'=\tfrac12\)</h2>
+<p>一共有 \((2j+1)(2j'+1)=2\cdot2=4\) 个态 \(|\tfrac12,\tfrac12,m,m'\rangle\)，其中 \(m=-\tfrac12,\tfrac12\)，\(m'=-\tfrac12,\tfrac12\)。既然这番讨论中 \(j\) 和 \(j'\) 都已固定，干脆就把它们省掉，把 \(|j,j',m,m'\rangle\) 简写为 \(|m,m'\rangle\)。咱们慢慢来，把这四个态列出来，分别是 \(|\tfrac12,\tfrac12\rangle\)、\(|\tfrac12,-\tfrac12\rangle\)、\(|-\tfrac12,\tfrac12\rangle\) 和 \(|-\tfrac12,-\tfrac12\rangle\)。</p>
+<p>如上所述，我们预料这四个态给出一个可约表示，因而会分解成一批以 \(J\) 标记的不可约表示。（字母快用光啦！这个 \(J\) 只是一个数，千万别跟三个 \(J_i\) 中的任何一个混为一谈。）我们把这些不可约表示中的态记为 \(|J,M\rangle\)，其中 \(M=-J,-J+1,\ldots,J\)。</p>
+<p>这四个态中，\(|\tfrac12,\tfrac12\rangle\) 具有 \(J_z\) 所能有的最大本征值，即 \(\tfrac12+\tfrac12=+1\)。因此，它只能属于标号 \(J\) 满足 \(J\ge1\) 的不可约表示。其实 \(J>1\) 也不可能，因为那样就得有 \(J_z\) 的本征值大于 1 的态。所以我们得到</p>
+\[|1,1\rangle=|\tfrac12,\tfrac12\rangle\tag{5}\]
+<p>在外行人看来，单凭基本逻辑就该把这个等式给毙了。</p>
+<p>可你是内行，看得出这个等式两边的符号所指不同。左边表示 \(|J=1,M=1\rangle\)，右边表示 \(|m=\tfrac12,m'=\tfrac12\rangle\)。这两个态都在梯子的最顶一级，具有 \(J_z\) 所能有的最大本征值，即 \(M=1=m+m'\)。</p>
+<span class="pageanchor" id="p220"></span>
+<p>我们的策略是反复施加 \(J_-\)，顺着梯子往下爬。那就让 \(J_-\) 作用于 \(|1,1\rangle=|\tfrac12,\tfrac12\rangle\) 吧。<a href="iv-2.html">第 IV.2 章</a>已经告诉我们 \(J_-\) 是怎样作用于这些态的。</p>
+<p>用式 (IV.2.8)，得到 \(J_-|1,1\rangle=\sqrt2|1,0\rangle\)，而用式 (IV.2.7)，得到<sup>∗</sup> \(J_-|\tfrac12,\tfrac12\rangle=|-\tfrac12,\tfrac12\rangle+|\tfrac12,-\tfrac12\rangle\)。于是<sup>†</sup></p>
+\[|1,0\rangle=\frac{1}{\sqrt{2}}\left(|-\tfrac12,\tfrac12\rangle+|\tfrac12,-\tfrac12\rangle\right)\tag{6}\]
+<p>再施加一次 \(J_-\)，得到 \(\sqrt2|1,-1\rangle=\frac{1}{\sqrt{2}}\left(2|-\tfrac12,-\tfrac12\rangle\right)\)，从而 \(|1,-1\rangle=|-\tfrac12,-\tfrac12\rangle\)（其实，利用对称性，把起初那个等式中的 \(z\) 轴反过来，也就能料到这个结果）。</p>
+<p>起初的四个态，我们已经找到了三个。剩下的唯一一个跟它们都正交的态就是线性组合 \(\frac{1}{\sqrt{2}}\left(|-\tfrac12,\tfrac12\rangle-|\tfrac12,-\tfrac12\rangle\right)\)，它在 \(J_z\) 下的本征值为 0。这个孤零零的态必定就是 \(|J=0,M=0\rangle\)。换个办法，让 \(J_-\) 作用于这个态，瞧它怎么化为乌有。</p>
+<p>让我把结果汇总一下，用 \(|m,m'\rangle\) 表示 \(|J,M\rangle\)，得到</p>
+\[\begin{gathered}
+|1,1\rangle=|\tfrac12,\tfrac12\rangle\\
+|1,0\rangle=\frac{1}{\sqrt{2}}\left(|-\tfrac12,\tfrac12\rangle+|\tfrac12,-\tfrac12\rangle\right)\qquad
+|0,0\rangle=\frac{1}{\sqrt{2}}\left(|-\tfrac12,\tfrac12\rangle-|\tfrac12,-\tfrac12\rangle\right)\\
+|1,-1\rangle=|-\tfrac12,-\tfrac12\rangle
+\end{gathered}\tag{7}\]
+<aside>译注　式 (7) 中间一行右侧的单态，原书误印为 \(|1,0\rangle\)，据上文订正为 \(|0,0\rangle\)。</aside>
+<p>这模样，活像一条刚把午饭吞下肚的蟒蛇。两个 \(M=0\) 的态是 \(|-\tfrac12,\tfrac12\rangle\) 和 \(|\tfrac12,-\tfrac12\rangle\) 这两个态的线性组合。</p>
+<p>我们刚刚证明了</p>
+\[\frac12\otimes\frac12=1\oplus0\tag{8}\]
+<p>先透露一点，吊吊你的胃口。到第 V.1 章，我们就要把这里的结果用到质子与质子的散射上。</p>
+<aside>∗ 记住，\(|\tfrac12,\tfrac12\rangle\) 就是 \(|\tfrac12\rangle\otimes|\tfrac12\rangle\)。</aside>
+<aside>† 也可以这样推理。根据民主原则，两个 \(J_z=0\) 的态 \(|-\tfrac12,\tfrac12\rangle\) 和 \(|\tfrac12,-\tfrac12\rangle\) 必须以相同的权重出现，一归一化，\(\frac{1}{\sqrt{2}}\) 就出来了。闹了半天，连式 (IV.2.7) 和 (IV.2.8) 也不用查。</aside>
+<h2 id="sec6">例（B）　\(j=1,\ j'=1\)</h2>
+<p>既然已经做过例（A），这个例子我们几乎可以一路飞奔过去。从 \(3\cdot3=9\) 个态 \(|1,1,m,m'\rangle\) 出发，其中 \(m=-1,0,1\)，\(m'=-1,0,1\)。照旧把 \(|j,j',m,m'\rangle\) 简写为 \(|m,m'\rangle\)。这九个态给出一个可约表示，<span class="pageanchor" id="p221"></span>它分解成一批以 \(J\) 标记的不可约表示。在这些不可约表示中，态记作 \(|J,M\rangle\)，其中 \(M=-J,-J+1,\ldots,J\)。</p>
+<p>这九个态里，\(M\) 值最高的是 \(|1,1\rangle\)，它的 \(M=1+1=2\)。所以从 \(|2,2\rangle=|1,1\rangle\) 出发，顺着梯子往下爬。施加 \(J_-\)，用上式 (IV.2.8) 和 (IV.2.9)。不过，正如讲例（A）时说过的，连查都不必去查。记得 \(|1,1\rangle\) 就是 \(|1\rangle\otimes|1\rangle\)，把两个右矢轮流降到 \(|0\rangle\)，得到的就是 \(|1,0\rangle\) 和 \(|0,1\rangle\) 的线性组合。根据民主原则，这两个右矢必须以相同的权重出现，所以 \(|2,1\rangle=\frac{1}{\sqrt{2}}(|0,1\rangle+|1,0\rangle)\)。</p>
+<p>前进！再施加一次 \(J_-\)。光提倡民主已经不够了，因为这只能告诉我们，所得的态正比于 \(|-1,1\rangle+c|0,0\rangle+|1,-1\rangle\)，其中 \(c\) 是个未知常数。得请出式 (IV.2.8) 才能确定 \(c=2\)。于是，\(|2,0\rangle=\frac{1}{\sqrt{6}}(|-1,1\rangle+2|0,0\rangle+|1,-1\rangle)\)。</p>
+<p>我们可以继续算下去，不过到这一步，连 \(J_-\) 都不用再施加了。利用 \(z\) 轴方向的反射对称性，就有 \(|2,-1\rangle=\frac{1}{\sqrt{2}}(|0,-1\rangle+|-1,0\rangle)\) 和 \(|2,-2\rangle=|-1,-1\rangle\)。</p>
+<p>九个态里已经找到了五个。余下的态中，\(M\) 的最大可能值是 1，\(|0,1\rangle\) 和 \(|1,0\rangle\) 都取这个值。但我们要找的这个态 \(|J=1,M=1\rangle\) 必须与已有的态 \(|2,1\rangle=\frac{1}{\sqrt{2}}(|0,1\rangle+|1,0\rangle)\) 正交。于是几乎没费什么劲，就找到了 \(|1,1\rangle=\frac{1}{\sqrt{2}}(|0,1\rangle-|1,0\rangle)\)。</p>
+<p>再对它施加 \(J_-\)，凭着民主原则，毫不费力就得到 \(|1,0\rangle=\frac{1}{\sqrt{2}}(|-1,1\rangle-|1,-1\rangle)\)，接着是 \(|1,-1\rangle=\frac{1}{\sqrt{2}}(|-1,0\rangle-|0,-1\rangle)\)。</p>
+<p>现在只剩 \(9-5-3=1\) 个态了。这个孤零零的态跟其他所有态都正交，凭这一点就能把它确定下来。于是，\(|0,0\rangle=\frac{1}{\sqrt{3}}(|-1,1\rangle-|0,0\rangle+|1,-1\rangle)\)。</p>
+<p>照式 (7) 那样把这九个态也排一排，你会看到正中间有三个态，两头各有一个。</p>
+<p>我们刚刚证明了</p>
+\[1\otimes1=2\oplus1\oplus0\tag{9}\]
+<p>细心的读者会记得，早在<a href="iv-1.html">第 IV.1 章</a>把两个矢量乘起来时，我们就得到了完全相同的结果，\(3\otimes3=5\oplus3\oplus1\)。事实上，张量这个概念最初正是这么发明出来的。</p>
+<h2 id="sec7">例（C）　\(j=2,\ j'=1\)</h2>
+<p>既然例（A）和例（B）你都已经做透了，现在就可以一鼓作气拿下乘法 \(2\otimes1\) 了。我把它留给你做，只给你勾勒一下做法。现在有 \(5\cdot3=15\) 个态，事情稍微复杂一些，但从概念上讲，玩的还是同一个游戏。你的任务是把各个态 \(|J,M\rangle\) 表示成这 15 个态 \(|m,m'\rangle\) 的线性组合。</p>
+<p>从 \(|J=3,M=3\rangle=|m=2,m'=1\rangle\) 开始，借助 \(J_-\) 往下爬。回头看看式 (IV.2.8) 和 (IV.2.9)。首先，\(J_-|2,1\rangle=2|1,1\rangle+\sqrt2|2,0\rangle\)。（注意，这回<span class="pageanchor" id="p222"></span>可没有民主这盏明灯给我们指路了。两个右矢 \(|1,1\rangle\) 和 \(|2,0\rangle\) 没理由以相同的权重出现。）将这个线性组合归一化<sup>∗</sup>，就确定了 \(|3,2\rangle=\frac{1}{\sqrt{6}}(2|1,1\rangle+\sqrt2|2,0\rangle)\)。再往下爬一级，得到<sup>†</sup> \(|3,1\rangle=\frac{1}{\sqrt{15}}(\sqrt6|0,1\rangle+2\sqrt2|1,0\rangle+|2,-1\rangle)\)。接下来就交给你了。反复查阅式 (IV.2.8) 和 (IV.2.9)，一级一级往下爬，直到 \(|3,-3\rangle\)。然后呢？</p>
+<p>好，你已经找到了 \(2\cdot3+1=7\) 个态。还剩 \(15-7=8\) 个态。现在 \(m+m'\) 的最大可能值为 2，相应的右矢为 \(|1,1\rangle\) 和 \(|2,0\rangle\)。但是线性组合 \(\frac{1}{\sqrt{6}}(2|1,1\rangle+\sqrt2|2,0\rangle)\) 已被占用，剩下的就是与它正交的线性组合 \(\frac{1}{\sqrt{6}}(\sqrt2|1,1\rangle-2|2,0\rangle)\)。注意，\((2\langle1,1|+\sqrt2\langle2,0|)(\sqrt2|1,1\rangle-2|2,0\rangle)=2\sqrt2(\langle1,1|1,1\rangle-\langle2,0|2,0\rangle)=0\)。施加 \(J_-\)，得到 \(2\cdot2+1=5\) 个态。</p>
+<p>还剩 \(15-7-5=3\) 个态。现在 \(m+m'\) 的最大可能值为 1，相应的右矢为 \(|2,-1\rangle\)、\(|1,0\rangle\) 和 \(|0,1\rangle\)。你得找出与已经出现过的那些态正交的线性组合，再施加 \(J_-\)，得到 \(2\cdot1+1=3\) 个态。</p>
+<aside>译注　原书此处还列了 \(|-1,2\rangle\)，但 \(j'=1\) 时 \(m'\) 不能取 2，故删去这一误列的态。</aside>
+<p>这样，做完这道练习，你就证明了</p>
+\[2\otimes1=3\oplus2\oplus1\tag{10}\]
+<p>做过这三个例子，你就会看出，我们基本上已经证明了式 (2)。一般情形 \(j\otimes j'\) 在概念上没有一样东西超出这几个例子的范围，只是叙述起来要多费些口舌。从 \(|j+j',j+j'\rangle=|j,j'\rangle\) 开始，往下爬。然后另起一架梯子，最顶一级 \(|j+j'-1,j+j'-1\rangle\) 由 \(|j-1,j'\rangle\) 和 \(|j,j'-1\rangle\) 的线性组合给出，再往下爬。如此反复，直到把全部 \((2j+1)(2j'+1)\) 个态用光。说到做到，我们在这里给出了式 (IV.2.11) 的另一种推导。</p>
+<aside>∗ \(\langle3,2|3,2\rangle=\frac{1}{\sqrt{6}}(2\langle1,1|+\sqrt2\langle2,0|)\frac{1}{\sqrt{6}}(2|1,1\rangle+\sqrt2|2,0\rangle)=\frac16(4\langle1,1|1,1\rangle+2\langle2,0|2,0\rangle)=1\)。（译注　原书最后一个括号前的系数误作 \(\frac{1}{\sqrt6}\)，已订正为 \(\frac16\)。）</aside>
+<aside>† 冒着啰唆的危险，我再指出一遍，左边右矢里的数指的是 \(J,M\)，右边各右矢里的数指的是 \(m,m'\)。</aside>
+<h2 id="sec8">克莱布施–戈尔丹分解与系数</h2>
+<p>求出 \(j\otimes j'\) 的这套手续称作克莱布施–戈尔丹<sup>2</sup>分解。其中出现的各个系数称作克莱布施–戈尔丹系数（例如 \(|2,0\rangle=\frac{1}{\sqrt{6}}(|-1,1\rangle+2|0,0\rangle+|1,-1\rangle)\) 中的 \(\frac{1}{\sqrt{6}}\) 和 \(\sqrt{\frac23}\)）。这些系数在物理学的各种应用中都很重要。第 V.1 章里我们会看到几个例子。</p>
+<p>把 \(j\otimes j'\) 的分解写成如下形式</p>
+\[|J,M\rangle=\sum_{m=-j}^j\sum_{m'=-j'}^{j'}|j,j',m,m'\rangle\langle j,j',m,m'|J,M\rangle\tag{11}\]
+<span class="pageanchor" id="p223"></span>
+<p>换句话说，\(|J,M\rangle\) 是各个 \(|j,j',m,m'\rangle\) 的线性组合，克莱布施–戈尔丹系数就是那些数 \(\langle j,j',m,m'|J,M\rangle\)。由于只有当 \(m+m'=M\) 时这些数才可能不为零，式 (11) 的二重求和就化为单重求和。请注意，克莱布施–戈尔丹分解实质上说的就是完备性，亦即</p>
+\[\sum_{m=-j}^j\sum_{m'=-j'}^{j'}|j,j',m,m'\rangle\langle j,j',m,m'|=I\tag{12}\]
+<p>对于 \(j=1,\ j'=1\) 的情形，结果如下。（如前所述，既然 \(j\) 和 \(j'\) 一经选定就不再改变，我们就把它们省掉。）</p>
+<p>\(J=2\) 时，</p>
+\[\begin{aligned}
+|2,2\rangle&=|1,1\rangle\\
+|2,1\rangle&=\frac{1}{\sqrt{2}}(|0,1\rangle+|1,0\rangle)\\
+|2,0\rangle&=\frac{1}{\sqrt{6}}(|-1,1\rangle+2|0,0\rangle+|1,-1\rangle)\\
+|2,-1\rangle&=\frac{1}{\sqrt{2}}(|0,-1\rangle+|-1,0\rangle)\\
+|2,-2\rangle&=|-1,-1\rangle
+\end{aligned}\tag{13}\]
+<p>\(J=1\) 时，</p>
+\[\begin{aligned}
+|1,1\rangle&=\frac{1}{\sqrt{2}}(|0,1\rangle-|1,0\rangle)\\
+|1,0\rangle&=\frac{1}{\sqrt{2}}(|-1,1\rangle-|1,-1\rangle)\\
+|1,-1\rangle&=\frac{1}{\sqrt{2}}(|-1,0\rangle-|0,-1\rangle)
+\end{aligned}\tag{14}\]
+<p>\(J=0\) 时，</p>
+\[|0,0\rangle=\frac{1}{\sqrt{3}}(|-1,1\rangle-|0,0\rangle+|1,-1\rangle)\tag{15}\]
+<p>克莱布施–戈尔丹分解在物理学各个领域的应用多得很，以至于对许多研究人员来说，计算克莱布施–戈尔丹系数（如今多半是查表）几乎成了一种生活方式。这是因为分解背后的思路在群论里太基本、太自然了。先把两个不可约表示乘起来，再把所得的可约表示拆成一个个不可约表示。例如，在原子物理中，轨道角动量为 \(l\) 的电子，其总角动量<sup>∗</sup> \(j\) 或者为 \(j=l+\tfrac12\)，或者为 \(j=l-\tfrac12\)（\(l=0\) 这种平凡情形除外）。请把它当作练习算一算，以备日后之需。原有的 \(2(2l+1)\) 个态分成两组，分别有 \(2(l+\tfrac12)+1\) 个态和 \(2(l-\tfrac12)+1\) 个态。</p>
+<aside>∗ 参见本章开头关于角动量各种名称的说明。这里把轨道角动量与自旋角动量相加，得到 \(\vec J=\vec L+\vec S\)。</aside>
+<span class="pageanchor" id="p224"></span>
+<p>学生在量子力学课上会学到怎样合成角动量。这里我要提一提大家常有的一个困惑。到底是在做乘法还是加法？这两个词谁都随口拿来用。答案是两样都做。瞧，本章有一节叫“角动量的相加”，另一节又叫“把两架梯子乘起来”。我相信，这里的一番详细分析已经把事情的来龙去脉讲清楚了。从某种意义上说，这对应于李群和李代数这两个概念的区别。我们把表示相乘，把生成元相加。</p>
+<h2 id="sec9">维格纳–埃卡特定理</h2>
+<p>说早期的原子光谱学乱成一团，已经是轻描淡写了。人们观测到许多强弱不一的跃迁谱线，有些预期会出现的谱线却不见踪影。在量子力学中，某种微扰（例如电磁场）使体系从某个初态 \(|i\rangle\) 跃迁到某个末态 \(|f\rangle\)，其概率振幅算到最后，通常就是某个算符 \(\mathcal O\) 在这两个态之间的矩阵元，即 \(\langle f|\mathcal O|i\rangle\)。</p>
+<p>在原子光谱学中，初态和末态分别按旋转群 \(SO(3)\) 的某个不可约表示中的成员那样变换，\(|i\rangle=|\alpha,j,m\rangle\)，\(|f\rangle=|\alpha',j',m'\rangle\)。这里 \(\alpha\) 和 \(\alpha'\) 泛指不受 \(SO(3)\) 支配的其他量子数，例如衡量某个态在能谱中有多“高”的主量子数。</p>
+<p>算符 \(\mathcal O\) 也像 \(SO(3)\) 的某些不可约表示中的成员那样变换。我们写成 \(\mathcal O_{JM}\)，表示它像态 \(|JM\rangle\) 那样变换。例如，在最简单的一类电磁跃迁，即所谓偶极跃迁中，\(\mathcal O\) 就是电子的位置算符 \(\vec x\)。这时，\(\mathcal O\) 像矢量那样变换，因此，如<a href="iv-2.html">第 IV.2 章</a>所述，\(J=1\)，\(M=-1,0\) 或 \(1\)。换句话说，\(\mathcal O_{1M}\) 像球谐函数 \(Y_1^M\) 那样变换。</p>
+<p>关于矩阵元 \(\langle\alpha',j',m'|\mathcal O_{JM}|\alpha,j,m\rangle\)，群论能说些什么？维格纳–埃卡特定理给出的答案是<sup>3</sup></p>
+\[\begin{aligned}
+&\langle\alpha',j',m'|\mathcal O_{JM}|\alpha,j,m\rangle\\
+&\quad=\Big(\langle j',m'|\big(|JM\rangle\otimes|j,m\rangle\big)\Big)\langle\alpha',j'\Vert\mathcal O_J\Vert\alpha,j\rangle\\
+&\quad=\langle j',m'|J,j,M,m\rangle\langle\alpha',j'\Vert\mathcal O_J\Vert\alpha,j\rangle
+\end{aligned}\tag{16}\]
+<p>振幅分解为两个量的乘积，分别对应于对称性和动力学。那个“带双竖线的玩意儿”<sup>4</sup> \(\langle\alpha',j'\Vert\mathcal O_J\Vert\alpha,j\rangle\) 叫作算符 \(\mathcal O\) 的约化矩阵元，代表动力学，群论对此无话可说。要算出它，就得知道初态与末态的薛定谔波函数，还得做一个积分。这个定理的一个结论是，\(\langle\alpha',j'\Vert\mathcal O_J\Vert\alpha,j\rangle\) 依赖于 \(\alpha',\alpha,J,j',j\)，与 \(m'\) 和 \(m\) 无关。</p>
+<p>这个定理在群论方面的核心就在因子 \(\langle j',m'|J,j,M,m\rangle\) 上，也就是一个克莱布施–戈尔丹系数。这一点再合情合理不过，简直让<span class="pageanchor" id="p225"></span>定理变得不言自明了，因为 \(\mathcal O_{JM}|\alpha,j,m\rangle\) 这个量和两个态的直积 \(|JM\rangle\otimes|j,m\rangle=|J,j,M,m\rangle\) 的变换方式完全一样。就群论而言，尽可以把它们当作同一个东西。</p>
+<p>可是我们知道，只有当 \(j'=j+J,j+J-1,\ldots,|j-J|+1,|j-J|\) 且 \(m'=M+m\) 时，\(\langle j',m'|J,j,M,m\rangle\) 才可能不为零。用原子跃迁中的变化量 \(\Delta j=j'-j\) 和 \(\Delta m=m'-m\)，可以把这两个条件写得更紧凑些（见习题 3）。我们有</p>
+\[\begin{aligned}
+|\Delta j|&=|j'-j|\le J\\
+\Delta m&=m'-m=M\le J
+\end{aligned}\tag{17}\]
+<p>在量子力学中，原子光谱里一条跃迁谱线的强度由概率振幅 \(\langle\alpha',j',m'|\mathcal O_{JM}|\alpha,j,m\rangle\) 的模平方给出。因此，群论就确定了观测到的各条谱线的相对强度。更进一步，除非满足式 (17) 的条件，否则这条谱线就是禁戒的。这就解释了著名的选择定则，它们在量子力学的发展中起过极其关键（而又神秘）的作用。</p>
+<p>给定一对初、末态 \((\alpha,j)\) 和 \((\alpha',j')\)（并固定由 \(J\) 指定的跃迁类型），原则上可能有 \((2j'+1)(2j+1)\) 种跃迁，其中许多都被式 (17) 禁戒了。于是，观测到的各条跃迁谱线的相对强度完全由群论确定，那个带双竖线的玩意儿 \(\langle\alpha',j'\Vert\mathcal O_J\Vert\alpha,j\rangle\) 在取比值时约掉了。</p>
+<p>想象自己回到 20 世纪 20 年代初，那时量子力学尚未建立，物理学家也还不知道群论。面对原子光谱学中海量数据提出的谜题，人们想必望而生畏。</p>
+<h2 id="sec10">习题</h2>
+<ol>
+<li>详细算出例（C）。</li>
+<li>求出 \(1\otimes\tfrac12=\tfrac32\oplus\tfrac12\) 中的克莱布施–戈尔丹系数。</li>
+<li>推导选择定则 (17)。</li>
+<li>对式 (11) 施加 \(J_\pm\)，得到克莱布施–戈尔丹系数的下列递推关系
+\[\begin{aligned}
+&\sqrt{(J+1\pm M)(J\mp M)}\langle m,m'|J,M\pm1\rangle\\
+&=\sqrt{(j+1\mp m)(j\pm m)}\langle m\mp1,m'|J,M\rangle\\
+&\quad+\sqrt{(j'+1\mp m')(j'\pm m')}\langle m,m'\mp1|J,M\rangle
+\end{aligned}\tag{18}\]</li>
+<li>证明轨道角动量 \(l\ne0\) 的电子的总角动量态由下列两式给出
+\[|j=l+\tfrac12,m\rangle=\sqrt{\frac{l+m+\tfrac12}{2l+1}}|m-\tfrac12,\tfrac12\rangle+\sqrt{\frac{l-m+\tfrac12}{2l+1}}|m+\tfrac12,-\tfrac12\rangle\tag{19}\]
+<span class="pageanchor" id="p226"></span>
+<p>以及</p>
+\[|j=l-\tfrac12,m\rangle=-\sqrt{\frac{l-m+\tfrac12}{2l+1}}|m-\tfrac12,\tfrac12\rangle+\sqrt{\frac{l+m+\tfrac12}{2l+1}}|m+\tfrac12,-\tfrac12\rangle\tag{20}\]
+<p>注意，一旦求出 \(|j=l+\tfrac12,m\rangle\)，利用正交性，几乎不费吹灰之力就能确定 \(|j=l-\tfrac12,m\rangle\)。</p></li>
+<li>克莱布施–戈尔丹分解常常让我们发现新的恒等式。这里举一个初等的例子。给定四个矢量 \(\vec u,\vec v,\vec w,\vec z\)，你能用它们构造出多少个标量？\((\vec u\otimes\vec v)\cdot(\vec w\otimes\vec z)\) 又怎么样？</li>
+</ol>
+<h2 id="sec11">注释</h2>
+<ol>
+<li>物理学里一向如此，取极限时，务必指明什么量保持不变。</li>
+<li>一则小掌故。保罗·戈尔丹是埃米·诺特的博士论文导师。</li>
+<li>这里叙述的是 \(SO(3)\) 的维格纳–埃卡特定理。对 \(SO(3)\) 来说，\(j'\) 在乘积 \(j\otimes J\) 中只出现一次。对其他群来说，两个给定表示（即对应于 \(j\) 和 \(J\) 的表示）的乘积中，对应于 \(j'\) 的表示可能出现不止一次，这时维格纳–埃卡特定理中就要多一重求和。</li>
+<li>我的一位老师过去常拿这事打趣，嘴里嘟囔着，有些人哪，一根竖线还不满足。</li>
+</ol>
+<div class="pager"><a href="iv-2.html">← IV.2</a><a href="./">全书目录</a><a href="iv-4.html">IV.4 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>IV.3 Angular Momentum and Clebsch-Gordan Decomposition</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>
