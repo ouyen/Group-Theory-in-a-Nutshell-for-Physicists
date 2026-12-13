@@ -1,0 +1,127 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>参考书目 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="index.html">全书目录</a>　/　书目</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">群论著作</a><a href="#sec2">相关学科著作</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>书目</b>　 原书 581–582 页</div><h1>参考书目</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+<aside>以下中文书名为参考译名，查找文献请以原文题名和出版信息为准。</aside>
+<span class="pageanchor" id="p581"></span>
+<h2 id="sec1">群论著作</h2>
+<p>要说哪本书讲得清楚，堪称典范，下面这些书我可未必本本都推荐。</p>
+<p>M. A. Armstrong. <i>Groups and Symmetry</i>（《群与对称性》）. Springer-Verlag, 1988.</p>
+<p>R. D. Carmichael. <i>Introduction to the Theory of Groups of Finite Order</i>（《有限群论导引》）. Dover, 2000.</p>
+<p>J.-Q. Chen. <i>Group Representation Theory for Physicists</i>（《物理学家用群表示论》）. Second edition（第 2 版）. World Scientific, 1989.</p>
+<p>M. Gell-Mann and Y. Ne’eman. <i>The Eightfold Way</i>（《八重道》）. Westview Press, 2000.</p>
+<p>H. Georgi. <i>Lie Algebras in Particle Physics: From Isospin to Unified Theories</i>（《粒子物理学中的李代数：从同位旋到统一理论》）. Second edition（第 2 版）. Westview Press, 1999.</p>
+<p>R. Gilmore. <i>Lie Groups, Lie Algebras, and Some of Their Applications</i>（《李群、李代数及其若干应用》）. Dover, 2006.</p>
+<p>G. G. Hall. <i>Applied Group Theory</i>（《应用群论》）. Elsevier, 1967.</p>
+<p>M. Hamermesh. <i>Group Theory and Its Application to Physical Problems</i>（《群论及其在物理问题中的应用》）. Dover, 1989.</p>
+<p>B. Hayes. <i>Group Theory in the Bedroom, and Other Mathematical Diversions</i>（《卧室里的群论及其他数学趣谈》）. Hill and Wang, 2009.</p>
+<p>H. F. Jones. <i>Groups, Representations and Physics</i>（《群、表示与物理学》）. Second edition（第 2 版）. CRC Press, 1998.</p>
+<p>H. J. Lipkin. <i>Lie Groups for Pedestrians</i>（《李群浅说》）. Dover, 2002.</p>
+<p>Z.-Q. Ma. <i>Group Theory for Physicists</i>（《物理学家用群论》）. World Scientific, 2007.</p>
+<p>R. McWeeny. <i>Symmetry: An Introduction to Group Theory and Its Applications</i>（《对称性：群论及其应用入门》）. Dover, 2002.</p>
+<p>P. Ramond. <i>Group Theory: A Physicist’s Survey</i>（《群论：一位物理学家的综述》）. Cambridge University Press, 2010.</p>
+<p>M. Ronan. <i>Symmetry and the Monster: One of the Greatest Quests of Mathematics</i>（《对称性与魔群：数学史上最伟大的探索之一》）. Oxford University Press, 2006.</p>
+<p>J. S. Rose. <i>A Course on Group Theory</i>（《群论教程》）. Dover, 2012.</p>
+<p>K. Tapp. <i>Matrix Groups for Undergraduates</i>（《本科生矩阵群教程》）. American Mathematical Society, 2005.</p>
+<p>M. Tinkham. <i>Group Theory and Quantum Mechanics</i>（《群论与量子力学》）. Dover, 2003.</p>
+<span class="pageanchor" id="p582"></span>
+<p>W.-K. Tung. <i>Group Theory in Physics</i>（《物理学中的群论》）. World Scientific, 1985.</p>
+<p>B. G. Wybourne. <i>Classical Groups for Physicists</i>（《物理学家用经典群论》）. John Wiley and Sons, 1974.</p>
+<h2 id="sec2">相关学科著作</h2>
+<p>S. Gasiorowicz. <i>Elementary Particle Physics</i>（《基本粒子物理学》）. John Wiley and Sons, 1966.</p>
+<p>L. Reimer and W. Reimer. <i>Mathematicians Are People, Too: Stories from the Lives of Great Mathematicians</i>（《数学家也是人：大数学家们的生活故事》）. Dayle Seymour Publications, 1994.</p>
+<p>J. J. Sakurai and J. J. Napolitano. <i>Modern Quantum Mechanics</i>（《现代量子力学》）. Second edition（第 2 版）. Addison-Wesley, 2010.</p>
+<p>S. Weinberg. <i>Lectures on Quantum Mechanics</i>（《量子力学讲义》）. Cambridge University Press, 2012.</p>
+<p>A. Zee. <i>Unity of Forces in the Universe</i>（《宇宙中各种力的统一》）. Vols 1 and 2（第 1、2 卷）, World Scientific, 1982.</p>
+<p>A. Zee. <i>Fearful Symmetry: The Search for Beauty in Modern Physics</i>（《可畏的对称：探寻现代物理学之美》）. Princeton University Press, 1999.</p>
+<p>A. Zee. <i>Quantum Field Theory in a Nutshell</i>（《简明量子场论》）. Princeton University Press, 2003.</p>
+<p>A. Zee. <i>Einstein Gravity in a Nutshell</i>（《简明爱因斯坦引力论》）. Princeton University Press, 2013.</p>
+<div class="pager"><a href="book-68.html">← 题解</a><a href="index.html">全书目录</a><a href="book-70.html">索引 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>Bibliography</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+function revealPart(){let d=document.getElementById(location.hash.slice(1));if(d?.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
+window.addEventListener('hashchange',revealPart);revealPart();
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

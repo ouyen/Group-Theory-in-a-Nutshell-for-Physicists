@@ -55,7 +55,7 @@ div.entry span{color:var(--muted)}
 :target{scroll-margin-top:12px}
 @media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
 </style>
-<header><div class="bar"><b><a href="./">全书目录</a>　/　III.1</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<header><div class="bar"><b><a href="index.html">全书目录</a>　/　III.1</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
 <main id="top"><nav aria-label="章节目录"><a href="#sec1">量子力学是线性的</a><a href="#sec2">简并曾经是个谜</a><a href="#sec3">对称性意味着简并</a><a href="#sec4">从简并到群表示</a><a href="#sec5">与舒尔引理的联系：群论能告诉你什么，又有哪些事它无能为力</a><a href="#sec6">宇称</a><a href="#sec7">布洛赫定理和布里渊区</a><a href="#sec8">附录：射线表示或射影表示</a><a href="#sec9">习题</a><a href="#sec10">注释</a></nav><article>
 <div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
 <div class="meta"><b>III.1</b>　 原书 161–167 页</div><h1>量子力学与群论：宇称、布洛赫定理与布里渊区</h1>
@@ -143,7 +143,7 @@ div.entry span{color:var(--muted)}
 <li>严谨的讨论见 S. Weinberg，<i>The Quantum Theory of Fields</i>，第 1 卷，第 50–53 页。</li>
 <li>有兴趣深入了解的读者可参阅 L. D. Faddeev，<i>Phys. Lett.</i> 145B（1984），第 81 页。有关文献颇多，我最熟悉的一篇是 Y-S. Wu 和 A. Zee，<i>Phys. Lett.</i> 152B（1985），第 98 页。</li>
 </ol>
-<div class="pager"><a href="ii-i3.html">← II.i3</a><a href="./">全书目录</a><a href="iii-2.html">III.2 →</a></div>
+<div class="pager"><a href="ii-i3.html">← II.i3</a><a href="index.html">全书目录</a><a href="iii-2.html">III.2 →</a></div>
 <footer>原著 © 2016 Princeton University Press · <i>III.1 Quantum Mechanics and Group Theory: Parity, Bloch’s Theorem, and the Brillouin Zone</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
 </article></main>
 <script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
@@ -163,6 +163,8 @@ for(const h of document.querySelectorAll('article h2')){
 }
 for(const t of document.querySelectorAll('article .katex-display .tag')){
 const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+function revealPart(){let d=document.getElementById(location.hash.slice(1));if(d?.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
+window.addEventListener('hashchange',revealPart);revealPart();
 if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
 const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
 function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}

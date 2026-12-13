@@ -55,7 +55,7 @@ div.entry span{color:var(--muted)}
 :target{scroll-margin-top:12px}
 @media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
 </style>
-<header><div class="bar"><b><a href="./">全书目录</a>　/　VI.3</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<header><div class="bar"><b><a href="index.html">全书目录</a>　/　VI.3</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
 <main id="top"><nav aria-label="章节目录"><a href="#sec1">李代数只有四大家族，外加几个例外代数</a><a href="#sec2">一个一般的李代数</a><a href="#sec3">伴随表示</a><a href="#sec4">嘉当–基灵度量</a><a href="#sec5">结构常数的对称性</a><a href="#sec6">嘉当子代数</a><a href="#sec7">从笛卡儿基到圆基</a><a href="#sec8">换一套好些的记号</a><a href="#sec9">根登场了</a><a href="#sec10">关于秩和生成元个数的一条定理</a><a href="#sec11">用根造根</a><a href="#sec12">各个 \(H^i\) 张成的空间与根之间的标量积</a><a href="#sec13">嘉当基下的李代数</a><a href="#sec14">总不能没完没了地爬下去</a><a href="#sec15">雅可比恒等式给出递推关系</a><a href="#sec16">注释</a></nav><article>
 <div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
 <div class="meta"><b>VI.3</b>　 原书 364–375 页</div><h1>一般李代数</h1>
@@ -270,7 +270,7 @@ f^{abc}&\equiv f^{ab}{}_dg^{dc}=-f^{ab}{}_df^{de}{}_gf^{cg}{}_e\\
 <li>严格说来，是非零根。</li>
 <li>又称外尔基。</li>
 </ol>
-<div class="pager"><a href="vi-2.html">← VI.2</a><a href="./">全书目录</a><a href="vi-4.html">VI.4 →</a></div>
+<div class="pager"><a href="vi-2.html">← VI.2</a><a href="index.html">全书目录</a><a href="vi-4.html">VI.4 →</a></div>
 <footer>原著 © 2016 Princeton University Press · <i>VI.3 Lie Algebras in General</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
 </article></main>
 <script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
@@ -290,6 +290,8 @@ for(const h of document.querySelectorAll('article h2')){
 }
 for(const t of document.querySelectorAll('article .katex-display .tag')){
 const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+function revealPart(){let d=document.getElementById(location.hash.slice(1));if(d?.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
+window.addEventListener('hashchange',revealPart);revealPart();
 if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
 const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
 function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}

@@ -1,0 +1,211 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>规范场的宇宙 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="index.html">全书目录</a>　/　IX.1</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">造物主喜欢群论</a><a href="#sec2">夸克与轻子</a><a href="#sec3">相互作用的规范玻色子织成的网</a><a href="#sec4">构造规范理论</a><a href="#sec5">强相互作用与 \(SU(3)\)</a><a href="#sec6">中微子没有共轭伙伴</a><a href="#sec7">弱相互作用与 \(SU(2)\)</a><a href="#sec8">直积结构</a><a href="#sec9">电磁相互作用在哪儿？</a><a href="#sec10">电子质量</a><a href="#sec11">一块块拼图</a><a href="#sec12">习题</a><a href="#sec13">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>IX.1</b>　 原书 531–540 页</div><h1>规范场的宇宙</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<span class="pageanchor" id="p531"></span>
+<h2 id="sec1">造物主喜欢群论</h2>
+<p>有位牧师问 J. B. S. 霍尔丹<sup>1</sup>，研究了一辈子大自然，对造物主有了什么了解？他答道：“对甲虫有着异乎寻常的偏爱。”要是这位牧师拿类似的问题来问我这样的理论物理学家，我会答：“对群论有着异乎寻常的偏爱。”<sup>2</sup></p>
+<p>群论支配着宇宙。此话千真万确，得照字面去理解。</p>
+<p>群论的用处可不止是给原子和分子的状态分类，或是判定可能有哪些类型的晶体。当然，这些都很重要，可群论的能耐大着呢。暂且把我们还没完全弄懂的引力撇在一边，我们现在知道，支配宇宙的是一张由规范玻色子织成的网，每个规范玻色子都对应于李代数的一个生成元。</p>
+<p>请停一停，品味一下这句话。简直就像是宇宙的造物主懂得李群，决定拿它们（至少是其中最简单的几个）来构造充斥宇宙的基本粒子之间的相互作用。你不妨称他或她为应用群论学家。</p>
+<p>要读这一章，你得大致知道量子场论是怎么回事。由于我会着重讲这段故事里群论那一面，场论那一面讲得少，所以我要求你具备的知识其实很有限。我还得假定你听说过夸克和轻子，听说过它们之间的四种基本相互作用——强相互作用、电磁相互作用、弱相互作用和引力（刚才说了，引力暂且撇开）。</p>
+<h2 id="sec2">夸克与轻子</h2>
+<p>首先得谈谈夸克和轻子。为纪念恩里科·费米，我们把它们统称为费米子。上学时我们学过，物质由质子、中子和电子组成。如今我们知道，质子由两个上夸克和一个下夸克组成，<span class="pageanchor" id="p532"></span>即 \(P=(uud)\)，中子由两个下夸克和一个上夸克组成，即 \(N=(ddu)\)。在 \(\beta\) 衰变中，中子里的一个下夸克在弱相互作用下变成一个上夸克、一个电子和一个反电子中微子，这个过程写成 \(d\to u+e^-+\bar\nu_e\)。在这个层次上，物质由 \(u,d,\bar\nu_e\) 和 \(e^-\) 组成。电子带电荷 \(-1\)，上夸克带电荷 \(+\frac23\)，下夸克带电荷 \(-\frac13\)，反中微子带电荷 \(0\)。光子同各种费米子耦合，强度与各费米子所带的电荷成正比，于是就产生了我们熟悉又喜爱的电磁相互作用。我们谋生靠它，娱乐也靠它。至于反中微子，光子压根儿不理它。<sup>∗</sup></p>
+<aside>∗ 不用说，这里的每一句话都凝聚着大批核物理学家和粒子物理学家几十年的心血。理论家和实验家通力合作，流的汗里掺着的倒不是血，而是叫人头痛万分的种种困惑和疑难。</aside>
+<p>有很长一段时间，人们弄不懂把质子和中子内部的夸克黏在一起的强相互作用（更别提它还把原子核里的质子和中子黏在一起了）。人们终于认识到，夸克带有一个量子数，盖尔曼给它取名为“色”。每种夸克都有三种颜色，姑且叫红、绿、黄。举例说，一个红色上夸克 \(u^r\) 和一个黄色下夸克 \(d^y\) 可以互相散射，变成一个黄色上夸克 \(u^y\) 和一个红色下夸克 \(d^r\)。强相互作用就来自 \(u^r+d^y\to u^y+d^r\) 这样的过程。</p>
+<p>在你我看来，这一班五花八门的费米子（\(u^r,u^g,u^y,d^r,d^g,d^y,e^-\) 和 \(\nu_e\)），随着四种基本相互作用的曲调翩翩起舞，肯定足以构成一个既迷人又运转自如的宇宙。事实上，这样的宇宙跟我们栖身的真实宇宙可以相当接近。</p>
+<p>可跟无所不知的造物主比起来，我们是多么天真啊！物理学家后来发现，这班人马居然一式三份！</p>
+<p>与上夸克对应的是粲夸克 \(c\)，与下夸克对应的是奇异夸克 \(s\)，与电子对应的是缪子，<sup>†</sup>与电子中微子对应的是缪子中微子。于是就有了人们有时所说的第二代费米子，成员是 \(c^r,c^g,c^y,s^r,s^g,s^y,\mu^-\) 和 \(\nu_\mu\)。物理学家个个目瞪口呆，简直不敢相信。</p>
+<aside>† 想想 I. I. 拉比那句有名的问话：“缪子是谁点的？”</aside>
+<p>更让人惊愕、更叫人难以置信的是，实验家随后又发现了第三代，成员是 \(t^r,t^g,t^y,b^r,b^g,b^y,\tau^-\) 和 \(\nu_\tau\)。这帮家伙的江湖名号也越发难听了，叫作顶夸克、底夸克、陶子和陶子中微子。</p>
+<p>物质为什么一式三份？这个谜在粒子物理学里叫作“家族问题”，至今全无解答。<sup>3</sup></p>
+<p>对宇宙中物质成分的闪电式清点到此为止。就本章的目的而言，我们干脆当第二代和第三代不存在。<sup>4</sup>不用我说，这一章我免不了要抄近路，略去细节，撇开微妙之处。比如，第一代中跟上夸克一起出现的并非纯粹的下夸克，其中还混有一点奇异夸克和更少一点的底夸克。再比如，直到 2000 年前后，大家还相信中微子的质量严格为零，后来<span class="pageanchor" id="p533"></span>却发现它们有极其微小的质量，比带电轻子（电子、缪子和陶子）的质量小得多。这里也一样，第一代里出现的并非电子中微子 \(\nu_e\) 本身，而是 \(\nu_e,\nu_\mu,\nu_\tau\) 的线性组合。这种现象叫作中微子混合。这一切我们都还没弄懂。质量与混合所呈现的规律背后有没有群论在起作用，眼下还说不准。</p>
+<h2 id="sec3">相互作用的规范玻色子织成的网</h2>
+<p>讲过了物质由什么组成，下面得讨论这些基本粒子之间的力了。</p>
+<p>我们现在知道，强、电磁、弱三种相互作用可以用杨和米尔斯在 1954 年写下的非阿贝尔规范理论来描述。下文就把这些理论<sup>5</sup>简称为规范理论。</p>
+<p>给定任意一个紧李群 \(G\)，我们都能写出一个规范理论。\(G\) 的李代数里每一个生成元 \(T^a\) 都有一个规范玻色子与之对应，也就是一个遵从玻色–爱因斯坦统计的自旋为 \(1\) 的粒子。（大家熟悉的光子就是规范玻色子的一例。）规范玻色子彼此之间的相互作用方式由杨和米尔斯发现，由李代数 \(\mathcal G\) 的结构常数 \(f^{abc}\) 决定。我们这里用不着操心这种相互作用的确切形式，不过它对强、电磁、弱三种相互作用的性质其实至关重要。</p>
+<p>规范理论的概念是从我们对电磁学的认识中发展出来的。原来，电磁学是一种格外初等的规范理论（大自然又一次厚待了物理学家），它以最简单不过的李群 \(U(1)\) 为基础。\(U(1)\) 只有一个生成元，因而只有一个规范玻色子，就是我们心爱的、给世界带来光明的光子。又因为 \(U(1)\) 的结构常数为零，光子不与自身相互作用。它只与带电荷的粒子相互作用，而光子自身不带电荷。<sup>6</sup></p>
+<h2 id="sec4">构造规范理论</h2>
+<p>显然，我没法在这里把规范理论讲清楚。请参阅各种现代量子场论教科书。<sup>7</sup>我只能给你一张构造规范理论的配方。群论是不可或缺的。</p>
+<p>想玩这个游戏，先得这么布置一番。</p>
+<ol>
+<li>选一个紧李群 \(G\)。为了我们的目的，盯住 \(SU(N)\) 就行。</li>
+<li>这 \(\frac12N(N-1)\) 个规范玻色子 \(A_\mu^a\) 按伴随表示变换（因为生成元就是这么变换的，例如<a href="iv-1.html">第 IV.1 章</a>就讲过）。</li>
+<li>把费米子（即夸克和轻子）安放在 \(G\) 的各种表示 \(R\) 里，一个 \(d_R\) 维表示容纳 \(d_R\) 个费米子场。这样一来，每个费米子所属的表示就确定了它与规范玻色子之间的相互作用（类似地，光子与<span class="pageanchor" id="p534"></span>费米子之间的相互作用由赋予每个费米子的电荷确定，\(U(1)\) 的每个表示都由一个数表征，这个数在物理上就是电荷）。</li>
+</ol>
+<aside>译注：第 2 条中的数目照录原文。对 \(SU(N)\) 应为 \(N^2-1\)，而 \(\frac12N(N-1)\) 是 \(SO(N)\) 的生成元数。</aside>
+<p>瞧，不学群论，连基础物理都无从谈起。群论为基础物理提供了语言。</p>
+<h2 id="sec5">强相互作用与 \(SU(3)\)</h2>
+<p>这就来举个 \(SU(3)\) 的例子说明这张配方，不过在这之前我得提一提洛伦兹群。在<a href="vii-3.html">第 VII.3 章</a>你学过，每个自旋为 \(\frac12\) 的费米子由两个外尔场描述，一个左手，一个右手。宇称守恒要求把左手场和右手场放进规范群 \(G\) 的同一个表示 \(R\) 里。例如，发现夸克有三种颜色，就意味着可以把它们放进 \(SU(3)\) 的三维基本表示 \(\mathbf3\) 里。于是宇称守恒要求把上夸克的两组场——左手的 \(u_L^r,u_L^g,u_L^y\) 和右手的 \(u_R^r,u_R^g,u_R^y\)——都放进 \(\mathbf3\) 里。</p>
+<p>在<a href="vii-3.html">第 VII.3 章</a>你还学过，左手场的共轭像右手场那样变换。<sup>8</sup>对研究大统一理论的人来说，把规范理论里所有右手场都改写成左手场的共轭，用起来很方便。换句话说，与其写 \(\psi_R\)，我们也完全可以写成 \(\psi_L^c\)。于是把场 \(u_L^r,u_L^g,u_L^y\) 放进 \(SU(3)\) 的 \(\mathbf3\) 里，把共轭场 \(u_L^{cr},u_L^{cg},u_L^{cy}\) 放进 \(\mathbf3^*\) 里。既然大伙儿全是左撇子，往后就可以略去下标 \(L\) 了。各个 \(u^c\) 是各种颜色的反上夸克的场。</p>
+<p>我们的任务是把第一代费米子场，即下面这 15 个（左手）场</p>
+\[u^r,\ u^g,\ u^y,\ u^{cr},\ u^{cg},\ u^{cy},\ d^r,\ d^g,\ d^y,\ d^{cr},\ d^{cg},\ d^{cy},\ e^-,\ e^+,\ \nu_e\tag{1}\]
+<p>分配到 \(SU(3)\) 的各种表示里去。</p>
+<p>现在可以描述这个具体例子里规范玻色子与费米子之间的相互作用了。八个规范玻色子 \(A_\mu^a\)（\(a=1,\ldots,8\)）同生成元 \(T^a\) 在费米子所属表示 \(R\) 中的表示矩阵耦合。换句话说，\(A_\mu^a\) 通过 \(\lambda_a\) 同各个 \(u_L\) 耦合，通过 \(\lambda_a^*\) 同各个 \(u_L^c\) 耦合。（这里的 \(\lambda_a\) 指第 V.2、V.3 章中的盖尔曼矩阵。）</p>
+<p>对懂一点量子场论的读者，说得更精确些，拉格朗日量中涉及 \(u\) 夸克的有关项写作</p>
+\[\mathcal L=gA_\mu^a(\bar u\lambda_a\gamma^\mu u+\bar u^c\lambda_a^*\gamma^\mu u^c)\tag{2}\]
+<p>（不懂量子场论的读者尽可略过这段技术性较强的话。）想看出指定的一个胶子怎样与夸克耦合，只消翻到<a href="v-3.html">第 V.3 章</a>查出 \(\lambda\) 矩阵，代进去就行。沿用这里随意选取的红、绿、黄三个名字，\(u=\begin{pmatrix}u^r\\u^g\\u^y\end{pmatrix}\)。例如，第四个胶子 \(A_\mu^4\) 耦合于 \((\bar u^r\gamma^\mu u^y+\bar u^y\gamma^\mu u^r+\bar u^{cr}\gamma^\mu u^{cy}+\bar u^{cy}\gamma^\mu u^{cr})\)，它把黄色上夸克变成红色上夸克，等等。</p>
+<span class="pageanchor" id="p535"></span>
+<p>这是一本讲群论的书，谈到规范理论，我们自然把重点放在群论方面，场论方面就少讲些。只要知道下面这些就够了。\(SU(3)\) 的八个规范玻色子叫作胶子，它们按照表示 \(\mathbf3\) 和 \(\mathbf3^*\) 各自的群论性质，让三个上夸克彼此转化，让三个反上夸克彼此转化。下夸克和反下夸克也一样。前面说过，强相互作用来自 \(u^r+d^y\to u^y+d^r\) 这样的过程。现在可以从“更微观”的角度来理解这个过程了，它源于一个上夸克和一个下夸克之间交换了一个胶子。\(u^r\) 发射一个合适的胶子，变成 \(u^y\)，这个胶子被 \(d^y\) 吸收，又使它变成 \(d^r\)。由此得到的规范理论叫作量子色动力学，这就是强相互作用的现代理论。</p>
+<p>这样一来，只要给出规范群，即<sup>∗</sup> \(SU(3)\)，再给出安放费米子的表示 \(R\)，强相互作用就有了解释。我们用一看就懂的记号把这些表示列出来，\(u\sim\mathbf3,\ u^c\sim\mathbf3^*,\ d\sim\mathbf3,\ d^c\sim\mathbf3^*,\ e\sim\mathbf1,\ e^c\sim\mathbf1,\ \nu_e\sim\mathbf1\)。轻子，也就是电子、正电子和中微子，被分配到 \(SU(3)\) 的单态表示里。别忘了，按照定义，单态表示又叫平凡表示，在群作用下压根儿就不变。所以，把轻子分配到 \(SU(3)\) 的 \(\mathbf1\) 里，只不过是用数学语言陈述一个物理事实——它们不参与强相互作用。胶子对它们不理不睬，丝毫不使它们发生变换。</p>
+<aside>∗ 冒着把某些读者搞糊涂的风险，我得提一句，这个 \(SU(3)\) 被认为是严格的、基本的，务必同<a href="v-2.html">第 V.2 章</a>讨论的 \(SU(3)\) 区分开来。后者是近似的，与任何规范玻色子都没有关联。在那个 \(SU(3)\) 作用下，上、下、奇异三种夸克彼此转化。</aside>
+<p>要表达这种冷遇，可以这么说：想仿照式 (2) 中的拉格朗日量各项，写出描述电子与胶子耦合的项，只消把 \(\lambda_a\) 换成一个斗大的 \(0\)。于是 \(A_\mu^a(\bar e\,0\,e)=0\)，真是零得不能再零了。换句话说，电子与胶子的耦合项根本不存在。用数学语言说，\(SU(3)\) 的生成元 \(T_a\) 在平凡表示 \(\mathbf1\) 中由 \(0\) 表示。</p>
+<p>总之，列出 \(SU(3)\) 的非平凡不可约表示，就可以指明强相互作用。我们把式 (1) 的清单换成</p>
+\[(u^r,u^g,u^y),\ (u^{cr},u^{cg},u^{cy}),\ (d^r,d^g,d^y),\ (d^{cr},d^{cg},d^{cy})\tag{3}\]
+<p>换句话说，胶子让每一对括号里的三个场彼此转化。注意，\(e^-,e^+\) 和 \(\nu_e\) 没有列在里面。用群论的话说，第一代费米子场被分配到了 \(SU(3)\) 的可约表示 \(\mathbf3\oplus\mathbf3^*\oplus\mathbf3\oplus\mathbf3^*\oplus\mathbf1\oplus\mathbf1\oplus\mathbf1\) 里。</p>
+<h2 id="sec6">中微子没有共轭伙伴</h2>
+<p>这里还有个细节，我们只写了 \(\nu_e\)，没写 \(\nu_e^c\)。这一点在粒子理论里极其重要，不过对粒子物理没兴趣的读者尽可略过，至少眼下如此。在<a href="vii-3.html">第 VII.3 章</a>我提过，关于宇称的那项意义深远的发现，同中微子只有左手分量、因而满足外尔方程<span class="pageanchor" id="p536"></span>而非狄拉克方程这件事密切相关。有 \(\nu_L\)，没有 \(\nu_R\)，所以也就没有 \(\nu_L^c\)。（顺便说一句，既然这里只考虑一代费米子，中微子场 \(\nu_e\) 上的下标 \(e\) 也尽可省去。）</p>
+<p>停下来数数看，一代里有多少个外尔场？\(3+3+3+3+1+1+1=15\)。得记住这个数。</p>
+<h2 id="sec7">弱相互作用与 \(SU(2)\)</h2>
+<p>我们以破纪录的速度讲完了强相互作用，现在来对付弱相互作用。<sup>9</sup>给我们带路的是 \(\beta\) 衰变 \(d\to u+e+\bar\nu\)，正是它开启了历时一个世纪的艰辛的弱相互作用研究（而且研究至今仍在继续）。</p>
+<p>假定有一个 \(SU(2)\) 规范理论，其中上夸克和下夸克按二重态变换，示意地写成 \(\sim\begin{pmatrix}u\\d\end{pmatrix}\)，这个过程就有了解释。这个规范理论会有 \(2^2-1=3\) 个规范玻色子，叫作 \(W_\mu^a\)（这里 \(a=1,2,3\)），它们与 \(SU(2)\) 的生成元 \(T^a\) 耦合。这些生成元你到现在已经熟得不能再熟了。在二重态表示（即 \(SU(2)\) 的 \(\mathbf2\)）里，\(T^a\) 由泡利矩阵 \(\tau_a\) 表示。因此线性组合<sup>10</sup> \(W_\mu^{1\pm i2}\) 耦合于 \(\tau^\mp=\frac12(\tau_1\mp i\tau_2)\)。这两个规范玻色子于是把上夸克变成下夸克，也把下夸克变成上夸克。同样，我们把中微子和电子放进一个二重态 \(\sim\begin{pmatrix}\nu\\e\end{pmatrix}\)。还是那两个规范玻色子，把中微子变成电子，也把电子变成中微子。</p>
+<h2 id="sec8">直积结构</h2>
+<p>即便只是这样粗线条地勾勒基本相互作用的规范理论，也有几个细节非提不可。规范群 \(SU(2)\) 和洛伦兹群 \(SO(3,1)\) 各有各的活动天地，前者在内部空间起作用（<a href="v-1.html">第 V.1 章</a>里提到过），后者在时空里起作用，所以两者对易。</p>
+<p>由此可知，既然中微子是左手的，二重态里的电子场也必须是左手的。右手电子场 \(e_R\)（或等价地，\(e_L^c\)）找不到中微子场跟它做伴。所以它只好是个单态，即按 \(SU(2)\) 的 \(\mathbf1\) 变换。</p>
+<p>几十年来关于弱相互作用的实验，特别是专门研究宇称不守恒的实验，已经表明弱相互作用二重态 \(\sim\begin{pmatrix}u\\d\end{pmatrix}\) 里的 \(u\) 和 \(d\) 都是左手的。规范玻色子 \(W_\mu^{1\pm i2}\) 不理睬右手的 \(u\) 场和 \(d\) 场。换句话说，\(u^c\) 和 \(d^c\) 这两个场跟 \(e^c\) 一样，按 \(SU(2)\) 的 \(\mathbf1\) 变换，也就是根本不变。</p>
+<p>弱相互作用玻色子 \(W_\mu^{1\pm i2}\) 还有一个重要特征，它们虽能让 \(u_L\) 和 \(d_L\) 互相转化，却丝毫不碰夸克所带的色。换句话说，强、弱相互作用彼此不搭话。用数学语言说，规范群具有直积结构（早在<a href="i-1.html">第 I.1 章</a>就首次提到了），即 \(SU(3)\otimes SU(2)\)。</p>
+<span class="pageanchor" id="p537"></span>
+<p>我在别处就说过，在我看来，大自然待理论物理学家真是格外厚道。大自然说，我才不会逼你们这帮人去掌握什么大得吓人的群呢。既然你们住在三维空间里，总能弄懂 \(SO(3)\) 吧，到头来也总能弄懂它的双覆盖 \(SU(2)\)。学会了这个，凭你们的聪明才智，弄懂 \(SU(3)\) 也不在话下，对吧？是啊，我知道，拿小群拼出大群来，取直积是个省事的办法，可我就喜欢它，也想让你们过得轻松些。那么，\(SU(3)\otimes SU(2)\) 怎么样？这下够简单了吧？</p>
+<p>归根结底，我们的 15 个外尔场分配到 \(SU(3)\otimes SU(2)\) 的各个不可约表示里，情形如下：</p>
+\[\left(\begin{pmatrix}u^r\\d^r\end{pmatrix},\begin{pmatrix}u^g\\d^g\end{pmatrix},\begin{pmatrix}u^y\\d^y\end{pmatrix}\right),\ \begin{pmatrix}\nu\\e\end{pmatrix},\ (u^{cr},u^{cg},u^{cy}),\ (d^{cr},d^{cg},d^{cy}),\ e^c\tag{4}\]
+<p>说得更紧凑些，第一代的场组成可约表示 \((\mathbf3,\mathbf2)\oplus(\mathbf1,\mathbf2)\oplus(\mathbf3^*,\mathbf1)\oplus(\mathbf3^*,\mathbf1)\oplus(\mathbf1,\mathbf1)\)，总数是 \(3\cdot2+1\cdot2+3\cdot1+3\cdot1+1\cdot1=6+2+3+3+1=15\)。列出这些数字是想考考你跟上了没有。要是看不出这些数字的道理，请往回翻几页。</p>
+<p>到目前为止，我们这个撇开引力的宇宙规范理论以 \(SU(3)\otimes SU(2)\otimes SO(3,1)\) 为基础。往后我们就不再提洛伦兹群了。讨论基本相互作用时，咱们讲的当然不会是非相对论物理，这还用说吗？</p>
+<h2 id="sec9">电磁相互作用在哪儿？</h2>
+<p>糊涂兄突然开口了：“那规范玻色子 \(W_\mu^3\) 呢？它是光子吗？”</p>
+<p>糊涂兄这回一点儿也不糊涂。问得好！规范玻色子 \(W_\mu^3\) 对应于生成元 \(T^3\)。因此，它与 \(u\) 和 \(\nu\) 的耦合强度为 \(+\frac12\)，与 \(d\) 和 \(e\) 的耦合强度为 \(-\frac12\)，同 \(u^c,d^c,e^c\) 则完全不耦合。所以这个玻色子不可能是光子，因为中微子不带电荷，光子压根儿就不能和它耦合。还有，电磁相互作用遵守宇称守恒，光子与 \(e_L\) 和 \(e_R\) 的耦合强度必须相同，或者等价地说，与 \(e\) 和 \(e^c\) 的耦合强度必须大小相等、符号相反。</p>
+<p>由此我们断定，至少还得引进一个规范玻色子。这时，历史上在另一种背景下引入、我们在<a href="v-1.html">第 V.1 章</a>讨论过的盖尔曼–西岛公式 \(Q=I_3+\frac12Y\) 给了我们一点启发（\(Q\) 是电荷，\(I_3\) 是同位旋第三分量，\(Y\) 是超荷）。在当前的背景下，我们写成<sup>∗</sup></p>
+\[Q=T^3+\frac12Y\tag{5}\]
+<aside>∗ 必须强调，\(T^3\) 并非同位旋第三分量，它是这里引入的 \(SU(2)\) 规范群的一个生成元。</aside>
+<p>再引入一个规范群 \(U(1)\)，以 \(\frac12Y\) 为生成元。我们可以这样确定 \(\frac12Y\) 的值。给定 \(SU(2)\) 的一个表示，按定义，<span class="pageanchor" id="p538"></span>该表示里各个场的 \(T^3\) 值加起来一定是 \(0\)（想想 \(SU(2)\) 里的那个 \(S\)！）。所以式 (5) 告诉我们，这个表示的 \(\frac12Y\) 就等于表示中各个场的电荷 \(Q\) 的平均值。</p>
+<p>回想一下，上夸克、下夸克、中微子和电子的电荷分别等于 \(+\frac23,-\frac13,0,-1\)。这样就很容易确定 15 个费米子场的超荷了。清单 (4) 里按 \(SU(2)\) 的单态表示 \(\mathbf1\) 变换的场，超荷就等于<sup>∗</sup>各自的电荷。\(u^c,d^c,e^c\) 三个场的 \(\frac12Y\) 分别等于 \(-\frac23,+\frac13,+1\)。（夸克的超荷跟电荷一样，和夸克的颜色无关。）</p>
+<aside>∗ 每个单态表示 \(\mathbf1\) 中只有一个场，连求平均都省了。</aside>
+<p>再看式 (4) 中按 \(SU(2)\) 的 \(\mathbf2\) 变换的场，\(\begin{pmatrix}u\\d\end{pmatrix}\) 和 \(\begin{pmatrix}\nu\\e\end{pmatrix}\) 的 \(\frac12Y\) 各自等于平均电荷，分别是 \(\frac12[+\frac23+(-\frac13)]=\frac16\) 和 \(\frac12[0+(-1)]=-\frac12\)。</p>
+<p>这样，作为强、弱、电磁相互作用理论基础的规范群就扩展为 \(SU(3)\otimes SU(2)\otimes U(1)\)。这个直积群的不可约表示于是由三个数标明，三个数分别指明这个不可约表示在 \(SU(3),SU(2),U(1)\) 下怎样变换。第三个数正是这个表示的 \(\frac12Y\) 值。例如，中微子和电子组成的二重态 \(\begin{pmatrix}\nu\\e\end{pmatrix}\) 按不可约表示 \((\mathbf1,\mathbf2,-\frac12)\) 变换。用这套记号，第一代的 15 个外尔场就被分配到下面这个可约表示里：</p>
+\[\left(\mathbf3,\mathbf2,\frac16\right)\oplus\left(\mathbf3^*,\mathbf1,-\frac23\right)\oplus\left(\mathbf3^*,\mathbf1,\frac13\right)\oplus\left(\mathbf1,\mathbf2,-\frac12\right)\oplus(\mathbf1,\mathbf1,1)\tag{6}\]
+<p>\(\frac12Y\) 具体取什么值，你倒不必太在意。要紧的是，与 \(U(1)\) 对应的规范玻色子，姑且叫它 \(B_\mu\)，同夸克和轻子之间的相互作用已经完全确定了。</p>
+<p>原来，光子是 \(W_\mu^3\) 和 \(B_\mu\) 的某个特定线性组合，同式 (5) 给出的电荷耦合。与光子正交的线性组合叫作 \(Z\)。后来人们发现了一个规范玻色子，性质与对 \(Z\) 的预言相符。这让粒子物理学家对这里概述的 \(SU(3)\otimes SU(2)\otimes U(1)\) 规范理论的正确性信心大增。</p>
+<h2 id="sec10">电子质量</h2>
+<p>回想一下，电子质量由<a href="vii-5.html">第 VII.5 章</a>给出的双线性式 \(e^cCe\) 描述。在电动力学中，\(e\) 和 \(e^c\) 两个场带相反的电荷，因而变换方向相反（\(e\to e^{i\theta}e,\ e^c\to e^{-i\theta}e^c\)），所以狄拉克质量双线性式在电磁相互作用的 \(U(1)\) 下保持不变。<sup>†</sup>可在 \(SU(2)\otimes U(1)\) 理论里，\(e\) 和 \(e^c\) 的变换方式大不相同。\(e\) 住在二重态 \(l\equiv\begin{pmatrix}\nu\\e\end{pmatrix}\) 里，\(e^c\) 却是个独居的单身姑娘，自己构成一个单态。因此，在<span class="pageanchor" id="p539"></span> \(SU(2)\) 下，\(l\to e^{i\vec\theta\cdot\vec\sigma}l\)，而 \(e^c\to e^c\)。类似地，在 \(U(1)\) 下，\(l\to e^{-i\xi/2}l\)，\(e^c\to e^{i\xi}e^c\)。所以质量双线性式 \(e^cCe\) 在 \(SU(2)\otimes U(1)\) 下并不保持不变。</p>
+<aside>† 读到这儿要是还把汤姆孙的 \(e\) 跟欧拉的 \(e\) 搞混，那就从头学起吧。</aside>
+<p>这就出了个大问题。温伯格的解决办法是引入一个标量（指在洛伦兹群下是标量）二重态<sup>∗</sup>（指在 \(SU(2)\) 下是二重态）\(\phi\equiv\begin{pmatrix}\phi^0\\\phi^-\end{pmatrix}=\begin{pmatrix}\phi^1\\\phi^2\end{pmatrix}\)，称为希格斯场。它在 \(SU(2)\otimes U(1)\) 下的变换方式跟 \(l\) 一模一样，即 \(\phi\to e^{i\vec\theta\cdot\vec\sigma}\phi\)。于是，正如我们在第 IV.4、IV.5 章里学过的，组合 \(l^i\phi^j\varepsilon_{ij}\)（\(i,j=1,2\)）在 \(SU(2)\) 下是个单态。由此想到，对电子的狄拉克质量双线性式作如下替换：</p>
+\[e^cCe\to(e^cCl^i)\phi^j\varepsilon_{ij}\tag{7}\]
+<aside>∗ 这里 \((\phi^0,\phi^-)\) 和 \((\phi^1,\phi^2)\) 只是同一对场的两套不同叫法。</aside>
+<p>注意，为了让超荷 \(Y/2\) 加起来正好凑对数（\(+1-\frac12-\frac12=0\)），\(\phi\) 必须有 \(Y/2=-\frac12\)。换句话说，\(\phi\) 与 \(l\) 的量子数相同，因而所含的电荷也相同。正如前面的记号已经表明的，上面那个分量 \(\phi^1=\phi^0\) 不带电荷。</p>
+<p>\(\phi^1(x)\) 是标量场，自然是时空坐标 \(x\) 的函数，所以式 (7) 的右边看上去跟左边一点儿也不像。可现在请注意，假如 \(\phi^1(x)=v\)，恰好等于常数 \(v\)，而 \(\phi^2(x)=0\)，那么 \((e^cCl^i)\phi^j\varepsilon_{ij}\) 就变成了 \((e^cCl^2)v\varepsilon_{21}\propto e^cCe\)。我们如愿以偿，得到了电子质量的狄拉克双线性式。</p>
+<p>打个比方，就能大致明白这是怎么回事。\(\phi\) 的一个分量可以是常数，另一个分量可以为零，这跟电容器两块极板之间的电场 \(\vec E\) 没多大分别。比方说，让两块极板都垂直于 \(x\) 轴，那么 \(E^1\) 是与 \(\vec x\) 无关的常数，\(E^2\) 和 \(E^3\) 都为零。</p>
+<p>我们一口气跑完了所谓的粒子物理标准模型，跑得气都喘不过来了。<sup>11</sup>正如我事先打过招呼的，有些重要课题只好略过。特别是，有些规范玻色子怎么获得了质量，另一些（胶子和光子）却依然没有质量，我们就没谈。（夸克怎么获得质量，留给你自己去琢磨。你会惊奇地发现，只要一个按 \((\mathbf1,\frac12,-\frac12)\) 变换的希格斯场，连同它的共轭，就能把电子、上夸克和下夸克的质量问题全办妥了。）不过我说过，这段故事我着重讲群论那一面，场论那一面就从略了。请记住式 (7)。到<a href="ix-2.html">第 IX.2 章</a>讲大统一理论时，我们会用到一个与它类似的式子。</p>
+<aside>译注：此处三元组的第二项原文写作 \(\frac12\)，是二重态的弱同位旋量子数。按式 (6) 用表示维数标记的惯例，应写作 \((\mathbf1,\mathbf2,-\frac12)\)。</aside>
+<h2 id="sec11">一块块拼图</h2>
+<p>总之，撇开引力，我们的宇宙可以用一个以李群（说李代数更好<sup>†</sup>）\(SU(3)\otimes SU(2)\otimes U(1)\) 为基础的规范理论很好地描述。<span class="pageanchor" id="p540"></span>每一代的夸克和轻子都放在这个群的下列表示里：</p>
+\[\left(\mathbf3,\mathbf2,\frac16\right),\ \left(\mathbf3^*,\mathbf1,-\frac23\right),\ \left(\mathbf3^*,\mathbf1,\frac13\right),\ \left(\mathbf1,\mathbf2,-\frac12\right),\quad\text{和}\quad(\mathbf1,\mathbf1,1)\tag{8}\]
+<aside>† 早在<a href="i-3.html">第 I.3 章</a>就说过，对大多数目的而言，当然也包括本章的目的，只谈李代数、避开整体性问题就够了。</aside>
+<p>就把这叫作拼图的总清单吧。</p>
+<p>这套记号已经解释过了。比如，\((\mathbf3,\mathbf2,\frac16)\) 是直积群 \(SU(3)\otimes SU(2)\otimes U(1)\) 的一个六维表示，按 \(SU(3)\) 的 \(\mathbf3\) 和 \(SU(2)\) 的 \(\mathbf2\) 变换，超荷为 \(\frac16\)（因而电荷为 \(\frac12+\frac16=+\frac23\) 和 \(-\frac12+\frac16=-\frac13\)）。这些“量子数”就这样把六个场认了出来，它们是 \(u^r,u^g,u^y,d^r,d^g,d^y\)。再举个例子，\((\mathbf1,\mathbf1,1)\) 在 \(SU(3)\) 和 \(SU(2)\) 下都是 \(\mathbf1\)，超荷为 \(1\)，因而电荷也是 \(1\)。它只能是 \(e^+\)。你能认出 \((\mathbf1,\mathbf2,-\frac12)\) 来吗？</p>
+<p>这就是对不计引力时物理世界如何运转的最简洁的描述。三个数编成一组就指明了物质。胶子同第一个数耦合，弱玻色子 \(W^\pm\) 以及光子 \(\gamma\) 与 \(Z\) 玻色子的一个线性组合同第二个数耦合，而 \(\gamma\) 与 \(Z\) 的另一个与之正交的线性组合同第三个数耦合。从某种意义上说，大自然似乎捉弄了理论物理学家一把。他们本来或许以为，顺理成章，光子应该同 \(SU(2)\) 的 \(U(1)\) 子群耦合，世界就简简单单是 \(SU(3)\otimes SU(2)\) 了。到<a href="ix-2.html">第 IX.2 章</a>我们就会看到，大自然自有她的道理。</p>
+<p>难道故事到清单 (8) 就结束了吗？</p>
+<h2 id="sec12">习题</h2><a class="meta" href="book-68.html#sec29">查看本章习题选解 ↗</a>
+<ol><li>推导出夸克质量背后的群论。</li></ol>
+<h2 id="sec13">注释</h2>
+<ol>
+<li>引自 D. Quammen 的《Boilerplate Rhino》，第 242 页。</li>
+<li>《Fearful》，第 132 页。</li>
+<li>人们一直希望群论在这里能帮上点忙。我们需要一个有三维表示的群。比如，文献中有人考虑过弗罗贝尼乌斯群和四面体群。见插曲 II.i3 和 IV.i1。</li>
+<li>术语尚未统一。我所说的“代”有时也叫“家族”。有个挺蹩脚的笑话，说三代人非得住在一起时，就会闹出家族问题来。</li>
+<li>在这个语境里用“理论”这个词，多少有点用词不当。事实上，三种非引力相互作用的标准模型，至少就大体轮廓而言，已经相当牢靠地确立起来了。</li>
+<li>见《QFT Nut》，第 230 页。</li>
+<li>例如《QFT Nut》<a href="iv-5.html">第 IV.5 章</a>和第 VII 部分。</li>
+<li>1974 年，知道这一事实的粒子物理学家寥寥无几，因为当时所有主要教科书都以狄拉克的四分量旋量表述为主。</li>
+<li>例如，E. Commins 和 P. Buksbaum 著《轻子和夸克的弱相互作用》（<i>Weak Interactions of Leptons and Quarks</i>）。</li>
+<li>我们略去了 \(1/\sqrt2\) 等各种因子，它们与这里的目的无关。</li>
+<li>关于标准模型更详细的介绍，可参阅《QFT Nut》第 VII.2、VII.3 章等。</li>
+</ol>
+<div class="pager"><a href="viii-3.html">← VIII.3</a><a href="index.html">全书目录</a><a href="ix-2.html">IX.2 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>IX.1 The Gauged Universe</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+function revealPart(){let d=document.getElementById(location.hash.slice(1));if(d?.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
+window.addEventListener('hashchange',revealPart);revealPart();
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

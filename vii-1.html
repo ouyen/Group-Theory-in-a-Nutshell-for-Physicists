@@ -55,7 +55,7 @@ div.entry span{color:var(--muted)}
 :target{scroll-margin-top:12px}
 @media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
 </style>
-<header><div class="bar"><b><a href="./">全书目录</a>　/　VII.1</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<header><div class="bar"><b><a href="index.html">全书目录</a>　/　VII.1</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
 <main id="top"><nav aria-label="章节目录"><a href="#sec1">旋量表示</a><a href="#sec2">克利福德代数</a><a href="#sec3">表示 \(SO(2n)\) 的生成元</a><a href="#sec4">旋量与双重覆盖</a><a href="#sec5">左手和右手旋量</a><a href="#sec6">二进制编码</a><a href="#sec7">几个具体例子：\(SO(2)\) 和 \(SO(4)\)</a><a href="#sec8">复共轭：各个 \(SO(2n)\) 并非生而平等</a><a href="#sec9">共轭旋量</a><a href="#sec10">\(SO(4k)\)、\(SO(4k+2)\)、\(SO(8m)\)、\(SO(8m+4)\)：复的、实的，还是伪实的？</a><a href="#sec11">旋量表示相乘</a><a href="#sec12">奇数维空间中的旋转群：往下走还是往上走</a><a href="#sec13">旋转群里的旋转群</a><a href="#sec14">把幺正群嵌入正交群</a><a href="#sec15">旋量的分解</a><a href="#sec16">\(SO(6)\) 和 \(SO(8)\)</a><a href="#sec17">局部同构还有好玩的</a><a href="#sec18">附录 1：\(SO(2)\)</a><a href="#sec19">附录 2：\(SO(3)\)</a><a href="#sec20">附录 3：用费米子描述 \(SO(2n)\) 的旋量</a><a href="#sec21">习题</a><a href="#sec22">注释</a></nav><article>
 <div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
 <div class="meta"><b>VII.1</b>　 原书 405–427 页</div><h1>正交代数的旋量表示</h1>
@@ -149,7 +149,7 @@ div.entry span{color:var(--muted)}
 \[\begin{aligned}\psi_L&\to(e^{\frac i4\omega_{ij}\sigma_{ij}}P_-)\psi_L=e^{\frac i4\omega_{ij}\sigma_{ij}}\psi_L\\\psi_R&\to(e^{\frac i4\omega_{ij}\sigma_{ij}}P_+)\psi_R=e^{\frac i4\omega_{ij}\sigma_{ij}}\psi_R\end{aligned}\tag{21}\]
 <p>换句话说，\(\psi_L\) 和 \(\psi_R\) 各自独立变换‡，变换方式都跟 \(\psi\) 一样。</p>
 <p>投影成左、右手旋量，分量数就减半。我们得到一个重要结论，\(SO(2n)\) 的不可约旋量表示的维数是 \(2^n/2=2^{n-1}\)，而非 \(2^n\)。表示矩阵由 \((e^{\frac i4\omega_{ij}\sigma_{ij}}P_\pm)\) 给出。</p>
-<p>我们常把这两个旋量表示叫作 \(S^+\) 和 \(S^-\)，或按维数叫作 \(2^{n-1}_+\) 和 \(2^{n-1}_-\)。例如，对大统一理论关系重大的群 \(SO(10)\)（见第 IX.3 章），就有 \(\mathbf{16}_+\) 和 \(\mathbf{16}_-\)。</p>
+<p>我们常把这两个旋量表示叫作 \(S^+\) 和 \(S^-\)，或按维数叫作 \(2^{n-1}_+\) 和 \(2^{n-1}_-\)。例如，对大统一理论关系重大的群 \(SO(10)\)（见<a href="ix-3.html">第 IX.3 章</a>），就有 \(\mathbf{16}_+\) 和 \(\mathbf{16}_-\)。</p>
 <p>还有一点值得注意，在我们所用的基底中 \(\gamma_F\) 是实的，具体地说，</p>
 \[\gamma_F=\tau_3\otimes\tau_3\otimes\cdots\otimes\tau_3\tag{22}\]
 <aside>† 请利用伽马矩阵的厄米性和（1）验证。</aside>
@@ -428,7 +428,7 @@ div.entry span{color:var(--muted)}
 <p>我们也很容易跟<a href="iv-4.html">第 IV.4 章</a>的张量形式体系接上。用 \((\lambda_a)_{ij}\)，\(a=1,\ldots,n^2-1\)，\(i,j=1,\ldots,n\)，表示生成 \(SU(n)\) 的 \(n^2-1\) 个厄米无迹 \(n\times n\) 矩阵（用粒子物理学家的话说，就是广义盖尔曼矩阵）。于是可以把 \(SU(n)\) 的 \(n^2-1\) 个生成元写成 \(T_a=(\lambda_a)_{ij}f_i^\dagger f^j\)，这里为了与<a href="iv-4.html">第 IV.4 章</a>的记号一致，把 \(f\) 的指标升了上去。（当然，默认对 \(i\) 和 \(j\) 求和。）</p>
 <aside>* 注意，由于（75），无须再把 \(f_jf_i^\dagger=\delta_{ij}-f_i^\dagger f_j\) 算进去。</aside>
 <span class="pageanchor" id="p427"></span>
-<h2 id="sec21">习题</h2>
+<h2 id="sec21">习题</h2><a class="meta" href="book-68.html#sec24">查看本章习题选解 ↗</a>
 <ol><li>为什么 \(C=\tau_1\otimes\tau_1\otimes\tau_1\otimes\cdots\otimes\tau_1\) 不管用？</li></ol>
 <h2 id="sec22">注释</h2>
 <ol><li>本章依据 F. Wilczek 和 A. Zee 的论文，载于 <i>Phys. Rev. D</i> 25（1982），第 553 页。有关物理文献的详细出处请查阅该文。</li>
@@ -436,7 +436,7 @@ div.entry span{color:var(--muted)}
 <li>照例我们知道，真有人坚持要考虑反射，也有办法处理。</li>
 <li>回想先前说过的话，严格说来，\(U(n)=(SU(n)/Z_n)\otimes U(1)\)，而非 \(U(n)=SU(n)\otimes U(1)\)。</li></ol>
 <aside>译注：注 4 按原书照录。严格的群同构应为 \(U(n)\simeq(SU(n)\otimes U(1))/Z_n\)，其中 \(Z_n\) 由 \((\zeta I,\zeta^{-1})\)、\(\zeta^n=1\) 组成。</aside>
-<div class="pager"><a href="vi-5.html">← VI.5</a><a href="./">全书目录</a><a href="vii-2.html">VII.2 →</a></div>
+<div class="pager"><a href="vi-5.html">← VI.5</a><a href="index.html">全书目录</a><a href="vii-2.html">VII.2 →</a></div>
 <footer>原著 © 2016 Princeton University Press · <i>VII.1 Spinor Representations of Orthogonal Algebras</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
 </article></main>
 <script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
@@ -456,6 +456,8 @@ for(const h of document.querySelectorAll('article h2')){
 }
 for(const t of document.querySelectorAll('article .katex-display .tag')){
 const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+function revealPart(){let d=document.getElementById(location.hash.slice(1));if(d?.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
+window.addEventListener('hashchange',revealPart);revealPart();
 if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
 const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
 function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}

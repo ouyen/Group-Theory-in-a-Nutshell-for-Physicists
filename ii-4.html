@@ -55,7 +55,7 @@ div.entry span{color:var(--muted)}
 :target{scroll-margin-top:12px}
 @media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
 </style>
-<header><div class="bar"><b><a href="./">全书目录</a>　/　II.4</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<header><div class="bar"><b><a href="index.html">全书目录</a>　/　II.4</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
 <main id="top"><nav aria-label="章节目录"><a href="#sec1">复不复？</a><a href="#sec2">共轭表示</a><a href="#sec3">对相似变换 \(S\) 的一个限制——实与伪实</a><a href="#sec4">实表示当真是实的</a><a href="#sec5">非复表示的一个不变双线性型</a><a href="#sec6">验实器</a><a href="#sec7">检验验实器</a><a href="#sec8">平方根的个数</a><a href="#sec9">各元素平方的表示矩阵之和</a><a href="#sec10">把一个群元素写成两个平方的乘积，有多少种写法？</a><a href="#sec11">习题</a><a href="#sec12">注释</a></nav><article>
 <div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
 <div class="meta"><b>II.4</b>　 原书 136–145 页</div><h1>实表示、伪实表示、复表示与平方根的个数</h1>
@@ -214,7 +214,7 @@ I&\approx\begin{pmatrix}1&0\\0&1\end{pmatrix},&
 <p>赶紧拿 \(A_3\) 来检验一下这个结果。把单位元写成两个平方的乘积，有 \((132)^2(123)^2=I\)、\((123)^2(132)^2=I\) 和 \(I^2I^2=I\)。再看我们的结果，式（17）给出 \(3\sum_r1=3\cdot1=3\)，对上了。（显然，在眼下的语境里，\(\sum_r1\) 只遍及非复不可约表示。）</p>
 <p>接着看 \(S_3\)。把单位元写成两个平方的乘积，有多少种写法？除了刚才为 \(A_3\) 列出的那几种，还有 \((23)^2(12)^2=I\) 这样的写法，两个位置上都可以取任意对换，所以这类有 \(3\cdot3=9\) 种。再加上 \(I^2(12)^2=I\)、\((12)^2I^2=I\) 这样的写法，共 \(3\cdot2=6\) 种。于是总计 \(3+9+6=18\) 种，而式（17）给出 \(6\sum_r1=6\cdot3=18\)，又对上了。</p>
 <p>有些读者也许已经意识到，咱们可以沿着这条路一路开下去，算算给定 \(G\) 中的一个元素 \(k\)，方程 \(f^2g^2h^2=k^2\) 有多少个解。</p>
-<h2 id="sec11">习题</h2>
+<h2 id="sec11">习题</h2><a class="meta" href="book-68.html#sec7">查看本章习题选解 ↗</a>
 <ol>
 <li>证明，矩阵 \(D(g)^T\) 和 \(D(g)^*\) 不同，前者并不构成一个表示。</li>
 <li>证明，彼此共轭的元素，其平方也彼此共轭。</li>
@@ -236,7 +236,7 @@ I&\approx\begin{pmatrix}1&0\\0&1\end{pmatrix},&
 <li>我敢说，这可让我们大多数人大开了一回眼界！</li>
 <li>这么占用你的磁盘空间，恐怕不太划算。</li>
 </ol>
-<div class="pager"><a href="ii-3.html">← II.3</a><a href="./">全书目录</a><a href="ii-i1.html">II.i1 →</a></div>
+<div class="pager"><a href="ii-3.html">← II.3</a><a href="index.html">全书目录</a><a href="ii-i1.html">II.i1 →</a></div>
 <footer>原著 © 2016 Princeton University Press · <i>II.4 Real, Pseudoreal, Complex Representations, and the Number of Square Roots</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
 </article></main>
 <script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
@@ -256,6 +256,8 @@ for(const h of document.querySelectorAll('article h2')){
 }
 for(const t of document.querySelectorAll('article .katex-display .tag')){
 const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+function revealPart(){let d=document.getElementById(location.hash.slice(1));if(d?.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
+window.addEventListener('hashchange',revealPart);revealPart();
 if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
 const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
 function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}

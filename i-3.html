@@ -55,7 +55,7 @@ div.entry span{color:var(--muted)}
 :target{scroll-margin-top:12px}
 @media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
 </style>
-<header><div class="bar"><b><a href="./">全书目录</a>　/　I.3</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<header><div class="bar"><b><a href="index.html">全书目录</a>　/　I.3</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
 <main id="top"><nav aria-label="章节目录"><a href="#sec1">研究平面旋转的两种不同方法</a><a href="#sec2">笛卡儿坐标与三角学</a><a href="#sec3">线性变换下的不变性</a><a href="#sec4">反射</a><a href="#sec5">每次只做一点点</a><a href="#sec6">研究旋转的两条途径</a><a href="#sec7">相邻两点间距离的平方</a><a href="#sec8">从平面到高维空间</a><a href="#sec9">李的方法在高维空间中大显身手</a><a href="#sec10">李代数</a><a href="#sec11">结构常数</a><a href="#sec12">高维空间中的旋转</a><a href="#sec13">绕一根轴旋转，还是在一个平面内旋转</a><a href="#sec14">\(SO(N)\) 的李代数</a><a href="#sec15">附录 1　用微分算符代替矩阵</a><a href="#sec16">附录 2　\(SO(4)\) 代数怎样一分为二</a><a href="#sec17">附录 3　对李代数取指数能覆盖整个群吗？</a><a href="#sec18">习题</a><a href="#sec19">注释</a></nav><article>
 <div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
 <div class="meta"><b>I.3</b>　 原书 70–85 页</div><h1>旋转与李代数的概念</h1>
@@ -277,7 +277,7 @@ div.entry span{color:var(--muted)}
 <p>其中 \(S\) 表示使 \(A\) 对角化的相似变换。这一结果或等于 \(2\cos\theta\)，或等于 \(2\cosh\phi\)，无论如何都有 \(T\ge-2\)。另一方面，对实数 \(u\)，矩阵 \(U=\begin{pmatrix}-u&0\\0&-u^{-1}\end{pmatrix}\) 显然是群 \(SL(2,R)\) 的一个元素。可是当 \(u>0\) 时，一般有 \(\operatorname{tr}U=-(u+u^{-1})\le-2\)。因此，并非群 \(SL(2,R)\) 的每个元素都能写成 \(e^A\) 的形式。</p>
 <p>你也许会说，\(O(3)\) 就提供了另一个例子，反射 \((-I)\) 显然不与单位元 \(I\) 连通。它的迹为 \(-3\)，而旋转矩阵的迹为 \(2\cos\theta+1\ge-2+1=-1\)。不过这个例子不大令人满意，因为我们可以把 \(O(3)\) 看成由 \(SO(3)\) 添上反射构成的。上面说“显然”时，我们凭的是物理经验，无论怎样转动一个刚体，也没法把它里外翻过来。说到底，嘉当的论证恰恰证明了矩阵 \(U\) 显然无法连续地连到单位元。</p>
 <aside>译注：原文末句有误。对 \(u>0,\ u\ne1\)，上述论证只证明 \(U\) 无法写成单个实无迹矩阵的指数。它仍与单位元连通，例如 \(R(\pi t)\operatorname{diag}(u^t,u^{-t})\) 在 \(0\le t\le1\) 时就是群内从 \(I\) 到 \(U\) 的一条连续路径。</aside>
-<h2 id="sec18">习题</h2>
+<h2 id="sec18">习题</h2><a class="meta" href="book-68.html#sec4">查看本章习题选解 ↗</a>
 <ol>
 <li>设给定普通三维空间中的两个矢量 \(\vec p\) 和 \(\vec q\)。考虑下面这三个数排成的列
 \[\begin{pmatrix}p^2q^3\\p^3q^1\\p^1q^2\end{pmatrix}\]
@@ -308,7 +308,7 @@ div.entry span{color:var(--muted)}
 &=A+B+\tfrac12[A,B]+\cdots\end{aligned}\tag{35}\]
 （试着求出下一项！）这里的断言是，\(C\) 完全可以用 \(A\) 和 \(B\) 的嵌套对易子表出。在物理学家看来，从旋转的乘积还是旋转这个事实（而这又只消在脑子里转动一个刚体就知道了），立刻就能得出这个结论。数学证明相当繁复。关于在格点规范理论中的应用，见《QFT Nut》<a href="vii-1.html">第 VII.1 章</a>。</li>
 </ol>
-<div class="pager"><a href="i-2.html">← I.2</a><a href="./">全书目录</a><a href="ii-1.html">II.1 →</a></div>
+<div class="pager"><a href="i-2.html">← I.2</a><a href="index.html">全书目录</a><a href="ii-1.html">II.1 →</a></div>
 <footer>原著 © 2016 Princeton University Press · <i>I.3 Rotations and the Notion of Lie Algebra</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
 </article></main>
 <script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
@@ -328,6 +328,8 @@ for(const h of document.querySelectorAll('article h2')){
 }
 for(const t of document.querySelectorAll('article .katex-display .tag')){
 const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+function revealPart(){let d=document.getElementById(location.hash.slice(1));if(d?.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
+window.addEventListener('hashchange',revealPart);revealPart();
 if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
 const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
 function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}

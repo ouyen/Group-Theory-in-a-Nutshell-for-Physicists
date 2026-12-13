@@ -1,0 +1,292 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>习题选解 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="index.html">全书目录</a>　/　题解</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">线性代数简要回顾</a><a href="#sec2">I.1　对称性与群</a><a href="#sec3">I.2　有限群</a><a href="#sec4">I.3　旋转与李代数的概念</a><a href="#sec5">II.2　舒尔引理与大正交定理</a><a href="#sec6">II.3　特征标是共轭类的函数</a><a href="#sec7">II.4　实表示、伪实表示、复表示与平方根的数目</a><a href="#sec8">II.i2　欧拉 \(\phi\) 函数、费马小定理与威尔逊定理</a><a href="#sec9">III.2　群论与简谐运动：零模</a><a href="#sec10">IV.1　张量与旋转群 \(SO(N)\) 的表示</a><a href="#sec11">IV.2　\(SO(3)\) 的李代数与阶梯算符：产生与湮灭</a><a href="#sec12">IV.3　角动量与克莱布施–戈尔丹分解</a><a href="#sec13">IV.4　张量与特殊幺正群 \(SU(N)\) 的表示</a><a href="#sec14">IV.5　\(SU(2)\)：双覆盖与旋量</a><a href="#sec15">IV.7　连续群上的积分、拓扑、陪集流形与 \(SO(4)\)</a><a href="#sec16">IV.i2　晶场劈裂</a><a href="#sec17">IV.i3　群论与特殊函数</a><a href="#sec18">IV.i4　四面体的覆盖</a><a href="#sec19">V.1　同位旋与广阔内部空间的发现</a><a href="#sec20">V.2　\(SU(3)\) 的八重道</a><a href="#sec21">VI.2　正交代数、幺正代数与辛代数的根和权</a><a href="#sec22">VI.4　李代数的基灵–嘉当分类</a><a href="#sec23">VI.5　邓肯图</a><a href="#sec24">VII.1　正交代数的旋量表示</a><a href="#sec25">VII.2　洛伦兹群与相对论物理</a><a href="#sec26">VII.3　\(SL(2,\mathbb C)\) 双覆盖 \(SO(3,1)\)：群论引我们走向外尔方程</a><a href="#sec27">VII.4　从外尔方程到狄拉克方程</a><a href="#sec28">VII.5　狄拉克旋量与马约拉纳旋量：反物质与伪实性</a><a href="#sec29">IX.1　规范化的宇宙</a><a href="#sec30">IX.2　大统一与 \(SU(5)\)</a><a href="#sec31">IX.3　从 \(SU(5)\) 到 \(SO(10)\)</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>题解</b>　 原书 569–580 页</div><h1>习题选解</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<span class="pageanchor" id="p569"></span>
+<p>人生这本书，翻到书后也找不到答案。</p>
+<p>——查尔斯·M. 舒尔茨，借查理·布朗之口说</p>
+<h2 id="sec1">　线性代数简要回顾</h2><a class="meta" href="book-6.html#sec41">← 返回预备 习题</a>
+<p>第 1、2、3 题只是考考你会不会做矩阵乘法。</p>
+<p><strong>1</strong>　\(\begin{pmatrix}0&1\\1&0\end{pmatrix}\begin{pmatrix}a&b\\c&d\end{pmatrix}=\begin{pmatrix}c&d\\a&b\end{pmatrix}\)。</p>
+<p><strong>2</strong>　\(\begin{pmatrix}s_1&0\\0&s_2\end{pmatrix}\begin{pmatrix}a&b\\c&d\end{pmatrix}=\begin{pmatrix}s_1a&s_1b\\s_2c&s_2d\end{pmatrix}\)。</p>
+<p><strong>3</strong>　\(\begin{pmatrix}1&0\\s&1\end{pmatrix}\begin{pmatrix}a&b\\c&d\end{pmatrix}=\begin{pmatrix}a&b\\sa+c&sb+d\end{pmatrix}\)。</p>
+<p><strong>5</strong>　\[\begin{pmatrix}a&b&c\\d&e&f\\g&h&i\end{pmatrix}\begin{pmatrix}1&0&0\\0&0&1\\0&1&0\end{pmatrix}=\begin{pmatrix}a&c&b\\d&f&e\\g&i&h\end{pmatrix}\]以及\[\begin{pmatrix}1&0&0\\0&0&1\\0&1&0\end{pmatrix}\begin{pmatrix}a&c&b\\d&f&e\\g&i&h\end{pmatrix}=\begin{pmatrix}a&c&b\\g&i&h\\d&f&e\end{pmatrix}.\]</p>
+<p><strong>6</strong>　例如，要把第 \(i\) 行加到第 \(j\) 行上（\(i< j\)），就用矩阵 \(E\) 左乘 \(M\)。把单位矩阵第 \(j\) 行第 \(i\) 列的元素加上 1，就得到 \(E\)。</p>
+<p><strong>8</strong>　注意 \(\det M=\det M^T=\det(-M)=(-1)^n\det M\)。当 \(n\) 为奇数时，这个行列式为零。</p>
+<p><strong>9</strong>　两个本征值为 \(a\) 和 \(b\)，相应的本征矢为 \(\binom10\) 和 \(\binom{1}{b-a}\)。因此 \(S=\begin{pmatrix}1&1\\0&b-a\end{pmatrix}\)，逆矩阵为 \(S^{-1}=\frac1{b-a}\begin{pmatrix}b-a&-1\\0&1\end{pmatrix}\)。你应当验证一下 \(S^{-1}MS\) 是对角矩阵。但若 \(a=b\)，则 \(S^{-1}\) 不存在。例如，矩阵 \(M=\begin{pmatrix}0&1\\0&0\end{pmatrix}\) 就无法对角化。（想一眼看出这一点，只要注意到 \(M^2=0\)。这样一来，若 \(M\) 能对角化，对角化后的对角元就都得为 0，可那样 \(M\) 就是零矩阵了，实际却并非如此。）</p>
+<p><strong>10</strong>　把 \(M\) 对角化。</p>
+<p><strong>11</strong>　注意 \(\lambda\) 满足方程 \(\det(\lambda I-M)=\lambda^2-(a^2-b^2+c^2)=0\)。因此 \(w=(a^2-b^2+c^2)^{1/2}\)，它是实数还是虚数，取决于 \(b^2\) 与 \(a^2+c^2\) 哪个大。若 \(b=0\)，本征值为实数，这就验证了实对称矩阵的本征值必为实数。</p>
+<span class="pageanchor" id="p570"></span>
+<p><strong>13</strong>　\(A^{-1}(I+AB)A=(I+BA)\)。</p>
+<p><strong>14</strong>　将 \(M^{-1}M=I\) 转置，得到 \(M^T(M^{-1})^T=I\)，第一个恒等式便随之成立。同样，对 \(M^{-1}M=I\) 取复共轭，就得到第二个恒等式。</p>
+<p><strong>15</strong>　只要注意到对任意一对不同的 \(i,j\)，当 \(x_i=x_j\) 时，\(M\) 的第 \(i\) 行和第 \(j\) 行相同，因而行列式为零，便立刻得出表达式 \(\prod_{i< j}(x_i-x_j)\)。（数一数各个 \(x\) 的幂次，就知道行列式不可能等于 \(\prod_{i< j}(x_i-x_j)^s\)，其中 \(s\) 是不等于 1 的整数。）</p>
+<p><strong>16</strong>　你大可以硬算这个行列式，验证它果真如题所说等于面积。更漂亮的做法是注意到平移和旋转三角形都不改变面积。把题中的矩阵称为 \(M\)。将 \(M\) 的第三行分别乘以适当的倍数，加到第一行和第二行上，就可以使 \(x_1=y_1=0\)。当然，这无非是把原点放在三角形的顶点 1 上。接着，把第一行乘以适当的因子，再加上乘以适当因子的第二行，就可以在不改变行列式的前提下，把 \(M\) 化成 \(\begin{pmatrix}0&b&x'_3\\0&0&h\\1&1&1\end{pmatrix}\) 的形式。（程度较深的读者会看出，我们无非是用一个 \(2\times2\) 的旋转矩阵去乘 \(M\) 的前两行。程度稍浅的读者得等到读完<a href="i-3.html">第 I.3 章</a>再说。）于是我们又得到了中学里熟悉的公式，三角形的面积等于底 \(b\) 乘高 \(h\) 的一半。</p>
+<h2 id="sec2">I.1　对称性与群</h2><a class="meta" href="i-1.html#sec19">← 返回I.1 习题</a>
+<p><strong>2</strong>　这是“有且仅有一次法则”的推论。</p>
+<h2 id="sec3">I.2　有限群</h2><a class="meta" href="i-2.html#sec18">← 返回I.2 习题</a>
+<p><strong>2</strong>　正文中已经证明，任何置换都可写成 2-轮换的乘积。\(A_n\) 中的置换都是偶置换，因而等于偶数个 2-轮换的乘积。利用上一题的结果，可把这个乘积写成 \((1a)(1b)(1c)\cdots\) 的形式，其中 2-轮换的个数为偶数。每两个相邻的 2-轮换都可写成一个 3-轮换，例如 \((1a)(1b)=(a1)(1b)=(a1b)\)。所以 \(A_n\) 的任何元素都能写成 3-轮换的乘积。</p>
+<p>还有个比较费事的证明，把两个 3-轮换直接乘起来。它们可能有三个、两个、一个共同字母，也可能一个都没有（这种情形显而易见）。于是有 \((123)(123)=(132)\)，\((123)(234)=(12)(23)(23)(34)=(12)(34)\)，\((123)(345)=(12345)\)。</p>
+<p><strong>4</strong>　\(1+1+1+1+1,\ 2+1+1+1,\ 2+2+1,\ 3+1+1,\ 3+2,\ 4+1,\ 5\)。</p>
+<p><strong>5</strong>　所求的数就是把 \(n\) 个物件装进一批盒子的装法数，其中每种长度 \(j\) 的盒子有 \(n_j\) 个。先想象所有盒子从大到小排成一行，每个长为 \(j\) 的盒子里的 \(j\) 个物件也按某个次序排好，就像 \((xxxxx)(xxxxx)(xxxx)(xx)(xx)(xx)(x)(x)(x)(x)\)。把 \(n\) 个物件放进 \(n\) 个空位有 \(n!\) 种方法，但这样算多了，因为对每个 \(j\)，那 \(n_j\) 个盒子有 \(n_j!\) 种排法。此外，每个盒子里的物件做循环置换也不改变什么。每盒的 \(j\) 个物件都有 \(j\) 种这样的排法（任选一个放在盒子“头”上）。所以每盒都得除以 \(j\)，合起来就得除以 \(j^{n_j}\)。于是，具有给定轮换结构的元素数目是 \(n!/\prod_j(j^{n_j}n_j!)\)，这就验证了式（4）。</p>
+<p><strong>8</strong>　我们有 \((132)(13)(24)(123)=(14)(23)\)。因此，\(A_4\) 中轮换结构为 \((xx)(xx)\) 的元素连同单位元构成一个正规子群。</p>
+<span class="pageanchor" id="p571"></span>
+<p><strong>10</strong>　若 \(f(h_1)=I\) 且 \(f(h_2)=I\)，则 \(f(h_1h_2)=f(h_1)f(h_2)=I\)。所以 \(f\) 的核构成子群。再看 \(f(g^{-1}hg)=f(g^{-1})f(h)f(g)=f(g^{-1})If(g)=f(g^{-1})f(g)=I\)，所以核是正规子群。</p>
+<p><strong>11</strong>　元素为 \(R^k,R^kr,\ k=0,1,\ldots,n-1\)。放手算吧！于是有 \(\langle R^k,R^l\rangle=I\)，\(\langle R^k,R^lr\rangle=R^{-k}r^{-1}R^{-l}R^kR^lr=R^{-k}rR^kr=R^{-k}R^{-k}=R^{-2k}=R^{n-2k}\)，以及 \(\langle R^kr,R^lr\rangle=R^{2(k-l)}\)。</p>
+<p>导出子群由 \(k,l\) 取各种可能值时的元素 \(\{I,R^{n-2k},R^{2(k-l)}\}\) 组成。例如 \(n=4\) 时，导出子群为 \(\{I,R^2\}=Z_2\)。\(n=5\) 时，导出子群为 \(\{I,R,R^3,R^2,R^4\}=Z_5\)。自己想想看，\(n\) 为偶数时导出子群是 \(Z_{n/2}\)，为奇数时则是 \(Z_n\)。</p>
+<p><strong>13</strong>　把群元素分成两个不相交的集合 \(\mathcal I=\{g\mid g^2=I\}\) 和 \(\mathcal N=\{g\mid g^2\ne I\}\)。从 \(\mathcal N\) 中挑一个元素 \(g_1\)。由于 \(g_1^2\ne I\)，故 \(g_1^{-1}\ne g_1\)，所以 \(\mathcal N\) 至少有两个不同的元素 \(g_1\) 和 \(g_1^{-1}\)。若 \(\mathcal N\) 就只有这两个元素，那么根据假设，\(G\) 有偶数个元素，故 \(\mathcal I\) 也有偶数个元素。而 \(\mathcal I\) 不可能为空，因为它包含单位元 \(I\)。定理得证。若 \(g_1\) 和 \(g_1^{-1}\) 还没有穷尽 \(\mathcal N\)，就再挑一个元素 \(g_2\)，看看 \(\{g_1,g_1^{-1},g_2,g_2^{-1}\}\) 是否穷尽了 \(\mathcal N\)。如此反复，直到穷尽 \(\mathcal N\)。所以 \(\mathcal N\) 有偶数个元素，\(\mathcal I\) 也就有偶数个元素。定理得证。</p>
+<p><strong>16</strong>　已知 \((ab)^2=abab=I\)，故 \(ba=ba(abab)=(baab)ab=ab\)。</p>
+<p><strong>17</strong>　由于 \(H\) 是正规子群，对其中任一元素 \(h_i\)，总有某个 \(h_j\) 使 \(gh_ig^{-1}=h_j\)。因此 \(\{gh_1,\ldots,gh_i,\ldots\}\) 和 \(\{h_1g,\ldots,h_ig,\ldots\}\) 是同一集合，只是元素列出的次序不同。</p>
+<p><strong>18</strong>　将四面体的六条棱标为 \(1,2,\ldots,6\)。\(A_4\) 的每个元素在置换四个顶点的同时，也置换了六条棱。</p>
+<p><strong>19</strong>　具体地，取 \(S_n\) 中的两个 2-轮换，算得 \(\langle(xy),(yz)\rangle=(yx)(zy)(xy)(yz)=(xyz)(xyz)\)。现在用第 2 题的结果，\(A_n\) 由 3-轮换生成。更快的办法是注意到，对任意两个置换 \(P,Q\)，有 \(\det(P^{-1}Q^{-1}PQ)=\det(P^{-1}P)\det(Q^{-1}Q)=1\)，故 \(P^{-1}Q^{-1}PQ\) 属于 \(A_n\)。注意 \(S_n/A_n=Z_2\) 是阿贝尔群。</p>
+<h2 id="sec4">I.3　旋转与李代数的概念</h2><a class="meta" href="i-3.html#sec18">← 返回I.3 习题</a>
+<p><strong>4</strong>　对式（18）取厄米共轭，得到 \([J_i,J_j]^\dagger=-ic_{ijk}^*J_k\)。记住，取厄米共轭要做转置，转置会把乘积的次序颠倒，所以左边等于 \(-[J_i,J_j]=-ic_{ijk}J_k\)。因此 \(c_{ijk}^*=c_{ijk}\)。</p>
+<p><strong>6</strong>　两个。例如可选 \(J_{12}\) 和 \(J_{34}\)，因为它们彼此对易。这在第 VI 部分会派上用场。</p>
+<p><strong>7</strong>　对 \(i=1,2\)，定义 \(f_i(\phi)=e^{-i\phi J_3}K_i e^{i\phi J_3}\)。求导得 \(\frac{df_1}{d\phi}=f_2(\phi)\) 和 \(\frac{df_2}{d\phi}=-f_1(\phi)\)。利用 \(\phi=0\) 处适当的初始条件求出 \(f_1(\phi)\)。</p>
+<h2 id="sec5">II.2　舒尔引理与大正交定理</h2><a class="meta" href="ii-2.html#sec14">← 返回II.2 习题</a>
+<p><strong>1</strong>　\(u+v+w=0,\ u+\omega v+\omega^*w=0,\ u+\omega^*v+\omega w=0\)。三式相加得 \(u=0\)。第三式减第二式得 \(v-w=0\)，故 \(v=w=0\)。</p>
+<span class="pageanchor" id="p572"></span>
+<p><strong>2</strong>　<a href="i-2.html">第 I.2 章</a>讲过，正五边形的不变群 \(D_5\) 有十个元素 \(\{I,R,R^2,R^3,R^4,r,Rr,R^2r,R^3r,R^4r\}\)，分成四个共轭类。称这四个类为 \(I,R,R^2,r\)。类平均为 \(K(I)=I,\ K(R)=\frac12(R+R^4),\ K(R^2)=\frac12(R^2+R^3),\ K(r)=\frac15\sum_{k=0}^4R^kr\)。于是</p>
+<p>\[K(R)K(R)=\frac14K(R)+\frac12K(R^2)\tag{31}\]</p>
+<p>\[K(R)K(R^2)=\frac12(K(R)+K(R^2))\tag{32}\]</p>
+<p>\[K(r)K(r)=\frac15K(I)+\frac25(K(R)+K(R^2))\tag{33}\]</p>
+<p>其余的你自己算吧。</p>
+<aside>译注：式（31）照录原书。按上面的定义展开，右边第一项应为 \(\frac12K(I)\)。</aside>
+<h2 id="sec6">II.3　特征标是类的函数</h2><a class="meta" href="ii-3.html#sec21">← 返回II.3 习题</a>
+<p><strong>1</strong>　我们再来找找有没有不动点。\((123)\) 不动 4，因而有一个不动点，所以 \(\chi=1\)。具体写出来，\((123)\sim\begin{pmatrix}0&0&1&0\\1&0&0&0\\0&1&0&0\\0&0&0&1\end{pmatrix}\)，迹为 1。\((132)\) 同理。相比之下，\((12)(34)\) 没有不动点，表示它的矩阵的迹为 0。于是正则表示的特征标为 \(\begin{pmatrix}4\\0\\1\\1\end{pmatrix}\)。现在只需套用正交定理。例如，\(1\cdot4^2+3\cdot0^2+4\cdot1^2+4\cdot1^2=16+0+4+4=24=2(12)\)，所以正则表示含有两个不可约表示。是哪两个，已经相当清楚了。例如，算一算 \(\mathbf4\) 与 \(\mathbf1\) 的正交关系，\(1\cdot4+3\cdot0+4\cdot1+4\cdot1=4+0+4+4=12\)，所以 \(\mathbf4\) 中含有一次 \(\mathbf1\)。其实一眼就能看出 \(\begin{pmatrix}4\\0\\1\\1\end{pmatrix}=\begin{pmatrix}1\\1\\1\\1\end{pmatrix}+\begin{pmatrix}3\\-1\\0\\0\end{pmatrix}\)。所以 \(\mathbf4\to\mathbf1+\mathbf3\)。</p>
+<aside>译注：原书此处称为“正则表示”，实际计算的是 \(A_4\) 在四个字母上的置换表示。\(A_4\) 的正则表示为 12 维。</aside>
+<p><strong>3</strong>　利用各个正交定理，就得到所示的特征标表。下面挑几项来检验。</p>
+<p>先检验列的正交归一性。</p>
+<p>不可约表示 \(\mathbf2\) 给出 \(1\cdot2^2+3\cdot2^2+8\cdot(-1)^2+0+0=24\)，✓。</p>
+<p>不可约表示 \(\mathbf3\) 给出 \(1\cdot3^2+3\cdot(-1)^2+0+6\cdot1^2+6\cdot(-1)^2=24\)，✓。</p>
+<p>再检验列之间的正交性。</p>
+<p>不可约表示 \(\mathbf1\) 和 \(\bar{\mathbf1}\) 给出 \(1\cdot1\cdot1+3\cdot1\cdot1+8\cdot1\cdot1+6\cdot1\cdot(-1)+6\cdot1\cdot(-1)=1+3+8-6-6=0\)，✓。</p>
+<p>不可约表示 \(\mathbf1\) 和 \(\mathbf2\) 给出 \(1\cdot1\cdot2+3\cdot2+8\cdot1\cdot(-1)+0+0=0\)，✓。</p>
+<p>不可约表示 \(\mathbf1\) 和 \(\mathbf3\) 给出 \(1\cdot1\cdot3+3\cdot1\cdot(-1)+0+6\cdot1\cdot1+6\cdot1\cdot(-1)=0\)，✓。</p>
+<p>注意，把 \(\mathbf1\) 与 \(\mathbf3\) 的正交关系和 \(\bar{\mathbf1}\) 与 \(\mathbf3\) 的正交关系相减，立刻就能断定，在 \(\mathbf3\) 中（当然在 \(\bar{\mathbf3}\) 中也一样），\((12)\) 与 \((1234)\) 的特征标必定大小相等、符号相反。</p>
+<p>不可约表示 \(\mathbf2\) 和 \(\mathbf3\) 给出 \(1\cdot2\cdot3+3\cdot2\cdot(-1)+0+0+0=0\)。✓</p>
+<p>第一行与第二行的正交关系为 \(1\cdot1+1\cdot1+2\cdot2+3\cdot(-1)+3\cdot(-1)=0\)。✓</p>
+<p>到这里，我就让你自己往下做了。</p>
+<p><strong>6</strong>　在 \(S_n\) 中，任何 3-轮换 \(x\) 都与 \((123)\) 等价，也就是说，存在置换 \(s\in S_n\) 使 \(x=s^{-1}(123)s\)。若 \(s\) 也在 \(A_n\) 中，题中的断言就成立了。否则令 \(s=(45)t\)，则 \(t\in A_n\)。现在 \(s^{-1}(123)s=t^{-1}(54)(123)(45)t=t^{-1}(123)t=x\)。所以用 \(t\) 就行了。在 \(A_4\) 中，\((132)\) 显然不与 \((123)\) 等价。</p>
+<span class="pageanchor" id="p573"></span>
+<p><strong>7</strong>　如<a href="i-2.html">第 I.2 章</a>所述，\(D_5\) 的展示为 \(D_5=\langle R,r\mid R^5=I,r^2=I,Rr=rR^{-1}\rangle\)。十个元素分属四个等价类，即 \(\{I\},\{R,R^4\},\{R^2,R^3\},\{r,Rr,R^2r,R^3r,R^4r\}\)。因此有四个不可约表示，其维数由 \(1^2+1^2+2^2+2^2\) 确定。算出的特征标表为</p>
+<p>\[\begin{array}{ccc|cccc}\hline D_5&n_c&&\mathbf1&\mathbf1'&\mathbf2&\mathbf2'\\\hline &1&I&1&1&2&2\\Z_5&2&R&1&1&2\cos\theta&2\cos2\theta\\Z_5&2&R^2&1&1&2\cos2\theta&2\cos\theta\\Z_2&5&r&1&-1&0&0\\\hline\end{array}\tag{26}\]</p>
+<p>其中 \(e^{5i\theta}=1\)。照例，第一行以及第一、第二列可以立即写出。列正交性和行正交性确定其余各项。</p>
+<h2 id="sec7">II.4　实表示、伪实表示、复表示与平方根的个数</h2><a class="meta" href="ii-4.html#sec11">← 返回II.4 习题</a>
+<p><strong>5</strong>　对 \(S_4\) 的 \(\mathbf3\)，\(\sum_g\chi(g^2)=1\cdot3+3\cdot3+8\cdot0+6\cdot3+6\cdot(-1)=3+9+18-6=24\)，所以 \(\mathbf3\) 是实表示。</p>
+<p><strong>6</strong>　查一下<a href="ii-3.html">第 II.3 章</a>给出的四元数群 \(Q\) 的特征标表就行。八个元素 \(\{1,-1,i,-i,j,-j,k,-k\}\) 中，有两个的平方等于 1（即 1 和 \(-1\)），六个的平方等于 \(-1\)（即 \(i,-i,j,-j,k,-k\)）。因此，对二维不可约表示，用我们那可靠的实性判据，得到 \(\sum_g\chi^{(2)}(g^2)=2\cdot2+6\cdot(-2)=-8\)，所以 \(\mathbf2\) 是伪实表示。</p>
+<p>你大概已经注意到了，妙就妙在我们压根儿用不着明确写出这个二维不可约表示到底是什么样子。</p>
+<p><strong>7</strong>　我们知道 \((123)^2=(132)\)。算得 \(\sigma_{(123)}=1-0=1\)，✓。同理，\(\sigma_{(132)}=1\)，✓。</p>
+<p><strong>8</strong>　对 \(S_4\)，有</p>
+<p>\[\sigma_{(12)(34)}=1+1+2\cdot2-3-3=0\quad\checkmark\tag{18}\]</p>
+<p>\[\sigma_{(123)}=1+1-1=1\quad\checkmark\tag{19}\]</p>
+<p>\[\sigma_{(12)}=1-1+0+1-1=0\quad\checkmark\tag{20}\]</p>
+<p>\[\sigma_{(1234)}=1-1+0-1+1=0\quad\checkmark\tag{21}\]</p>
+<p><strong>9</strong>　对 \(A_5\)，有</p>
+<p>\[\sigma_I=1+3+3+4+5=16=1+15\quad\checkmark\tag{22}\]</p>
+<p>\[\sigma_{(12)(34)}=1-1-1+1=0\quad\checkmark\tag{23}\]</p>
+<p>\[\sigma_{(123)}=1+0+0+1-1=1\quad\checkmark\tag{24}\]</p>
+<p>\[\sigma_{(12345)}=\sigma_{(12354)}=0\quad\checkmark\tag{25}\]</p>
+<p><strong>10</strong>　对 \(A_4\) 计算 \(\sum_gD^{(r)}(g^2)\)。<a href="ii-3.html">第 II.3 章</a>已经给出了特征标表（当然，从中可以直接读出一维表示的表示矩阵）和三维表示的表示矩阵。元素 \((12)(34)\) 的平方为 \(I\)，而 \((123)\) 和 \((132)\) 的平方恰好互为对方。所以对 \(\mathbf1'\)，和为 \(4\cdot1+4\cdot(\omega+\omega^*)=0\)，这显然等于 \(N(G)(\eta^{(r)}/d_r)I\)，因为 \(\eta^{\mathbf1'}=0\)。\(\mathbf1''\) 同理。对 \(\mathbf3\)，和为 \(4I\)，因为 \(c+r_1cr_1+r_2cr_2+r_3cr_3=0\)，把 \(c\) 换成 \(a\) 也一样。另一方面，\(N(G)(\eta^{(r)}/d_r)I=12(12/3)I=4I\)。</p>
+<aside>译注：原书式（25）末尾的 0 应为 1，5-轮换 \(g\) 的平方根为 \(g^3\)。第 10 题末式的 \(12(12/3)I\) 应为 \(12(1/3)I\)。</aside>
+<span class="pageanchor" id="p574"></span>
+<p><strong>11</strong>　由于 \(A_4\) 有两个实表示，应用式（17）得到 \(\tau_I=12\cdot2=24\)。要验证这一点，就来解 \(f^2g^2=I\)。</p>
+<p>把 \(\{I,(12)(34),(13)(24),(14)(23)\}\) 中的元素记为 \(a_i,\ i=1,\ldots,4\)。则 \(a_i^2a_j^2=I\)。例如 \(I^2((12)(34))^2=I,\ ((12)(34))^4=I\)。这样一共有 \(4\cdot4=16\) 个解。再看 \((123)^2(132)^2=I\)，这样的解有 \(2\cdot4=8\) 个。总计 \(16+8=24\)，✓。</p>
+<h2 id="sec8">II.i2　欧拉 φ 函数、费马小定理与威尔逊定理</h2><a class="meta" href="ii-i2.html#sec6">← 返回II.i2 习题</a>
+<p><strong>1</strong>　群 \(G_{10}\) 有四个元素 \(1,3,7,9\)。可在<a href="i-1.html">第 I.1 章</a>，我们已经找出了所有可能的四元群。算出乘法表中的几项（例如，模 10 时，\(3^2=9,\ 7^2=9,\ 9^2=1,\ 7\cdot3=1,\ 7\cdot9=3\)），就看出这正是 \(Z_4\)，对应关系为 \(1\to1,\ 3\to i,\ 7\to-i,\ 9\to-1\)。</p>
+<p><strong>3</strong>　先把 \(G_{16}\) 的元素摆在眼前，\(1,3,5,7,9,11,13,15\)。还是硬算，\(3=3,\ 3^2=9,\ 3^3=11,\ 3^4=1\)。这里都按模 16 运算。这就生成了一个 \(Z_4\) 子群。还没着落的是 \(5,7,13,15\)。接下来，\(5=5,\ 5^2=9,\ 3^3=11,\ 3^4=1\)，又生成了一个 \(Z_4\)，它和前一个 \(Z_4\) 有非平凡的交集。再试试 \(7=7,\ 7^2=1\)，这就生成了一个 \(Z_2\)，例如，它与由 3 生成的那个 \(Z_4\) 的交集只有单位元。由此断定 \(G_{16}=Z_4\otimes Z_2\)。</p>
+<p>你也许会问，\(5,13,15\) 这三个元素上哪儿去了？用直积群 \(Z_4\otimes Z_2\) 的记号，它们依次为 \((3,7),(11,7),(13,7)\)。（换句话说，\(3\cdot7=21=5,\ 11\cdot7=77=13,\ 9\cdot7=63=15\)。）</p>
+<aside>译注：原书计算 5 的幂时，后两项应为 \(5^3=13,\ 5^4=1\)。末段的 \((13,7)\) 应为 \((9,7)\)。</aside>
+<h2 id="sec9">III.2　群论与简谐运动：零模</h2><a class="meta" href="iii-2.html#sec6">← 返回III.2 习题</a>
+<p><strong>1</strong>　当然有。这个问题仍有平移不变性，两个质点可以一起滑行而不拉伸弹簧。所以我们连本征矢都知道了，必定是 \((1,1)\)。由 \(m_1\ddot x_1=-(x_1-x_2)\) 等式，定义 \(a_i=1/m_i,\ i=1,2\)，最后得到一个非对称矩阵 \(H=\begin{pmatrix}a_1&-a_1\\-a_2&a_2\end{pmatrix}\)。验证一下确有一个零模。另一个本征矢是 \((a_1,-a_2)\)，它与 \((1,1)\) 不再正交，相应的本征频率满足 \(\omega^2=m_1^{-1}+m_2^{-1}\)。</p>
+<p><strong>2</strong>　在大正交定理中令 \(i=j\) 并求和，得到 \(\sum_g\chi^{(r)*}(g)D^{(s)}(g)^k{}_l=\frac{N(G)}{d_r}\delta^{rs}\delta^k{}_l\)。谐振子问题给了我们一个可约表示 \(D(g)\)（例如正文中三角形分子的六维表示）。因此算符 \(P_r\equiv\frac{d_r}{N(G)}\sum_g\chi^{(r)*}(g)D(g)\) 就把 \(D(g)\) 中所含的不可约表示 \(r\) 投影出来。</p>
+<h2 id="sec10">IV.1　张量与旋转群 SO(N) 的表示</h2><a class="meta" href="iv-1.html#sec21">← 返回IV.1 习题</a>
+<p><strong>5</strong>　它只有一个独立分量，可以写成 \(T^{123}=\frac1{3!}\varepsilon^{ijk}T^{ijk}\)。在旋转下，\(\varepsilon^{ijk}T^{ijk}\to\varepsilon^{ijk}R^{ii'}R^{jj'}R^{kk'}T^{i'j'k'}=(\det R)\varepsilon^{i'j'k'}T^{i'j'k'}=\varepsilon^{i'j'k'}T^{i'j'k'}\)，这里用到了行列式的定义。</p>
+<p><strong>8</strong>　例如在 \(D=2\) 时，取 \(p=1,q=2\)，计算 \(\varepsilon^{ij}R^{ip}R^{jq}\)。我们有 \(\varepsilon^{ij}R^{i1}R^{j2}=\varepsilon^{12}R^{11}R^{22}+\varepsilon^{21}R^{21}R^{12}=\varepsilon^{12}(R^{11}R^{22}-R^{21}R^{12})=\varepsilon^{12}\det R\)。</p>
+<p><strong>10</strong>　为证明 \(C\) 确实像矢量那样变换，作变换 \(\varepsilon^{ijk}A^iB^j\to\varepsilon^{ijk}R^{im}R^{jn}A^mB^n=\varepsilon^{mnl}R^{kl}A^mB^n=R^{kl}C^l\)。果如所料，\(C^k\to R^{kl}C^l\)。送上美国数学会的一个超级书呆子笑话：把蚊子和登山运动员杂交，能得到什么？什么也得不到。矢量和标量没法做叉积。</p>
+<aside>译注：英语 cross 既指杂交，也指做叉积。蚊子是传病媒介（vector，亦即矢量），攀登者（scaler）与标量（scalar）谐音。</aside>
+<span class="pageanchor" id="p575"></span>
+<p><strong>11</strong>　只需注意，两边都按带四个指标的不变符号变换，且两边的对称性（例如在 \(i\leftrightarrow j\) 下）相符。也可以给 \(i,j,l,n\) 取各种值，逐一试出来。</p>
+<p><strong>12</strong>　\(1,5,10,14,30\)。</p>
+<p><strong>13</strong>　照搬正文的推理即可。对称张量的形式为 \(S^{44\cdots4xx\cdots x}\)（也就是说，指标中有 \(j\) 个 \(x\)，每个 \(x\) 代表 1、2 或 3，\(j\) 从 0 取到 \(h\)，另有 \(h-j\) 个 4）。因此分量总数为 \(\sum_{j=0}^h\frac12(j+1)(j+2)=\frac16(h+1)(h+2)(h+3)\)。这里用到了 \(\sum_{j=0}^h j^2=\frac16h(h+1)(2h+1)\)。（中途核对一下，\(h=1\) 时有 \(\frac16\cdot2\cdot3\cdot4=4\)，而 \(h=2\) 时有 \(\frac16\cdot3\cdot4\cdot5=10\)。）接着施加无迹条件 \(\delta^{i_1i_2}S^{i_1i_2\cdots i_j}=0\)。左边是带 \(h-2\) 个指标的全对称张量，共有 \(\frac16(h-1)h(h+1)\) 个分量。因此维数为 \(d=\frac16(h+1)(h+2)(h+3)-\frac16(h-1)h(h+1)=(h+1)^2\)。</p>
+<h2 id="sec11">IV.2　SO(3) 的李代数与阶梯算符：产生与湮灭</h2><a class="meta" href="iv-2.html#sec13">← 返回IV.2 习题</a>
+<p><strong>1</strong>　当 \(j=\frac12\) 时，\(J_+=\begin{pmatrix}0&1\\0&0\end{pmatrix},\ J_-=J_+^T,\ J_z=\frac12\begin{pmatrix}1&0\\0&-1\end{pmatrix}\)。</p>
+<p>当 \(j=1\) 时，\(J_+=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix},\ J_-=J_+^T,\ J_z=\begin{pmatrix}1&0&0\\0&0&0\\0&0&-1\end{pmatrix}\)。</p>
+<p>当 \(j=2\) 时，</p>
+<p>\[J_+=\begin{pmatrix}0&2&0&0&0\\0&0&\sqrt6&0&0\\0&0&0&\sqrt6&0\\0&0&0&0&2\\0&0&0&0&0\end{pmatrix},\quad J_-=J_+^T,\quad J_z=\begin{pmatrix}2&0&0&0&0\\0&1&0&0&0\\0&0&0&0&0\\0&0&0&-1&0\\0&0&0&0&-2\end{pmatrix}.\]</p>
+<p>验证对易关系是道简单的练习，只涉及矩阵的乘法和减法。</p>
+<aside>译注：按其余两组矩阵的归一化约定，原书 \(j=1\) 时的 \(J_+\) 矩阵还应乘以 \(\sqrt2\)。</aside>
+<p><strong>2</strong>　写成</p>
+<p>\[\begin{aligned}T^{ijkl}={}&V^iV^jV^kV^l-A(\delta^{ij}V^kV^l+\delta^{jk}V^iV^l+\delta^{ki}V^jV^l\\&+\delta^{il}V^kV^j+\delta^{jl}V^iV^k+\delta^{kl}V^jV^i)\\&+B(\delta^{ij}\delta^{kl}+\delta^{jk}\delta^{il}+\delta^{ki}\delta^{jl}).\end{aligned}\]</p>
+<p>施加无迹条件得到 \(A=1/7,\ B=1/35\)。于是 \(P_4(\cos\theta)=35\cos^4\theta-30\cos^2\theta+3\)。</p>
+<h2 id="sec12">IV.3　角动量与克莱布施–戈尔丹分解</h2><a class="meta" href="iv-3.html#sec10">← 返回IV.3 习题</a>
+<p><strong>1、2</strong>　网上很容易找到克莱布施–戈尔丹系数表。例如 http://pdg.lbl.gov/2002/clebrpp.pdf。</p>
+<p><strong>5</strong>　从 \(\left|j=l+\frac12,m=l+\frac12\right\rangle=\left|l,s=\frac12,l,\frac12\right\rangle=\left|l,\frac12\right\rangle\) 出发，反复作用 \(J_-\)，一级一级往下爬。</p>
+<p><strong>6</strong>　我们有 \(\mathbf3\otimes\mathbf3=\mathbf1\oplus\mathbf3\oplus\mathbf5\)，所以 \((\mathbf3\otimes\mathbf3)\otimes(\mathbf3\otimes\mathbf3)\) 含有三次 \(\mathbf1\)。这三个标量就是 \((\vec u\cdot\vec v)(\vec w\cdot\vec z)\) 和通过置换得到的两个“表亲”。因此 \((\vec u\times\vec v)\cdot(\vec w\times\vec z)\) 应当能用这三个家伙表示，果然，它等于 \((\vec u\cdot\vec w)(\vec v\cdot\vec z)-(\vec u\cdot\vec z)(\vec v\cdot\vec w)\)。</p>
+<h2 id="sec13">IV.4　张量与特殊幺正群 SU(N) 的表示</h2><a class="meta" href="iv-4.html#sec15">← 返回IV.4 习题</a>
+<p><strong>2</strong>　对 \(SU(2)\)，它们就由反对称符号 \(\varepsilon^{abc}\) 给出。对 \(SU(3)\)，答案见<a href="v-2.html">第 V.2 章</a>。</p>
+<p><strong>3</strong>　写 \(U=e^{iH}\)。由 \(U^T=e^{iH^T}=U\) 得 \(H^T=H\)。令 \(W=e^{\frac12 iH}\)。</p>
+<span class="pageanchor" id="p576"></span>
+<h2 id="sec14">IV.5　SU(2)：二重覆盖与旋量</h2><a class="meta" href="iv-5.html#sec13">← 返回IV.5 习题</a>
+<p><strong>2</strong>　二指标对称张量 \(T^{ij}\) 有 \(2\cdot3/2=3\) 个分量。根据“还能是什么呢”的论证，显然它就是 \(SO(3)\) 的矢量。我们不妨把这点明确地写出来。将这个张量写成 \(2\times2\) 矩阵，其变换为 \(T^{ij}\to U^{ik}U^{jl}T^{kl}=U^{ik}T^{kl}(U^T)^{lj}=(UTU^T)^{ij}\)。那么矢量的三个分量就由 \(\phi_a=\operatorname{tr}T\sigma_2\sigma_a\) 给出。由于 \(U^T\sigma_2=\sigma_2U^\dagger\)，在 \(SU(2)\) 变换下，果如所料，有 \(\phi_a\to\operatorname{tr}UTU^T\sigma_2\sigma_a=\operatorname{tr}T\sigma_2U^\dagger\sigma_aU=R_{ab}\operatorname{tr}T\sigma_2\sigma_b=R_{ab}\phi_b\)。</p>
+<h2 id="sec15">IV.7　连续群上的积分、拓扑、陪集流形与 SO(4)</h2><a class="meta" href="iv-7.html#sec20">← 返回IV.7 习题</a>
+<p><strong>1</strong>　取迹得到 \(\operatorname{tr}R(\vec n,\psi)=\operatorname{tr}R(\vec e_z,\psi)=1+2\cos\psi\)。最后一个等号只需看看<a href="iv-3.html">第 IV.3 章</a>给出的 \(R(\vec e_z,\psi)\) 的形式就明白了。</p>
+<p><strong>2</strong>　旋转轴 \(\vec n\) 由 \(R\vec n=\vec n\) 定义。首先注意，这个方程只能把 \(\vec n\) 确定到相差一个整体常数，这很合理。施加归一化条件 \(\vec n^2=1\) 就能确定这个常数。再注意，\(R^T\vec n=R^TR\vec n=\vec n\)，这里用了 \(R\) 的正交性。相减得 \((R-R^T)\vec n=0\)，即 \(\sum_j(R_{ij}-R_{ji})n_j=0\)。令 \(i=1,2\)，便得到两个用 \(n_3\) 确定 \(n_1,n_2\) 的方程，即 \((R_{12}-R_{21})n_2=-(R_{13}-R_{31})n_3\) 和 \((R_{21}-R_{12})n_1=-(R_{23}-R_{32})n_3\)。旋转轴这就确定了。</p>
+<h2 id="sec16">IV.i2　晶场劈裂</h2><a class="meta" href="iv-i2.html#sec4">← 返回IV.i2 习题</a>
+<p><strong>2</strong>　得到 \(\mathbf{13}\to\mathbf3\oplus\mathbf3\oplus\mathbf3\oplus\mathbf1\oplus\mathbf1\oplus\mathbf1'\oplus\mathbf1''\)。\(\mathbf1\) 出现两次，因为 \(1\cdot1\cdot13+3\cdot1\cdot1+4(1\cdot1+1\cdot1)=24\Rightarrow n_1=2\)。核对一下，\(13^2+3\cdot1^2+4(1^2+1^2)=180=15(12)\)，而 \(3^2+2^2+1^2+1^2=15\)。</p>
+<h2 id="sec17">IV.i3　群论与特殊函数</h2><a class="meta" href="iv-i3.html#sec6">← 返回IV.i3 习题</a>
+<p><strong>2</strong>　略去几个不那么要紧的因子，我们有</p>
+<p>\[\begin{aligned}P_+|pm\rangle&=-ip|p,m+1\rangle=c_m\int(\cdots)e^{im\phi}P_+|p,\phi\rangle\\&=c_mp\int(\cdots)e^{im\phi}e^{i\phi}|p,\phi\rangle=(c_mp/c_{m+1})|p,m+1\rangle,\end{aligned}\]</p>
+<p>第一个等号用到了式（8）。于是 \(c_{m+1}=ic_m\)，若定下 \(c_0=1\)，便有 \(c_m=i^m\)。</p>
+<h2 id="sec18">IV.i4　覆盖四面体</h2><a class="meta" href="iv-i4.html#sec3">← 返回IV.i4 习题</a>
+<p><strong>1</strong>　<a href="ii-3.html">第 II.3 章</a>告诉我们，\(c\) 对应于转过 \(2\pi/3\) 角的旋转。参看正文给出的 \(SU(2)\) 矩阵 \(U\)，可知特征标为 \(2\cos\frac\pi3=1\)。</p>
+<h2 id="sec19">V.1　同位旋与广阔内部空间的发现</h2><a class="meta" href="v-1.html#sec7">← 返回V.1 习题</a>
+<p><strong>1</strong>　比值为 2。关键在于看出初态的同位旋是 \(I=\frac12\)，而末态的同位旋是 \(\frac12\otimes1\)。</p>
+<span class="pageanchor" id="p577"></span>
+<p><strong>2</strong>　这里要用的克莱布施–戈尔丹分解为</p>
+<p>\[\begin{aligned}|\pi^+p\rangle&=\left|\frac32,\frac32\right\rangle\\|\pi^-p\rangle&=\sqrt{\frac13}\left|\frac32,-\frac12\right\rangle-\sqrt{\frac23}\left|\frac12,-\frac12\right\rangle\\|\pi^0n\rangle&=\sqrt{\frac23}\left|\frac32,-\frac12\right\rangle+\sqrt{\frac13}\left|\frac12,-\frac12\right\rangle\end{aligned}\tag{15}\]</p>
+<p>于是</p>
+<p>\[\begin{aligned}\langle\pi^+p|\mathcal T|\pi^+p\rangle&=A_{\frac32}\\\langle\pi^-p|\mathcal T|\pi^-p\rangle&=\frac13A_{\frac32}+\frac23A_{\frac12}\\\langle\pi^0n|\mathcal T|\pi^-p\rangle&=\frac{\sqrt2}{3}\left(A_{\frac32}-A_{\frac12}\right)\end{aligned}\tag{16}\]</p>
+<p>这里 \(\mathcal T\) 表示某个复杂的强相互作用跃迁算符，时至今日我们仍没有本事用解析方法算出它来。\(A\) 表示两个同位旋道各自的振幅。根据量子力学的规则，\(\sigma(\pi^+p)=C|A_{\frac32}|^2\)，而</p>
+<p>\[\sigma(\pi^-p)=C\frac19\left\{(1+2)|A_{\frac32}|^2+(4+2)|A_{\frac12}|^2\right\}\tag{17}\]</p>
+<p>其中 \(C\) 是某个我们不关心的运动学因子。若 \(A_{\frac12}\simeq0\)，就得到题中所说的结果。</p>
+<h2 id="sec20">V.2　SU(3) 八重道</h2><a class="meta" href="v-2.html#sec11">← 返回V.2 习题</a>
+<p><strong>2</strong>　要用的恒等式是（注意，任何指标都不求和）\(\varepsilon_{ikm}\varepsilon^{jln}\propto\delta^i_j\delta^k_l\delta^m_n\) 再加上按奇偶性取正负号的各置换项。（当然我们可以算出比例常数，但用不着。）道理一看便知，除非 \((i,k,m)\) 是 \((1,2,3)\) 的一个排列，否则左边就为零，\((j,l,n)\) 也一样。因此，\(\varepsilon_{ikm}\varepsilon^{jln}A_{jl}{}^{ik}\) 等于无迹张量 \(A_{jl}{}^{ik}\) 的各种迹的组合，故为零。</p>
+<p><strong>3</strong>　正文已经列出 \(n=3\) 时全部十个态，怎么做我们也就明白了。这里列出有代表性的态，写下相应的态数，再把它们加起来。\(n=4\) 时有 \((4,0,0),(3,1,0),(2,1,1),(2,2,0)\)，依次计数相加得 \(3+3\cdot2+3+3=15=\frac12(5\cdot6)\)。\(n=5\) 时有 \((5,0,0),(4,1,0),(3,2,0),(3,1,1),(2,2,1)\)，依次计数相加得 \(3+3\cdot2+3\cdot2+3+3=21=\frac12(6\cdot7)\)。看出规律了吗？</p>
+<p><strong>4</strong>　\(U(1)\) 对应于给每个 \(a_i^\dagger\) 乘上同一个相位因子。按照量子力学的规则，这正是时间平移。</p>
+<h2 id="sec21">VI.2　正交、幺正与辛代数的根和权</h2><a class="meta" href="vi-2.html#sec14">← 返回VI.2 习题</a>
+<p><strong>1</strong>　前两个很容易，\(e^1-e^3=(e^1-e^2)+(e^2-e^3)\)，\(e^1+e^3=(e^1-e^2)+(e^2+e^3)\)。另一个稍难，最好分两步做，\((e^2-e^3)+(e^2+e^3)=2e^2\)，而 \((e^1-e^2)+e^2=e^1\)。故 \(e^1+e^2\) 不是单根。</p>
+<span class="pageanchor" id="p578"></span>
+<h2 id="sec22">VI.4　李代数的基灵–嘉当分类</h2><a class="meta" href="vi-4.html#sec9">← 返回VI.4 习题</a>
+<p><strong>1</strong>　假设其中有三种不同的根长。那么根据本章的表，可能性只有有限种。例如，选取合适的单位，三种长度可以是 \(1,\sqrt2,\sqrt3\)。但这就和表格矛盾了，因为有些根的长度之比会是 \(\sqrt{3/2}\)。</p>
+<h2 id="sec23">VI.5　邓肯图</h2><a class="meta" href="vi-5.html#sec19">← 返回VI.5 习题</a>
+<p><strong>1</strong>　\(A(F_4)=\begin{pmatrix}2&-1&0&0\\-1&2&-2&0\\0&-1&2&-1\\0&0&-1&2\end{pmatrix}\)。</p>
+<h2 id="sec24">VII.1　正交代数的旋量表示</h2><a class="meta" href="vii-1.html#sec21">← 返回VII.1 习题</a>
+<p><strong>1</strong>　因为由式（6）将得到 \(C\gamma_{2k}^*C^{-1}=(-1)^{n-k}\gamma_{2k}\)，这样整体因子就会依赖于 \(k\)。</p>
+<h2 id="sec25">VII.2　洛伦兹群与相对论物理</h2><a class="meta" href="vii-2.html#sec22">← 返回VII.2 习题</a>
+<p><strong>1</strong>　略去坐标 \(z\)，把洛伦兹变换写成 \(3\times3\) 矩阵。采用简记 \(c=\cosh\phi,\ c'=\cosh\phi'\) 等。于是</p>
+<p>\[L_x^{-1}L_yL_x=\begin{pmatrix}c&-s&0\\-s&c&0\\0&0&1\end{pmatrix}\begin{pmatrix}c'&0&s'\\0&1&0\\s'&0&c'\end{pmatrix}\begin{pmatrix}c&s&0\\s&c&0\\0&0&1\end{pmatrix}\tag{69}\]</p>
+<p>根据<a href="i-3.html">第 I.3 章</a>关于李代数的讨论，要提取对易子，只需计算正比于 \(\phi\phi'\) 的项，这就大大简化了计算。例如，可以把 \(c,c'\) 实际上都当作 1。几乎立刻就得到 \(L_x^{-1}L_yL_x\sim\begin{pmatrix}1&0&0\\0&1&-ss'\\0&ss'&1\end{pmatrix}\)，这里“\(\sim\)”表示就我们关心的项而言相等。我们清楚地看到，两次推动给出一个旋转，\([K_x,K_y]=-iJ_z\)。</p>
+<p><strong>4</strong>　在式（38）中令 \(\sigma=\rho=0\)，得到 \((L^0{}_0)^2=1+\sum_i(L^i{}_0)^2\ge1\)。显然，\(\cosh\phi\ge1\)，而 \(-\cosh\phi\le-1\)。</p>
+<p>\[\eta_{\mu\nu}L^\mu{}_\sigma L^\nu{}_\rho=\eta_{\sigma\rho}\tag{38}\]</p>
+<h2 id="sec26">VII.3　SL(2,C) 二重覆盖 SO(3,1)：群论引出外尔方程</h2><a class="meta" href="vii-3.html#sec22">← 返回VII.3 习题</a>
+<p><strong>1</strong>　沿 \(z\) 方向作推动。从 \(iK_z=t\frac{\partial}{\partial z}+z\frac{\partial}{\partial t}\) 出发。按这里的记号，\(\delta z=t,\ \delta t=z\)，即 \(z'=z+\phi t,\ t'=t+\phi z\)，或者说 \(z=z'-\phi t=z'-\phi t'+O(\phi^2),\ t=t'-\phi z'+O(\phi^2)\)。因此 \(\frac{\partial}{\partial t'}=\frac{\partial t}{\partial t'}\frac{\partial}{\partial t}+\frac{\partial z}{\partial t'}\frac{\partial}{\partial z}=\frac{\partial}{\partial t}-\phi\frac{\partial}{\partial z}\)，即 \(\delta\frac{\partial}{\partial t}=-\frac{\partial}{\partial z}\)。同理，\(\delta\frac{\partial}{\partial z}=-\frac{\partial}{\partial t}\)。</p>
+<p><strong>2</strong>　用 \(SU(2)\) 的乘法规则，得到 \((\frac12,\frac12)\otimes(\frac12,\frac12)=(1\oplus0,1\oplus0)=(1,1)\oplus(1,0)\oplus(0,1)\oplus(0,0)\)。反复应用这个规则，就看出 \(h\) 个四维矢量的直积给出</p>
+<span class="pageanchor" id="p579"></span>
+<p>\[\begin{aligned}\left(\tfrac12,\tfrac12\right)\otimes\cdots\otimes\left(\tfrac12,\tfrac12\right)&=\left(\tfrac12 h\oplus\tfrac12 h-1\cdots,\tfrac12 h\oplus\tfrac12 h-1\cdots\right)\\&=\left(\tfrac12 h,\tfrac12 h\right)\oplus\cdots\end{aligned}\]</p>
+<p><strong>3</strong>　根据上一题，\((\frac12 h,\frac12 h)\) 是带 \(h\) 个指标的 \(SO(3,1)\) 张量。分量数为 \((2\cdot\frac12 h+1)^2=(h+1)^2\)，而根据你在<a href="iv-1.html">第 IV.1 章</a>做过的第 13 题，这恰好是 \(SO(3,1)\) 的对称无迹张量所含的分量数。注意，尽管当时你数的是 \(SO(4)\) 的情形，分量数可不在乎从 \(SO(4)\) 到 \(SO(3,1)\) 的解析延拓。</p>
+<p><strong>5</strong>　已知 \((E-\vec\sigma\cdot\vec p)u=0\)，我们沿 \(z\) 方向作无穷小推动，证明外尔方程左边的变分为零。采用正文的记号，特别是 \(\vec\sigma\cdot\vec p=\sigma_1p^x+\sigma_2p^y+\sigma_3p^z\)，这里我有意把记号用得不那么严格。变分为</p>
+<p>\[(\delta E-\vec\sigma\cdot\delta\vec p)u+(E-\vec\sigma\cdot\vec p)\delta u=(p^z-\sigma_3E)u+(E-\vec\sigma\cdot\vec p)\tfrac12\sigma_3u.\]</p>
+<p>从左边乘上 \(2\sigma_3\)，就得到 \(-(E-\sigma_3p^z)u+(\sigma_1p^x+\sigma_2p^y)u=-(E-\vec\sigma\cdot\vec p)u=0\)。</p>
+<h2 id="sec27">VII.4　从外尔方程到狄拉克方程</h2><a class="meta" href="vii-4.html#sec18">← 返回VII.4 习题</a>
+<p><strong>1</strong>　在宇称变换下，\((1,0)\leftrightarrow(0,1)\)。这两个不可约表示对应于 \(\vec E\pm i\vec B\)。</p>
+<p><strong>4</strong>　我们有</p>
+<p>\[\bar\psi'(x')=\psi(x)^\dagger S(L)^\dagger\gamma^0=\bar\psi(x)e^{+\frac i4\omega_{\mu\nu}\sigma^{\mu\nu}}\tag{40}\]</p>
+<p>从而，例如，</p>
+<p>\[\bar\psi'(x')\psi'(x')=\bar\psi(x)e^{+\frac i4\omega\sigma}e^{-\frac i4\omega\sigma}\psi(x)=\bar\psi(x)\psi(x)\tag{41}\]</p>
+<p>正如所说的那样。在相对论物理中，有了 \(\psi^\dagger\) 还必须引进 \(\bar\psi\)，追根究底，原因就在于闵可夫斯基度规的符号差为 \((+,-,-,-)\)。对形如 \(\bar\psi\Gamma\psi\) 的其他双线性式，其中 \(\Gamma\) 表示若干 \(\gamma\) 矩阵的乘积，我们会遇到表达式 \(e^{+\frac i4\omega\sigma}\Gamma e^{-\frac i4\omega\sigma}\)。\(\Gamma\) 中的每个 \(\gamma\) 都按<a href="vii-1.html">第 VII.1 章</a>所讨论的方式各自变换。</p>
+<p><strong>5</strong>　例如，\((\bar\psi\psi)^\dagger=(\psi^\dagger\gamma^0\psi)^\dagger=\psi^\dagger\gamma^0\psi=\bar\psi\psi\)。</p>
+<p><strong>8</strong>　\(v^\dagger u=-iw^T\sigma_2u\)。</p>
+<p><strong>9</strong>　这里说的 \(SO(2)\) 把 \((W_1,W_2)\) 当作一个矢量来旋转。我们求得</p>
+<p>\[\mathcal L=i\psi_+^\dagger\sigma^\mu\partial_\mu\psi_++i\psi_-^\dagger\sigma^\mu\partial_\mu\psi_--m(\psi_+^T i\sigma_2\psi_-+\mathrm{h.c.})\]</p>
+<p>从中可以看出 \(U(1)\) 对称性 \(\psi_\pm\to e^{\pm i\theta}\psi_\pm\)。</p>
+<h2 id="sec28">VII.5　狄拉克旋量与马约拉纳旋量：反物质与伪实性</h2><a class="meta" href="vii-5.html#sec11">← 返回VII.5 习题</a>
+<p><strong>1</strong>　令 \(\xi=\binom\chi\zeta\)。则 \(\psi=\frac12\binom{\chi+\sigma_2\zeta^*}{\zeta-\sigma_2\chi^*}\)。核对一下，果然有 \(-\sigma_2(\chi+\sigma_2\zeta^*)^*=-\sigma_2\chi^*+\zeta\)，与式（27）一致。</p>
+<span class="pageanchor" id="p580"></span>
+<h2 id="sec29">IX.1　规范场的宇宙</h2><a class="meta" href="ix-1.html#sec12">← 返回IX.1 习题</a>
+<p><strong>1</strong>　上夸克和下夸克的质量项分别按 \((\mathbf3,\mathbf2,\frac16)\otimes(\mathbf3^*,\mathbf1,-\frac23)\sim(\mathbf1,\frac12,-\frac12)\) 和 \((\mathbf3,\mathbf2,\frac16)\otimes(\mathbf3^*,\mathbf1,\frac13)\sim(\mathbf1,\frac12,\frac12)\) 变换。又是因为 \(SU(2)\) 的定义表示是伪实的，表示 \((\mathbf1,\frac12,-\frac12)\) 和 \((\mathbf1,\frac12,\frac12)\) 互为共轭，一个希格斯场就够用了。有些人不喜欢低能超对称性，原因之一就是在那种理论里，得给上夸克和下夸克分别引进不同的希格斯场。</p>
+<h2 id="sec30">IX.2　大统一与 SU(5)</h2><a class="meta" href="ix-2.html#sec10">← 返回IX.2 习题</a>
+<p><strong>1</strong>　首先，\(X(\mathbf5^*)=-3\)，而 \(Y/2\) 在 \(d^c,\nu,e\) 上的取值依次为 \(+\frac13,-\frac12,-\frac12\)。于是 \(\frac15(X+4(Y/2))\) 在 \(d^c\) 上为 \(\frac15(-3+4/3)=-\frac13\)，在 \(\nu,e\) 上为 \(\frac15(-3-2)=-1\)。其次，\(X(\mathbf{10})=1\)，而 \(Y/2\) 在 \(u^c,u,d,e^c\) 上的取值依次为 \(-2/3,1/6,1/6,1\)。因此 \(\frac15(X+4(Y/2))\) 在 \(u^c\) 上为 \(\frac15(1-8/3)=-\frac13\)，在 \(u,d\) 上为 \(\frac15(1+2/3)=\frac13\)，在 \(e^c\) 上为 \(\frac15(1+4)=1\)。结论是 \(\frac15(X+4(Y/2))=B-L\)，即重子数减去轻子数。</p>
+<h2 id="sec31">IX.3　从 SU(5) 到 SO(10)</h2><a class="meta" href="ix-3.html#sec11">← 返回IX.3 习题</a>
+<p><strong>1</strong>　显然，要计算 \(\operatorname{tr}T^3\)，选一个对角的 \(T\)（例如超荷 \(Y\)）最省事。为简化运算，把 \(Y\) 乘以 \(-3\)，写成 \(T=\operatorname{diag}(2,2,2,-3,-3)\)。于是，在 \(\mathbf5^*\) 上计算 \(\operatorname{tr}T^3\) 得 \(3(-2)^3+2(+3)^3=-24+54=30\)，在 \(\mathbf{10}\) 上计算则得 \(3(+4)^3+6(-1)^3+1(-6)^3=192-6-216=-30\)。</p>
+<p><strong>2</strong>　早在很久以前我们就学过，\(SO(N)\) 的生成元由 \(T^{ij}=-T^{ji}\) 给出，其中 \(i,j=1,\ldots,N\)。反常由 \(\operatorname{tr}T^{ij}\{T^{kl},T^{mn}\}\) 确定。可这个量按 \(SO(N)\) 的六指标张量变换，还具有各种对称性，例如在交换 \(i,j\) 时反对称。除了 \(SO(6)\) 以外，都不存在这样的张量，而在 \(SO(6)\) 的情形下，反对称符号 \(\varepsilon^{ijklmn}\) 正好合用。（这个论证出自 H. Georgi 和 S. L. Glashow，<i>Phys. Rev. D</i> <b>6</b>（1972），第 429 页。）这一切都相互吻合，因为你也许还记得<a href="vii-1.html">第 VII.1 章</a>讲过，\(SO(6)\) 与 \(SU(4)\) 局部同构。群论里的种种结果居然如此环环相扣，真是妙极了。</p>
+<p><strong>3</strong>　\(\mathbf{120}\to(\mathbf{20},\mathbf1)\oplus(\mathbf{15},\mathbf4)\oplus(\mathbf6,\mathbf3)\oplus(\mathbf6,\mathbf3)\oplus(\mathbf1,\mathbf4)\)。核对一下，\(120=20+60+18+18+4\)。</p>
+<div class="pager"><a href="book-67.html">← 年表</a><a href="index.html">全书目录</a><a href="book-69.html">书目 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>Solutions to Selected Exercises</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+function revealPart(){let d=document.getElementById(location.hash.slice(1));if(d?.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
+window.addEventListener('hashchange',revealPart);revealPart();
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

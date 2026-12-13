@@ -55,7 +55,7 @@ div.entry span{color:var(--muted)}
 :target{scroll-margin-top:12px}
 @media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
 </style>
-<header><div class="bar"><b><a href="./">全书目录</a>　/　预备</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<header><div class="bar"><b><a href="index.html">全书目录</a>　/　预备</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
 <main id="top"><nav aria-label="章节目录"><a href="#sec1">线性方程组</a><a href="#sec2">矩阵登场</a><a href="#sec3">把问题倒过来看</a><a href="#sec4">指标和矩形矩阵登场</a><a href="#sec5">矩阵相乘与克罗内克 δ</a><a href="#sec6">爱因斯坦重复指标求和约定</a><a href="#sec7">不可交换，却可结合</a><a href="#sec8">转置</a><a href="#sec9">迹</a><a href="#sec10">简短小结</a><a href="#sec11">逆矩阵</a><a href="#sec12">给矩阵求逆</a><a href="#sec13">行列式和拉普拉斯展开</a><a href="#sec14">逐次计算行列式</a><a href="#sec15">右逆等于左逆</a><a href="#sec16">行列式与置换</a><a href="#sec17">行列式的一般性质</a><a href="#sec18">计算行列式</a><a href="#sec19">将矩阵化成对角形式来求行列式</a><a href="#sec20">拉普拉斯展开的证明</a><a href="#sec21">行列式与反对称符号</a><a href="#sec22">求逆矩阵的克拉默公式</a><a href="#sec23">再来个阶段小结</a><a href="#sec24">厄米共轭</a><a href="#sec25">不可逆的矩阵</a><a href="#sec26">本征矢量和本征值</a><a href="#sec27">厄米矩阵和实对称矩阵</a><a href="#sec28">复矢量空间中的标量积</a><a href="#sec29">一种有用的记法</a><a href="#sec30">矩阵的对角化</a><a href="#sec31">厄米矩阵的对角化</a><a href="#sec32">同时对角化</a><a href="#sec33">数一数分量</a><a href="#sec34">矩阵的函数</a><a href="#sec35">再谈行列式</a><a href="#sec36">关于矩阵行列式的一条有用的恒等式</a><a href="#sec37">矩阵的直积</a><a href="#sec38">狄拉克的左矢和右矢记法</a><a href="#sec39">附录 1　极分解</a><a href="#sec40">附录 2　复矩阵和复对称矩阵</a><a href="#sec41">习题</a><a href="#sec42">注释</a></nav><article>
 <div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
 <div class="meta"><b>预备</b>　 原书 1–33 页</div><h1>线性代数简要回顾</h1>
@@ -583,7 +583,7 @@ div.entry span{color:var(--muted)}
 <p>其中 \(D\) 为正实对角矩阵。注意，这里出现的是 \(W^T\)，可别看成 \(W^\dagger\)。</p>
 <aside>译注　一般情形下 \(D\) 的对角元为非负实数，奇异矩阵会有零对角元。上述只调整相位的论证适用于正且互异的奇异值，简并时还须在相应子空间内选基。</aside>
 <p>值得指出的是，一般说来，\(D\) 的对角元并非 \(M\) 的本征值，因为 \(\det(D-\lambda I)=\det(W^TMW-\lambda I)\ne\det(M-\lambda I)\)。不等号的缘由是 \(W\) 虽幺正，却未必正交。同理，\(\operatorname{tr} M\ne\operatorname{tr} D\)。</p>
-<h2 id="sec41">习题</h2>
+<h2 id="sec41">习题</h2><a class="meta" href="book-68.html#sec1">查看本章习题选解 ↗</a>
 <ol>
 <li>设 \(E=\begin{pmatrix}0&1\\1&0\end{pmatrix}\)，\(M\) 为二阶矩阵。证明矩阵 \(EM\) 可由 \(M\) 互换第一、二行得到。</li>
 <li>设 \(E=\begin{pmatrix}s_1&0\\0&s_2\end{pmatrix}\)，\(M\) 为二阶矩阵。证明把 \(M\) 第一行各元素乘以 \(s_1\)，第二行各元素乘以 \(s_2\)，就得到矩阵 \(EM\)。</li>
@@ -621,7 +621,7 @@ div.entry span{color:var(--muted)}
 <li>在粒子物理中，这里的 \(M\) 代表夸克或轻子的质量矩阵，这番讨论说明了怎样把这类质量矩阵对角化。见<a href="vii-4.html">第 VII.4 章</a>。</li>
 <li>中微子的马约拉纳质量矩阵就具有这种形式。见<a href="vii-4.html">第 VII.4 章</a>。</li>
 </ol>
-<div class="pager"><a href="book-5.html">← 序</a><a href="./">全书目录</a><a href="i-1.html">I.1 →</a></div>
+<div class="pager"><a href="book-5.html">← 序</a><a href="index.html">全书目录</a><a href="i-1.html">I.1 →</a></div>
 <footer>原著 © 2016 Princeton University Press · <i>A Brief Review of Linear Algebra</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
 </article></main>
 <script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
@@ -641,6 +641,8 @@ for(const h of document.querySelectorAll('article h2')){
 }
 for(const t of document.querySelectorAll('article .katex-display .tag')){
 const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+function revealPart(){let d=document.getElementById(location.hash.slice(1));if(d?.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
+window.addEventListener('hashchange',revealPart);revealPart();
 if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
 const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
 function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}

@@ -55,7 +55,7 @@ div.entry span{color:var(--muted)}
 :target{scroll-margin-top:12px}
 @media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
 </style>
-<header><div class="bar"><b><a href="./">全书目录</a>　/　II.i2</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<header><div class="bar"><b><a href="index.html">全书目录</a>　/　II.i2</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
 <main id="top"><nav aria-label="章节目录"><a href="#sec1">群 \(G_n\)</a><a href="#sec2">欧拉 \(\varphi\) 函数</a><a href="#sec3">附录 1　一个引理的证明</a><a href="#sec4">附录 2　威尔逊定理</a><a href="#sec5">附录 3　物理学家证明费马小定理的办法</a><a href="#sec6">习题</a><a href="#sec7">注释</a></nav><article>
 <div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
 <div class="meta"><b>II.i2</b>　 原书 150–153 页</div><h1>欧拉 φ 函数、费马小定理与威尔逊定理</h1>
@@ -113,7 +113,7 @@ div.entry span{color:var(--muted)}
 <p>图 1</p>
 <p>由此可见，除这两个特殊构型以外的 \(2^p-2\) 个构型，自然而然地分成了若干个等价类，每类有 \(p\) 个构型。因此 \(2^p-2\) 能被 \(p\) 整除。可是 \(2^p-2\) 显然又是个偶数。于是 \(2^p-2\) 能被 \(2p\) 整除，从而 \(2^{p-1}-1\) 能被 \(p\) 整除。换句话说，\(2^{p-1}=1\pmod p\)。</p>
 <aside>译注　这里 \(a=2\)，依式（2）的前提须排除 \(p=2\)，故 \(p\) 与 \(2\) 互素。</aside>
-<h2 id="sec6">习题</h2>
+<h2 id="sec6">习题</h2><a class="meta" href="book-68.html#sec8">查看本章习题选解 ↗</a>
 <ol>
 <li>认出 \(G_{10}\) 是哪个群。</li>
 <li>证明 \(G_9=Z_6\)。</li>
@@ -132,7 +132,7 @@ div.entry span{color:var(--muted)}
 <li>H. Gutfreund 和 W. A. Little，Am. J. Phys. 50(3)（1982）。</li>
 <li>要是办不到，就去查查上一条注释里引用的那篇论文吧。</li>
 </ol>
-<div class="pager"><a href="ii-i1.html">← II.i1</a><a href="./">全书目录</a><a href="ii-i3.html">II.i3 →</a></div>
+<div class="pager"><a href="ii-i1.html">← II.i1</a><a href="index.html">全书目录</a><a href="ii-i3.html">II.i3 →</a></div>
 <footer>原著 © 2016 Princeton University Press · <i>II.i2 Euler’s ϕ-Function, Fermat’s Little Theorem, and Wilson’s Theorem</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
 </article></main>
 <script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
@@ -152,6 +152,8 @@ for(const h of document.querySelectorAll('article h2')){
 }
 for(const t of document.querySelectorAll('article .katex-display .tag')){
 const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+function revealPart(){let d=document.getElementById(location.hash.slice(1));if(d?.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
+window.addEventListener('hashchange',revealPart);revealPart();
 if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
 const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
 function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}

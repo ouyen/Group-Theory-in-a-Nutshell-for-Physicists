@@ -55,7 +55,7 @@ div.entry span{color:var(--muted)}
 :target{scroll-margin-top:12px}
 @media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
 </style>
-<header><div class="bar"><b><a href="./">全书目录</a>　/　IV.2</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<header><div class="bar"><b><a href="index.html">全书目录</a>　/　IV.2</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
 <main id="top"><nav aria-label="章节目录"><a href="#sec1">怎样表示 \(SO(3)\) 的李代数</a><a href="#sec2">顺着梯子爬上爬下</a><a href="#sec3">要求梯子有尽头</a><a href="#sec4">神秘现身的半整数</a><a href="#sec5">阶梯算符</a><a href="#sec6">两个 \(SO(3)\) 表示相乘</a><a href="#sec7">怎样给不可约表示命名？</a><a href="#sec8">卡西米尔不变量</a><a href="#sec9">勒让德多项式和球谐函数</a><a href="#sec10">附录 1　海森堡代数与产生、湮灭算符</a><a href="#sec11">附录 2　角动量代数的约尔当–施温格构造</a><a href="#sec12">附录 3　角动量代数的狄拉克构造</a><a href="#sec13">习题</a><a href="#sec14">注释</a></nav><article>
 <div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
 <div class="meta"><b>IV.2</b>　 原书 203–215 页</div><h1>SO(3) 的李代数与阶梯算符：产生与湮灭</h1>
@@ -246,7 +246,7 @@ div.entry span{color:var(--muted)}
 \[[J_z,J_+]=|+\rangle\langle-|=J_+\tag{35}\]
 <p>我想你看得出来，一旦摸清了这套玩法，拿它算起东西来，效率可高了。</p>
 <p>做完习题 1，你也许还会看出来，这无非是用狄拉克的左矢、右矢记号，把表示各个 \(J\) 的 \(2\times2\) 矩阵写了出来。</p>
-<h2 id="sec13">习题</h2>
+<h2 id="sec13">习题</h2><a class="meta" href="book-68.html#sec11">查看本章习题选解 ↗</a>
 <ol>
 <li>利用式（7）、（8）和（9），写出在 \(j=\tfrac12,1,2\) 的不可约表示中代表 \(J_x,J_y,J_z\) 的矩阵，并验证对易关系（1）。</li>
 <li>用张量法算出 \(P_4(\cos\theta)\)。</li>
@@ -260,7 +260,7 @@ div.entry span{color:var(--muted)}
 <li>我们可以令 \(|n\rangle\to e^{i\phi_n}|n\rangle\)。相应地，\(c_n\to e^{i(\phi_{n-1}-\phi_n)}c_n\)。可以适当选取各个 \(\phi_n\)，使 \(c_n\) 成为实数。</li>
 <li>见 G Nut 第 X.7 章。</li>
 </ol>
-<div class="pager"><a href="iv-1.html">← IV.1</a><a href="./">全书目录</a><a href="iv-3.html">IV.3 →</a></div>
+<div class="pager"><a href="iv-1.html">← IV.1</a><a href="index.html">全书目录</a><a href="iv-3.html">IV.3 →</a></div>
 <footer>原著 © 2016 Princeton University Press · <i>IV.2 Lie Algebra of SO(3) and Ladder Operators: Creation and Annihilation</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
 </article></main>
 <script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
@@ -280,6 +280,8 @@ for(const h of document.querySelectorAll('article h2')){
 }
 for(const t of document.querySelectorAll('article .katex-display .tag')){
 const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+function revealPart(){let d=document.getElementById(location.hash.slice(1));if(d?.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
+window.addEventListener('hashchange',revealPart);revealPart();
 if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
 const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
 function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}

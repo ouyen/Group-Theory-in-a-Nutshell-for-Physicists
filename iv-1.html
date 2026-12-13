@@ -55,7 +55,7 @@ div.entry span{color:var(--muted)}
 :target{scroll-margin-top:12px}
 @media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
 </style>
-<header><div class="bar"><b><a href="./">全书目录</a>　/　IV.1</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<header><div class="bar"><b><a href="index.html">全书目录</a>　/　IV.1</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
 <main id="top"><nav aria-label="章节目录"><a href="#sec1">怎样表示旋转群</a><a href="#sec2">几个问题，几番大胆猜测</a><a href="#sec3">构造 \(SO(N)\) 的不可约表示</a><a href="#sec4">张量恐惧症</a><a href="#sec5">表示论</a><a href="#sec6">可约还是不可约？</a><a href="#sec7">给高手的一点小点心</a><a href="#sec8">不变符号</a><a href="#sec9">对偶张量</a><a href="#sec10">构造 \(SO(N)\) 的更大不可约表示</a><a href="#sec11">指标的缩并</a><a href="#sec12">为什么 \(SO(3)\) 很特殊</a><a href="#sec13">\(SO(3)\) 不可约表示的维数</a><a href="#sec14">\(SO(2)\) 的张量</a><a href="#sec15">极分解</a><a href="#sec16">高维空间中的旋转</a><a href="#sec17">自对偶与反自对偶</a><a href="#sec18">限制到子群上</a><a href="#sec19">伴随表示和雅可比恒等式</a><a href="#sec20">\(SO(N)\) 的伴随表示</a><a href="#sec21">习题</a><a href="#sec22">注释</a></nav><article>
 <div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
 <div class="meta"><b>IV.1</b>　 原书 185–202 页</div><h1>张量与旋转群 SO(N) 的表示</h1>
@@ -315,7 +315,7 @@ f^{bcd}f^{dag}+f^{cad}f^{dbg}
 <p>这 \(\tfrac12N(N-1)\) 个对象 \(A_a\) 按 (30) 变换，我们说它们给出了伴随表示。见 (25)。</p>
 <p>其实，对 \(SO(3)\)，这个结论我们再熟悉不过了，此时结构常数 \(f_{abc}\) 就是反对称符号 \(\varepsilon_{abc}\)。用矢量记号（对 \(SO(3)\)，指标 \(a,b,c\) 都取三个值，所以看得出 \(A_a\) 是个矢量），可以写成 \(\delta\vec A=\vec\theta\otimes\vec A\)。不失一般性，让 \(\vec\theta\) 沿 \(z\) 轴方向，便得到（照例，只要不影响清晰，我就毫不犹豫地滥用记号）\(\delta A_x=-\theta A_y,\delta A_y=\theta A_x\)。我们又回到了<a href="i-3.html">第 I.3 章</a>的出发点。换回 \(J_x,J_y,J_z\) 的记号也许更能说明问题。这里说的无非是 \(SO(3)\) 的三个生成元像矢量那样变换，\(\delta\vec J=\vec\theta\otimes\vec J\)。完全合情合理。</p>
 <p>伴随表示显然有特殊意义，因为可以说，它告诉我们生成元怎样变换。值得再次强调，一般说来，伴随表示与矢量表示或基本表示并不相同（当 \(N\ne3\) 时，当然有 \(\tfrac12N(N-1)\ne N\)）。以后我们还会遇到其他连续群的伴随表示。</p>
-<h2 id="sec21">习题</h2>
+<h2 id="sec21">习题</h2><a class="meta" href="book-68.html#sec10">查看本章习题选解 ↗</a>
 <ol>
 <li>证明对称张量 \(S^{ij}\) 的确是张量。</li>
 <li>证明雅可比恒等式。</li>
@@ -347,7 +347,7 @@ f^{bcd}f^{dag}+f^{cad}f^{dbg}
 <li>这条恒等式在黎曼几何和爱因斯坦引力理论中起着至关重要的作用。</li>
 <li>说来也妙，V. I. 阿诺尔德指出，中学几何里三角形三条高交于一点的定理，可以从雅可比恒等式推出。（他是在一篇题为《Sur L’Éducation Mathématique》（论数学教育）的文章中指出这一点的，感谢 H. Orland 把文章寄给我。）（万一你忘了，高就是过一个顶点且垂直于对边的直线。）网上能找到多种证明。我喜欢 Hovik Khudaverdian 给出的那个。读到证明结尾，你会同意作者的说法，这整件事的确是 <em>zabavno</em>（妙趣横生）。</li>
 </ol>
-<div class="pager"><a href="iii-3.html">← III.3</a><a href="./">全书目录</a><a href="iv-2.html">IV.2 →</a></div>
+<div class="pager"><a href="iii-3.html">← III.3</a><a href="index.html">全书目录</a><a href="iv-2.html">IV.2 →</a></div>
 <footer>原著 © 2016 Princeton University Press · <i>IV.1 Tensors and Representations of the Rotation Groups SO(N)</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
 </article></main>
 <script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
@@ -367,6 +367,8 @@ for(const h of document.querySelectorAll('article h2')){
 }
 for(const t of document.querySelectorAll('article .katex-display .tag')){
 const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+function revealPart(){let d=document.getElementById(location.hash.slice(1));if(d?.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
+window.addEventListener('hashchange',revealPart);revealPart();
 if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
 const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
 function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}

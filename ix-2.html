@@ -1,0 +1,223 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大统一与 SU(5) · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="index.html">全书目录</a>　/　IX.2</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">呼唤统一</a><a href="#sec2">线索俯拾皆是</a><a href="#sec3">自己动手搞大统一</a><a href="#sec4">严丝合缝</a><a href="#sec5">大统一理论中的夸克和轻子质量</a><a href="#sec6">质子并非永恒</a><a href="#sec7">群论约束低能有效理论的威力</a><a href="#sec8">世界的稳定性与守恒定律</a><a href="#sec9">质子衰变中 \(B-L\) 的守恒或破坏</a><a href="#sec10">练习</a><a href="#sec11">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>IX.2</b>　 原书 541–549 页</div><h1>大统一与 SU(5)</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<span class="pageanchor" id="p541"></span>
+<h2 id="sec1">呼唤统一</h2>
+<p>在粒子物理的标准模型中，夸克和轻子被安放在 \(SU(3)\otimes SU(2)\otimes U(1)\) 的下列一组不可约表示里：</p>
+\[(3,2,\tfrac16),\quad (3^*,1,-\tfrac23),\quad (3^*,1,\tfrac13),\quad (1,2,-\tfrac12),\quad \text{以及}\quad (1,1,1)\tag{1}\]
+<p>这群五花八门的表示简直在大声呼唤进一步的统一。谁会随手甩出这么一张古里古怪的清单来构造宇宙呢？</p>
+<p>我们希望找到一个更大的规范群 \(G\)，它包含 \(SU(3)\otimes SU(2)\otimes U(1)\)，又能把这一长串表示统统归并起来，最好能归并成一个硕大无朋的表示。属于 \(G\)（当然得在 \(SU(3)\otimes SU(2)\otimes U(1)\) 之外）的规范玻色子会把（1）中的各个表示耦合起来，比方说，把 \((3,2,\tfrac16)\) 和 \((1,2,-\tfrac12)\) 耦合起来。</p>
+<h2 id="sec2">线索俯拾皆是</h2>
+<p>线索多得很，至少当起事后诸葛亮来，处处都是线索。</p>
+<p>想象你是谍战片里的一个间谍，捡到一张纸条，上面写着清单（1）。你能从中读出什么来？这里有一条线索。把这 15 个第一代外尔场的超荷 \(\tfrac12Y\) 加起来看看：\(3\cdot2\cdot\tfrac16+3\cdot1\cdot(-\tfrac23)+3\cdot1\cdot\tfrac13+1\cdot2\cdot(-\tfrac12)+1\cdot1\cdot1=1-2+1-1+1=0\)。这是巧合，还是另有名堂？</p>
+<p>嗯，如果这个 \(U(1)\) 是某个单李代数（例如 \(SU(N)\) 或 \(SO(N)\)）的一部分，那么 \(Y\) 就是一个生成元，它的迹就会为零。换句话说，\(Y\) 的总和会等于 0。其实，如果你擅长干这种事（我是指给宇宙搞大统一），你也许看得出，\(1-2+1-1+1\) 这个和可以重新排列，写成两个零之和，即 \(1+1-2=0\) 和 \(1-1=0\)。这有什么深意吗？读到本章末尾，你就会发现，还真有。</p>
+<span class="pageanchor" id="p542"></span>
+<h2 id="sec3">自己动手搞大统一</h2>
+<p>你学到的群论已经足够用来构造所谓的大统一理论，把强相互作用、弱相互作用和电磁相互作用统一起来了。事实上，我这么安排本书的内容，就是为了让你到这会儿能自己动手。往下读之前，你应该先试试看。</p>
+<p>先回答这个问题。包含 \(SU(3)\otimes SU(2)\otimes U(1)\) 的最小的群是什么？</p>
+<p>包含 \(SU(3)\otimes SU(2)\otimes U(1)\) 的最小的群是 \(SU(5)\)。学过<a href="iv-4.html">第 IV.4 章</a>关于 \(SU(N)\) 的讨论，这些东西现在你做梦都能背出来了。特别是，你知道 \(SU(5)\) 由 \(5^2-1=24\) 个 \(5\times5\) 厄米无迹矩阵生成。这些矩阵作用在五个对象上，我们把它们记作 \(\psi^\mu\)，其中 \(\mu=1,2,\ldots,5\)。它们构成 \(SU(5)\) 的基本表示，又叫定义表示。</p>
+<p>只消把 \(\psi^\mu\) 分成两组，一组是 \(\psi^\alpha\)，其中 \(\alpha=1,2,3\)，另一组是 \(\psi^i\)，其中 \(i=4,5\)。作用在 \(\psi^\alpha\) 上的那些 \(SU(5)\) 矩阵定义了一个 \(SU(3)\)，作用在 \(\psi^i\) 上的那些 \(SU(5)\) 矩阵定义了一个 \(SU(2)\)。的确，生成 \(SU(5)\) 的 24 个矩阵中，有 8 个形如 \(\left(\begin{smallmatrix}A&0\\0&0\end{smallmatrix}\right)\)，有 3 个形如 \(\left(\begin{smallmatrix}0&0\\0&B\end{smallmatrix}\right)\)。这里 \(A\) 代表 \(3\times3\) 厄米无迹矩阵（共有 \(3^2-1=8\) 个，即<a href="v-3.html">第 V.3 章</a>的盖尔曼矩阵），\(B\) 代表 \(2\times2\) 厄米无迹矩阵（共有 \(2^2-1=3\) 个，即泡利矩阵）。显然，前者生成一个 \(SU(3)\)，后者生成一个 \(SU(2)\)。这就指明了 \(SU(3)\) 和 \(SU(2)\) 如何嵌入 \(SU(5)\)。\(SU(3)\) 的矩阵与 \(SU(2)\) 的矩阵对易，所以这样定义出来的群其实就是 \(SU(3)\otimes SU(2)\)。</p>
+<p>此外，下面这个 \(5\times5\) 厄米无迹矩阵</p>
+\[\frac12Y=\begin{pmatrix}
+-\frac13&0&0&0&0\\
+0&-\frac13&0&0&0\\
+0&0&-\frac13&0&0\\
+0&0&0&\frac12&0\\
+0&0&0&0&\frac12
+\end{pmatrix}\tag{2}\]
+<p>生成一个 \(U(1)\)。我们也不卖关子了，已经直接把这个矩阵叫作超荷 \(\tfrac12Y\) 了。</p>
+<p>它的迹也的确为零。</p>
+<p>上一章结束时，有些理论物理学家还在纳闷，大自然为什么非要在 \(SU(3)\otimes SU(2)\otimes U(1)\) 里多塞进一个 \(U(1)\) 呢？现在我们看出，缘由也许就在于大统一。\(SU(5)\) 自然而然地分解成 \(SU(3)\otimes SU(2)\otimes U(1)\)，而非 \(SU(3)\otimes SU(2)\)。</p>
+<h2 id="sec4">严丝合缝</h2>
+<p>三个对象 \(\psi^\alpha\) 在 \(SU(3)\) 下按三维表示变换，因此可能是 \(3\)，也可能是 \(3^*\)。这里我们可以作个选择，这相当于选取 \(Y/2\) <span class="pageanchor" id="p543"></span>为（2）中的矩阵，而非它的负值。就让 \(\psi^\alpha\) 按 \(3\) 变换吧，这对应于让 \(\psi^\mu\) 按 \(SU(5)\) 的 \(5\) 变换。换句话说，我们取 \(\psi^\mu\) 来给出 \(SU(5)\) 的定义不可约表示。</p>
+<p>在 \(SU(2)\) 下，三个对象 \(\psi^\alpha\) 保持不变，因而属于单态表示 \(1\)。此外，从（2）读出，它们带有超荷 \(-\tfrac13\)。总之，在 \(SU(3)\otimes SU(2)\otimes U(1)\) 下，\(\psi^\alpha\) 按 \((3,1,-\tfrac13)\) 变换。</p>
+<p>另一方面，两个对象 \(\psi^i\) 在 \(SU(3)\) 下按 \(1\) 变换，在 \(SU(2)\) 下按 \(2\) 变换，据（2）可知又带有超荷 \(\tfrac12\)，因此按 \((1,2,\tfrac12)\) 变换。</p>
+<p>这就是说，只要指明 \(SU(5)\) 的定义表示 \(5\) 如何分解成 \(SU(3)\otimes SU(2)\otimes U(1)\) 的表示，我们就给出了 \(SU(3)\otimes SU(2)\otimes U(1)\) 嵌入 \(SU(5)\) 的方式：</p>
+\[5\to (3,1,-\tfrac13)\oplus (1,2,\tfrac12).\tag{3}\]
+<p>取共轭，<sup>∗</sup>得到</p>
+\[5^*\to (3^*,1,\tfrac13)\oplus (1,2,-\tfrac12)\tag{4}\]
+<aside>∗ 注意，\(SU(2)\) 并没有什么独立的 \(2^*\)。早在<a href="ii-4.html">第 II.4 章</a>我们就学过，\(2\) 是伪实的。</aside>
+<p>看一看（1），\((3^*,1,\tfrac13)\) 和 \((1,2,-\tfrac12)\) 都榜上有名。路子对了！这两个表示中的场恰好装进一个 \(5^*\)。</p>
+<p>（1）中的场这就安顿好了五个，还得给剩下的十个场找个归宿：</p>
+\[(3,2,\tfrac16),\quad (3^*,1,-\tfrac23),\quad \text{以及}\quad (1,1,1)\tag{5}\]
+<p>按维数往上数，考虑 \(SU(5)\) 的下一个表示，即反对称张量表示 \(\psi^{\mu\nu}\)。它的维数是 \((5\cdot4)/2=10\)。正好是我们要的数目，只盼在 \(SU(3)\otimes SU(2)\otimes U(1)\) 下的量子数也对得上！</p>
+<p>亲手算出来的乐趣，应该留给你自己享受。当然了，既然如今这套东西都进了教科书，那肯定是算得通的。</p>
+<p>好，咱们开始。既然知道 \(5\to (3,1,-\tfrac13)\oplus (1,2,\tfrac12)\)，只消算出 \((3,1,-\tfrac13)\oplus (1,2,\tfrac12)\) 与自身的反对称积即可（照第 IV 部分的做法，例如<a href="iv-4.html">第 IV.4 章</a>）。这个积就是以下各项的直和，其中 \(\otimes_A\) 表示反对称积：</p>
+\[(3,1,-\tfrac13)\otimes_A (3,1,-\tfrac13)=(3^*,1,-\tfrac23)\tag{6}\]
+\[(3,1,-\tfrac13)\otimes_A (1,2,\tfrac12)=(3,2,-\tfrac13+\tfrac12)=(3,2,\tfrac16)\tag{7}\]
+<p>以及</p>
+\[(1,2,\tfrac12)\otimes_A (1,2,\tfrac12)=(1,1,1)\tag{8}\]
+<span class="pageanchor" id="p544"></span>
+<p>（我带你把（6）过一遍。在 \(SU(3)\) 中，\(3\otimes_A3=3^*\)〔还记得 \(\varepsilon_{ijk}\) 吗？〕，在 \(SU(2)\) 中，\(1\otimes_A1=1\)，在 \(U(1)\) 中，超荷直接相加，\(-\tfrac13-\tfrac13=-\tfrac23\)。你有没有留神听？怎么到了 \(SU(2)\)，我们就不把 1 和 1 加起来得到 2 呢？）</p>
+<p>于是</p>
+\[10\to (3,2,\tfrac16)\oplus (3^*,1,-\tfrac23)\oplus(1,1,1)\tag{9}\]
+<p>瞧！这些 \(SU(3)\otimes SU(2)\otimes U(1)\) 表示恰好就是（5）中那一组表示。</p>
+<p>同一代里所有已知的夸克场和轻子场，都能严丝合缝地装进 \(SU(5)\) 的 \(5^*\) 和 \(10\) 表示！</p>
+<p>我刚刚介绍的就是乔治和格拉肖的 \(SU(5)\) 大统一理论。<sup>1</sup>尽管这个理论还没有得到实验的直接验证，可是群论上契合得如此完美，叫我和许多物理学家实在很难不相信，\(SU(5)\) 至少在结构上是对的。</p>
+<p>要展示 \(5^*\) 和 \(10\) 表示的内容，往往用各个场沿用至今的老名字更方便，省得写出 \((3^*,1,\tfrac13)\)<sup>∗</sup> 这样的东西。我们把 \(5^*\) 写成列矢量</p>
+\[\psi_\mu=\begin{pmatrix}\psi_\alpha\\\psi_i\end{pmatrix}=\begin{pmatrix}d^c\\d^c\\d^c\\\nu\\e\end{pmatrix}\tag{10}\]
+<p>把 \(10\) 写成反对称矩阵</p>
+\[\begin{aligned}
+\psi^{\mu\nu}&=\{\psi^{\alpha\beta},\psi^{\alpha i},\psi^{ij}\}\\
+&=\begin{pmatrix}
+0&u^c&-u^c&d&u\\
+-u^c&0&u^c&d&u\\
+u^c&-u^c&0&d&u\\
+-d&-d&-d&0&e^c\\
+-u&-u&-u&-e^c&0
+\end{pmatrix}
+\end{aligned}\tag{11}\]
+<p>（这里我省略了等式右边的色指标。）</p>
+<aside>∗ 认出来了吗？对，就是反下夸克。</aside>
+<p>现在我们明白了，为什么像本章开头所说的，15 个外尔场的超荷可以分成两组，各自加起来都等于零。超荷是 \(SU(5)\) 的生成元，因而在任一表示中的迹都为零。注意，（10）所示的 \(5^*\) 中的电荷分配（即在 \(\psi_\alpha\) 上 \(Q=+\tfrac13\)，在 \(\psi_4\) 上为 0，在 \(\psi_5\) 上为 \(-1\)）意味着，在 \(\psi^{\alpha\beta}\)、\(\psi^{\alpha4}\)、\(\psi^{\alpha5}\) 和 \(\psi^{ij}\) 上，\(Q\) 分别为 \(-\tfrac23\)、\(-\tfrac13\)、\(+\tfrac23\) 和 \(1\)，如（11）所示。（例如，作用在 \(\psi^{\alpha5}\) 上时，\(Q=-\tfrac13+1=+\tfrac23\)，由此认出第五列头三行的就是上夸克 \(u\)。）</p>
+<span class="pageanchor" id="p545"></span>
+<p>以 \(SU(5)\) 为基础的大统一除了在美学上引人入胜，还极大地加深了我们对物理的理解。单举两例，它解释了（i）为什么电荷是量子化的，以及（ii）为什么质子和电子的电荷恰好大小相等、符号相反。<sup>2</sup></p>
+<h2 id="sec5">大统一理论中的夸克和轻子质量</h2>
+<p><a href="ix-1.html">第 IX.1 章</a>讨论了电子在 \(SU(3)\otimes SU(2)\otimes U(1)\) 理论中如何获得质量。现在看看夸克和轻子在 \(SU(5)\) 大统一理论中如何获得质量。</p>
+<p>考虑上夸克的狄拉克质量双线性项 \(u^cCu\)。两个外尔场 \(u^c\) 和 \(u\) 都出现在 \(10\sim\psi^{\mu\nu}\) 里，所以我们得在双线性项 \(\psi^{\mu\nu}C\psi^{\rho\sigma}\) 中寻找上夸克的质量。可是，自打读过讲 \(SU(N)\) 的<a href="iv-4.html">第 IV.4 章</a>，我们就知道，这个带四个指标的张量在 \(SU(5)\) 下并不保持不变。这和<a href="ix-1.html">第 IX.1 章</a>讨论过的 \(SU(2)\otimes U(1)\) 理论中的电子质量问题一模一样。</p>
+<p>照搬当时用的那一“招”就能解决问题。引进一个在 \(SU(5)\) 下按 \(5\) 变换的洛伦兹标量场 \(\phi^\tau\)，再把反对称符号请出来。正如我答应过的，<a href="iv-4.html">第 IV.4 章</a>学的群论恰好就是这里所需的。给拉格朗日量加上 \(SU(5)\) 不变项 \(\varepsilon_{\mu\nu\rho\sigma\tau}\psi^{\mu\nu}\psi^{\rho\sigma}\phi^\tau\)。\(\phi\) 所含五个场的电荷与（10）中 \(\psi_\mu\) 的各个电荷恰好相反。特别地，\(\phi^4\) 是电中性的。把 \(\phi^4\) 取为常数（即与时空坐标无关），得到</p>
+\[\varepsilon_{\mu\nu\rho\sigma4}\psi^{\mu\nu}C\psi^{\rho\sigma}\phi^4\to\psi^{12}C\psi^{35}\pm\text{各置换项}\sim u^cCu\tag{12}\]
+<p>这样就如愿得到了上夸克的质量。</p>
+<p>下夸克和电子的质量呢？由于 \(d^c\) 和 \(e\) 属于 \(5^*\)，而它们的搭档 \(d\) 和 \(e^c\) 属于 \(10\)，这些质量就得来自 \(5^*\) 和 \(10\) 的乘积。我们早在<a href="iv-4.html">第 IV.4 章</a>就已知道，\(5^*\otimes10\) 的确含有 \(5\)。仿照（12），具体写出来就是</p>
+\[\psi_\mu C\psi^{\mu\nu}\phi_\nu\to\psi_\mu C\psi^{\mu\nu}\phi_4\to\psi_\mu C\psi^{\mu4}\sim d^cCd+e^cCe\tag{13}\]
+<p>如<a href="iv-4.html">第 IV.4 章</a>所述，这里的 \(\phi_\nu\) 是 \(\phi^\nu\) 的共轭。</p>
+<p>又和 \(SU(3)\otimes SU(2)\otimes U(1)\) 的情形一样，在 \(SU(5)\) 里只消一个按 \(5\) 变换的希格斯场就能办妥。这也给了我们一条线索，看来故事讲到 \(SU(5)\) 也未必就完了。</p>
+<h2 id="sec6">质子并非永恒</h2>
+<p>这里我得提一提 \(SU(5)\) 大统一理论的一项惊人预言。我们这个世界赖以建立的质子，居然也不能永存。<a href="ix-1.html">第 IX.1 章</a>里我勾勒了由 \(SU(2)\) 描述的弱相互作用是怎样引起中子衰变的。在 \(SU(5)\) 中，类似的机制也会引起质子衰变。</p>
+<span class="pageanchor" id="p546"></span>
+<p>又是群论说了算。李代数 \(SU(5)\) 有 \(5^2-1=24\) 个生成元，因而有 24 个规范玻色子，\(SU(3)\) 有 \(3^2-1=8\) 个规范玻色子，\(SU(2)\) 有 \(2^2-1=3\) 个规范玻色子，\(U(1)\) 有 1 个规范玻色子。因此，大统一理论比标准的 \(SU(3)\otimes SU(2)\otimes U(1)\) 理论多出<sup>3</sup> \(24-(8+3+1)=12\) 个规范玻色子。你大可以问问，这些玻色子干什么用呢？</p>
+<p>早在第 IV 部分你就学过，\(SU(N)\) 的伴随表示由带一个上指标和一个下指标的无迹张量给出。\(SU(5)\) 的 24 个规范玻色子可以和无迹张量 \(A^\mu_\nu\) 的 24 个独立分量一一对应，其中 \(\mu,\nu=1,2,\ldots,5\)。</p>
+<p>回想一下，我们把 \(SU(5)\) 的指标 \(\mu\) 分解成 \(\mu=\{\alpha,i\}\)，其中 \(\alpha=1,2,3\)，\(i=1,2\)。\(SU(3)\) 的八个规范玻色子把 \(\alpha\) 型指标变为 \(\alpha\) 型指标，而 \(SU(2)\) 的三个规范玻色子把 \(i\) 型指标变为 \(i\) 型指标。</p>
+<aside>译注：原书此处写 \(i=1,2\)，指第二组的两个取值。沿用本章的五维指标编号即 \(i=4,5\)。</aside>
+<p>有趣的是多出来的 \((2\cdot3)+(2\cdot3)=6+6=12\) 个规范玻色子 \(A^\alpha_i\) 和 \(A^i_\alpha\)，它们能把指标 \(\alpha\) 变成指标 \(i\)，也能反过来变。换句话说，这些规范玻色子一只脚踏在 \(SU(3)\) 里，另一只脚踏在 \(SU(2)\) 里。由于 \(\alpha\) 是夸克的色指标，这些先前未知的规范玻色子能把夸克变成轻子，也能把轻子变成夸克。例如，参看（11），我们看到 \(A^5_\alpha\) 能引起如下变化：</p>
+\[\psi^{\alpha4}=d\to\psi^{54}=e^+\tag{14}\]
+<p>从群论上说，乘积 \(A^5_\alpha\psi^{\alpha4}\) 的变换方式和 \(\psi^{54}\) 一模一样，只要把指标缩并一下就看出来了。这正是我们在<a href="iv-4.html">第 IV.4 章</a>学过的 \(SU(N)\) 中张量相乘的办法。李代数的一个生成元在一个不可约表示内部把 \(\psi^{\alpha4}\) 变成 \(\psi^{54}\)，这在规范理论中的物理实现就是一个费米子吸收一个规范玻色子，变成另一个费米子。数学就这样化为了物理。</p>
+<p>同样，规范玻色子 \(A^\alpha_5\) 能把上夸克变成反上夸克：</p>
+\[\psi^{5\beta}=u\to\psi^{\alpha\beta}=\bar u\tag{15}\]
+<p>（同样，从群论上说，这对应于 \(A^\alpha_5\psi^{5\beta}\sim\psi^{\alpha\beta}\)。）如<a href="iv-9.html">第 IV.9 章</a>所提到的，在量子场论中，等价的说法是一个上夸克发射规范玻色子 \(A^5_\alpha\) 后变成反上夸克，即 \(\psi^{5\beta}\sim A^5_\alpha\psi^{\alpha\beta}\)。</p>
+<p>想象有个质子 \(=uud\)（也就是一只袋子，装着两个上夸克和一个下夸克），正老老实实地待在那里。根据（15），其中一个上夸克 \(u\) 发射一个 \(A^5_\alpha\) 型规范玻色子，就变成了反上夸克 \(\bar u\)。根据（14），这个规范玻色子被下夸克 \(d\) 吸收，就把它变成了反电子 \(e^+\)，又称正电子。于是，这个规范玻色子一经发射再被吸收，就能促成 \(u+d\to\bar u+e^+\) 这一过程，导致 \(uud\to u\bar u+e^+\)。注意，\(uud\) 中两个上夸克里的一个一直在袖手旁观，另一个则与下夸克联手产生一个反上夸克和一个正电子。装着一个上夸克和一个反上夸克的袋子 \(u\bar u\) 描述的是一个中性 \(\pi\) 介子 \(\pi^0\)。所以，在强子层次上，所看到的这个过程就是质子衰变 \(p\to\pi^0+e^+\)。</p>
+<p>迄今还没有观测到质子衰变，不过这也许仅仅是因为用来探测这个过程的水箱不够大。请注意概念上很重要的<span class="pageanchor" id="p547"></span>一点，群论尽管能让我们预言哪些过程有可能发生，却绝无可能告诉我们实际的衰变率是多少。要知道这个，就得靠量子场论。</p>
+<h2 id="sec7">群论约束低能有效理论的威力</h2>
+<p>如前所述，尽管处处契合得天衣无缝，\(SU(5)\) 大统一至今仍未得到证实。讨论质子衰变时，单凭群论论证就能走出很远，实在令人赞叹。我正好借此机会再让你领略一下群论的威力。</p>
+<p>在 \(SU(3)\otimes SU(2)\otimes U(1)\) 的范围内，质子无意衰变，事实上也无力<sup>4</sup>衰变。只有等我们搞了大统一，质子才会衰变（见上一节）。现在假定，确实存在超出 \(SU(3)\otimes SU(2)\otimes U(1)\) 规范理论的新物理，可能是大统一理论，也可能是别的什么，而且它会引起质子衰变。可是，不论这种未知的物理细节如何，不管它究竟是什么——请你停下来，仔细体会一下这个“不论”和这个“不管”——我们都能用群论对质子衰变说出个道道来。这怎么可能？请往下读。</p>
+<p>原则上，实验可以观测到好几种衰变模式，例如 \(p\to\pi^0+e^+\)、\(p\to\pi^++\bar\nu\) 和 \(p\to\pi^++\nu\)。如果不清楚引起质子衰变的物理细节，我们当然没法算出每种过程的衰变率。可是妙就妙在，我们能找出各种衰变率之间的关系。<sup>∗</sup></p>
+<aside>∗ 这多少让人想起第 III 部分的讨论。群论能告诉我们能级的简并情况和排列格局，却不能告诉我们能量值本身。</aside>
+<p>道理是，尽管我们几乎一无所知，手头却还有一条至关重要的情报，就是清单（1）。我们知道，涉及的各种夸克场和轻子场在 \(SU(3)\otimes SU(2)\otimes U(1)\) 下如何变换。于是，导致质子衰变的拉格朗日量（称为有效拉格朗日量）必须长什么样，群论就能在很大程度上确定下来。<sup>5</sup></p>
+<p>质子含有三个夸克场，自旋为 \(\tfrac12\)。洛伦兹不变性要求初态和末态必须匹配，换句话说，导致质子衰变的有效拉格朗日量必须在 \(SO(3,1)\) 下按单态变换。群论告诉我们，\(\tfrac12\otimes\tfrac12\otimes\tfrac12\otimes\tfrac12\) 含有单态，而 \(\tfrac12\otimes\tfrac12\otimes\tfrac12\) 不含单态，因此要凑成单态，还得有一个自旋为 \(\tfrac12\) 的场。于是，有效拉格朗日量中的有关项必须由三个夸克场和一个轻子场组成，示意地写作 \(\sim qqql\)。要构成洛伦兹标量，就得用上第 VII 部分学到的知识，插入各种矩阵（例如<a href="vii-5.html">第 VII.5 章</a>中的 \(C\) 矩阵），把这四个外尔场的旋量指标缩并起来。你现在完全有能力做到这一点，不过这并非我在这里想强调的。</p>
+<p>我要你注意的是，在支配质子衰变的物理所涉及的能标<sup>6</sup>上，\(SU(3)\otimes SU(2)\otimes U(1)\) 是个好对称性，所以 \(\sim qqql\) 这些项除了在洛伦兹群下保持不变，在 \(SU(3)\otimes SU(2)\otimes U(1)\) 下也必须保持不变。换句话说，<span class="pageanchor" id="p548"></span>夸克场 \(q\) 和轻子场 \(l\) 带有 \(SU(3)\otimes SU(2)\otimes U(1)\) 的指标（由（1）指定），除了旋量指标外，你还得把这些指标也缩并起来。结果，各种可以观测到的质子衰变模式就联系起来了。</p>
+<h2 id="sec8">世界的稳定性与守恒定律</h2>
+<p>在 \(SU(3)\otimes SU(2)\otimes U(1)\) 中，质子不能衰变。这个深刻的事实解释了世界为什么稳定。我们还可以把它提升到更高的层次来表述，说重子数 \(B\) 守恒。顾名思义，你也许还记得<a href="v-2.html">第 V.2 章</a>讲过，只消给每个重子（例如质子和中子）都赋予一个数 \(B=+1\)。上夸克和下夸克各自带有 \(B=\tfrac13\)。由于 \(SU(3)\otimes SU(2)\otimes U(1)\) 理论中没有任何东西能把夸克变成夸克以外的东西，\(B\) 守恒基本上就从定义得到了。这条守恒定律对应于<sup>∗</sup>拉格朗日量的一个整体<sup>7</sup> \(U(1)\) 对称性。给每个夸克场乘上同一个相位因子 \(q\to e^{i\alpha}q\)，\(SU(3)\otimes SU(2)\otimes U(1)\) 拉格朗日量保持不变。这条守恒定律具有根本性的重要意义，但相应对称性背后的群论却很初等。</p>
+<aside>∗ <a href="iii-3.html">第 III.3 章</a>提到过对称性与守恒定律之间的深刻联系。</aside>
+<p>同样，赋予轻子（例如中微子和电子）一个轻子数 \(L=+1\)。轻子数守恒于是对应于另一个 \(U(1)\) 对称性。给每个轻子场乘上同一个相位因子 \(l\to e^{i\beta}l\)，\(SU(3)\otimes SU(2)\otimes U(1)\) 拉格朗日量保持不变。</p>
+<p>可是，到了 \(SU(5)\) 里，\(B\) 和 \(L\) 都不守恒，质子可以衰变，这在前面已经说过。不过请注意，描述质子衰变的 \(\sim qqql\) 各项仍然保持 \(B-L\) 守恒。场的组合 \(qqql\) 具有 \(B=\tfrac13+\tfrac13+\tfrac13=1\) 和 \(L=1\)，于是 \(B-L=1-1=0\)。</p>
+<h2 id="sec9">质子衰变中 \(B-L\) 的守恒或破坏</h2>
+<p>\(B-L\) 究竟守恒还是遭到破坏，可不光是理论家争论的事。对寻找质子衰变的实验家来说，这个问题也颇为重要。前一种情形下，可能的衰变模式包括 \(p\to\pi^0+e^+\)，后一种情形下则包括 \(p\to\pi^++\pi^++e^-\)。你指望看到的是正电子，还是电子？回头一看，原来一锤定音的就是（14）。</p>
+<p>为什么 \(B\) 和 \(L\) 各自都不守恒，\(B-L\) 却仍然守恒？为了更深入地理解<sup>8</sup>其中的道理，也为了给构造其他会破坏 \(B-L\) 的理论找点指引，我们来做一道很有启发性的群论小练习。回头看看（12）和（13）中我们加进拉格朗日量的两项 \(\varepsilon_{\mu\nu\rho\sigma\tau}\psi^{\mu\nu}C\psi^{\rho\sigma}\phi^\tau\) 和 \(\psi_\mu C\psi^{\mu\nu}\phi_\nu\)。用群论的语言把它们写成 \((10\;10\;5_\phi)\) 和 \((5^*\;10\;5_\phi^*)\)。这两项保持某个量子数守恒，姑且叫它 \(X\)，因为 \(3-2=1\)。我的意思是，有三个数可供我们自由选取（即 \(X(10)\)、\(X(5^*)\) 和 \(X(5_\phi)\)，分别是 \(10\) 中的费米子、\(5^*\) 中的费米子和希格斯场 \(\phi\) 的量子数），而<span class="pageanchor" id="p549"></span>加进拉格朗日量的两项只施加了两个约束。这两个约束是 \(X(10)+X(10)+X(5_\phi)=0\) 和 \(X(5^*)+X(10)-X(5_\phi)=0\)，解得<sup>9</sup> \(X(10)=1\)（这只是定下了 \(X\) 的整体归一化，可以任意选取）、\(X(5_\phi)=-2\)（由第一个方程得出）和 \(X(5^*)=-3\)。换句话说，在 \(U(1)\) 变换 \(\psi^{\mu\nu}\to e^{i\theta}\psi^{\mu\nu}\)、\(\phi^\tau\to e^{-2i\theta}\phi^\tau\)、\(\psi_\mu\to e^{-3i\theta}\psi_\mu\) 下，拉格朗日量（特别是（12）和（13）中的那两项）保持不变。</p>
+<p>可是你有异议。为了产生夸克和轻子的质量，我们要把 \(5_\phi^*\) 的分量 \(\phi_4\) 取为常数，这不就破坏了这个 \(U(1)\) 对称性吗？</p>
+<p>问得好，确实破坏了。看看（10）中安排在 \(5^*\) 里的费米子各带什么电荷（从而也就知道它们各带什么超荷），便可看出，\(\phi_4\) 和中微子场 \(\nu\) 的量子数相同，特别是 \(Y/2=-1/2\)。于是，线性组合 \(X+4(Y/2)\) 仍然守恒（因为它在 \(\phi_4\) 上的值等于 \(2+4(-1/2)=0\)）。</p>
+<p>我们得出结论，\(SU(5)\) 大统一保持一个神秘的量子数 \(X+4(Y/2)\) 守恒。它是什么呢？原来，\(\tfrac15(X+4(Y/2))\) 正是 \(B-L\)，即重子数减去轻子数。你可以把验证这一点当作练习。</p>
+<h2 id="sec10">练习</h2><a class="meta" href="book-68.html#sec30">查看本章习题选解 ↗</a>
+<ol><li>证明 \(\tfrac15(X+4(Y/2))=B-L\)。</li></ol>
+<h2 id="sec11">注释</h2>
+<ol>
+<li>H. Georgi 和 S. L. Glashow，<i>Phys. Rev. Lett.</i> 32（1974），第 438 页。本文及有关大统一理论的其他重要论文，见 A. Zee 编的论文重印集 <i>Unity of Forces in the Universe</i>（《宇宙中力的统一》）。</li>
+<li>既然这是一本群论教科书，我就满足于点到为止，详情请参阅各种标准参考书。优秀的粒子物理教科书多得很。另见 <i>QFT Nut</i> <a href="vii-5.html">第 VII.5 章</a>。</li>
+<li>换句话说，\(5^2-3^2-2^2+(-1+1+1-1)=5^2-3^2-2^2=4^2-2^2=(4+2)(4-2)=12\)。</li>
+<li>给行家插一句，这里我略去了极其微小的非微扰效应。这些效应会使质子三个一组地衰变。</li>
+<li>见 S. Weinberg，<i>Phys. Rev. Lett.</i> 43（1979），第 311 页；F. Wilczek 和 A. Zee，<i>Phys. Rev. Lett.</i> 43（1979），第 1571 页；H. A. Weldon 和 A. Zee，<i>Nucl. Phys. B</i> 173（1980），第 269 页。更多细节见 <i>QFT Nut</i> <a href="viii-3.html">第 VIII.3 章</a>。</li>
+<li>这里我对一个细节一带而过，因为它属于量子场论的范畴，跟群论关系不大。</li>
+<li>可惜，讨论整体对称性和局域对称性的区别超出了本书的范围。请参阅任一本现代量子场论教科书。</li>
+<li>这里的内容取自 F. Wilczek 和 A. Zee 的论文《质子衰变中 \(B-L\) 的守恒或破坏》（“Conservation or Violation of \(B-L\) in Proton Decay”），<i>Phys. Lett.</i> 88 B（1979），第 311 页。</li>
+<li>从复习线性代数的第一页出发，绕了一大圈，从某种意义上说，我们又回到了起点。</li>
+</ol>
+<div class="pager"><a href="ix-1.html">← IX.1</a><a href="index.html">全书目录</a><a href="ix-3.html">IX.3 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>IX.2 Grand Unification and SU(5)</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+function revealPart(){let d=document.getElementById(location.hash.slice(1));if(d?.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
+window.addEventListener('hashchange',revealPart);revealPart();
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

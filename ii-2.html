@@ -55,7 +55,7 @@ div.entry span{color:var(--muted)}
 :target{scroll-margin-top:12px}
 @media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
 </style>
-<header><div class="bar"><b><a href="./">全书目录</a>　/　II.2</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<header><div class="bar"><b><a href="index.html">全书目录</a>　/　II.2</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
 <main id="top"><nav aria-label="章节目录"><a href="#sec1">舒尔引理</a><a href="#sec2">舒尔引理的证明</a><a href="#sec3">大正交定理</a><a href="#sec4">特征标的正交性</a><a href="#sec5">特征标表</a><a href="#sec6">可约性的判据</a><a href="#sec7">正则表示的特征标好算得离谱</a><a href="#sec8">特征标表是方的</a><a href="#sec9">附录 1　不同的不可约表示彼此正交</a><a href="#sec10">附录 2　行正交性的第一条线索</a><a href="#sec11">附录 3　弗罗贝尼乌斯代数、群代数与类代数</a><a href="#sec12">附录 4　特征标表是方的</a><a href="#sec13">附录 5　再谈类代数</a><a href="#sec14">习题</a><a href="#sec15">注释</a></nav><article>
 <div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
 <div class="meta"><b>II.2</b>　 原书 101–113 页</div><h1>舒尔引理与大正交定理</h1>
@@ -264,7 +264,7 @@ Z_3&4&(132)&1&\omega^*&\omega&0
 <p>若用 \(\Gamma(c,d;e)\) 来表达这个对称性，就有点别扭了。记号本身也反映了这一点，\(\Gamma(c,d;e)\) 里有个分号，\(f(c,d,e)\) 里没有。此外，\(f(c,d,e)=f(\bar c,\bar d,\bar e)\)。练习！请证明这一点。接着，再用结合律证明</p>
 \[\sum_e f(c,d,e)f(\bar e,a,b)=\sum_e f(d,a,e)f(\bar e,c,b)\tag{30}\]
 <aside>译注　式（30）照原书保留。按式（27）的归一化，从结合律推出的等式两边应在求和号内各乘一个 \(n_e\)。</aside>
-<h2 id="sec14">习题</h2>
+<h2 id="sec14">习题</h2><a class="meta" href="book-68.html#sec5">查看本章习题选解 ↗</a>
 <ol>
 <li>证明在三维复矢量空间中，三个矢量 \(\begin{pmatrix}1\\1\\1\end{pmatrix},\begin{pmatrix}1\\\omega\\\omega^*\end{pmatrix},\begin{pmatrix}1\\\omega^*\\\omega\end{pmatrix}\)（其中 \(\omega=e^{i2\pi/3}\)）彼此正交。再证明，与这三个矢量都正交的矢量 \(\begin{pmatrix}u\\v\\w\end{pmatrix}\) 必为零。证明 \(d\) 维复矢量空间里至多有 \(d\) 个彼此正交的非零矢量。</li>
 <li>确定 \(D_5=C_{5v}\) 的类代数乘法表。</li>
@@ -281,7 +281,7 @@ Z_3&4&(132)&1&\omega^*&\omega&0
 <li>我见过有些书误把这个论证当成行正交性的证明。</li>
 <li>别把类代数（class algebra）跟你当年肯定轻轻松松就过了的代数课（algebra class）搞混了（哈哈）。</li>
 </ol>
-<div class="pager"><a href="ii-1.html">← II.1</a><a href="./">全书目录</a><a href="ii-3.html">II.3 →</a></div>
+<div class="pager"><a href="ii-1.html">← II.1</a><a href="index.html">全书目录</a><a href="ii-3.html">II.3 →</a></div>
 <footer>原著 © 2016 Princeton University Press · <i>II.2 Schur’s Lemma and the Great Orthogonality Theorem</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
 </article></main>
 <script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
@@ -301,6 +301,8 @@ for(const h of document.querySelectorAll('article h2')){
 }
 for(const t of document.querySelectorAll('article .katex-display .tag')){
 const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+function revealPart(){let d=document.getElementById(location.hash.slice(1));if(d?.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
+window.addEventListener('hashchange',revealPart);revealPart();
 if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
 const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
 function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}

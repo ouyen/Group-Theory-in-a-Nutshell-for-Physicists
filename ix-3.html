@@ -1,0 +1,239 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从 SU(5) 到 SO(10) · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="index.html">全书目录</a>　/　IX.3</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">把整整一代夸克和轻子装进同一个表示</a><a href="#sec2">\(SO(10)\) 的旋量表示</a><a href="#sec3">失散多年的反中微子场</a><a href="#sec4">马约拉纳质量与狄拉克质量</a><a href="#sec5">右手中微子的质量</a><a href="#sec6">\(SO(10)\) 中夸克和轻子的质量</a><a href="#sec7">世界的二进制编码</a><a href="#sec8">\(SO(10)\) 中作为 \(SU(5)\) 单态的生成元</a><a href="#sec9">在左右对称的世界里，轻子是第四种颜色</a><a href="#sec10">通往我们这个低能世界的不同道路</a><a href="#sec11">习题</a><a href="#sec12">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>IX.3</b>　 原书 550–559 页</div><h1>从 SU(5) 到 SO(10)</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<span class="pageanchor" id="p550"></span>
+<h2 id="sec1">把整整一代夸克和轻子装进同一个表示</h2>
+<p>从美学上看，把每一代夸克和轻子的 15 个外尔场分装在 \(SU(5)\) 的两个不可约表示 \(5^*\) 和 \(10\) 里，似乎颇不令人满意。</p>
+<p>量子场论给了我们一个重要提示。它要求理论通过一项“体检”，叫作无反常（你不妨把反常看成一种疾病）。规范理论中的每个外尔场都对反常有一定的贡献。粗略地说，这贡献涉及各种荷的三次方<sup>1</sup>。所有这些贡献加起来必须等于零，理论才算过关。在 \(SU(5)\) 理论里，\(5^*\) 的贡献和 \(10\) 的贡献恰好完全抵消（见习题 1）。</p>
+<p>这种抵消有力地暗示，\(SU(5)\) 统一的故事还没讲完。</p>
+<p>什么样的更大的群<sup>2</sup> \(G\) 以 \(SU(5)\) 为子群，且有那么一个不可约表示，在把 \(G\) 限制到 \(SU(5)\) 时能分解成 \(5^*\) 和 \(10\) 呢？</p>
+<h2 id="sec2">\(SO(10)\) 的旋量表示</h2>
+<p>你既已在<a href="vii-1.html">第 VII.1 章</a>掌握了 \(SO(N)\) 的旋量表示，就应该能回答这个问题，并迈出关键的下一步。回想一下，我们可以把 \(SU(5)\) 自然地嵌入<sup>3</sup> \(SO(10)\)。事实上，<a href="vii-1.html">第 VII.1 章</a>告诉过你，把 \(SO(10)\) 限制到 \(SU(5)\) 时，\(SO(10)\) 的旋量分解<sup>4</sup>成如下几个 \(SU(5)\) 表示。</p>
+\[16^+\to[0]\oplus[2]\oplus[4]=1\oplus10\oplus5^*\tag{1}\]
+<p>\(SU(5)\) 的 \(5^*\) 和 \(10\) 都能装进 \(SO(10)\) 的 \(16^+\) 里！又一次，正是因为 \(SU(5)\) 的 \(5^*\) 和 \(10\) 嵌进 \(SO(10)\) 的 \(16^+\) 里如此严丝合缝，许多物理学家才深信<span class="pageanchor" id="p551"></span>这准没错。\(SO(10)\) 大统一<sup>∗</sup>还有一个好处，反常会自动消失（见习题 2）。</p>
+<p>\(SO(10)\) 大统一有一点格外吸引我。夸克和轻子在时空和内部空间里都按旋量变换。眼下我们还不大明白这究竟意味着什么。还是回头看看合不合身吧。</p>
+<p>差一点就天衣无缝了，可还差那么一点。\({16}^+\) 分解成 \(5^*\oplus10\oplus1\)。我们还得添上一个按 \(SU(5)\) 单态变换的外尔场。</p>
+<p>这位神秘的不速之客是谁呢？</p>
+<h2 id="sec3">失散多年的反中微子场</h2>
+<p>他的身份不用猜，群论把它定死了。</p>
+<p>他是 \(SU(5)\) 下的单态，在 \(SU(3)\otimes SU(2)\otimes U(1)\) 下自然更是单态。这个外尔场不参与强、弱和电磁相互作用。说白了，他是个轻子，不带电，也不参与已知的弱相互作用。因此我们认定，式 (1) 里那个神秘的 \(1\)，就是“失散多年”的反中微子场 \(\nu_L^c\)。这家伙谁的话都不听，任你是实验上已知的还是未知的规范玻色子<sup>†</sup>。</p>
+<p>我们约定把所有费米子场都写成左手场，所以写的是 \(\nu_L^c\)。如<a href="vii-5.html">第 VII.5 章</a>所述，做个共轭变换就知道，这等价于 \(SU(3)\otimes SU(2)\otimes U(1)\) 理论里缺席的右手中微子场 \(\nu_R\)。为什么实验物理学家没见过它呢？一个自然的解释是，这个场具有很大的马约拉纳质量。</p>
+<h2 id="sec4">马约拉纳质量与狄拉克质量</h2>
+<p>我们来回顾、总结并推广<a href="vii-5.html">第 VII.5 章</a>对马约拉纳质量与狄拉克质量的讨论。马约拉纳给我们讲过，不带任何电荷的场可以有马约拉纳质量。相比之下，带电场，比如电子场，只能有狄拉克质量。我们来复习一下。</p>
+<p>考虑一个外尔场 \(\psi_L\)，也就是在洛伦兹群下按 \((\tfrac12,0)\) 变换的东西。群论允许我们写下形如 \(\psi_L C\psi_L\) 的马约拉纳质量项，因为 \((\tfrac12,0)\otimes(\tfrac12,0)\) 包含<sup>‡</sup> \((0,0)\)。</p>
+<aside>∗ 说来也讽刺，格拉肖和盖尔曼在 1961 年的一篇论文<sup>5</sup>中列举李代数，一直列到 \(SO(9)\)，并说“很难想象更高的李代数在物理上会有什么用处”。</aside>
+<aside>† 连 \(SU(5)\) 的规范玻色子都不知道有他这号人物。</aside>
+<aside>‡ 虽说这里谈的是洛伦兹群，可 \(\tfrac12\otimes\tfrac12\) 包含 \(0\) 这件事，早在讲 \(SU(2)\) 时就知道了。</aside>
+<p>假设场 \(\psi_L\) 还按某个内部（即与时空无关的）对称群 \(G\) 的非平凡不可约表示 \(R\) 变换。这当然就是用群论的语言说 \(\psi_L\) 带有某种荷。（对我们熟悉的电荷来说，\(G=U(1)\)，而 \(R\) 是由 \(q\ne0\) 标记的某个非平凡的<span class="pageanchor" id="p552"></span>一维表示。）马约拉纳质量项 \(\psi_L C\psi_L\) 按 \(R\otimes R\) 变换。因此，除非 \(R\otimes R\) 的分解中含有平凡的恒等表示，否则 \(\psi_L C\psi_L\) 就不会保持不变。对称群 \(G\) 禁止了马约拉纳质量项。（在电荷这个简单的例子里，这无非是说，除非 \(q+q=0\)，也就是除非 \(q=0\)，否则就不允许有马约拉纳项。）给大忙人的一句话总结是，只有 \(\psi_L\) 不带荷，才可能有马约拉纳项。说得更准确些，允许有马约拉纳质量的条件是</p>
+\[R\otimes R=1\oplus\ldots\tag{2}\]
+<p>用话来说，就是 \(R\otimes R\) 包含单态，也就是恒等表示。</p>
+<p>接下来考虑狄拉克质量。假设除了 \(\psi_L\)，还给了我们一个外尔场 \(\psi_R\)，即在洛伦兹群下按 \((0,\tfrac12)\) 变换的场。由于 \(J+iK\leftrightarrow J-iK\) 的魔力，\(\psi_R\) 的厄米共轭，也就是 \(\bar\psi_R\)（横线包含了共轭运算，见<a href="vii-4.html">第 VII.4 章</a>），按 \((\tfrac12,0)\) 变换。于是出现了一种新的可能性，即狄拉克质量项（示意地写作 \(\bar\psi_R\psi_L\)）。它按 \((\tfrac12,0)\otimes(\tfrac12,0)\) 变换，其中含有洛伦兹群下的单态 \((0,0)\)。</p>
+<p>故事接下来又有个转折。如<a href="vii-5.html">第 VII.5 章</a>所述，给定 \(\psi_R\)，我们还可以构造荷共轭场 \(\psi_L^c\)。关键在于，正如下标 \(L\) 所示，\(\psi_L^c\) 按 \((\tfrac12,0)\) 变换。因此，狄拉克质量双线性式 \(\bar\psi_R\psi_L\) 可以写成 \(\psi_L^c C\psi_L\)。</p>
+<p>简单总结一下。在这里采用的全左手场表述中，狄拉克质量把一个二分量外尔场同它的共轭场联系起来。例如，拉格朗日量中的电子质量项可以示意地写成 \(e^c Ce\)。电子的马约拉纳质量项则会写成 \(eCe\)，可这违反了电荷守恒，因为这个组合带有电荷 \(-1-1=-2\)。相比之下，狄拉克质量项形如 \(e^c Ce\)，因而所带的电荷是 \(+1-1=0\)。电子可以有狄拉克质量，却不能有马约拉纳质量。</p>
+<h2 id="sec5">右手中微子的质量</h2>
+<p>在 \(SU(5)\) 下，左手反中微子（或者等价地说，右手中微子）按单态变换。因此，就 \(SU(5)\) 而言，右手中微子可以有马约拉纳质量。\(1\otimes1=1\) 是满足式 (2) 的一个格外有说服力的例子。换句话说，\(SU(5)\) 并不禁止右手中微子有质量。</p>
+<p>因此，右手中微子的质量可以高达 \(SU(5)\) 成为良好对称性时的能量或质量标度 \(M\)。人们认为这个标度极高，超过现有加速器所能达到的能量许多个数量级。<sup>6</sup>这里我们只关注群论。</p>
+<p>相比之下，在 \(SO(10)\) 下，右手中微子按 \(16^+\) 变换。我们从式 (VII.1.50) 得知</p>
+\[16^+\otimes16^+=10\oplus120\oplus126\tag{3}\]
+<span class="pageanchor" id="p553"></span>
+<p>回想一下，\(10\)、\(120\) 和 \(126\) 这三个不可约表示分别由带 1 个、3 个和 5 个指标的反对称张量给出。</p>
+<p>式 (3) 的右边绝对没有 \(SO(10)\) 的 \(1\)。因此，\(SO(10)\) 禁止右手中微子具有马约拉纳质量。由于 \(SO(10)\) 破缺到它的子群 \(SU(5)\)，人们认为 \(SO(10)\) 成为良好对称性时的质量标度 \(\widetilde M\) 应高于 \(M\)。换句话说，右手中微子的马约拉纳质量不能超过 \(\widetilde M\)。</p>
+<h2 id="sec6">\(SO(10)\) 中夸克和轻子的质量</h2>
+<p>前两章教了我们怎样把希格斯场设成常量，使夸克和轻子获得质量。还记得吧，在 \(SU(5)\) 里，希格斯场按 \(5\) 变换。在 \(SO(10)\) 里，由式 (3) 的群论分解可知，所需的希格斯场 \(\varphi\) 按 \(10\) 变换，限制到 \(SU(5)\) 后则按 \(5\oplus5^*\) 变换。换句话说，用 \(\psi\) 表示 \(16^+\)，我们只须在拉格朗日量中加上 \(\psi C\psi\varphi\) 这一项。\(SU(5)\) 理论里的 (IX.2.12) 和 (IX.2.13) 两项，在 \(SO(10)\) 理论里自然而然地合成了一项。一切都严丝合缝，合情合理。</p>
+<p>可是右手中微子的马约拉纳质量怎么办？刚才说了，右手中微子在 \(SU(5)\) 下按单态变换。式 (3) 的右边，到底上哪儿去找一个 \(SU(5)\) 单态呢？你看见了吗？</p>
+<p>没错，就在 \(126=[5]\) 里！回想<a href="vii-1.html">第 VII.1 章</a>，\([5]\) 是 \(SO(10)\) 的五指标自对偶张量（记号已经点明了）。限制到 \(SU(5)\) 后，它包含了好一大堆东西，其中就有 \(SU(5)\) 的五指标反对称张量。可我们早在<a href="iv-4.html">第 IV.4 章</a>就知道，这恰恰就是 \(SU(5)\) 的单态 \(1\)。群论又一次“串通一气”，让右手中微子有了马约拉纳质量。</p>
+<h2 id="sec7">世界的二进制编码</h2>
+<p>20 世纪 70 年代初，经历了 \(SU(2)\)、\(SU(3)\) 和 \(SU(5)\) 之后，许多理论物理学家都觉得自己的造诣又上了一个台阶。大家从有旋转和洛伦兹变换的正交世界，走进了更高深的幺正世界，那里有两种指标，还有诸如此类的种种名堂。\(SO(10)\) 突然杀出来，简直让人觉得是正交群回来报仇了。</p>
+<p>群论这是有话要告诉我们。</p>
+<p>回到<a href="vii-1.html">第 VII.1 章</a>。由于 \(\gamma\) 矩阵具有直积的形式，因而 \(\sigma_{ij}\) 也是如此，我们可以把 \(SO(2n)\) 的旋量表示中的态写成 \(\lvert\varepsilon_1\varepsilon_2\ldots\varepsilon_n\rangle\)，其中每个 \(\varepsilon\) 都取值 \(\pm1\)。右手旋量由满足 \((\prod_{j=1}^n\varepsilon_j)=+1\) 的那些态 \(\lvert\varepsilon_1\varepsilon_2\ldots\varepsilon_n\rangle\) 组成，左手旋量则由满足 \((\prod_{j=1}^n\varepsilon_j)=-1\) 的那些态组成。</p>
+<p>因此，在 \(SO(10)\) 统一理论中，基本的夸克和轻子用五位二进制码来描述，态就像 \(\lvert +\,+\,-\,-\,+\rangle\) 和 \(\lvert -\,+\,-\,-\,-\rangle\) 这样。就我个人而言，我觉得这幅世界图景相当赏心悦目。</p>
+<span class="pageanchor" id="p554"></span>
+<p>我们来把夸克态和轻子态一一求出来，弄清其中的群论。</p>
+<p>先从简单得多的 \(SO(4)\) 入手。旋量 \(S^+\) 由 \(\lvert +\,+\rangle\) 和 \(\lvert -\,-\rangle\) 组成，旋量 \(S^-\) 则由 \(\lvert +\,-\rangle\) 和 \(\lvert -\,+\rangle\) 组成。正如<a href="ii-3.html">第 II.3 章</a>所讨论的，\(SO(4)\) 含有两个不同的 \(SU(2)\) 子群。回想<a href="vii-1.html">第 VII.1 章</a>，在其中一个 \(SU(2)\) 下，\(\lvert +\,+\rangle\) 和 \(\lvert -\,-\rangle\) 按一个二重态变换，而 \(\lvert +\,-\rangle\) 和 \(\lvert -\,+\rangle\) 按两个单态变换。我们也可以选另一个 \(SU(2)\)，这时 \(\lvert +\,+\rangle\) 和 \(\lvert -\,-\rangle\) 按两个单态变换，而 \(\lvert +\,-\rangle\) 和 \(\lvert -\,+\rangle\) 按一个二重态变换。这与我们在<a href="vii-1.html">第 VII.1 章</a>学到的一致，即把 \(SO(4)\) 限制到 \(U(2)\) 时，旋量分解为 \(S^+\to[0]\oplus[2]=1\oplus1\) 和 \(S^-\to[1]=2\)。</p>
+<p>类似地，把 \(SO(6)\) 限制到 \(U(3)\) 时，有 \(4^+\to[0]\oplus[2]=1\oplus3^*\) 和 \(4^-\to[1]\oplus[3]=3\oplus1\)。（\(U(3)\) 的两个三重态表示，哪个叫 \(3\)，哪个叫 \(3^*\)，我们是按惯例选的，马上你就会看到。）</p>
+<p>现在可以来弄清 \(SO(10)\) 统一理论里像 \(\lvert +\,+\,-\,-\,+\rangle\) 这样的 16 个态各是什么了。首先，式 (VII.1.56) 告诉我们，在 \(SO(10)\) 的子群 \(SO(4)\otimes SO(6)\) 下，旋量 \(16^+\) 作如下分解（因为 \(\prod_{j=1}^5\varepsilon_j=+1\) 意味着 \(\varepsilon_1\varepsilon_2=\varepsilon_3\varepsilon_4\varepsilon_5\)）。</p>
+\[16^+\to(2^+,4^+)\oplus(2^-,4^-)\tag{4}\]
+<p>我们把 \(SO(4)\) 的自然子群 \(SU(2)\) 认作电弱相互作用的 \(SU(2)\)，把 \(SO(6)\) 的自然子群 \(SU(3)\) 认作强相互作用的色 \(SU(3)\)。于是，按前面的讨论，\((2^+,4^+)\) 是 \(U(1)\otimes SU(2)\otimes SU(3)\) 标准模型里的 \(SU(2)\) 单态，而 \((2^-,4^-)\) 是 \(SU(2)\) 二重态。下面列出全套阵容（照例所有场都是左手的）。</p>
+<p>\(SU(2)\) 二重态</p>
+\[\begin{aligned}
+\nu&=\lvert -\,+\,-\,-\,-\rangle\\
+e^-&=\lvert +\,-\,-\,-\,-\rangle\\
+u&=\lvert -\,+\,+\,+\,-\rangle,\ \lvert -\,+\,+\,-\,+\rangle,\ \lvert -\,+\,-\,+\,+\rangle\\
+d&=\lvert +\,-\,+\,+\,-\rangle,\ \lvert +\,-\,+\,-\,+\rangle,\ \lvert +\,-\,-\,+\,+\rangle
+\end{aligned}\]
+<p>\(SU(2)\) 单态</p>
+\[\begin{aligned}
+\nu^c&=\lvert +\,+\,+\,+\,+\rangle\\
+e^+&=\lvert -\,-\,+\,+\,+\rangle\\
+u^c&=\lvert +\,+\,+\,-\,-\rangle,\ \lvert +\,+\,-\,+\,-\rangle,\ \lvert +\,+\,-\,-\,+\rangle\\
+d^c&=\lvert -\,-\,+\,-\,-\rangle,\ \lvert -\,-\,-\,+\,-\rangle,\ \lvert -\,-\,-\,-\,+\rangle
+\end{aligned}\]
+<p>我向你保证，自己推一遍可好玩了。我极力劝你别看这张表，自己把它列出来。要是需要帮忙，下面给你几个提示。根据对 \(SU(2)\) 的讨论，我知道 \(\nu=\lvert-+\varepsilon_3\varepsilon_4\varepsilon_5\rangle\)，而 \(e^-=\lvert+-\varepsilon_3\varepsilon_4\varepsilon_5\rangle\)，可我怎么知道 \(\varepsilon_3=\varepsilon_4=\varepsilon_5=-1\) 呢？首先，我知道 \(\varepsilon_3\varepsilon_4\varepsilon_5=-1\)。我还知道，把 \(SO(6)\) 限制到色 \(SU(3)\) 时，\(4^-\to3\oplus1\)。那么，在 \(\lvert -\,-\,-\rangle\)、\(\lvert +\,+\,-\rangle\)、\(\lvert +\,-\,+\rangle\) 和 \(\lvert -\,+\,+\rangle\) 这四个态里，<span class="pageanchor" id="p555"></span>显然只有 \(\lvert -\,-\,-\rangle\) 很不合群。凭同样的直观推理，16 个可能的态中，\(\lvert +\,+\,+\,+\,+\rangle\) 最不合群，所以它一定就是 \(\nu^c\)。</p>
+<p>还可以从许多方面检验结果是否自洽。比如，一旦认定 \(\nu=\lvert -\,+\,-\,-\,-\rangle\)、\(e^-=\lvert +\,-\,-\,-\,-\rangle\) 和 \(\nu^c=\lvert +\,+\,+\,+\,+\rangle\)，我就能推算出电荷 \(Q\)。由于 \(Q\) 在色 \(SU(3)\) 下按单态变换，它作用在态 \(\lvert\varepsilon_1\varepsilon_2\varepsilon_3\varepsilon_4\varepsilon_5\rangle\) 上时，取值必定是 \(Q=a\varepsilon_1+b\varepsilon_2+c(\varepsilon_3+\varepsilon_4+\varepsilon_5)\)。由 \(Q(\nu)=-a+b-3c=0\)、\(Q(e^-)=a-b-3c=-1\) 和 \(Q(\nu^c)=a+b+3c=0\) 三个方程就能确定常数 \(a,b,c\)。于是 \(Q=-\tfrac12\varepsilon_1+\tfrac16(\varepsilon_3+\varepsilon_4+\varepsilon_5)\)。</p>
+<h2 id="sec8">\(SO(10)\) 中作为 \(SU(5)\) 单态的生成元</h2>
+<p>在<a href="ix-2.html">第 IX.2 章</a>讨论 \(B-L\) 守恒还是破坏时，我们碰上一个神秘的量子数，叫它 \(X\)，它是 \(SU(5)\) 的单态。换句话说，在给定的 \(SU(5)\) 不可约表示上求 \(X\) 的值，得到的是一个数。我们走了一条颇为曲折的物理学家的路，给夸克和轻子赋予质量，结果发现</p>
+\[X(10)=1,\qquad X(5^*)=-3\tag{5}\]
+<p>（整体归一化是任意的。）原来，在实验上很重要的量子数 \(B-L\)，是 \(SU(5)\) 以外的 \(X\) 和当然在 \(SU(5)\) 以内的超荷 \(Y/2\) 的线性组合。那么，\(B-L\) 是完全在 \(SO(10)\) 以内呢，还是有一部分在外面？</p>
+<p>在<a href="vii-1.html">第 VII.1 章</a>我们证明了，限制到自然子群 \(SU(5)\) 时，\(SO(10)\) 的 45 个生成元分解成 \(24\oplus1\oplus10\oplus10^*\)。当时我还出了一道难题，让你弄清楚这个 \(SU(5)\) 的单态 \(1\) 对 \(SO(10)\) 的旋量 \(16\) 中所含的各个 \(SU(5)\) 不可约表示有什么作用。你一定想出来了吧？</p>
+<p>有了这番铺垫，\(45\) 里的 \(1\) 和神秘的 \(X\) 必有瓜葛，这事几乎就算板上钉钉了。这又给了我一次展示二进制编码法威力的机会。既然 \(1\) 是 \(SU(5)\) 单态，它就分不清这五个 \(\varepsilon\)。所以，除去一个整体归一化因子，\(X=\varepsilon_1+\varepsilon_2+\varepsilon_3+\varepsilon_4+\varepsilon_5\)。</p>
+<p>我们来算算上一节列出的各个态的 \(X\) 值，检验一下。由于 \(\varepsilon_1\varepsilon_2\varepsilon_3\varepsilon_4\varepsilon_5=+1\)，只能有三种情形。（i）全是 \(+\)，此时 \(X=5\)；（ii）三个 \(+\) 两个 \(-\)，此时 \(X=1\)；（iii）一个 \(+\) 四个 \(-\)，此时 \(X=-3\)。对照表可见，一个 \(+\) 四个 \(-\) 的态描述 \(\nu,e^-,d^c\)，它们组成 \(SU(5)\) 的 \(5^*\)；三个 \(+\) 两个 \(-\) 的态描述 \(u,d,u^c,d^c,e^+\)，它们组成 \(SU(5)\) 的 \(10\)。</p>
+<aside>译注：原文在 \(10\) 中多列了 \(d^c\)。按上节的态表，\(d^c\) 属于 \(5^*\)，\(10\) 由 \(u,d,u^c,e^+\) 组成。</aside>
+<p>瞧，跟式 (5) 一模一样！</p>
+<p>还有个额外收获，我们知道了旋量 \(16\) 中的 \(1\) 上有 \(X=5\)。随手一验，\(\operatorname{tr}X=10\cdot1+5\cdot(-3)+1\cdot5=0\)，果然不出所料。</p>
+<p>所以，<a href="ix-2.html">第 IX.2 章</a>里的 \(X\) 是 \(SO(10)\) 的一个生成元，而超荷 \(\tfrac12Y\) 肯定也是 \(SO(10)\) 的生成元。这就意味着，物理学家说的 \(B-L\) 既然是<span class="pageanchor" id="p556"></span>\(X\) 和 \(Y\) 的线性组合，也就是 \(SO(10)\) 的生成元。由此又可以看出，非得有右手中微子场不可。只有把它算进去，才有 \(\operatorname{tr}(B-L)=0\)。</p>
+<h2 id="sec9">在左右对称的世界里，轻子是第四种颜色</h2>
+<p>讲到这里，我先插一段，谈谈乔格什·帕蒂和阿卜杜斯·萨拉姆统一夸克与轻子的一个有趣想法。每种夸克都有三种颜色。会不会还有第四种颜色，描述的就是轻子呢？</p>
+<p>帕蒂和萨拉姆从 \(SU(3)\otimes SU(2)\otimes U(1)\) 理论出发，一步步构造出 \(SU(4)\otimes SU(2)\otimes SU(2)\)。要看这是怎么回事，我们回到式 (IX.1.4)。为方便你阅读，我把它抄在这里。</p>
+\[\left(\begin{pmatrix}u^r\\d^r\end{pmatrix},\begin{pmatrix}u^g\\d^g\end{pmatrix},\begin{pmatrix}u^y\\d^y\end{pmatrix}\right),\begin{pmatrix}\nu\\e\end{pmatrix},(u^{cr},u^{cg},u^{cy}),(d^{cr},d^{cg},d^{cy}),e^c\tag{6}\]
+<p>这里把第一代的 15 个外尔场按各自所属的 \(SU(2)\) 二重态和单态列了出来。</p>
+<p>记得在<a href="ix-1.html">第 IX.1 章</a>，我们对右手场取共轭，把 15 个外尔场全都写成左手场。讨论帕蒂–萨拉姆理论时，把这一步倒过来更方便。于是把式 (6) 改写为</p>
+\[\left(\begin{pmatrix}u^r\\d^r\end{pmatrix}_L,\begin{pmatrix}u^g\\d^g\end{pmatrix}_L,\begin{pmatrix}u^y\\d^y\end{pmatrix}_L\right),\begin{pmatrix}\nu\\e\end{pmatrix}_L\,;\ (u_R^r,u_R^g,u_R^y),(d_R^r,d_R^g,d_R^y),e_R\tag{7}\]
+<p>为求简洁，略去颜色指标 \(r,g,y\)，把式 (7) 写成</p>
+\[\underset{\frac16}{\begin{pmatrix}u\\d\end{pmatrix}_L},\quad\underset{-\frac12}{\begin{pmatrix}\nu\\e\end{pmatrix}_L}\,;\quad\underset{\frac23}{u_R},\quad\underset{-\frac13}{d_R},\quad\underset{-1}{e_R}\tag{8}\]
+<p>比如这里的 \(u_R\) 就是三个外尔场 \((u_R^r,u_R^g,u_R^y)\) 的简写。每组场下面都列出了相应的 \(\frac Y2\) 值。</p>
+<p>注意，在式 (7) 和 (8) 里，左手世界和右手世界由一个分号隔开。历史上，在 \(SU(2)\otimes U(1)\) 牢牢站稳脚跟之前，有不少人提议把电弱规范群从 \(SU(2)\otimes U(1)\) 扩大到 \(SU(2)_L\otimes SU(2)_R\otimes U(1)\)，好让两个世界看起来相像。</p>
+<p>负责弱相互作用的标准 \(SU(2)\) 改名为 \(SU(2)_L\)。相应地，<a href="ix-1.html">第 IX.1 章</a>介绍过的、使 \(u_L\) 和 \(d_L\) 相互转化的标准 \(W\) 玻色子也改名为 \(W_L\)。</p>
+<p>再引入一个规范群 \(SU(2)_R\)，在它之下，\(u_R\) 和 \(d_R\) 按二重态 \(\begin{pmatrix}u\\d\end{pmatrix}_R\) 变换。现在便有了使 \(u_R\) 和 \(d_R\) 相互转化的规范玻色子，叫它们 \(W_R\) 吧。</p>
+<span class="pageanchor" id="p557"></span>
+<p>你可能马上反驳说，实验上从没见过相应的过程。可只要假定 \(W_R\) 玻色子比 \(W_L\) 玻色子重得多<sup>∗</sup>，就能解释这一点。这个设想认为，左手世界和右手世界的结构相同，只因 \(SU(2)_R\) 规范玻色子比 \(SU(2)_L\) 规范玻色子重得多，我们才看不见深藏其下的左右对称性。这样一来，到这一步我们就有了一个 \(SU(3)\otimes SU(2)_L\otimes SU(2)_R\otimes U(1)\) 规范理论，夸克和轻子分配在如下不可约表示里。</p>
+\[\begin{pmatrix}u\\d\end{pmatrix}_L,\begin{pmatrix}\nu\\e\end{pmatrix}_L\,;\quad\begin{pmatrix}u\\d\end{pmatrix}_R,\begin{pmatrix}\nu\\e\end{pmatrix}_R\tag{9}\]
+<p>付出引入尚未观测到的规范玻色子的代价，我们让世界看起来更对称了。比较一下式 (8) 和 (9) 吧。</p>
+<p>可现在你又有一条重大的反对意见。要得到所期望的左右对称性，必须把 \(e_R\) 放进一个 \(SU(2)_R\) 二重态，可已知的场里找不到跟它搭档的。我们只好引入<sup>†</sup>一个具有右手中微子量子数的场 \(\nu_R\)，再给它一个极大的马约拉纳质量，超出实验物理学家能达到的能量范围，好解释为什么实验上没观测到这种粒子。</p>
+<p>世界暗地里是左右对称的，这个想法令许多理论物理学家着迷。可一口咬定发明出来的粒子全都重得看不见，也让不少人倒了胃口。各人有各人的口味，你也该自己拿主意。</p>
+<p>看着式 (9)，帕蒂和萨拉姆提议，把 \(SU(3)\) 扩充到 \(SU(4)\)，借此统一夸克和轻子。这相当于给式 (9) 中的夸克二重态和轻子二重态套上括号，得到</p>
+\[\left(\begin{pmatrix}u\\d\end{pmatrix}_L,\begin{pmatrix}\nu\\e\end{pmatrix}_L\right)\,;\quad\left(\begin{pmatrix}u\\d\end{pmatrix}_R,\begin{pmatrix}\nu\\e\end{pmatrix}_R\right)\tag{10}\]
+<p>别忘了，夸克二重态用的是简写，实际上代表三个二重态（见式 (7)）。因此，式 (10) 的每对大圆括号里其实都有四个二重态。我们索性把记号再压缩一下，写成</p>
+\[\begin{pmatrix}U\\D\end{pmatrix}_L\,;\quad\begin{pmatrix}U\\D\end{pmatrix}_R\tag{11}\]
+<p>这里定义了 \((U^A,D^A)\)，\(A=1,2,3,4\)，其中 \((U^\alpha,D^\alpha)=(u^\alpha,d^\alpha)\)，\(\alpha=1,2,3\)，而 \(U^4=\nu\)，\(D^4=e\)。换句话说，按这个理论，轻子就是带有第四种颜色的夸克。在<span class="pageanchor" id="p558"></span>\(SU(4)\) 里，于是就有了能把夸克变成轻子、也能把轻子变成夸克的规范玻色子。</p>
+<aside>∗ 在量子场论中，规范玻色子的质量越大，它的量子效应就越弱。</aside>
+<aside>† 先发明新粒子，再赋予它们巨大的质量，借此搪塞实验上没见过它们这个事实。可惜，这招躲闪术在随后的几十年里被滥用了太多次。</aside>
+<p>这套方案有时称为部分统一，因为规范理论仍以直积群为基础。夸克和轻子统一了，规范力还没有统一。</p>
+<h2 id="sec10">通往我们这个低能世界的不同道路</h2>
+<p>妙就妙在，群论告诉我们，乍看起来大不相同的帕蒂–萨拉姆理论和乔治–格拉肖理论，到头来可能是同一个深层理论的两种实现。从 \(SO(10)\) 大统一世界出发，除了 \(SO(10)\to SU(5)\to SU(3)\otimes SU(2)\otimes U(1)\)，还有另一条路通往我们这个低能世界。</p>
+<p>我们讨论过 \(SO(10)\) 的自然子群 \(SU(5)\)，不过 \(SO(10)\) 足够大，还有别的有趣子群。它显然含有 \(SO(6)\otimes SO(4)\)，在这个子群下，定义矢量表示分解为 \(10\to(6,1)+(1,4)\)。换句话说，只要把矢量 \(\phi^M\)，\(M=1,\ldots,10\) 的十个分量简单地分成两组，即 \(\phi^A\)，\(A=1,\ldots,6\) 和 \(\phi^P\)，\(P=7,\ldots,10\)。</p>
+<p>此外，我们从<a href="vii-1.html">第 VII.1 章</a>知道，\(SO(6)\) 与 \(SU(4)\) 局部同构，而 \(SU(4)\) 包含 \(SU(3)\)。又知道 \(SO(4)\) 与 \(SU(2)\otimes SU(2)\) 局部同构，后者包含 \(SU(2)\otimes U(1)\)。因此，我们可以沿着下面这条子群链，另辟蹊径走到低能世界。</p>
+\[\begin{aligned}
+SO(10)&\to SO(6)\otimes SO(4)=SU(4)\otimes SU(2)\otimes SU(2)\\
+&\to SU(3)\otimes U(1)\otimes SU(2)\otimes U(1)\to SU(3)\otimes SU(2)\otimes U(1)
+\end{aligned}\tag{12}\]
+<p>同一个旋量 \(16^+\)，现在的分解跟式 (1) 大不相同了。</p>
+\[\begin{aligned}
+16^+&\to(4^+,2^+)\oplus(4^-,2^-)=(4,2,1)\oplus(4^*,1,2)\\
+&\to(3,2,1)\oplus(1,2,1)\oplus(3^*,1,2)\oplus(1,1,2)
+\end{aligned}\tag{13}\]
+<p>本章前面解释过，右手中微子可以从 \(SO(10)\) 的 \(126\) 获得很大的马约拉纳质量。这里有一道很好的群论练习，你应该能算出 \(126\) 在 \(SO(10)\to SO(6)\otimes SO(4)=SU(4)\otimes SU(2)\otimes SU(2)\to SU(3)\otimes SU(2)\otimes SU(2)\) 下如何分解。算完再往下读！</p>
+<p>或许我只须提醒你，\(126\) 是五指标反对称张量 \(T^{ABCDE}\)，具有自对偶性（或反自对偶性）。这里用 \(A=1,2,\ldots,10\) 表示 \(SO(10)\) 的矢量指标。把 \(A=\{a,i\}\) 分成两组，\(a=1,2,3,4,5,6\) 属于 \(SO(6)\)，\(i=7,8,9,10\) 属于 \(SO(4)\)，记住张量 \(T^{abcij}\) 的对偶性质，或许再查查式 (VII.1.66) 中的表，我们就得到如下分解。</p>
+\[\begin{aligned}
+126&\to(6,1)\oplus(15,4)\oplus(10,3)\oplus(10,3)\\
+&\to(6,1,1)\oplus(15,2,2)\oplus(10,3,1)\oplus(10^*,1,3)\\
+&\to(3^*,1,1)\oplus(3,1,1)\oplus(8,2,2)\oplus(3^*,2,2)\oplus(3,2,2)\oplus(1,2,2)\\
+&\quad\oplus(6,3,1)\oplus(3,3,1)\oplus(1,3,1)\oplus(6^*,1,3)\oplus(3^*,1,3)\oplus(1,1,3)
+\end{aligned}\tag{14}\]
+<span class="pageanchor" id="p559"></span>
+<p>第一行的 \(6\) 分别是 \(SO(6)\) 的 \([1]\) 和 \(SU(4)\) 的 \([2]\)，\(15\) 分别是 \([2]\) 和伴随表示 \((1,1)\)，\(10\) 分别是 \([3]\) 和 \(\{2\}\)。第三行里，在 \(SU(4)\to SU(3)\) 下，有 \(6\to3^*\oplus3\)，\(15\to8\oplus3^*\oplus3\oplus1\)，以及 \(10\to6\oplus3\oplus1\)。照例验算一下，\(126=1\cdot6+4\cdot15+3\cdot10+3\cdot10=3+3+32+12+12+4+2(18+9+3)\)。</p>
+<h2 id="sec11">习题</h2><a class="meta" href="book-68.html#sec31">查看本章习题选解 ↗</a>
+<ol>
+<li>一个给定的不可约表示对反常的贡献，由一个生成元乘以另外两个生成元的反对易子后所得的迹决定，即 \(\operatorname{tr}T^A\{T^B,T^C\}\)。这里 \(T^A\) 表示规范群 \(G\) 的一个生成元。证明当 \(G=SU(5)\) 时，\(5^*\) 和 \(10\) 的反常相互抵消。注意，对 \(SU(N)\)，我们可以不失一般性地把 \(A,B,C\) 取成相同的，这样反常就由一个生成元的三次方的迹（即 \(\operatorname{tr}T^3\)）决定。在物理学里，碰到个什么东西的三次方可不多见（见尾注 1），因而不可约表示之间要是有抵消，就很难说是偶然的了。</li>
+<li>证明除 \(SO(6)\) 外，\(SO(N)\) 的任何表示的反常都为零。为什么偏偏 \(SO(6)\) 是例外？</li>
+<li>算出三指标反对称表示 \(120\) 限制到 \(SO(4)\otimes SO(6)\) 时如何分解。</li>
+</ol>
+<h2 id="sec12">注释</h2>
+<ol>
+<li>没错，量子场论就是这么怪。见 <i>G Nut</i> <a href="iv-7.html">第 IV.7 章</a>。</li>
+<li>顺便说，你第一个猜想或许是 \(SU(6)\)，它有个 15 维不可约表示，由二指标反对称张量 \(\psi^{AB}\) 给出，其中 \(A,B=1,2,\ldots,6\)。可是，限制到它的自然子群 \(SU(5)\) 时，\(15\) 分解成 \(\psi^{\mu\nu}\) 和 \(\psi^{\mu6}\)，其中 \(\mu,\nu=1,2,\ldots,5\)，对应的是 \(10\) 和 \(5\)，而不是 \(10\) 和 \(5^*\)。</li>
+<li>霍华德·乔治告诉我，其实他发现 \(SO(10)\) 还在发现 \(SU(5)\) 之前。</li>
+<li>还记得吧，共轭旋量 \(16^-\) 分解成式 (1) 里各表示的共轭表示，\(16^-\to[1]\oplus[3]\oplus[5]=5\oplus10^*\oplus1\)。</li>
+<li>S. L. Glashow 和 M. Gell-Mann，<i>Ann. Phys.</i> <b>15</b>（1961），第 437 页。</li>
+<li>引起质子衰变的规范玻色子的质量与 \(M\) 密切相关。在量子场论里，规范玻色子质量越大，它的效应就越弱。（如<a href="ix-1.html">第 IX.1 章</a>所说，这就解释了为什么弱相互作用那么弱。）由于质子寿命的下限大得惊人（大约是宇宙现今年龄的 \(10^{20}\) 倍），\(M\) 必须非常大。在低能下，强、电磁和弱相互作用的耦合强度差别很大。只有到了三种耦合强度相仿的能标 \(M\)，才可能实现大统一。在量子场论中，耦合强度怎样随能标变化是已知的，也是可以计算的。关于这两点，可参阅任何一本现代量子场论教材，例如 <i>QFT Nut</i> 的第 VII 部分。</li>
+</ol>
+<div class="pager"><a href="ix-2.html">← IX.2</a><a href="index.html">全书目录</a><a href="ix-4.html">IX.4 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>IX.3 From SU(5) to SO(10)</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+function revealPart(){let d=document.getElementById(location.hash.slice(1));if(d?.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
+window.addEventListener('hashchange',revealPart);revealPart();
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

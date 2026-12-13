@@ -1,0 +1,153 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>家族之谜 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="index.html">全书目录</a>　/　IX.4</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">关于一家何以有三代的一点猜想</a><a href="#sec2">夸克和轻子也许是复合粒子</a><a href="#sec3">一个群、一个不可约表示的梦想</a><a href="#sec4">藏起多余的粒子</a><a href="#sec5">超色</a><a href="#sec6">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>IX.4</b>　 原书 560–564 页</div><h1>家族之谜</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<span class="pageanchor" id="p560"></span>
+<h2 id="sec1">关于一家何以有三代的一点猜想</h2>
+<p>现在，我要用一个深奥的谜来为这本群论书收尾。</p>
+<p>粒子物理学中有一个悬而未解的大难题，就是家族问题。大自然为什么要重复自己？夸克和轻子为什么会分成三代<sup>∗</sup>，即 \(\{\nu_e,e,u,d\}\)、\(\{\nu_\mu,\mu,c,s\}\) 和 \(\{\nu_\tau,\tau,t,b\}\)？</p>
+<p>我们把这一实验事实纳入现有理论的办法，只能用“可怜”二字来形容。我们把拉格朗日量中的费米子部分照抄三遍，对其中的道理一无所知。基本力统一了，基本费米子还没统一。三代同堂，惹出了一个纠缠不休的家庭问题。群论也许能提供解决办法，也许不能。</p>
+<p>还没谈到大统一，单在 \(SU(3)\otimes SU(2)\otimes U(1)\) 这一层次上，家族问题就已经让人困惑了。家族问题和大统一也许是两码事，也可能有着解不开的联系。我们不知道。</p>
+<p>有个很自然的办法，几乎是自己蹦出来的。引入一个家族群<sup>1</sup> \(F\)，让三代在这个群下按一个三维不可约表示变换，再把理论推广<sup>2</sup>到具有 \(SU(3)\otimes SU(2)\otimes U(1)\otimes F\) 对称性。大统一出现后，基于 \(SU(5)\otimes F\) 和 \(SO(10)\otimes F\) 的理论都有人探索过。这种办法压根儿没解释为什么恰好有三代，我们只是在找一个具有三维表示的 \(F\)。连续群和有限群都有人考虑过，你学到现在，群论知识肯定也够你来凑个热闹了。像 \(SO(3)\) 或 \(SU(3)\) 这样的连续群往往把限制加得太死。困难之一在于三代的质量相差悬殊，<sup>3</sup>这跟我们伟大的前辈海森堡和盖尔曼当年面临的情形很不一样。也许押宝在有限群上胜算更大。人们已经探索过好些有限群，譬如正四面体群。<sup>4</sup></p>
+<aside>∗ <a href="ix-1.html">第 IX.1 章</a>提到过这一点。</aside>
+<span class="pageanchor" id="p561"></span>
+<h2 id="sec2">夸克和轻子也许是复合粒子</h2>
+<p>还有一种可能，人们琢磨了很久，进展却不大。也许夸克和轻子并非基本粒子。果真如此，我们大概也可以期待群论在这里发挥作用，<sup>5</sup>或许有点像第 III、IV 部分讨论过的群论在原子态分类中所起的作用。</p>
+<p>身处计算机时代，我觉得很有意思，在 \(SO(10)\) 里，物质的基本组分竟是用五个比特编码的。我们心爱的电子由两个二进制串 \(+----\) 和 \(--+++\) 组成。于是一个诱人的可能性<sup>6</sup>浮现出来，也许夸克和轻子是由五种不同的基本费米性组分组成的。<sup>7</sup>我们构造复合粒子时，有某种组分就写个 \(+\)，没有就写个 \(-\)。例如，从<a href="ix-3.html">第 IX.3 章</a>给出的 \(Q\) 的表达式可以看出，第 1 种带电荷 \(-1\)，第 2 种不带电，第 3、4、5 种各带电荷 \(\tfrac13\)。换句话说，\(Q=-n_1+\tfrac13(n_3+n_4+n_5)\)，其中 \(n_j=\tfrac12(\varepsilon_j+1)\)。我们甚至可以设想一个多少有点具体的模型，把这些基本费米性组分束缚在一个磁单极子上。</p>
+<h2 id="sec3">一个群、一个不可约表示的梦想</h2>
+<p>是什么推动我们从 \(SU(3)\otimes SU(2)\otimes U(1)\) 成功走到了 \(SO(10)\)？是想把一代费米子统一到一个群 \(G\) 的单个不可约表示 \(R\) 里。现在我们不妨再多点雄心，顺着这个方向继续走。设想把已知三代的所有基本费米子统统放进一个群 \(\mathcal G\) 的单个不可约表示 \(\mathcal R\) 里，使得当我们把 \(\mathcal G\) 限制到它的子群 \(G\) 上时，这个不可约表示就分解成若干份 \(R\)。但愿恰好是三份，形式为 \(R\oplus R\oplus R\)，这样就再现了在自然界中看到的重复结构。</p>
+<p>把所有李代数浏览一遍就会发现，只有正交群的旋量表示才算接近<sup>∗</sup>我们想要的那种分解性质。<sup>8</sup>提醒你一下，旋量之所以能分解成旋量的直和，归根到底靠的是两个事实。（i）有克利福德代数，才有旋量表示。（ii）克利福德代数可以通过迭代来构造。</p>
+<p>其实，我们用二进制编码看世界的观点里，早就编码好了这种处理家族问题的办法。添上几个比特就行了，例如把 \(\lvert ++--+\rangle\) 推广为 \(\lvert ++--+\varepsilon_6\varepsilon_7\ldots\rangle\)。</p>
+<aside>∗ 想看看别的群会出什么岔子，不妨拿 \(SU(8)\) 的无迹反对称张量 \(T_\rho^{\mu\nu}\) 为例。按标准方式把 \(SU(8)\) 破缺到 \(SU(5)\)，使得 \(8\to 1+1+1+5\)。具体说，把指标集拆成 \(\mu=\{i,A\}\)，其中 \(i=1,2,\ldots,5\)，\(A=6,7,8\)。那么 \(T_\rho^{\mu\nu}\) 分解后，里面有 \(T_i^{AB}\)，相当于三份 \(SU(5)\) 的 \(5^*\)，还有 \(T_A^{ij}\)，相当于三份 \(SU(5)\) 的 \(10\)。这看起来倒是能解释观测到的三代，可惜还会冒出一堆我们不想要的、按 \(24\) 和 \(5\) 变换的费米子。当然，要是不怕牵强附会，还可以设法把这些多余的费米子藏起来，譬如赋予它们很大的质量。可是话又说回来，有了 \(SO(10)\)，我们对 \(SU(5)\) 已经没那么大信心了。</aside>
+<span class="pageanchor" id="p562"></span>
+<p>一种可能是来个“超统一”，建立一个 \(SO(18)\) 理论，把所有费米子都放进单个旋量表示 \(S^+=256^+\) 中。当 \(SO(18)\) 破缺到 \(SO(10)\otimes SO(8)\) 时，这个表示分解为</p>
+<p>\[256^+\to(16^+,8^+)\oplus(16^-,8^-)\tag{1}\]</p>
+<p>有好消息，也有坏消息。先说好消息。我们想要的 \(16^+\) 有了，而且重复出现了。坏消息呢？好东西来得太多<sup>∗</sup>了，想要三个，一下来了八个。还有更坏的消息。群论规定，我们还得收下一堆不想要的<sup>†</sup> \(16^-\)。</p>
+<p>摆在我们面前的有几种可能性，它们未必彼此排斥。（i）想从旋量表示得到重复的家族结构，这个念头也许彻头彻尾就错了。（ii）用旋量表示的想法是对的。这又有两种可能。（iia）也许我们迟早会看到按 \(16^-\) 变换的费米子。（iib）得想个办法把 \(16^-\) 费米子连同多出来的 \(16^+\) 费米子一起藏起来。<sup>9</sup></p>
+<h2 id="sec4">藏起多余的粒子</h2>
+<p>已知藏起粒子的办法有两种。一种在<a href="ix-3.html">第 IX.3 章</a>顺便提过，就是利用希格斯机制赋予多余的费米子很大的质量。这看起来有点儿为此专设，颇为牵强。也许能从大自然藏起夸克的手法中得到启发，找到更好的办法。</p>
+<p>夸克刚提出来时，物理学家普遍觉得这个想法不大可信。怎么就看不到这些带分数电荷的粒子呢？后来有人提出理论，认为夸克永远被禁闭着。<sup>‡</sup>由此产生了一条如今已被广泛接受的“教条”。在色 \(SU(3)\) 力的作用下，凡是不按色单态变换的态，都无法脱身而独立存在。例如，上夸克按 \(3\) 变换，就无法单独存在而被观测到。同样，反下夸克按 \(3^*\) 变换，也无法单独存在。可是，由于 \(3\otimes 3^*=1\oplus 8\)（这你在第 IV、V 部分已经学过），一个上夸克和一个反下夸克组成的、按 \(1\) 变换的束缚态就可以存在。它其实就是带正电的 π 介子 \(\pi^+\)。你看，群论又一次唱了主角。再举个例子，由两个上夸克和一个下夸克组成的质子之所以能存在，是因为 \(3\otimes 3\otimes 3\) 包含 \(1\)。简而言之，只有在色 \(SU(3)\) 变换下保持不变的物体（有时称为无色物体）才能单独存在。<sup>§</sup></p>
+<p>按照这幅图景，我们观测到的强相互作用，譬如 π 介子和核子之间的强相互作用（<a href="v-1.html">第 V.1 章</a>讨论过），不过是强大色力的一抹淡影。打个粗略（却颇易误导人<sup>10</sup>）的比方，假如电力比实际强得多，那也许只有电中性的原子和分子才能存在。<span class="pageanchor" id="p563"></span>电离阈值可能高得根本达不到。那样一来，我们观测到的原子、分子之间的相互作用就只不过是背后那股电力的影子。</p>
+<aside>∗ 相比之下，\(SO(14)\) 只会给出两个 \(16^+\)，又太少了。</aside>
+<aside>† \(16^-\) 给出的场，其手征性与观测到的场相反。不过，就我们所知，说不定一拐弯就会碰上它们。</aside>
+<aside>‡ 我在<a href="v-2.html">第 V.2 章</a>已经提到过夸克禁闭。</aside>
+<aside>§ 还有别的办法把粒子藏起来吗？</aside>
+<h2 id="sec5">超色</h2>
+<p>我们盼望大自然再次向理论物理学家施展她那传说中的仁慈，让同一招用上两回。从 \(SO(10+4k)\) 出发，把它破缺到 \(SO(10)\otimes SO(4k)\)。假定 \(SO(4k)\) 的某个子群一直到低能都保持不破缺（正如色 \(SU(3)\) 一直到低能都不破缺<sup>11</sup>），因而产生一种类似于强大色力的力，就叫它超色力吧。那么我们预期，只有在超色群下按单态变换的费米子才能单独存在。<sup>12</sup></p>
+<p>关键在于，\(SO(4k)\) 的两个旋量 \(S^\pm\) 在超色子群下的分解可以大不相同，因而所含的超色单态数目也会不同。举个例子就清楚了。正如我们在<a href="vii-1.html">第 VII.1 章</a>学过的，群论告诉我们，\(SO(8m)\) 的两个旋量 \(S^\pm\) 都是实的，所以当把 \(SO(8m)\) 限制到 \(SU(4m)\) 上时，两者的分解一般会有所不同。特别地，在 \(SO(8)\to SU(4)\) 下，\(8^+\to 1\oplus 6\oplus 1\)，而 \(8^-\to 4\oplus 4^*\)。这样一来，低能世界里就会留下两个 \(16^+\)，一个 \(16^-\) 也没有。</p>
+<p>在魅力十足的群的万神殿里，许多人认为 \(SO(8)\) 最美。但愿大自然也喜欢它。无论如何，\(SO(8)\) 的邓肯图<sup>∗</sup>对称得出奇，有三重对称性，缘由在于两个旋量 \(8^\pm\) 和矢量 \(8_v\) 的维数相同。（方程 \(2^{n-1}=2n\) 的唯一解是 \(n=4\)。）这个代数容许一种变换，<sup>†</sup>把 \(8^+\)、\(8^-\) 和 \(8_v\) 这三个表示循环地转成彼此。</p>
+<p>事实上，按“自然”的方式把 \(SO(6)=SU(4)\) 嵌入 \(SO(8)\) 时（八根笛卡儿坐标轴中有两根保持不动），矢量分解为 \(8_v\to 6\oplus 1\oplus 1\)，而 \(8^\pm\to 4\oplus 4^*\)。于是，上面用过的嵌入（在这个嵌入下，\(8^+\to 6\oplus 1\oplus 1\)，而 \(8^-\to 4\oplus 4^*\)，\(8_v\to 4\oplus 4^*\)）可以理解成先作自然嵌入，再施一个外自同构。不严格地说，上述嵌入里的旋量 \(8^+\)，暗地里就是自然嵌入里的矢量。换句话说，要得到我们想要的嵌入，只须在自然嵌入之后再“拧”一下。</p>
+<p>现在我们可看出来怎样得到三代了。把 \(SO(6)\) 进一步破缺到超色群 \(SO(5)=Sp(4)\)，使得 \(8^+\to 5\oplus 1\oplus 1\oplus 1\)。\(5\) 被 \(SO(5)\) 禁闭，给我们留下三个 \(SO(5)\) 单态，它们都按 \(SO(10)\) 的 \(16^+\) 变换。与此同时，\(8^-\to 4\oplus 4^*\)，那些 \(16^-\) 仍被禁闭着。</p>
+<p>麻烦在于，谁也拦不住我们说，\(SO(5)\) 进一步破缺到超色群 \(SO(4)=SU(2)\otimes SU(2)\)，使得 \(8^+\to 4\oplus 1\oplus 1\oplus 1\oplus 1\)。我们就有了四代。再走一步，让 \(SO(4)\to SO(3)=SU(2)\)，就有了五代。</p>
+<aside>∗ 见图 VI.5.8。</aside>
+<aside>† 我们的好朋友术语老兄告诉我们，这叫作外自同构。</aside>
+<span class="pageanchor" id="p564"></span>
+<p>于是，我们这个挺有意思的群论小游戏，玩到最后给出的预言是，视 \(SO(8)\) 破缺到<sup>13</sup> \(SO(6)\)、\(SO(5)\)、\(SO(4)\) 还是 \(SO(3)\) 而定，\(16^+\) 分别有两代、三代、四代或五代。可惜，我们对对称性破缺的动力学所知实在太少，没法再多说什么。这就好比我们对经典力学掌握得太差，连一个滚动的小球最后会停在哪里都预言不了，只能把各种可能性罗列一番。</p>
+<p>写到全书末尾，盼望大自然再发一次善心，总觉得挺应景。我在这本书的好几处，还有在我的科普书里，都谈到过大自然的仁慈。说起来，物理学史差不多就是一连串的新手好运。我们有机会先拿经典力学练练手，再去对付量子力学，先拿麦克斯韦理论练练手，再去对付杨–米尔斯理论，诸如此类。在群论上，大自然也像一位和蔼的老师，先把 \(SO(3)\) 展示给我们看，然后是 \(SU(2)\)。学完了 \(SU(2)\) 和 \(SO(3)\)，我们升上一级，学起了 \(SO(4)=SU(2)\otimes SU(2)\)，随后就能进军 \(SO(3,1)\) 和 \(SU(3)\) 了。想象一下，假如我们身处另一个宇宙，头一天就劈头盖脸砸来一个 \(SO(9)\)，那会怎样？再想象一下，假如我们碰到的第一个内部对称群不是海森堡的 \(SU(2)\)，而是比如说 \(G(2)\) 或 \(E(8)\)，又会怎样？大自然牵着我们的手，让我们先拿二维或三维表示练练基本功，再去学更大的不可约表示。</p>
+<p>大自然是仁慈的。</p>
+<h2 id="sec6">注释</h2>
+<ol>
+<li>有关家族群的文献如今已浩如烟海。早期论文之一是 F. Wilczek 和 A. Zee，Phys. Rev. Lett. 42 (1979)，第 421 页。</li>
+<li>群 \(F\) 可以取为规范群，也可以不取为规范群。两种可能都有人考虑过。</li>
+<li>据说费曼曾说过：“想出名吗？想当国王吗？想要比诺贝尔奖更大的奖赏吗？那就把质量问题解决了吧。”</li>
+<li>E. Ma 和合作者一直提倡这个想法（见 E. Ma 和 G. Rajasekaran，Phys. Rev. D 64 (2001) 113012；E. Ma，Mod. Phys. Lett. A 17 (2002)，第 289 页；hep-ph/0508099，以及其中所引文献）。你也许还记得第 II、IV 部分讲过，这个群有许多吸引人的特点。比如，它有三个互不等价的一维表示，这一点或许就与此有关。</li>
+<li>这方面也有大量文献。关于利用 \(SU(2)\) 把中微子构造成复合粒子的一次猜想性尝试，见 P. Kovtun 和 A. Zee，Phys. Lett. B 640 (2006)，第 37–39 页。</li>
+<li>详见 F. Wilczek 和 A. Zee，Phys. Rev. D 25 (1982)，第 553 页，第 IV 节。</li>
+<li>回想一下<a href="vii-1.html">第 VII.1 章</a>附录 3 中怎样用费米子描述 \(SO(2n)\) 旋量。</li>
+<li>盖尔曼、拉蒙和斯兰斯基，以及维尔切克和徐一鸿，分别独立地注意到，旋量在群限制到子群时的分解性质，极易使人联想到观测到的重复出现的家族结构。另有一些作者也研究过用旋量表示来统一费米子。见上述 F. Wilczek 和 A. Zee 的论文所引文献。</li>
+<li>关于这方面的一项近期进展，见 Y. BenTov 和 A. Zee，arXiv:1505.04312。</li>
+<li>单举一点，静电势遵从 \(V(r)\propto -1/r\)，而理论上认为夸克之间的禁闭势随 \(r\) 线性增长。</li>
+<li>其实一直到能量为零都是如此。</li>
+<li>这幅总体图景是盖尔曼、拉蒙和斯兰斯基提出的。</li>
+<li>不过要注意，这些正交子群并非按标准方式嵌入 \(SO(8)\) 的。</li>
+</ol>
+<div class="pager"><a href="ix-3.html">← IX.3</a><a href="index.html">全书目录</a><a href="book-66.html">后记 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>IX.4 The Family Mystery</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+function revealPart(){let d=document.getElementById(location.hash.slice(1));if(d?.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
+window.addEventListener('hashchange',revealPart);revealPart();
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

@@ -1,0 +1,187 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从群论看膨胀的宇宙 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="index.html">全书目录</a>　/　VIII.3</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">日常所见的球面是个陪集流形</a><a href="#sec2">指数膨胀宇宙背后的群论</a><a href="#sec3">把 \(SO(d,1)/SO(d-1,1)\) 具体写出来</a><a href="#sec4">陪集流形上坐标的选择与观测天文学家</a><a href="#sec5">附录　亥姆霍兹的非凡洞见</a><a href="#sec6">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>VIII.3</b>　 原书 523–527 页</div><h1>从群论看膨胀的宇宙</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<span class="pageanchor" id="p523"></span>
+<p>天哪，哪怕把我关在一只果壳里，我也可以自封为无限空间之王——要是我不做噩梦的话。</p>
+<p>——哈姆雷特对罗森格兰兹和吉尔登斯吞说</p>
+<h2 id="sec1">日常所见的球面是个陪集流形</h2>
+<p>早在<a href="iv-7.html">第 IV.7 章</a>，我们就学过，\(S^1\) 和 \(S^3\) 都是群流形，而我们日常熟悉的球面 \(S^2\) 却是个陪集流形，\(S^2=SO(3)/SO(2)\)。要想回忆一下怎么用陪集来构造流形，你不妨重温<a href="iv-7.html">第 IV.7 章</a>的讨论。不过，要有个简单直观的认识倒也容易。</p>
+<p>任取一个基准点，比方说南极。要把它转到球面上任意一点，比方说你最喜欢的城市，你可以先绕 \(x\) 轴旋转，把南极移到合适的纬度，再绕 \(z\) 轴旋转，把它移到合适的经度。换句话说，刻画这两次旋转的两个角就能刻画球面上任意一点。陪集流形 \(G/H\) 的维数等于 \(G\) 的生成元数（\(SO(3)\) 有三个）减去 \(H\) 的生成元数（\(SO(2)\) 有一个）。</p>
+<p>具体说来，\(SO(3)\) 的一般元素可以写成 \(e^{i\phi J_z}e^{i\theta J_x}e^{i\psi J_z}\)。让这个旋转作用在南极上，角 \(\psi\) 就消失了（它被“商掉”或“模掉”了），球面上的一般点由 \(\theta\) 和 \(\phi\) 刻画。第一次旋转 \(R_z(\psi)\) 对应于 \(SO(3)/SO(2)\) 中的分母 \(SO(2)\)，可以略去。</p>
+<p>有一点请记住，后面还用得着。选取“双参数合成旋转” \(e^{i\phi J_z}e^{i\theta J_x}\) 时，我们有相当大的自由，只要右边的旋转不绕 \(z\) 轴，而且两次旋转不绕同一根轴就行。我们可以选 \(e^{i\phi J_y}e^{i\theta J_x}\)，或 \(e^{i\phi(J_x+J_y)}e^{i\theta J_x}\)，或 \(e^{i\phi(J_x+J_y)}e^{i\theta(J_x-J_y)}\)，还可以有无数种别的选法。通常那种选法之所以方便，只是因为这时 \(\theta\) 和 \(\phi\) 恰好对应于球坐标。</p>
+<p>以上算是把<a href="iv-7.html">第 IV.7 章</a>的讨论匆匆回顾了一遍（从概念上说，还可以追溯到<a href="i-2.html">第 I.2 章</a>首次介绍陪集的时候）。换个角度来看，想象我们就住在南极。那么，南极这一点上我们所在的局部<span class="pageanchor" id="p524"></span>平直空间的不变群，正是构造陪集流形时出现在分母上的 \(SO(2)\)。</p>
+<p>既然我们所在的局部平直时空的不变群是洛伦兹群 \(SO(3,1)\)，我们自然就想看看陪集流形 \(SO(4,1)/SO(3,1)\)。奇妙的是，这竟把我们引向了一个膨胀的宇宙，跟我们生活的宇宙极为相似。</p>
+<p>本章的目的就在于研究流形<sup>1</sup> \(SO(4,1)/SO(3,1)\)。类比欧几里得球面 \(SO(3)/SO(2)\)，我们不妨称之为闵可夫斯基球面。</p>
+<h2 id="sec2">指数膨胀宇宙背后的群论</h2>
+<p>让我们稍稍推广一下，讨论 \(\mathrm{dS}^d\equiv SO(d,1)/SO(d-1,1)\)，也就是所谓的 \(d\) 维德西特时空。（陪集流形的维数等于 \(SO(d,1)\) 和 \(SO(d-1,1)\) 的生成元数之差，即 \(\tfrac12(d+1)d-\tfrac12 d(d-1)=d\)。）我们照着 \(S^d=SO(d+1)/SO(d)\) 的样子来做。说到底，无非是求各位通融一下，“都是朋友，几个正负号又算得了什么呢？”</p>
+<p>想象一下由下式定义的 \((d+1)\) 维闵可夫斯基时空<sup>2</sup></p>
+\[
+ds^2=\eta_{MN}\,dX^M dX^N=-(dX^0)^2+\sum_{i=1}^{d-1}(dX^i)^2+(dX^d)^2 \tag{1}
+\]
+<p>这里指标 \(M\) 和 \(N\) 遍取 \(0,1,2,\ldots,d\)。我们把指标的取值范围按时间和空间分开，写成 \(M=(0,i,d)\)，其中指标 \(i=1,2,\ldots,d-1\) 共有 \(d-1\) 个可能的取值。（对于 \(d=4\) 的现实世界，我们因而是在 \((4+1)=5\) 维闵可夫斯基时空里做文章。）</p>
+<p>考虑这个 \((d+1)\) 维时空中由下式定义的 \(d\) 维流形</p>
+\[
+\eta_{MN}X^M X^N=-(X^0)^2+\sum_{i=1}^{d-1}(X^i)^2+(X^d)^2=1 \tag{2}
+\]
+<p>如前所述，可以把它想成一个闵可夫斯基单位球面。它在 \(SO(d,1)\) 作用下保持不变（正如由 \(X^2+Y^2+Z^2=1\) 定义的欧几里得单位球面 \(S^2\) 在 \(SO(3)\) 作用下保持不变一样）。其实，你早在<a href="i-3.html">第 I.3 章</a>就认识 \(SO(d,1)\) 的李代数了。用这里的记号写出来就是</p>
+\[
+[J_{MN},J_{PQ}]=i(\eta_{MP}J_{NQ}+\eta_{NQ}J_{MP}-\eta_{NP}J_{MQ}-\eta_{MQ}J_{NP}) \tag{3}
+\]
+<p>和 \(S^2=SO(3)/SO(2)\) 的例子一样，在式（2）定义的闵可夫斯基单位球面上选一个参考点，比如 \(X_*=(0,\vec 0,1)\)。它在 \(SO(d-1,1)\) 作用下保持不变，这个群就是所有不动第 \(d\) 根坐标轴的变换的集合。再让 \(SO(d,1)\) 作用在 \(X_*\) 上，我们就能描出整个陪集流形。</p>
+<h2 id="sec3">把 \(SO(d,1)/SO(d-1,1)\) 具体写出来</h2>
+<p>从某种意义上说，故事讲到这里就完了。不过，和 \(S^2\) 的情形一样，我们的目标是选一套方便的坐标，就像熟悉的球坐标那样。为了<span class="pageanchor" id="p525"></span>便于叙述，最好给生成元 \(J_{MN}\) 起些名字。（对 \(S^2\) 来说，这一步我们不知不觉就做了，因为 \(J_x\)、\(J_y\) 和 \(J_z\) 这几个名字差不多从小就烙在我们脑子里了。）且慢，<a href="viii-2.html">第 VIII.2 章</a>讨论共形代数时，不就有一套现成的名字吗？有 \(P\)、\(K\) 和 \(D\)（分别是平移、共形变换和伸缩的生成元），还有洛伦兹变换的生成元。虽说这里不讨论共形变换，这些名字倒是可以白拿来用。</p>
+<p>有一点小麻烦。<a href="viii-2.html">第 VIII.2 章</a>讲的是 \(SO(d,2)\)，这里打交道的却是 \(SO(d,1)\)。不过大家都是成年人了，指标范围这么一点小调整，总还应付得来吧。如前所述，我们把指标 \(M\) 分成 \(M=(0,i,d)\)，其中 \(i=1,2,\ldots,d-1\)。</p>
+<p>现在来逐一认认 \(SO(d,1)\) 的 \(\tfrac12(d+1)d\) 个生成元。首先有旋转生成元 \(J_{ij}\)。接着回忆<a href="viii-2.html">第 VIII.2 章</a>，\(P\) 和 \(K\) 是 \(J_{i0}\) 和 \(J_{d,i}\) 的两个彼此正交的线性组合（记号已按这里的需要作了调整）。于是记</p>
+\[
+P_i\equiv J_{i0}+J_{d,i},\qquad K_i\equiv J_{i0}-J_{d,i},\qquad D\equiv J_{d,0} \tag{4}
+\]
+<p>那么，举例来说，\([P_i,P_j]=[J_{i0}+J_{d,i},J_{j0}+J_{d,j}]=i(-J_{ij}+J_{ij}-\delta_{ij}D+\delta_{ij}D)=0\)。注意，为了得到这个熟悉的结果，我们得把平移 \(P_i\) 定义为沿第 \(i\) 个方向的推动与 \((d,i)\) 平面内的旋转的线性组合。再举一例，\([D,P_i]=[J_{d,0},J_{i0}+J_{d,i}]=-i(J_{d,i}-J_{0i})=-iP_i\)。</p>
+<p>由于这里的背景与<a href="viii-2.html">第 VIII.2 章</a>不同（而且这里还带上了因子 \(i\)），我们把 \(SO(d,1)\) 代数列在下面。你也可以从式（3）推导出来。</p>
+\[
+\begin{aligned}
+&[P_i,P_j]=0,\qquad [K_i,K_j]=0,\\
+&[D,P_i]=-iP_i,\qquad [D,J_{ij}]=0,\qquad [D,K_i]=iK_i,\\
+&[J_{ij},P_k]=i(\delta_{ik}P_j-\delta_{jk}P_i),\qquad [J_{ij},K_k]=i(\delta_{ik}K_j-\delta_{jk}K_i),\\
+&[P_i,K_j]=2i\delta_{ij}D-2iJ_{ij}
+\end{aligned}\tag{5}
+\]
+<p>也许值得强调一下，<a href="viii-2.html">第 VIII.2 章</a>的 \(SO(d,2)\) 代数有两个时间坐标，这里的 \(SO(d,1)\) 代数却只有一个。我们只不过借用一下 \(D\)、\(P\)、\(K\) 和 \(J\) 这些名字。</p>
+<p>这些生成元线性地作用于嵌入坐标 \(X^M\)。和<a href="iii-3.html">第 III.3 章</a>一样，它们的作用可以表示为 \(J_{MN}=i(X_M\partial_N-X_N\partial_M)\)。因此，每个生成元都由一个 \((d+1)\times(d+1)\) 矩阵表示。如前所述，我们把指标按 \((0,\{i\},d)=(0,1,2,\ldots,d-1,d)\) 的顺序排列。比如，沿第 \(d\) 个方向的推动 \(D\equiv J_{d,0}\) 就表示为</p>
+\[
+D=i\left(\begin{array}{c|c|c}0&0&-1\\\hline 0&0&0\\\hline -1&0&0\end{array}\right) \tag{6}
+\]
+<p>这套记号的意思是，沿着对角线看，左上角的 \(0\) 表示一个元素为 \(0\) 的 \(1\times1\) 矩阵，中央的 \(0\) 表示一个<span class="pageanchor" id="p526"></span>所有元素都等于 \(0\) 的 \((d-1)\times(d-1)\) 矩阵，最后，右下角的 \(0\) 又表示一个元素为 \(0\) 的 \(1\times1\) 矩阵。对生成元 \(D\) 取指数，得到群元素</p>
+\[
+e^{iDt}=\left(\begin{array}{c|c|c}\cosh t&0&\sinh t\\\hline 0&I&0\\\hline \sinh t&0&\cosh t\end{array}\right) \tag{7}
+\]
+<p>换句话说，这是一个 \((d+1)\times(d+1)\) 矩阵，中央嵌着一个 \((d-1)\times(d-1)\) 单位矩阵。这无非是沿第 \(d\) 个方向的推动，其余 \(d-1\) 个空间坐标一概不动。</p>
+<p>类似地，我们有</p>
+\[
+\vec P\cdot\vec x=i\left(\begin{array}{c|c|c}0&\vec x^{\,T}&0\\\hline \vec x&0&\vec x\\\hline 0&-\vec x^{\,T}&0\end{array}\right) \tag{8}
+\]
+<p>矩阵中的 \(\vec x\) 应理解为一个 \((d-1)\) 维列矢量（所以 \(\vec x^{\,T}\) 是一个 \((d-1)\) 维行矢量）。（注意，\(\vec P\cdot\vec x\) 是推动和旋转的线性组合，因而可以说，它的左上角是对称的，右下角是反对称的。）取指数，你会得到</p>
+\[
+e^{i\vec P\cdot\vec x}=\left(\begin{array}{c|c|c}1+\tfrac12\vec x^{\,2}&\vec x^{\,T}&\tfrac12\vec x^{\,2}\\\hline \vec x&I&\vec x\\\hline -\tfrac12\vec x^{\,2}&-\vec x^{\,T}&1-\tfrac12\vec x^{\,2}\end{array}\right) \tag{9}
+\]
+<aside>译注：式（8）和式（9）照原书排印。要使式（8）取指数后得到式（9），式（8）右端矩阵前的 \(i\) 应为 \(-i\)。</aside>
+<p>注意 \((\vec P\cdot\vec x)^3=0\)，所以指数级数到有限项就终止了。请你验证 \(e^{i\vec P\cdot\vec x}e^{i\vec P\cdot\vec y}=e^{i\vec P\cdot(\vec x+\vec y)}\)。</p>
+<h2 id="sec4">陪集流形上坐标的选择与观测天文学家</h2>
+<p>我们选定的参考点 \(X_*=(0,\vec 0,1)\) 在 \(J_{ij}\) 和 \(J_{i0}=\tfrac12(P_i+K_i)\) 的作用下不动。因此，仿照普通球面上的一般旋转 \(e^{i\phi J_z}e^{i\theta J_x}e^{i\psi J_z}\)，我们可以把由 \(J_{ij}\) 和 \((P_i+K_i)\) 生成的变换放在右边。它们什么事也不干。至于左边真正干活的旋转 \(e^{i\phi J_z}e^{i\theta J_x}\)，如前所述，这里与之相应的变换有无数种选法。不同的选择对应于德西特时空 \(\mathrm{dS}^d\) 上不同的坐标。</p>
+<p>有了事后诸葛亮的先见之明，我们就选 \(e^{i\vec P\cdot\vec x}e^{iDt}\)。马上就会看到，参数 \(\vec x\) 和 \(t\) 恰好就是观测天文学家所说的膨胀宇宙中的空间和时间。剩下的事无非是把式（7）和式（9）代进去，看看 \(X_*\) 映到了哪里。</p>
+<span class="pageanchor" id="p527"></span>
+\[
+X=(gX_*)=e^{i\vec P\cdot\vec x}e^{iDt}(0,\vec 0,1)=\left(\sinh t+\tfrac12 e^t\vec x^{\,2},\,e^t\vec x,\,\cosh t-\tfrac12 e^t\vec x^{\,2}\right) \tag{10}
+\]
+<p>由式（10）直接计算可得</p>
+\[
+\begin{aligned}
+ds^2&=\eta_{MN}\,dX^M dX^N=-(dX^0)^2+\sum_i(dX^i)^2+(dX^d)^2\\
+&=-dt^2+e^{2t}d\vec x^{\,2}
+\end{aligned}\tag{11}
+\]
+<p>看过这番群论推导，最后的结果如此简单，我们也就不至于那么吃惊了。</p>
+<p>我们一眼就认出，这是空间平直、按指数膨胀的宇宙的度规。空间是欧几里得的，描述它的是由勾股定理给出的 \(d\vec x^{\,2}\) 乘上尺度因子 \(e^{2t}\)，所以空间中任意两点间的距离都按 \(e^t\) 增长。</p>
+<p>前面我提过，这个度规能很好地近似描述我们观测到的宇宙。用群论的话来说，给一个事件赋予坐标 \((t,\vec x)\)，就是用群元素 \(g(t,\vec x)=\exp(i\vec P\cdot\vec x)\exp(iDt)\) 来标记它。要把闵可夫斯基球面上的参考点 \(X_*\) 移到这个事件上，需要的正是这个群元素。</p>
+<h2 id="sec5">附录　亥姆霍兹的非凡洞见</h2>
+<p>1876 年，亥姆霍兹就用陪集流形的语言认识到<sup>3</sup>，空间可以是欧几里得的、球面的或双曲的。想象我们生活在 19 世纪末（而且跟亥姆霍兹一样聪明）。那么，从两条经验事实出发，我们就能得出这三种可能性。空间的各向同性意味着空间具有 \(G/SO(3)\) 的形式。空间是三维的，意味着 \(G\) 必须有 \(3+3\) 个生成元。有六个生成元的李群有三个，分别是 \(G=E(3)\)（即由旋转和平移组成的欧几里得群）、\(G=SO(4)\) 和 \(G=SO(3,1)\)。由此得到的流形 \(G/SO(3)\) 分别对应于欧几里得空间、球面空间和双曲空间。注意，早在狭义相对论问世之前很久，洛伦兹群就在这里登场了！</p>
+<p>现在把这番讨论推广到时空。我们知道，时空具有洛伦兹不变性，而且是四维的。因此，如果时空是均匀的，它就应当具有 \(G/SO(3,1)\) 的形式，其中 \(G\) 有 \(6+4=10\) 个生成元。这里同样有三种可能，即 \(G=E(3,1)\)（也就是由洛伦兹变换和平移组成的庞加莱群）、\(G=SO(4,1)\) 和 \(G=SO(3,2)\)。由此得到的流形 \(G/SO(3,1)\) 分别对应于闵可夫斯基时空、德西特时空和反德西特时空。这里没有讨论反德西特时空，请读者自己推导一下，或者查查资料。<sup>4</sup></p>
+<h2 id="sec6">注释</h2>
+<aside>
+<ol>
+<li>这里的内容以 S. Deser 和 A. Waldron 的工作为基础。</li>
+<li>这部分内容改编自《G Nut》第 IX.10 章附录 1。引力理论中，度规取 \(\eta_{00}=-1,\ \eta_{ij}=+1\) 几乎已成惯例（见《G Nut》第 866 页），所以我们把 \(\eta\) 的整体符号反了过来。这里我又要搬出爱默生了。</li>
+<li>H. Helmholtz，《几何公理的起源和意义》（“The Origin and Meaning of Geometrical Axioms”），《Mind》第 1 卷第 3 期（1876 年 7 月），第 301–321 页，http://www.jstor.org/stable/2246591。</li>
+<li>可参阅《G Nut》第 IX.11 章。</li>
+</ol>
+</aside>
+<div class="pager"><a href="viii-2.html">← VIII.2</a><a href="index.html">全书目录</a><a href="ix-1.html">IX.1 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>VIII.3 The Expanding Universe from Group Theory</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+function revealPart(){let d=document.getElementById(location.hash.slice(1));if(d?.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
+window.addEventListener('hashchange',revealPart);revealPart();
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

@@ -55,7 +55,7 @@ div.entry span{color:var(--muted)}
 :target{scroll-margin-top:12px}
 @media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
 </style>
-<header><div class="bar"><b><a href="./">全书目录</a>　/　IV.i3</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<header><div class="bar"><b><a href="index.html">全书目录</a>　/　IV.i3</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
 <main id="top"><nav aria-label="章节目录"><a href="#sec1">欧几里得群 \(E(2)\)</a><a href="#sec2">平面的李代数</a><a href="#sec3">欧几里得代数的无穷维表示</a><a href="#sec4">欧几里得群的无穷维表示</a><a href="#sec5">诱导表示</a><a href="#sec6">习题</a><a href="#sec7">注释</a></nav><article>
 <div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
 <div class="meta"><b>IV.i3</b>　 原书 295–298 页</div><h1>群论与特殊函数</h1>
@@ -125,7 +125,7 @@ D^{(p)}(\theta,\vec a)_{m'm}&\equiv\langle pm'|g(R,\vec a)|pm\rangle=\langle pm'
 <p>这样一来，式（10）中的矩阵元 \(\langle pm'|e^{-iaP_1}|pm\rangle\) 最终就由一个对角度的积分给出。正如你所料，这个积分恰好就是贝塞尔函数的积分表示，即 \(J_n(z)=\int_0^{2\pi}\frac{d\phi}{2\pi}\,e^{i(n\phi-z\sin\phi)}\)。</p>
 <p>要是我告诉你，研究三维欧几里得空间的不变群 \(E(3)\) 会把我们引向令人望而生畏的球贝塞尔函数，你大概也不会觉得意外。</p>
 <p>我相信，经过这番简短的讨论，你已经领会到特殊函数与群论的联系究竟是怎么来的了。</p>
-<h2 id="sec6">习题</h2>
+<h2 id="sec6">习题</h2><a class="meta" href="book-68.html#sec17">查看本章习题选解 ↗</a>
 <ol>
 <li>证明 \(3\times3\) 矩阵 \(D(R,\vec a)=\begin{pmatrix}R&\vec a\\0&1\end{pmatrix}\) 给出 \(E(2)\) 的一个三维表示，其中 \(R\) 是相应的 \(2\times2\) 的 \(SO(2)\) 矩阵。注意，这个表示虽是有限维的，却显然不是幺正的。</li>
 <li>确定式（12）中的 \(c_m\)。</li>
@@ -134,7 +134,7 @@ D^{(p)}(\theta,\vec a)_{m'm}&\equiv\langle pm'|g(R,\vec a)|pm\rangle=\langle pm'
 <aside>1. 这里我们沿用 W.-K. Tung 在《物理学中的群论》（<i>Group Theory in Physics</i>）第 9 章中的处理方法。</aside>
 <aside>2. 例如 J. D. Talman，《特殊函数》（<i>Special Functions</i>），Benjamin，1968 年。</aside>
 <aside>3. 例如圆柱形波导中的电磁波。参见任一本电磁学教材。</aside>
-<div class="pager"><a href="iv-i2.html">← IV.i2</a><a href="./">全书目录</a><a href="iv-i4.html">IV.i4 →</a></div>
+<div class="pager"><a href="iv-i2.html">← IV.i2</a><a href="index.html">全书目录</a><a href="iv-i4.html">IV.i4 →</a></div>
 <footer>原著 © 2016 Princeton University Press · <i>IV.i3 Group Theory and Special Functions</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
 </article></main>
 <script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
@@ -154,6 +154,8 @@ for(const h of document.querySelectorAll('article h2')){
 }
 for(const t of document.querySelectorAll('article .katex-display .tag')){
 const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+function revealPart(){let d=document.getElementById(location.hash.slice(1));if(d?.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
+window.addEventListener('hashchange',revealPart);revealPart();
 if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
 const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
 function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}

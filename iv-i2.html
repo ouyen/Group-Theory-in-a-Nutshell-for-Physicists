@@ -55,7 +55,7 @@ div.entry span{color:var(--muted)}
 :target{scroll-margin-top:12px}
 @media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
 </style>
-<header><div class="bar"><b><a href="./">全书目录</a>　/　IV.i2</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<header><div class="bar"><b><a href="index.html">全书目录</a>　/　IV.i2</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
 <main id="top"><nav aria-label="章节目录"><a href="#sec1">晶格中的杂质原子</a><a href="#sec2">用特征标求不可约表示的分解</a><a href="#sec3">对称性破缺</a><a href="#sec4">习题</a><a href="#sec5">注释</a></nav><article>
 <div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
 <div class="meta"><b>IV.i2</b>　 原书 292–294 页</div><h1>晶场劈裂</h1>
@@ -111,7 +111,7 @@ Z_3&4&(132)&1&\omega^*&\omega&0&-1&1&0&-1&1&0\\
 <p>插曲 IV.i1 里其实已经暗含了 \(j=4\) 的分解。我们得到 \(\mathbf9\to\mathbf3\oplus\mathbf3\oplus\mathbf1\oplus\mathbf1'\oplus\mathbf1''\)。顺便说一句，\(\mathbf1'\) 和 \(\mathbf1''\) 互为复共轭，所以应该仍然简并。再验算一下，\(9^2+3=84=7(12)\)，而 \(2^2+1^2+1^2+1^2=7\)。你不妨再挑几种情形算着玩玩。</p>
 <h2 id="sec3">对称性破缺</h2>
 <p>这番讨论的意义远远超出了固体物理学中晶场劈裂的范畴。对称群破缺到一个子群这一概念，在物理学的许多领域都起着关键作用。在第五篇中，我们将探讨当对称性破缺到海森堡的 \(SU(2)\) 时，盖尔曼的 \(SU(3)\) 的不可约表示如何分解。</p>
-<h2 id="sec4">习题</h2>
+<h2 id="sec4">习题</h2><a class="meta" href="book-68.html#sec16">查看本章习题选解 ↗</a>
 <ol>
 <li>求 \(j=5\) 的表示的分解。</li>
 <li>求 \(j=6\) 的表示的分解。</li>
@@ -124,7 +124,7 @@ Z_3&4&(132)&1&\omega^*&\omega&0&-1&1&0&-1&1&0\\
 <li>见 M. Tinkham，<i>Group Theory and Quantum Mechanics</i>（《群论与量子力学》）。</li>
 </ol>
 </aside>
-<div class="pager"><a href="iv-i1.html">← IV.i1</a><a href="./">全书目录</a><a href="iv-i3.html">IV.i3 →</a></div>
+<div class="pager"><a href="iv-i1.html">← IV.i1</a><a href="index.html">全书目录</a><a href="iv-i3.html">IV.i3 →</a></div>
 <footer>原著 © 2016 Princeton University Press · <i>IV.i2 Crystal Field Splitting</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
 </article></main>
 <script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
@@ -144,6 +144,8 @@ for(const h of document.querySelectorAll('article h2')){
 }
 for(const t of document.querySelectorAll('article .katex-display .tag')){
 const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+function revealPart(){let d=document.getElementById(location.hash.slice(1));if(d?.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
+window.addEventListener('hashchange',revealPart);revealPart();
 if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
 const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
 function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}

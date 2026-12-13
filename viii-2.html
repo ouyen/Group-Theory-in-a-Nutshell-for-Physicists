@@ -1,0 +1,232 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>共形代数 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="index.html">全书目录</a>　/　VIII.2</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">共形变换</a><a href="#sec2">对迷路的人来说，角度比距离重要</a><a href="#sec3">退回到平直时空</a><a href="#sec4">寻找共形生成元</a><a href="#sec5">反演、平移、再反演</a><a href="#sec6">共形代数的生成元</a><a href="#sec7">认出共形代数</a><a href="#sec8">附录：光锥坐标下的 \((1+1)\) 维闵可夫斯基时空</a><a href="#sec9">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>VIII.2</b>　 原书 515–522 页</div><h1>共形代数</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<span class="pageanchor" id="p515"></span>
+<h2 id="sec1">共形变换</h2>
+<p>除了旋转和平移，我们还可以对空间施行别的变换。特别是，有一种大家熟悉的变换，日常生活中就常用到，那就是改变尺度，把一张图片放大或缩小（如今动动两根手指就能办到）。至于从空间到时空嘛，咱们自己人，改个正负号，一步就跨过去了，旋转也就推广成了洛伦兹变换。</p>
+<p>我们将看到，保持任意两条线段之间的夹角不变的那些变换<sup>＊</sup>生成了共形代数。从历史上看，狭义相对论建立以后，人们研究了自由麦克斯韦方程（即没有任何电荷和电流时的方程）在哪些变换下不变，发现这些变换生成了共形代数。<sup>1</sup></p>
+<p>这里我们只考虑平直的欧几里得空间或闵可夫斯基时空。不过，数学和物理中常有这样的事，为了打好基础，开头反倒最好讲得一般些，考虑弯曲空间（或时空）。弯曲空间一般由度规 \(g_{\mu\nu}(x)\) 定义，坐标分别为 \(x^\mu\) 和 \(x^\mu+dx^\mu\) 的两个邻近点之间的距离平方由下式给出：</p>
+<p>\[ds^2=g_{\mu\nu}(x)dx^\mu dx^\nu\tag{1}\]</p>
+<p>（事实上，这就是黎曼发展微分几何<sup>2</sup>的出发点，后来爱因斯坦的引力理论用上了这门数学。）大家熟悉的一个例子是球面，球面上 \(ds^2=d\theta^2+\sin^2\theta\,d\phi^2\)，其中 \(\theta\) 和 \(\phi\) 就是熟悉的角坐标。本书已经有好几次谈到了弯曲空间，例如在<a href="iv-7.html">第 IV.7 章</a>讨论群流形上的积分时。<a href="vi-3.html">第 VI.3 章</a>研究一般李代数时，我们也顺带提过度规这个概念。</p>
+<aside>＊ 显然，改变尺度并不保持线段的长度不变。</aside>
+<span class="pageanchor" id="p516"></span>
+<p>因此，我们先用一般的度规 \(g_{\mu\nu}(x)\) 搭起框架，随即就令 \(g_{\mu\nu}(x)\) 在平直空间中等于 \(\delta_{\mu\nu}\)，在平直时空中等于 \(\eta_{\mu\nu}\)。</p>
+<p>作坐标变换 \(x\to x'(x)\) 时，按照微分法则，有 \(dx^\mu=\frac{\partial x^\mu}{\partial x'^\rho}dx'^\rho\)。两个邻近点之间的距离 \(ds\) 当然与我们采用的坐标系无关。于是，代入式（1），得到</p>
+<p>\[ds^2=g_{\mu\nu}(x)\frac{\partial x^\mu}{\partial x'^\rho}\frac{\partial x^\nu}{\partial x'^\sigma}dx'^\rho dx'^\sigma=g'_{\rho\sigma}(x')dx'^\rho dx'^\sigma\tag{2}\]</p>
+<p>这里第二个等号只是定义了新坐标系中的度规 \(g'_{\rho\sigma}(x')\)。因此，坐标变换时，度规按下式变换：</p>
+<p>\[g'_{\rho\sigma}(x')=g_{\mu\nu}(x)\frac{\partial x^\mu}{\partial x'^\rho}\frac{\partial x^\nu}{\partial x'^\sigma}\tag{3}\]</p>
+<p>例如，在尺度变换 \(x^\mu\to x'^\mu=\lambda x^\mu\)（\(\lambda\) 为实数）下，\(g'_{\rho\sigma}(x')=g'_{\rho\sigma}(\lambda x)=\lambda^2g_{\mu\nu}(x)\)。</p>
+<p>现在假定我们加上条件</p>
+<p>\[g'_{\rho\sigma}(x')=\Omega^2(x')g_{\rho\sigma}(x')\tag{4}\]</p>
+<p>其中 \(\Omega\) 是某个未知函数。<sup>＊</sup>满足式（4）的变换 \(x\to x'(x)\) 称为共形变换。<sup>†</sup>其实我们刚刚就见过一例，那就是尺度变换，相应的 \(\Omega(x)=\lambda\) 是个常数。</p>
+<p>顺便提醒一下，式（4）中的 \(x'\) 是个哑变量，所以我们可以把 \(x'\) 上的撇号干脆擦去。当然，\(g'_{\rho\sigma}\) 上的撇号可不能擦。式（4）告诉我们，新度规等于旧度规乘上函数 \(\Omega^2\)。</p>
+<p>共形变换显然构成一个群。做一次与 \(\Omega_1\) 对应的共形变换，再做一次与 \(\Omega_2\) 对应的共形变换，结果就是与 \(\Omega_2\Omega_1\) 对应的共形变换：</p>
+<p>\[g''_{\rho\sigma}(x)=\Omega_2^2(x)g'_{\rho\sigma}(x)=\Omega_2^2(x)\Omega_1^2(x)g_{\rho\sigma}(x)=(\Omega_2(x)\Omega_1(x))^2g_{\rho\sigma}(x)\tag{5}\]</p>
+<p>现在我们追随从牛顿到李这一长串先贤的脚步，取无穷小极限。考虑无穷小坐标变换 \(x'^\mu=x^\mu+\varepsilon\xi^\mu(x)\)。当 \(\varepsilon\to0\) 时，我们把 \(\Omega^2(x')\) 展开为 \(\Omega^2(x')\simeq1+\varepsilon\kappa(x')=1+\varepsilon\kappa(x)+O(\varepsilon^2)\)，其中 \(\kappa(x)\) 是某个未知函数。代入条件（4），收集 \(\varepsilon\) 的一阶项，就得到所谓的共形基灵条件：</p>
+<p>\[g_{\mu\sigma}\partial_\rho\xi^\mu+g_{\rho\nu}\partial_\sigma\xi^\nu+\xi^\lambda\partial_\lambda g_{\rho\sigma}+\kappa g_{\rho\sigma}=0\tag{6}\]</p>
+<p>（当 \(\kappa=0\) 时，共形基灵条件就化为所谓的等距条件。的确，令 \(\Omega=1\)，我们看到式（4）说的无非是两个度规相同。）</p>
+<aside>＊ 把 \(\Omega^2\) 写成平方是惯例。</aside>
+<aside>† \(\Omega(x)=1\) 这个重要的特例叫作等距变换（isometry，字面意思是“度量相等”）。咱们的朋友术语老兄简直乐坏了。</aside>
+<aside>译注：原书尺度变换例中的因子和指标照录。按式（3），应有 \(g'_{\rho\sigma}(\lambda x)=\lambda^{-2}g_{\rho\sigma}(x)\)，在平直情形下可取 \(\Omega=1/|\lambda|\)。式（5）中复合变换的第一个因子 \(\Omega_1\) 也应在第二次变换前的相应点取值。</aside>
+<span class="pageanchor" id="p517"></span>
+<p>我们可以用 \(g^{\rho\sigma}\)（\(g_{\mu\nu}\) 的逆）缩并式（6），消去 \(\kappa(x)\)，这样就得到一个关于度规 \(g_{\mu\nu}\) 和矢量场 \(\xi\) 的条件。这个矢量场称为共形基灵矢量场。见下文。</p>
+<h2 id="sec2">对迷路的人来说，角度比距离重要</h2>
+<p>研究共形变换，历史上、数学上、物理上的理由都不少，有些读者大概知道。这里我就说一个日常生活中大家熟悉的理由。关键的性质当然是，共形变换虽不保持邻近两点间的距离，却保持两条线段之间的夹角。</p>
+<p>迷路的时候，知道自己走的方向对不对，比知道离目的地还有多远更要紧。对迷路的人来说，角度比距离重要。杰拉杜斯·墨卡托（Gerardus Mercator，1512—1594），也就是“商人杰里”，对此深有体会。我们熟悉的墨卡托世界地图，就是对地球仪上的球坐标 \(\theta\) 和 \(\phi\) 作共形变换得到的，代价是两极附近的长度被拉大了。<sup>3</sup></p>
+<h2 id="sec3">退回到平直时空</h2>
+<p>要是有人交给我们一个度规 \(g_{\mu\nu}(x)\)，原则上我们可以解式（6），求出它的共形基灵矢量。</p>
+<p>最容易对付的当然是闵可夫斯基度规。（顺便说，像式（4）那样，度规为 \(\Omega^2(x)\eta_{\mu\nu}\) 的时空称为共形平直时空。）这里我们就满足于研究这个简单情形。这时式（6）简化为（照例令 \(\xi_\sigma\equiv\eta_{\sigma\mu}\xi^\mu\)）\(\partial_\rho\xi_\sigma+\partial_\sigma\xi_\rho+\kappa\eta_{\rho\sigma}=0\)。用 \(\eta^{\rho\sigma}\) 缩并，在 \(d\) 维时空中得到 \(\kappa=-2\partial\cdot\xi/d\)。因此条件（6）变为</p>
+<p>\[\partial_\rho\xi_\sigma+\partial_\sigma\xi_\rho=\frac{2}{d}\eta_{\rho\sigma}\partial\cdot\xi\tag{7}\]</p>
+<p>我们说，满足式（7）的无穷小变换 \(x'^\mu=x^\mu+\varepsilon\xi^\mu(x)\) 生成闵可夫斯基时空的共形代数。显然，只要用 \(\delta_{\rho\sigma}\) 代替 \(\eta_{\rho\sigma}\)，以上关于平直时空的整个讨论就同样适用于平直空间。说到做到，\(g_{\mu\nu}\) 的事到此为止，可以把这家伙忘了。</p>
+<p>正如本章开头所说，我们已经知道平移和洛伦兹变换是式（7）的解，即 \(\xi^\mu=a^\mu+b^\mu{}_\nu x^\nu\)，其中要求 \(b^{\mu\nu}=b^\mu{}_\lambda\eta^{\lambda\nu}=-b^{\nu\mu}\) 具有反对称性（见<a href="vii-2.html">第 VII.2 章</a>）。注意，对这类解，式（7）右边为零。</p>
+<h2 id="sec4">寻找共形生成元</h2>
+<p>到这儿，你该去找找式（7）的其他解了。动手吧。我已经给了你一个天大的提示。</p>
+<span class="pageanchor" id="p518"></span>
+<p>我们也可以学穷老兄的样，临场想个办法。盯着闵可夫斯基时空瞧瞧：\(ds^2=\eta_{\mu\nu}dx^\mu dx^\nu\)。对 \(x\) 作什么变换，能使度规发生共形变化呢？嗯，我前面已经提过，尺度变换，说得学术些叫伸缩变换（dilation）<sup>4</sup>，\(x^\mu\to\lambda x^\mu\)（\(\lambda\) 为实数），也就是把时空按固定比例拉伸或压缩，便是一个解。为了认出相应的 \(\xi^\mu\)，考虑 \(\lambda=1+\varepsilon c\) 的无穷小变换，于是 \(\xi^\mu=cx^\mu\)，其中 \(c\) 是某个（无关紧要的）常数。果然，这当然满足式（7）。</p>
+<p>现在，你还能找出另一种变换吗？想一分钟再往下读。</p>
+<p>聪明的穷老兄注意到，反演<sup>＊</sup> \(x^\mu=e^2y^\mu/y^2\) 就能满足式（4）。把 \(dx^\mu=e^2(\delta^\mu_\lambda y^2-2y_\lambda y^\mu)dy^\lambda/(y^2)^2\) 代进去，得到 \(ds^2=\eta_{\mu\nu}dx^\mu dx^\nu=(e^4/(y^2)^2)\eta_{\mu\nu}dy^\mu dy^\nu\)，果然是共形平直的。我引进 \(e\) 是怕把你弄糊涂，现在它的任务完成了，就把它置为 1，把反演定义为下面的变换（\(x^2\ne0\)）：</p>
+<p>\[x^\mu\to\frac{x^\mu}{x^2}\tag{8}\]</p>
+<p>粗略地说，\(x\) 变成了 \(1/x\)。反演，顾名思义，就是把它倒过来。</p>
+<p>你提出异议了，说我们从头到尾讲的都是无穷小变换。反演是个离散变换，横看竖看也跟无穷小沾不上边。</p>
+<p>这意见提得完全在理。式（8）里没有哪个参数可以让我们拿来趋于 0。那又怎么找出相应的 \(\xi^\mu\) 呢？</p>
+<h2 id="sec5">反演、平移、再反演</h2>
+<p>这时穷老兄又出了一招妙棋。先反演，沿某个矢量 \(a^\mu\) 平移，再反演回来。这三个变换的复合肯定是共形变换，因为反演和平移都是共形变换。当 \(a^\mu=0\) 时，两次反演相互抵消，最后得到恒等变换。因此，当 \(a^\mu\to0\) 时，反演、平移、再反演的复合就的确是个与恒等变换只差无穷小量的共形变换。</p>
+<p>把刚才嘴上说的算一遍：</p>
+<p>\[\begin{aligned}
+x^\mu&\to\frac{x^\mu}{x^2}\to\frac{x^\mu}{x^2}+a^\mu\\
+&\to\left(\frac{x^\mu}{x^2}+a^\mu\right)\Big/\left(\eta_{\rho\sigma}\left(\frac{x^\rho}{x^2}+a^\rho\right)\left(\frac{x^\sigma}{x^2}+a^\sigma\right)\right)\\
+&=\left(\frac{x^\mu}{x^2}+a^\mu\right)\Big/\left(\frac1{x^2}+\frac{2a\cdot x}{x^2}+a^2\right)\\
+&=(x^\mu+a^\mu x^2)/(1+2a\cdot x+a^2x^2)\\
+&\simeq(x^\mu+a^\mu x^2)(1-2a\cdot x)+O(a^2)\\
+&=x^\mu+a_\lambda(\eta^{\mu\lambda}x^2-2x^\mu x^\lambda)+O(a^2)
+\end{aligned}\tag{9}\]</p>
+<aside>＊ 这里引入一个具有长度量纲的无关紧要的常数 \(e\)，是为了保证 \(x\) 和 \(y\) 都有长度量纲。</aside>
+<span class="pageanchor" id="p519"></span>
+<p>有时人们专把 \(x^\mu\to x^\mu+a_\lambda(\eta^{\mu\lambda}x^2-2x^\mu x^\lambda)\) 这个变换称为共形变换。当然，你可以验证 \(\xi^\mu=a_\lambda(\eta^{\mu\lambda}x^2-2x^\mu x^\lambda)\) 满足式（7）。</p>
+<p>相应的生成元记作<sup>＊</sup></p>
+<p>\[K^\mu=(\eta^{\mu\nu}x^2-2x^\mu x^\nu)\partial_\nu\tag{10}\]</p>
+<p>我说过，你也可以直接下笨功夫，硬把式（7）解出来。我可指望你已经做过了。用 \(\partial^\rho\equiv\eta^{\rho\sigma}\partial_\sigma\) 作用在式（7）上也很有启发，得到</p>
+<p>\[d\partial^2\xi_\sigma=(2-d)\partial_\sigma(\partial\cdot\xi)\tag{11}\]</p>
+<p>再作用一次 \(\partial^\sigma\)，进一步得到 \(\partial^2(\partial\cdot\xi)=0\)（这里都假定 \(d\ne1\)）。</p>
+<p>现在我们得出两条重要结论。</p>
+<ol>
+<li><p>\(d=2\) 的情形很特殊。由式（11）可知，广义拉普拉斯方程 \(\partial^2\xi_\nu=0\) 的任何解都给出一个共形变换。的确，当 \(d=2\) 时，在闵可夫斯基时空中可改用光锥坐标，在欧几里得空间中可改用复坐标。用复坐标 \(z=x+iy\)，就有 \((\partial_x^2+\partial_y^2)\xi_\sigma=(\partial_x+i\partial_y)(\partial_x-i\partial_y)\xi_\sigma=\frac{\partial}{\partial z^*}\frac{\partial}{\partial z}\xi_\sigma=0\)，于是我们就能充分发挥复分析的威力。<sup>5</sup>当 \(d=2\) 时，式（7）有无穷多个解 \(\xi^\mu\)。</p></li>
+<li><p>当 \(d\ne2\) 时，这些方程告诉我们，\(\xi^\mu\) 至多是 \(x\) 的二次式。因此，\(d\ne2\) 时式（7）的所有解其实都已找齐，即</p>
+<p>\[\xi^\mu=a^\mu+b^\mu{}_\nu x^\nu+cx^\mu+d_\nu(\eta^{\mu\nu}x^2-2x^\mu x^\nu)\tag{12}\]</p>
+<p>其中 \(b^{\mu\nu}\) 反对称。所有这些项我们都已经见过了。妙就妙在式（12）中常数项对应平移，一次项对应洛伦兹变换和伸缩，二次项对应共形变换。</p></li>
+</ol>
+<aside>译注：在二维，式（11）只是式（7）的必要条件，两个分量还须共同满足式（7）。按通常的复导数定义，\(\partial_x^2+\partial_y^2=4\partial_{z^*}\partial_z\)，原书略去了不影响齐次方程的因子 4。</aside>
+<h2 id="sec6">共形代数的生成元</h2>
+<p>每一项都对应着闵可夫斯基时空共形代数的一个生成元。和第 I.3、VII.2 章一样，用微分算符表示很方便。回想一下，<a href="vii-2.html">第 VII.2 章</a>中，我们在洛伦兹变换的生成元 \(J_{\mu\nu}\) 之外加上平移的生成元<sup>6</sup> \(P_\mu\)，就把洛伦兹代数扩充成了庞加莱代数。这个代数由以下算符之间的对易关系定义：</p>
+<p>\[P_\mu=\partial_\mu\qquad\text{和}\qquad J_{\mu\nu}=(x_\mu\partial_\nu-x_\nu\partial_\mu)\tag{13}\]</p>
+<p>现在再添上伸缩生成元 \(D\) 和共形生成元 \(K^\mu\)，</p>
+<p>\[D=x^\mu\partial_\mu\qquad\text{和}\qquad K^\mu=(\eta^{\mu\nu}x^2-2x^\mu x^\nu)\partial_\nu\tag{14}\]</p>
+<aside>＊ 就连糊涂兄也不会把共形生成元 \(K^\mu\) 跟第 VII.2、VII.4 章讨论过的洛伦兹推进的生成元弄混。这里，后者包含在洛伦兹变换的生成元 \(J_{\mu\nu}\) 当中。字母表里统共就那么几个字母，两处都用 \(K\) 也算是约定俗成了。</aside>
+<span class="pageanchor" id="p520"></span>
+<p>我们便能进一步把庞加莱代数扩充成共形代数，后者由 \(P_\mu,J_{\mu\nu},D,K_\mu\) 之间的对易关系定义。</p>
+<p>换句话说，\(P,J,D,K\) 之间的对易子生成一个包含庞加莱代数的代数。</p>
+<p>涉及 \(D\) 的对易子很容易算：\([D,x^\nu]=[x^\mu\partial_\mu,x^\nu]=x^\mu[\partial_\mu,x^\nu]=x^\nu\)，而 \([D,\partial_\nu]=[x^\mu\partial_\mu,\partial_\nu]=[x^\mu,\partial_\nu]\partial_\mu=-\partial_\nu\)。（算各种对易子时，记住恒等式 \([A,BC]=[A,B]C+B[A,C]\)。）显然，\(D\) 只是数一数长度量纲的幂次（伸缩生成元理当如此），\(x^\nu\) 算 \(+1\)，\(\partial_\nu\) 算 \(-1\)。于是 \([D,J_{\mu\nu}]=0\)，因为 \(J\sim x\partial\) 的长度量纲为零。有意思的是，换个读法，把它写成 \([J_{\mu\nu},D]=0\)，说的就是 \(D\) 是洛伦兹标量。接下来，只消数数长度量纲的幂次（\(P\sim\partial\)，\(K\sim xx\partial\)），就能一眼看出 \([D,P^\mu]=-P^\mu\) 和 \([D,K^\mu]=+K^\mu\)。</p>
+<p>涉及 \(K^\mu\) 的对易子算起来也难不了多少。首先，\([J^{\mu\nu},K^\lambda]=-\eta^{\mu\lambda}K^\nu+\eta^{\nu\lambda}K^\mu\) 无非告诉我们，\(K^\mu\) 果然像矢量那样变换。真正要花点工夫的对易子是 \([K^\mu,P^\lambda]=-[\partial^\lambda,(\eta^{\mu\nu}x^2-2x^\mu x^\nu)\partial_\nu]=-2(\eta^{\mu\nu}x^\lambda-\eta^{\lambda\mu}x^\nu-x^\mu\eta^{\lambda\nu})\partial_\nu=2(J^{\mu\lambda}+\eta^{\lambda\mu}D)\)。最后，验证一下 \([K^\mu,K^\nu]=0\)。你看得出为什么吗？（想想我们怎样构造共形变换的。先反演，接着平移，再反演一次。）</p>
+<p>把结果汇集起来，就得到共形代数：</p>
+<p>\[\begin{aligned}
+&[P^\mu,P^\nu]=0,\quad[K^\mu,K^\nu]=0\\
+&[D,P^\mu]=-P^\mu,\quad[D,J_{\mu\nu}]=0,\quad[D,K^\mu]=+K^\mu\\
+&[J^{\mu\nu},P^\lambda]=-\eta^{\mu\lambda}P^\nu+\eta^{\nu\lambda}P^\mu,\quad[J^{\mu\nu},K^\lambda]=-\eta^{\mu\lambda}K^\nu+\eta^{\nu\lambda}K^\mu\\
+&[J^{\mu\nu},J^{\lambda\rho}]=-\eta^{\mu\lambda}J^{\nu\rho}-\eta^{\nu\rho}J^{\mu\lambda}+\eta^{\nu\lambda}J^{\mu\rho}+\eta^{\mu\rho}J^{\nu\lambda}\\
+&[K^\mu,P^\nu]=2(J^{\mu\nu}+\eta^{\mu\nu}D)
+\end{aligned}\tag{15}\]</p>
+<p>我们看到，在某种意义上，\(K\) 起着 \(P\) 的对偶的作用。</p>
+<p>刚才我们看到，伸缩生成元 \(D\) 数的是长度量纲的幂次。于是 \(P\sim\partial\) 算 \(-1\)，\(D\sim x\partial\) 和 \(J\sim x\partial\) 都算 0，\(K\sim xx\partial\) 算 \(+1\)。取这些生成元的对易子时，我们让 \(\partial\) 和 \(x\) 相互“湮灭”，这个过程却保持长度量纲的幂次不变。因此，\([K,P]\) 不管是什么，都得算 0，因而必定是 \(D\) 和 \(J\) 的线性组合。这套数法也能帮我们记住 \([K,K]\sim0\)，因为 \([K,K]\) 算 \(+2\)，而这里根本没有算 \(+2\) 的生成元。（另一个记法是，\(K\) 算得上是 \(P\) 的对偶，而 \([P,P]\sim0\)。）</p>
+<p>有了这套数法，式（15）看上去的那一团“乱麻”其实很好理清。第一行和最后一行我们刚解释过了。第二行讲的是 \(D,P,K\) 的长度量纲。第三行说 \(P^\mu\) 和 \(K^\mu\) 是洛伦兹矢量。第四行当然就是洛伦兹代数，从某种意义上说，早在<a href="i-3.html">第 I.3 章</a>我们就已经跟它打过照面了。</p>
+<span class="pageanchor" id="p521"></span>
+<h2 id="sec7">认出共形代数</h2>
+<p>眼睛和脑子都用过了，现在来用用手指头。数数生成元 \((P,K,D,J)\) 有多少个：\(d+d+1+\tfrac12d(d-1)=\tfrac12(d+2)(d+1)\)。你知道哪个代数有这么多个生成元吗？给个提示，它得包含 \(d\) 维闵可夫斯基时空的洛伦兹代数 \(SO(d-1,1)\)。</p>
+<p>对，\(SO(d,2)\)。猜得好！</p>
+<p>真妙，\(d\) 维闵可夫斯基时空的不变群是 \(SO(d-1,1)\)，它的共形代数竟是 \(SO(d,2)\) 的李代数，也就是 \((d+2)\) 维闵可夫斯基时空的洛伦兹代数。这两个代数同构。花一分钟体会体会。</p>
+<p>规律是，给定 \(SO(d-1,1)\)，共形代数就是 \(SO(d-1+1,1+1)=SO(d,2)\)。打个比方，咱们“往上升了 \((1,1)\)”。可以用“还能是什么呢”这套论法来证明这个断言。当然，我们也可以直接计算来验证它，顺便把度规的符号差也确定下来。这里我们就一路推理下去。</p>
+<p>把 \(SO(d,2)\) 的生成元记为 \(J^{MN}\)，其中 \(M,N=0,1,2,\ldots,d-1,d,d+1\)（而 \(\mu,\nu=0,1,2,\ldots,d-1\)），它们满足</p>
+<p>\[[J^{MN},J^{PQ}]=-\eta^{MP}J^{NQ}-\eta^{NQ}J^{MP}+\eta^{NP}J^{MQ}+\eta^{MQ}J^{NP}\tag{16}\]</p>
+<p>其中 \(\eta^{00}=+1\)，\(\eta^{ij}=-\delta^{ij}\)，\(\eta^{dd}=-1\)，\(\eta^{d+1,d+1}=+1\)。坐标 \(x^0\) 和 \(x^{d+1}\) 都像时间坐标。</p>
+<p>单凭对称性，几乎就能确定 \(d\) 维闵可夫斯基时空的共形代数与 \(SO(d,2)\) 代数之间的同构。</p>
+<p>洛伦兹代数 \(SO(d,1)\) 的生成元 \(J^{\mu\nu}\) 我们已经有了。现在要认出另外几个生成元 \(D,P^\mu,K^\mu\)。一眼就能看出，\(D\) 在 \(SO(d,1)\) 下是个标量，因此它只能是 \(J^{d,d+1}\)。我们就认定 \(J^{d,d+1}=D\)。同样，一眼就能看出，\(P^\mu\) 和 \(K^\mu\) 带着指标 \(\mu\)，因而是 \(SO(d,1)\) 下的矢量。它们只能是 \(J^{\mu,d}\) 和 \(J^{\mu,d+1}\) 的线性组合。于是，我们有根据地猜一猜，\(J^{\mu,d}=\tfrac12(K^\mu+P^\mu)\)，\(J^{\mu,d+1}=\tfrac12(K^\mu-P^\mu)\)。</p>
+<aside>译注：按本页开头及 \(\mu,\nu\) 的取值范围，上段原书三处 \(SO(d,1)\) 均应为 \(SO(d-1,1)\)。</aside>
+<p>我们只检验几个对易子，说明这个对应是对的。例如，由式（16）得到</p>
+<p>\[\begin{aligned}
+[J^{\mu,d},J^{\nu,d}]&=-\eta^{dd}J^{\mu\nu}=J^{\mu\nu}\\
+&=\tfrac14[K^\mu+P^\mu,K^\nu+P^\nu]\\
+&=\tfrac14([K^\mu,P^\nu]-[K^\nu,P^\mu])=\tfrac14(4J^{\mu\nu}),
+\end{aligned}\]</p>
+<p>最后一步用到了式（15）。同样，\([J^{\mu,d+1},J^{\nu,d+1}]=-\eta^{d+1,d+1}J^{\mu\nu}=-J^{\mu\nu}=\tfrac14[K^\mu-P^\mu,K^\nu-P^\nu]=-\tfrac14(4J^{\mu\nu})\)。再举一例，\([D,\tfrac12(K^\mu+P^\mu)]=[J^{d,d+1},J^{\mu,d}]=\eta^{dd}J^{d+1,\mu}=\tfrac12(K^\mu-P^\mu)\)。</p>
+<p>这时穷老兄开腔了。“给 \(d+2\) 选个具体的值，比如 6，先忘掉符号差，让它自己去操心，这一切就更容易看明白了。只管想想 \(SO(6)\) 好了。”显然，\(\mu,\nu=1,2,3,4\) 时，\(J^{\mu\nu}\) 生成 \(SO(4)\) 的旋转代数。此外还有 \(J^{\mu,5}\) 和 \(J^{\nu,6}\)，显然是分别标着 5 和 6 的两个矢量。若 \(\mu\ne\nu\)，它们彼此对易，若 \(\mu=\nu\)，取对易子就得到 \(J^{56}\)。回想一下<a href="i-3.html">第 I.3 章</a>学过的东西，式（16）无非是说，\(J^{MN}\) 和 \(J^{PQ}\) 彼此对易，除非两个 \(J\) 各有一个指标彼此相等，这时对易子就是一个带着
+<span class="pageanchor" id="p522"></span>
+其余两个指标的 \(J\)。因此，拿 \(J^{56}\) 分别同 \(J^{\mu,5}\) 和 \(J^{\mu,6}\) 取对易子，恰好就是把一个变成另一个。</p>
+<p>很好！其实还有个更简单的例子，就是 \((1+1)\) 维闵可夫斯基时空的共形代数，即 \(SO(2,2)\) 代数。</p>
+<p>你也许觉得，物理学里显然没有伸缩对称性，因为基本粒子的质量规定了一些基本长度尺度。不过，按我们目前的理论认识，构成宇宙的基本成分，夸克、轻子以及其他种种粒子，在希格斯机制开始起作用之前，都被假定为没有质量。</p>
+<h2 id="sec8">附录：光锥坐标下的 \((1+1)\) 维闵可夫斯基时空</h2>
+<p>用不那么熟悉的坐标写出一个熟悉的时空，再算出它的共形代数，是件很有启发的事。具体说来，就是用<a href="vii-2.html">第 VII.2 章</a>引入的光锥坐标写出 \((1+1)\) 维闵可夫斯基时空。定义 \(x^\pm=t\pm x\)。于是 \(ds^2=dt^2-dx^2=dx^+dx^-=\eta_{\mu\nu}dx^\mu dx^\nu\)，这就告诉我们 \(\eta_{+-}=\eta_{-+}=\tfrac12\)，\(\eta^{+-}=\eta^{-+}=2\)。其余没有列出的分量，如 \(\eta^{++}\)，全都为零。再定义 \(\partial_\pm=\tfrac12\left(\frac{\partial}{\partial t}\pm\frac{\partial}{\partial x}\right)\)，于是 \(\partial_+x^+=1\)，\(\partial_-x^-=1\)。</p>
+<p>这样一来，\(P^\pm=\partial^\pm=2\partial_\mp\)，\(D=x^+\partial_++x^-\partial_-\)，\(J\equiv\tfrac12J^{+-}=\tfrac12(x^+\partial^--x^-\partial^+)=x^+\partial_+-x^-\partial_-\)。注意，\(D\pm J=2x^\pm\partial_\pm\)，结果挺漂亮。（除非另有说明，约定各处的 \(\pm\) 号要上下对应着取。）你能猜出共形生成元是什么吗？来看看吧，直接算式（14）就行：\(K^+=x^2\eta^{+-}\partial_--2x^+(x^+\partial_++x^-\partial_-)=-2(x^+)^2\partial_+\)，同样，\(K^-=-2(x^-)^2\partial_-\)。</p>
+<p>说来也真优美，\(SO(2,2)\) 的六个生成元可以取为</p>
+<p>\[\partial_\pm,\qquad x^\pm\partial_\pm,\qquad\text{和}\qquad -(x^\pm)^2\partial_\pm\tag{17}\]</p>
+<p>现在你可以核对式（15）中的代数了。例如，式（15）给出 \([K^+,P^-]=2(J^{+-}+\eta^{+-}D)=4(J+D)=8x^+\partial_+\)，而我们实际算出来也确实是 \([K^+,P^-]=[-2(x^+)^2\partial_+,2\partial_+]=8x^+\partial_+\)。</p>
+<p>有趣的是，\(SO(4)\) 和它经解析延拓得来的两个后代 \(SO(3,1)\) 和 \(SO(2,2)\)，在本书中全都登场了。</p>
+<aside>译注：这里的 \(SO(2,2)\) 代数指二维时空的有限维整体共形代数。前文提到的无穷多个解则对应局部共形变换。</aside>
+<h2 id="sec9">注释</h2>
+<ol>
+<li>例如，见《G Nut》第 IX.9 章。</li>
+<li>例如，见《G Nut》第 I.5 章。</li>
+<li>有人认为，这使人们对世界的看法发生了扭曲，造成了不幸的后果。</li>
+<li>要是你觉得 dilation 还不够学术，也可以说 dilatation。</li>
+<li>这个发现后来在弦论中起到了至关重要的作用。见 J. Polchinski，《弦论》（String Theory），第 2 章。</li>
+<li>这里我省略了量子力学中通常加上的整体因子 \(i\)。你我都生活在自由的国度，具体场合怎么方便，就可以随心所欲地加上或略去整体因子。</li>
+</ol>
+<div class="pager"><a href="viii-1.html">← VIII.1</a><a href="index.html">全书目录</a><a href="viii-3.html">VIII.3 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>VIII.2 The Conformal Algebra</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+function revealPart(){let d=document.getElementById(location.hash.slice(1));if(d?.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
+window.addEventListener('hashchange',revealPart);revealPart();
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

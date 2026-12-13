@@ -55,7 +55,7 @@ div.entry span{color:var(--muted)}
 :target{scroll-margin-top:12px}
 @media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
 </style>
-<header><div class="bar"><b><a href="./">全书目录</a>　/　III.2</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<header><div class="bar"><b><a href="index.html">全书目录</a>　/　III.2</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
 <main id="top"><nav aria-label="章节目录"><a href="#sec1">群论在量子力学中的作用比在经典力学中更重要</a><a href="#sec2">弹簧和质点组成的简谐系统</a><a href="#sec3">群论的威力</a><a href="#sec4">零模</a><a href="#sec5">三角形“分子”</a><a href="#sec6">习题</a><a href="#sec7">注释</a></nav><article>
 <div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
 <div class="meta"><b>III.2</b>　 原书 168–175 页</div><h1>群论与简谐运动：零模</h1>
@@ -150,7 +150,7 @@ n_2&=(1\cdot2\cdot6+2\cdot(-1)\cdot0+3\cdot0\cdot2)/6=2
 <p>这样，两个一维表示中的一个就有着落了。从物理上看，我们认得出呼吸模，它在 \(S_3\) 下不变，因而给出一个一维表示。见图 3c。</p>
 <p>另一个二维表示呢？线性代数告诉我们，实对称矩阵的本征矢量可以取成两两正交的。六个本征矢量中我们已经知道了四个（两个平移、一个旋转、一个呼吸），余下的二维子空间就很容易确定了。这两个模式如图 3d 所示。</p>
 <p>要是想确定频率的实际数值，就得求一个 \(DN\times DN\) 矩阵的本征值。\(DN\) 很大时，最后也许只好求助于数值方法。<sup>4</sup> 不过，群论仍能帮上忙。在这里讨论的例子中，我们知道式（11）里有三个频率为零，所以只需处理一个 \(3\times3\) 矩阵，就不必对付那个 \(6\times6\) 矩阵了。此外，由群论得知三个本征值中有两个相等，因此我们知道本征值方程必定具有 \((\lambda-a)(\lambda-b)^2=0\) 的形式。</p>
-<h2 id="sec6">习题</h2>
+<h2 id="sec6">习题</h2><a class="meta" href="book-68.html#sec9">查看本章习题选解 ↗</a>
 <ol>
 <li>两个质点用一根弹簧连起来，在一维空间里运动。让我们把这个“简单得近乎可笑”的例子弄得稍微复杂一点，让两个质点的质量不相等。先别写任何方程，你觉得还会有零模吗？</li>
 <li>用大正交定理（II.2.2）推导出投影到所需模式上的投影算符。</li>
@@ -163,7 +163,7 @@ n_2&=(1\cdot2\cdot6+2\cdot(-1)\cdot0+3\cdot0\cdot2)/6=2
 <li>用<a href="iii-3.html">第 III.3 章</a>附录的方法写出 \(H\) 并不难（就是繁琐）。A. Nussbaum 在 <i>Am. J. Phys.</i> 36（1968），第 529 页，明确写出了这个矩阵。D. E. O’Connor 在 <i>Am. J. Phys.</i> 39（1971），第 847 页，给出了解。</li>
 <li>Nussbaum 就是这么做的（见上一条注释）。</li>
 </ol>
-<div class="pager"><a href="iii-1.html">← III.1</a><a href="./">全书目录</a><a href="iii-3.html">III.3 →</a></div>
+<div class="pager"><a href="iii-1.html">← III.1</a><a href="index.html">全书目录</a><a href="iii-3.html">III.3 →</a></div>
 <footer>原著 © 2016 Princeton University Press · <i>III.2 Group Theory and Harmonic Motion: Zero Modes</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
 </article></main>
 <script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
@@ -183,6 +183,8 @@ for(const h of document.querySelectorAll('article h2')){
 }
 for(const t of document.querySelectorAll('article .katex-display .tag')){
 const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+function revealPart(){let d=document.getElementById(location.hash.slice(1));if(d?.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}}
+window.addEventListener('hashchange',revealPart);revealPart();
 if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
 const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
 function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
