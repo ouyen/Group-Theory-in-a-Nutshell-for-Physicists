@@ -1,0 +1,230 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>群论引领我们走进微观世界 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="./">全书目录</a>　/　V.4</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">\(SU(3)\) 破缺</a><a href="#sec2">介子八重态</a><a href="#sec3">介子的盖尔曼–大久保质量公式</a><a href="#sec4">重子质量劈裂</a><a href="#sec5">\(SU(3)\) 的推论</a><a href="#sec6">我们对大自然简洁性的信念</a><a href="#sec7">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>V.4</b>　 原书 337–343 页</div><h1>群论引领我们走进微观世界</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<span class="pageanchor" id="p337"></span>
+<p>把 \(\mathbf{27}\) 扔掉！</p>
+<p>——理查德·费曼对乔治·茨威格说</p>
+<p>对听着超弦和多重宇宙长大的一代人来说，连夸克和胶子听起来恐怕都老掉牙了。可就在不久以前，人们对它们还一无所知，原子核内部的强子世界简直是一团乱麻。经过几十年孜孜不倦的实验和理论研究，强相互作用的面纱才渐渐揭开。在这番探索中，群论是不可或缺的向导。</p>
+<p>如今我们知道，<a href="v-2.html">第 V.2 章</a>和<a href="v-3.html">第 V.3 章</a>讲的 \(SU(3)\) 对称性，源于强相互作用在把上夸克 \(u\)、下夸克 \(d\) 和奇异夸克 \(s\) 彼此混合的幺正变换下近似不变。说是近似，是因为这三种夸克的质量各不相同。可在 1960 年前后，这一切都还无人知晓。</p>
+<p>这里我们要讲 \(SU(3)\) 及其对称性破缺的一项具体成果，即盖尔曼–大久保质量公式。<sup>1</sup>为了集中讨论 \(SU(3)\) 破缺，我们假设海森堡的 \(SU(2)\) 没有破缺。对量子力学全然陌生的读者不妨跳过本章。</p>
+<h2 id="sec1">\(SU(3)\) 破缺</h2>
+<p>在一个具有严格 \(SU(3)\) 对称性的世界里，\(\pi\)、\(K\) 和 \(\eta\) 介子的质量都会相同。用<a href="iii-1.html">第 III.1 章</a>的话来说，它们会是简并的。可实际上，它们的质量相差很大。我们的世界只在粗略的意义上具有 \(SU(3)\) 不变性。</p>
+<p>由于没有透彻理解强相互作用，当时我们无法用解析方法算出这些介子的质量（今天依然如此）。粒子物理学家在 20 世纪 60 年代取得的成就，堪称科学与艺术、群论与灵光一闪的猜想相结合的精彩范例。</p>
+<p>对不打算专攻粒子物理的读者（很可能是大多数读者）来说，介子质量劈裂的细节并不重要。重要的是要明白，<span class="pageanchor" id="p338"></span>我们这里讨论的现象在概念上与其他对称性破缺现象相通，例如插曲 IV.i2 讨论的晶场劈裂。再举一例，<a href="iii-2.html">第 III.2 章</a>讨论过一个用弹簧把几个质点连在一起构成的三角形“分子”。只要让一根弹簧与另外两根略有不同，我们就破坏了原来的对称群，随之而来的本征频率偏移便可以用这里讲的方法来研究。我们将看到，盖尔曼和大久保对破坏对称性的相互作用的性质作了一个简化假设<sup>*</sup>，从而在弄清 \(SU(3)\) 的八维不可约表示限制到 \(SU(2)\) 上时如何分解之外，又往前迈了一步。</p>
+<aside>* 参看本章末尾有关费曼的故事。</aside>
+<h2 id="sec2">介子八重态</h2>
+<p>就从<a href="v-2.html">第 V.2 章</a>结识的八个介子 \(\pi^+\)、\(\pi^0\)、\(\pi^-\)、\(K^+\)、\(K^0\)、\(K^-\)、\(\bar K^0\) 和 \(\eta\) 说起吧。当时人们假定，它们组成 \(SU(3)\) 的伴随表示 \(\mathbf8\)。</p>
+<p>既然我们假定同位旋子群 \(SU(2)\) 没有破缺，\(\pi^+\)、\(\pi^0\) 和 \(\pi^-\) 的质量就相同。同样，\(K^+\) 与 \(K^0\) 质量相同，\(K^-\) 与 \(\bar K^0\) 也一样。不过，\(K^-\) 是 \(K^+\) 的反粒子，所以两者质量相同，因而 \(K^0\) 与 \(\bar K^0\) 的质量也相同。这样，实验数据中只有三个质量值。只要群论对动力学的限制足够强，能把未知常数的个数减到三个以下，我们就能作出一个预言，严格地说，是个事后预言。</p>
+<p>我们将用张量和有效场论的方法来讨论介子质量。到现在你已经很清楚，伴随表示由一个无迹张量 \(\Phi^i{}_j\) 给出，其中 \(i,j=1,2,3\)，所以可以写成一个 \(3\times3\) 无迹矩阵</p>
+\[
+\Phi=\frac1{\sqrt2}\sum_{a=1}^8\phi_a\lambda_a=
+\begin{pmatrix}
+\frac1{\sqrt2}\pi^0+\frac1{\sqrt6}\eta&\pi^+&K^+\\
+\pi^-&-\frac1{\sqrt2}\pi^0+\frac1{\sqrt6}\eta&K^0\\
+K^-&\bar K^0&-\frac2{\sqrt6}\eta
+\end{pmatrix}\tag{1}
+\]
+<p>第一个等号只是把 \(\Phi\) 用八个盖尔曼矩阵 \(\lambda_a\)（见式 (V.3.1)）展开。可以把八个场 \(\phi_a\) 看成 \(\Phi\) 的笛卡儿分量。到了第二个等号，我们就把各个场的俗名叫出来了，于是有 \(\pi^0=\phi_3\)、\(\eta=\phi_8\)，等等。</p>
+<p>注意，\(\Phi\) 左上角的 \(2\times2\) 子矩阵去掉 \(\eta\) 之后，恰好就是<a href="v-1.html">第 V.1 章</a>讲海森堡的 \(SU(2)\) 时讨论的矩阵 \(\varphi\) 的 \(\frac1{\sqrt2}\) 倍。特别是，\(\pi^0\) 与 \(\pi^+\) 之间为什么相差一个因子 \(\sqrt2\)，那里已经解释过了。</p>
+<p>先来热热身。想象一个具有严格 \(SU(3)\) 对称性的世界，写下有效拉格朗日量</p>
+\[
+\mathcal L=\frac12\operatorname{tr}\big((\partial_\mu\Phi)^2-m_0^2\Phi^2\big)
+=\frac12\sum_{a=1}^8\big((\partial_\mu\phi_a)^2-m_0^2\phi_a^2\big)\tag{2}
+\]
+<span class="pageanchor" id="p339"></span>
+<p>这里用了<a href="v-3.html">第 V.3 章</a>采用的归一化约定 \(\operatorname{tr}\lambda_a\lambda_b=2\delta_{ab}\)，例如</p>
+\[
+\operatorname{tr}\Phi^2=\operatorname{tr}\Big(\frac1{\sqrt2}\sum_{a=1}^8\phi_a\lambda_a\Big)^2
+=\frac12\sum_{a=1}^8\sum_{b=1}^8\phi_a\phi_b(\operatorname{tr}\lambda_a\lambda_b)=\sum_{a=1}^8\phi_a^2.
+\]
+<p>在这个想象的世界里，八个介子会一样重，质量平方都等于 \(m_0^2\)。</p>
+<p>可是，在我们的世界里，\(SU(3)\) 破缺了。</p>
+<p>现在得请出基础量子力学了。假设我们已经求出了哈密顿量 \(H_0\) 的本征态和本征值。考虑另一个哈密顿量 \(H=H_0+\alpha H_1\)。一般说来，求 \(H\) 的本征态和本征值会是个全然不同的问题。不过，如果已知 \(\alpha\) 很小，那么在 \(\alpha\) 的领头阶上，我们有理由期待 \(H_0\) 的本征态和本征值能很好地近似 \(H\) 的本征态和本征值。有些读者可能知道，这就是所谓的微扰论，把 \(\alpha H_1\) 当作加在 \(H_0\) 上的一个小扰动。微扰论的一个重要结果是，算到 \(\alpha\) 的一阶，\(H_0\) 的本征态 \(|s\rangle\) 所对应的本征值会移动 \(\langle s|\alpha H_1|s\rangle\) 这么多。（算到这一阶，知道 \(H_0\) 的本征态 \(|s\rangle\) 就够了，用不着操心微扰会使 \(|s\rangle\) 发生怎样的变化。）</p>
+<p>其实在<a href="iv-3.html">第 IV.3 章</a>，我已经略谈过用这种微扰方法研究原子光谱，还提到了维格纳–埃卡特定理。要是沿这条路走下去，我们就得计算 \(\langle\mathbf8,a|H_1|\mathbf8,b\rangle\) 之类的量，其中 \(|\mathbf8,b\rangle\) 是 \(SU(3)\) 对称世界里的本征态。即便到了今天，我们离从第一性原理出发算出这些量还差得远，只好指望群论给我们透露点消息。前面说过，我们省去推导 \(SU(3)\) 版维格纳–埃卡特定理这一步，走有效拉格朗日量这条路。</p>
+<h2 id="sec3">介子的盖尔曼–大久保质量公式</h2>
+<p>你也许会怀疑，一阶微扰论究竟能不能用？早在<a href="v-2.html">第 V.2 章</a>我们就知道，\(SU(3)\) 破缺得相当厉害，相应的 \(\alpha\) 至少也有 \(0.2\) 到 \(0.3\) 左右。尽管如此，盖尔曼（还有当时的其他一些人）还是勇敢地往前走了。</p>
+<p>要用群论，得先指明破坏 \(SU(3)\) 对称性的相互作用在 \(SU(3)\) 下怎样变换。在 \(\mathcal L\) 中，质量项是 \(\Phi\) 的二次项，它的变换方式与两个 \(\Phi\) 的乘积相同。可我们在<a href="v-2.html">第 V.2 章</a>已经算出，\(\mathbf8\otimes\mathbf8=\mathbf{27}\oplus\mathbf{10}\oplus\mathbf{10}^*\oplus\mathbf8\oplus\mathbf8\oplus\mathbf1\)。不过，那次我们相乘的是两个不同的无迹张量。这里是把 \(\Phi\) 跟它自己相乘，所以上面乘积中的反对称部分就消失了。只要回头把那次乘法再过一遍，你就会看出<sup>2</sup>，\(\mathbf8\otimes\mathbf8\) 的对称部分为</p>
+\[
+(\mathbf8\otimes\mathbf8)_s=\mathbf{27}\oplus\mathbf8\oplus\mathbf1\tag{3}
+\]
+<p>而反对称部分为</p>
+\[
+(\mathbf8\otimes\mathbf8)_a=\mathbf{10}\oplus\mathbf{10}^*\oplus\mathbf8\tag{4}
+\]
+<p>有个简单的检验，数数维数就对得上。\(8\cdot(8+1)/2=36=27+8+1\)，而 \(8\cdot(8-1)/2=28=10+10+8\)。</p>
+<span class="pageanchor" id="p340"></span>
+<p>因此，破坏 \(SU(3)\) 对称性的项有两种可能，一种按 \(\mathbf{27}\) 变换，另一种按伴随表示 \(\mathbf8\) 变换。（当然，式 (3) 中按 \(\mathbf1\) 变换的项不破坏 \(SU(3)\) 对称性。）</p>
+<p>盖尔曼和大久保各自独立地大胆提出，把 \(\mathbf{27}\) 扔掉，正如费曼（后来）给茨威格的忠告。于是，为了破坏 \(SU(3)\) 对称性，我们在有效拉格朗日量 \(\mathcal L\) 里加上一项<sup>*</sup> \(\operatorname{tr}\Phi^2\lambda_8\)。</p>
+<aside>* 注意，我们假设同位旋对称性没有破缺，所以没有加上 \(\operatorname{tr}\Phi^2\lambda_3\)。</aside>
+<p>把三个 \(3\times3\) 矩阵乘起来再取迹，求出 \(\operatorname{tr}\Phi^2\lambda_8\)，这很简单。不过事先稍微动动脑筋，就能把算术活儿减到最少。注意到 \(\lambda_8=\frac1{\sqrt3}\begin{pmatrix}1&0&0\\0&1&0\\0&0&-2\end{pmatrix}\) 可以写成 \(3\times3\) 单位矩阵和矩阵 \(\begin{pmatrix}0&0&0\\0&0&0\\0&0&1\end{pmatrix}\) 的线性组合。单位矩阵对 \(\operatorname{tr}\Phi^2\lambda_8\) 的贡献（即 \(\operatorname{tr}\Phi^2\)）可以吸收到 \(\mathcal L\) 的 \(m_0^2\) 项里。于是，\(\mathcal L\) 中破坏 \(SU(3)\) 对称性的项实际上就归结为</p>
+\[
+\begin{aligned}
+\operatorname{tr}\Phi^2\lambda_8&\to\operatorname{tr}\Phi\Phi\begin{pmatrix}0&0&0\\0&0&0\\0&0&1\end{pmatrix}\\
+&=\operatorname{tr}\begin{pmatrix}X&X&X\\X&X&X\\K^-&\bar K^0&-\frac2{\sqrt6}\eta\end{pmatrix}
+\begin{pmatrix}0&0&K^+\\0&0&K^0\\0&0&-\frac2{\sqrt6}\eta\end{pmatrix}\\
+&=K^-K^++K^0\bar K^0+\frac23\eta^2
+\end{aligned}\tag{5}
+\]
+<p>这里用 \(X\) 代表那些我们懒得写出来的矩阵元，反正两个矩阵乘完之后我们就要取迹。</p>
+<p>\(K\) 和 \(\eta\) 的质量都变了，\(\pi\) 的质量却没变。要把归一化弄对，最简单的办法是跟 \(SU(3)\) 不变的质量项 \(\operatorname{tr}\Phi^2=(\pi^0)^2+\eta^2+2K^-K^++\cdots\) 作个比较。我们知道这一项意味着 \(K\) 介子和 \(\eta\) 介子的质量相等，所以合起来得到 \(m_\pi^2=m_0^2\)、\(m_K^2=m_0^2+\frac12\kappa\)、\(m_\eta^2=m_0^2+\frac23\kappa\)，其中 \(\kappa\) 是个未知常数。</p>
+<p>这下可高兴了！三个质量，两个未知常数，我们得到一个关系式，也就是介子的盖尔曼–大久保质量公式</p>
+\[
+4m_K^2=3m_\eta^2+m_\pi^2\tag{6}
+\]
+<p>你可以把<a href="v-2.html">第 V.2 章</a>给出的质量实测值代进去，验证这个质量公式在预期精度内成立。</p>
+<p>注意，如果除了 \(\mathbf8\)，我们还把 \(\mathbf{27}\) 也算进去，就会多出一个未知常数，质量公式 (6) 也就泡汤了。在 1961 至 1962 年间，提出破坏 \(SU(3)\) 对称性的项纯粹按 \(\mathbf8\) 变换，还只是一种猜想。前面说过，前沿物理往往离不开灵光一闪的猜想，既是科学，也是艺术。</p>
+<p>如今，量子色动力学让我们明白了这个猜想的道理。在这里，\(SU(3)\) 破缺完全是由于奇异夸克比上夸克和下夸克重得多。这三种夸克按定义表示 \(\mathbf3\) 变换，所以它们的质量项按 \(\mathbf3^*\otimes\mathbf3=\mathbf1\oplus\mathbf8\) 变换，这在<a href="v-2.html">第 V.2 章</a>已经算过了。</p>
+<span class="pageanchor" id="p341"></span>
+<h2 id="sec4">重子质量劈裂</h2>
+<p>接下来看看<a href="v-2.html">第 V.2 章</a>里见过的八个重子 \(p\)、\(n\)、\(\Sigma^+\)、\(\Sigma^0\)、\(\Sigma^-\)、\(\Lambda^0\)、\(\Xi^-\) 和 \(\Xi^0\)，它们组成了重子八重态。像式 (1) 那样，八个重子场<sup>3</sup>可以排成一个 \(3\times3\) 无迹矩阵</p>
+\[
+B=\begin{pmatrix}
+\frac1{\sqrt2}\Sigma^0+\frac1{\sqrt6}\Lambda^0&\Sigma^+&p\\
+\Sigma^-&-\frac1{\sqrt2}\Sigma^0+\frac1{\sqrt6}\Lambda^0&n\\
+\Xi^-&\Xi^0&-\frac2{\sqrt6}\Lambda^0
+\end{pmatrix}\tag{7}
+\]
+<p>既然我们已经把介子质量公式从头到尾推导了一遍，照葫芦画瓢推导重子质量公式应该易如反掌。不过，两者还是有些差别。</p>
+<p>一个差别是，介子的自旋为 \(0\)，重子的自旋为 \(\frac12\)，因而在洛伦兹群（第 VII 部分我们将学习这个群）下会发生变换。所以，如<a href="v-1.html">第 V.1 章</a>所说，\(B\) 的厄米共轭与 \(B\) 的变换方式不同，记作</p>
+\[
+\bar B=\begin{pmatrix}
+\frac1{\sqrt2}\bar\Sigma^0+\frac1{\sqrt6}\bar\Lambda^0&\bar\Sigma^-&\bar\Xi^-\\
+\bar\Sigma^+&-\frac1{\sqrt2}\bar\Sigma^0+\frac1{\sqrt6}\bar\Lambda^0&\bar\Xi^0\\
+\bar p&\bar n&-\frac2{\sqrt6}\bar\Lambda^0
+\end{pmatrix}\tag{8}
+\]
+<p>于是，现在按 \(\mathbf8\) 变换而又破坏 \(SU(3)\) 对称性的项有两种可能（介子的情形只有一种），即</p>
+\[
+\begin{aligned}
+\operatorname{tr}\bar B B\begin{pmatrix}0&0&0\\0&0&0\\0&0&1\end{pmatrix}
+&=\operatorname{tr}\bar B\begin{pmatrix}0&0&p\\0&0&n\\0&0&-\frac2{\sqrt6}\Lambda^0\end{pmatrix}\\
+&=\big(\bar p p+\bar n n+\tfrac23\bar\Lambda^0\Lambda^0\big)
+\end{aligned}\tag{9}
+\]
+<p>和</p>
+\[
+\begin{aligned}
+\operatorname{tr}\bar B\begin{pmatrix}0&0&0\\0&0&0\\0&0&1\end{pmatrix}B
+&=\operatorname{tr}\begin{pmatrix}0&0&\bar\Xi^-\\0&0&\bar\Xi^0\\0&0&-\frac2{\sqrt6}\bar\Lambda^0\end{pmatrix}B\\
+&=\big(\bar\Xi^-\Xi^-+\bar\Xi^0\Xi^0+\tfrac23\bar\Lambda^0\Lambda^0\big)
+\end{aligned}\tag{10}
+\]
+<p>我们看到，(i) 这两项的作用不同，(ii) 对称性破缺对各个 \(\Sigma\) 都没有影响。为了确保归一化正确，我们照例计算 \(\operatorname{tr}\bar B B\)。根据刚才的观察，再加上我们没有破坏同位旋对称性，为了省事，可以把场 \(\Sigma\)、\(n\)、\(\Xi^0\) 置零。于是 \(\operatorname{tr}\bar B B=\bar p p+\bar\Lambda^0\Lambda^0+\bar\Xi^-\Xi^-+\cdots\)。</p>
+<p>把式 (9) 和 (10) 这两项的未知系数分别记作 \(\kappa\) 和 \(\zeta\)，就得到 \(M_N=M_0+\kappa\)、\(M_\Lambda=M_0+\frac23(\kappa+\zeta)\)、\(M_\Xi=M_0+\zeta\)、\(M_\Sigma=M_0\)。这一回有三个未知量，可我们有四个质量，所以仍能得到一个质量关系式，即<sup>*</sup></p>
+\[
+3M_\Lambda+M_\Sigma=2(M_N+M_\Xi)\tag{11}
+\]
+<aside>* 两边都等于 \(4M_0+2(\kappa+\zeta)\)。</aside>
+<span class="pageanchor" id="p342"></span>
+<p>细心的读者想必已经注意到，式 (11) 里我写的是质量，式 (6) 里写的却是质量平方。到第 VII.3 章你会看到，在场论的拉格朗日量里，对自旋为 \(\frac12\) 的粒子，出现的是质量，对自旋为 \(0\) 的粒子，出现的则是质量平方（<a href="iv-9.html">第 IV.9 章</a>推广谐振子时就是这么写的）。其实，我们只算到对称性破缺的线性阶，哪里有资格为质量公式究竟该是二次的还是一次的斤斤计较。作展开 \(m_a^2=(m_0+\delta m_a)^2=m_0^2+2m_0\delta m_a+O((\delta m_a)^2)\)，我们完全可以把式 (6) 写成 \(4m_K=3m_\eta+m_\pi\)。</p>
+<h2 id="sec5">\(SU(3)\) 的推论</h2>
+<p>20 世纪 60 年代初，人们很快就推导出了 \(SU(3)\) 的种种推论。<sup>4</sup>有了本章搭好的架子，你现在也可以回过头去凑凑热闹。例如，在<a href="v-1.html">第 V.1 章</a>里，我们算出了 \(\pi\) 介子与核子的耦合。现在，你可以算出介子八重态与重子八重态的耦合了。\(SU(3)\) 允许有两项</p>
+\[
+g_1\operatorname{tr}\bar B B\Phi+g_2\operatorname{tr}\bar B\Phi B\tag{12}
+\]
+<p>原则上，有 17 个耦合常数可以测量（例如 \(\bar N K\Sigma\) 的耦合常数）。只用两个未知量就能把它们全都表示出来<sup>5</sup>，这可是群论的一项了不起的成就。</p>
+<h2 id="sec6">我们对大自然简洁性的信念</h2>
+<p>最后讲个故事。独立于盖尔曼发现夸克的乔治·茨威格<sup>6</sup>回忆说，他当时认为，参与强相互作用的粒子的弱相互作用流也应该按 \(SU(3)\) 的表示来分类，而且八维和二十七维表示都得用上。那时候，一位声望很高的实验物理学家<sup>7</sup>和一支实力雄厚的队伍合作，用一种大家已摸得很透的技术，观察到了一个非有 \(\mathbf{27}\) 不可的衰变过程。</p>
+<p>茨威格去找费曼谈。费曼喜欢把 \(SU(3)\) 用到这一衰变上的想法，可嘴里却一个劲儿地说：“把 \(\mathbf{27}\) 扔掉！”</p>
+<p>结果费曼是对的，实验物理学家们搞错了。</p>
+<p>物理学中我们得用群论，可不知怎的，我们从来只需跟最简单的几个不可约表示打交道。大自然厚待理论物理学家这条原理又一次得到了验证！</p>
+<h2 id="sec7">注释</h2>
+<ol>
+<li>M. Gell-Mann，加州理工学院同步加速器实验室报告 CTSL-20，1961 年。另见 S. Okubo，<i>Prog. Theor. Phys.</i> 27 (5) (1962)，949–966 页。</li>
+<li>有个简单的办法看出这一点。\(\mathbf{10}\) 对应于一个三指标对称张量 \(T^{ijk}\)，其中一个分量是 \(T^{111}\)。试着用两个伴随表示构造这个分量，写下 \(\Phi^1{}_i\Phi^1{}_j\varepsilon^{ij1}\)，结果却是零。</li>
+<span class="pageanchor" id="p343"></span>
+<li>有些作者在定义 \(\Xi^-\) 时多加了一个负号。见 S. Gasiorowicz，《基本粒子物理学》（<i>Elementary Particle Physics</i>），第 281 页。</li>
+<li>再举一个例子。既然我们知道电磁相互作用在 \(SU(3)\) 下如何变换，就可以用这里介绍的方法，或等价地用推广到 \(SU(3)\) 的维格纳–埃卡特定理，把同一同位旋多重态内各重子之间的各种电磁质量劈裂联系起来。所得结果称为科尔曼–格拉肖公式。</li>
+<li>推导见 S. Gasiorowicz，《基本粒子物理学》（<i>Elementary Particle Physics</i>），第 281 页。</li>
+<li>见 G. Zweig 的报告，收入世界科技出版社出版的《庆祝默里·盖尔曼八十寿辰会议论文集》（<i>Proceedings of the Conference in Honour of Murray Gell-Mann’s 80th Birthday</i>）。</li>
+<li>这位实验物理学家是伯克利的 W. H. Barkas。据说那次“巴卡斯事例”格外干净。</li>
+</ol>
+<div class="pager"><a href="v-3.html">← V.3</a><a href="./">全书目录</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>V.4 Group Theory Guides Us into the Microscopic World</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

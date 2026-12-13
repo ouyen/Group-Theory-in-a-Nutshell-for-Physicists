@@ -1,0 +1,246 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同位旋与广阔内部空间的发现 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="./">全书目录</a>　/　V.1</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">亚核世界里的一个小数目</a><a href="#sec2">π 介子与电荷</a><a href="#sec3">散射截面与同位旋</a><a href="#sec4">核子–核子散射与费曼图</a><a href="#sec5">π 介子与核子的耦合及张量方法</a><a href="#sec6">附录　费米–杨振宁模型与维格纳的 \(SU(4)\)</a><a href="#sec7">习题</a><a href="#sec8">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>V.1</b>　 原书 303–311 页</div><h1>同位旋与广阔内部空间的发现</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<span class="pageanchor" id="p303"></span>
+<h2 id="sec1">亚核世界里的一个小数目</h2>
+<p>1932 年，詹姆斯·查德威克发现了物理学史上最重要的几个小数目之一，即以中子质量为单位的质子与中子的质量差：</p>
+\[
+(M_n-M_p)/M_n\simeq(939.6-938.3)/939.6\simeq0.00138\tag{1}
+\]
+<p>几乎就在转眼之间，<sup>1</sup>同一年里，维尔纳·海森堡（以及其他一些人<sup>2</sup>）提出，强相互作用在一个对称群下保持不变，这个群把质子和中子变换成两者的线性组合。由于质子带电而中子不带电，人们便认为这点小小的质量差应归因于电磁相互作用。于是有人假设，在一个关掉了电磁作用的世界里，质子 \(p\) 和中子 \(n\) 的质量会相等，两者将构成<sup>3</sup>使强相互作用保持不变的对称群 \(SU(2)\) 的旋量表示 \(N\equiv\begin{pmatrix}p\\n\end{pmatrix}\)。电磁相互作用比强相互作用弱得多，所以我们预期，即便忽略电磁效应，仍能相当近似地描述真实世界。</p>
+<p>大自然对物理学家如此厚爱，常常令我感慨，简直就像送了我们一本循序渐进的操作手册。理论物理学家甚至连群论都用不着再多学了，\(SU(2)\) 和半整数自旋他们早就熟悉了。这种对称性也就因此得名“同位旋”<sup>∗</sup>。强相互作用的这种不变性是物理学中近似对称性<sup>4</sup>的第一个例子。相比之下，就我们所知，旋转不变性是一种精确对称性。</p>
+<aside>∗ 英文 isospin 取代了过时的说法 isotopic spin（同位素自旋）以及更过时的 isobaric spin（同量异位素自旋）。</aside>
+<span class="pageanchor" id="p304"></span>
+<p>在同位旋问世以前，物理学中的种种对称性（平移不变性、旋转不变性、洛伦兹不变性等等）都局限在我们生活和恋爱的这个时空里。海森堡的非凡洞见<sup>∗</sup>引出了一个广阔内部空间的发现。正如<a href="iv-9.html">第 IV.9 章</a>已经提到的，近百年来，对这个空间持续不断的探索一直是基础物理学的中心课题之一。</p>
+<h2 id="sec2">π 介子与电荷</h2>
+<p>实验上经历了一番大混乱之后，<sup>5</sup>带电的 π 介子 \(\pi^+\) 和 \(\pi^-\) 于 1947 年被发现。汤川秀树独具慧眼，早在 1935 年就提出，交换一种当时尚不为人知的介子<sup>†</sup>可以产生强相互作用，就像交换光子产生电磁相互作用一样。瞧，大自然又一次厚爱理论物理学家！你也可以说，大自然知道的那些容易求解的问题就那么几道，倒有点像一位出考题的教授。</p>
+<p>对称性论证的威力就在于，既然 \(\pi^+\) 和 \(\pi^-\) 同核子发生相互作用，立刻就可以断定，它们也必须在同位旋下发生变换。正如带电粒子能发射和吸收光子，核子也能通过下列基本过程发射和吸收 π 介子：\(p\to n+\pi^+\)、\(n\to p+\pi^-\)，等等。</p>
+<p>列出的这两个过程的初态都有同位旋 \(I=\tfrac12\)。把 π 介子尚待确定的同位旋记作 \(I_\pi\)。那么根据<a href="iv-3.html">第 IV.3 章</a>的群论结果，末态的同位旋为 \(\tfrac12\otimes I_\pi=(I_\pi+\tfrac12)\oplus|I_\pi-\tfrac12|\)。要使同位旋成为强相互作用的一种对称性，这里面就必须包含初态的 \(I=\tfrac12\) 表示，因而 \(I_\pi\) 只可能是 0 或 1。但 \(I_\pi=0\) 容不下 \(\pi^+\) 和 \(\pi^-\) 两个粒子，于是我们断定 \(I_\pi=1\)，这是个三维不可约表示。</p>
+<p>这样，同位旋就预言 \(\pi^+\) 和 \(\pi^-\) 必定有个电中性的伙伴 \(\pi^0\)。预言中的中性 π 介子很快就在 1950 年被发现了。<sup>6</sup>群论又一次大获全胜（按今天的标准也许只能算小胜，但赢了总归是赢了）。</p>
+<p>电荷算符 \(Q\) 在 \(SU(2)\) 的李代数中占什么位置呢？</p>
+<p>按设想，在没有电磁作用的理想世界里，同位旋对称性是精确的。重要的是要认识到，即使在那个世界里，问电荷算符 \(Q\) 在同位旋下如何变换，仍然既有意义又合情合理。只消注意到下面这个简单的事实，就能得到答案。</p>
+<p>注意质子与中子的电荷差为 \(\Delta Q=Q_p-Q_n=1-0=\tfrac12-(-\tfrac12)=I_{3,p}-I_{3,n}=\Delta I_3\)，由此推得<sup>‡</sup></p>
+\[Q=I_3+\frac12Y\tag{2}\]
+<aside>∗ 更准确的史实见《Fearful》第 333–334 页。特别是，海森堡最初的提议压根儿就没有涉及 \(SU(2)\)。我在这里讲的，便是所谓的教科书伪史。另见有关马太效应的章末注。</aside>
+<aside>† π 介子的命名源于一个牵涉汉语和希腊语的跨语言双关语。这个故事见《Fearful》第 168–169、335 页。</aside>
+<aside>‡ 这是盖尔曼–西岛公式的一种形式。</aside>
+<span class="pageanchor" id="p305"></span>
+<p>其中 \(Y\) 称为超荷，是 \(SU(2)\) 之外的一个算符。显然，对核子有 \(Y=1\)，对 π 介子有 \(Y=0\)。<sup>7</sup>注意，π 介子的公式 \(Q=I_3\) 表明，\(\pi^\pm\) 尚未露面的那个 \(I_3=0\) 的伙伴，果然有 \(Q=0\)。</p>
+<h2 id="sec3">散射截面与同位旋</h2>
+<p>同位旋的种种预言已经得到几乎数不清的测量的验证。其中一个特别漂亮而又简单的预言<sup>8</sup>涉及核子与核子碰撞产生氘核的两个过程</p>
+\[\text{(A)}\quad p+p\to d+\pi^+\]
+<p>和</p>
+\[\text{(B)}\quad p+n\to d+\pi^0\]
+<p>你也许知道，氘核是质子与中子的束缚态。</p>
+<p>现在，咱们那一肚子群论知识可派上用场了。第一步是确定氘核的同位旋。由于 \(\tfrac12\otimes\tfrac12=1\oplus0\)，作为 \(p\text{-}n\) 束缚态，氘核的同位旋要么是 1，要么是 0。可是，假如氘核的同位旋是 1，它就该属于一个质量近乎相等的三重态（因为 \(2\cdot1+1=3\)）。作用一下同位旋升降算符，就看出另外两个成员分别是 \(p\text{-}p\) 束缚态和 \(n\text{-}n\) 束缚态。两者都没见到，<sup>∗</sup>于是我们推断氘核的同位旋为 0。</p>
+<p>因此，过程 (A) 和过程 (B) 的末态都含有一个氘核和一个 π 介子，同位旋都是 \(0\otimes1=1\)。</p>
+<p>另一方面，单就同位旋而言，过程 (A) 的初态为 \(\left|I=\tfrac12,I_3=\tfrac12\right\rangle\otimes\left|I=\tfrac12,I_3=\tfrac12\right\rangle=\left|\tfrac12,\tfrac12;\tfrac12,\tfrac12\right\rangle=\left|\tfrac12,\tfrac12\right\rangle\)（沿用<a href="iv-3.html">第 IV.3 章</a>的记号），过程 (B) 的初态则为 \(\left|\tfrac12,-\tfrac12\right\rangle\)。</p>
+<p>可咱们懂克莱布施–戈尔丹分解呀！在<a href="iv-3.html">第 IV.3 章</a>里我们已经得到</p>
+\[
+\begin{aligned}
+|1,1\rangle&=\left|\tfrac12,\tfrac12\right\rangle\\
+|1,0\rangle&=\frac1{\sqrt2}\left(\left|-\tfrac12,\tfrac12\right\rangle+\left|\tfrac12,-\tfrac12\right\rangle\right)\\
+|0,0\rangle&=\frac1{\sqrt2}\left(\left|-\tfrac12,\tfrac12\right\rangle-\left|\tfrac12,-\tfrac12\right\rangle\right)
+\end{aligned}\tag{3}
+\]
+<p>过程 (A) 的质子–质子初态 \(|p,p\rangle=\left|\tfrac12,\tfrac12\right\rangle=|1,1\rangle\) 是个 \(I=1\) 态。至于过程 (B) 的质子–中子初态 \(|p,n\rangle=\left|\tfrac12,-\tfrac12\right\rangle\)，我们得用中学代数把式 (3) 反解出来。</p>
+<aside>∗ 没有同位旋，我们就很难根据不存在 \(p\text{-}p\) 束缚态来预言也不存在 \(n\text{-}n\) 束缚态。我们也许会说，两个质子之间有静电斥力，可这样一来，既然一个质子和一个中子能结合，两个中子却不能结合，就让人费解了。</aside>
+<span class="pageanchor" id="p306"></span>
+<p>我们得到 \(|p,n\rangle=\left|\tfrac12,-\tfrac12\right\rangle=\tfrac1{\sqrt2}(|1,0\rangle-|0,0\rangle)\)，这是 \(I=1\) 态和 \(I=0\) 态的叠加。但末态有 \(I=1\)，由于同位旋守恒，初态中 \(I=0\) 的分量不可能有贡献。因此，\(p+n\to d+\pi^0\) 的振幅只有 \(p+p\to d+\pi^+\) 振幅的 \(\tfrac1{\sqrt2}\)。</p>
+<p>写得更正式一点，可以引入一个把初态变成末态的跃迁算符 \(T\)。于是 \(\langle d\pi^+|T|pp\rangle=\langle1,1|T|1,1\rangle\)，而</p>
+\[
+\langle d\pi^0|T|pn\rangle=\langle1,0|T\frac1{\sqrt2}(|1,0\rangle-|0,0\rangle)=\frac1{\sqrt2}\langle1,0|T|1,0\rangle\tag{4}
+\]
+<p>在量子力学中，截面由振幅的模平方决定，所以我们得到</p>
+\[\frac{\sigma(p+p\to d+\pi^+)}{\sigma(p+n\to d+\pi^0)}=2\tag{5}\]
+<p>妙就妙在，作出这个预言时，人们对强相互作用几乎一无所知，可凭着同位旋，我们就能确定两个截面之比，任凭实际的动力学细节有多么复杂都无妨。既然知道同位旋是一种近似对称性，我们可以期望这个结果准确到百分之几。等到实验做出来（分别在 1951 年和 1953 年），果然，在误差范围内，测得的两个截面之比约为 2。</p>
+<p>我在别处<sup>9</sup>也曾惊叹过理论物理学近乎神奇的威力。想象一下，建造所需的加速器得花多大的力气，那许许多多的电线、真空泵，还有别的什么零零碎碎，再加上设计和安装探测器。末了，辛勤的实验物理学家测出了这两个截面，嘿！他们证实了大自然也懂群论。</p>
+<p>值得强调的是，倘若海森堡只假设了一个使 \(p\leftrightarrow n\) 的 \(Z_2\) 对称性，我们就得不出上面这个预言。如今，强相互作用在一个 \(SU(2)\) 群下保持不变已是公认的事实，所有已知的参与强相互作用的粒子，统称强子，都已按 \(SU(2)\) 的不可约表示分了类。只举一个例子，当质心系能量达到约 \(1238\,\mathrm{MeV}\) 时，\(\pi^++p\to\pi^++p\) 的散射截面出现一个巨大的峰。<sup>10</sup>人们对这一共振现象的解释是，\(\pi^+p\) 形成了一个质量约为 \(1238\,\mathrm{MeV}\) 的短寿命粒子 \(N^{*++}\)，它随即又衰变回 \(\pi^++p\)。</p>
+<p>初态和末态都含有一个 π 介子和一个核子，而 \(1\otimes\tfrac12=\tfrac32\oplus\tfrac12\)，所以总同位旋要么是 \(I=\tfrac32\)，要么是 \(I=\tfrac12\)。但初、末态都有 \(I_3=1+\tfrac12=\tfrac32\)，故 \(I\) 只能是 \(\tfrac32\)，不可能是 \(\tfrac12\)。我们断定粒子 \(N^{*++}\) 的同位旋为 \(I=\tfrac32\)，因而是个四重态的成员（因为 \(2\cdot\tfrac32+1=4\)）。果然，另外三个粒子 \(N^{*+}\)、\(N^{*0}\) 和 \(N^{*-}\)（电荷如上标所示，质量都与 \(N^{*++}\) 近乎相等）后来也找到了。</p>
+<p>还有一个特别干脆利落的预言，在共振处，\(\pi^++p\) 与 \(\pi^-+p\) 的总截面之比应当等于 3。你应该能把它算出来。</p>
+<span class="pageanchor" id="p307"></span>
+<h2 id="sec4">核子–核子散射与费曼图</h2>
+<p>在历史上，测量和理解三种 π 介子同质子和中子的耦合强度，对于阐明强相互作用至关重要。从群论上讲，这无非就是从乘法式 \(1\otimes\tfrac12=\tfrac12\oplus\tfrac32\) 右边把 \(\tfrac12\) 挑出来。打个比方，我们要的是“π 介子乘核子等于核子”。因此，各个耦合强度就正比于一组克莱布施–戈尔丹系数。</p>
+<p>其实，相关的系数你在习题 IV.3.5 里已经算过了。你是把电子的自旋角动量 \(S=\tfrac12\) 和轨道角动量 \(L=1\) 合起来，还是把核子的同位旋 \(I=\tfrac12\) 和 π 介子的同位旋 \(I=1\) 耦合起来，群论才不管呢。只要往那道习题的结果里代一代，</p>
+\[
+\left|\tfrac12,m\right\rangle=-\sqrt{\frac{\tfrac32-m}{3}}\left|m-\tfrac12,\tfrac12\right\rangle+\sqrt{\frac{\tfrac32+m}{3}}\left|m+\tfrac12,-\tfrac12\right\rangle\tag{6}
+\]
+<p>就得到</p>
+\[
+\begin{aligned}
+\left|\tfrac12,\tfrac12\right\rangle&=-\sqrt{\tfrac13}\left|0,\tfrac12\right\rangle+\sqrt{\tfrac23}\left|1,-\tfrac12\right\rangle\\
+\left|\tfrac12,-\tfrac12\right\rangle&=-\sqrt{\tfrac23}\left|-1,\tfrac12\right\rangle+\sqrt{\tfrac13}\left|0,-\tfrac12\right\rangle
+\end{aligned}\tag{7}
+\]
+<p>现在，为保护无辜者，我们把名字改一改，将式 (7) 写成</p>
+\[
+\begin{aligned}
+|p\rangle&\sim-\sqrt{\tfrac13}|\pi^0,p\rangle+\sqrt{\tfrac23}|\pi^+,n\rangle\\
+|n\rangle&\sim-\sqrt{\tfrac23}|\pi^-,p\rangle+\sqrt{\tfrac13}|\pi^0,n\rangle
+\end{aligned}\tag{8}
+\]
+<p>当然，这并不意味着质子和中子就等于式 (8) 右边那些东西，连糊涂兄也不会那么想。强相互作用太强、太复杂了，哪会这么简单。这里的意思是，在同位旋下，态 \(|p\rangle\) 的变换方式与 \(|\pi^0,p\rangle\) 和 \(|\pi^+,n\rangle\) 的某个线性组合相同。群论把系数定了下来，譬如它告诉我们，\(|p\rangle\) 处于量子态 \(|\pi^+,n\rangle\) 的振幅，是它处于量子态 \(|\pi^0,p\rangle\) 的振幅的 \((-\sqrt2)\) 倍。</p>
+<p>这意味着，我们可以从式 (8) 直接读出 π 介子与核子各种耦合的相对强度：</p>
+\[
+g_{p,\pi^0p}=g,\qquad g_{p,\pi^+n}=-\sqrt2g,\qquad g_{n,\pi^-p}=\sqrt2g,\qquad g_{n,\pi^0n}=-g\tag{9}
+\]
+<p>这里 \(g\) 是表征强相互作用的一个耦合强度，直到今天我们还不能从第一性原理把它算出来。为了后面方便，我们选定了 \(g\) 的符号。举个例子来说明这套记号，\(g_{p,\pi^+n}\) 正比于过程 \(\pi^++n\to p\) 的概率振幅，在这一过程中，中子 \(n\) 吸收一个 \(\pi^+\) 变成质子 \(p\)。根据量子场论的一条基本原理，这个振幅等于过程 \(p\to\pi^++n\) 的振幅，在后一过程中，\(p\) 发射一个 \(\pi^+\) 变成 \(n\)。</p>
+<span class="pageanchor" id="p308"></span>
+<figure><a href="assets/c38-6-120-366.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c38-6-120-366.png" alt="原书第 308 页图表或公式" width="740" style="aspect-ratio:612.0/194.832"></a></figure>
+<p>图 1</p>
+<p>（此外，这也等于 \(n\to\pi^-+p\) 和 \(\pi^-+p\to n\) 的振幅。换句话说，我们可以从反应式的一边拿掉一个粒子，再以反粒子的身份把它放回另一边，例如把 \(p\to\pi^++n\) 变成 \(\pi^-+p\to n\)。参看任意一本量子场论教科书。）</p>
+<p>式 (9) 里的相对正负号和那些 \(\sqrt2\) 因子看起来的确古怪，其实全都有物理意义。实验物理学家至少在原则上能测量三种核子–核子散射过程，即 \(p+p\to p+p\)、\(n+n\to n+n\) 和 \(p+n\to p+n\)。按照汤川的说法，散射是由两个核子之间交换一个 π 介子引起的，如图 1 的几幅小图所示（费曼图你总听说过吧！）。就眼下的用途而言，你可以把这些图看成描绘了时空中正在发生的事，时间轴朝上。</p>
+<p>例如，在图 (c2) 中，质子发射一个 \(\pi^+\) 变成中子，而与它发生散射的那个中子吸收了这个 \(\pi^+\)，变成质子。换句话说，我们有 \(p+n\to n+\pi^++n\to n+p\)。根据上面的讨论，发射和吸收都由耦合强度 \(g_{p,\pi^+n}=-\sqrt2g\) 表征。各种有关的耦合强度都标在这些费曼图上了。</p>
+<aside>译注：原图 (c2) 两个顶点都标作 \(\sqrt2g\)，正文则写作 \(-\sqrt2g\)。两处同时变号不影响下文的乘积。</aside>
+<p>现在好戏来了。让我们写出各个散射过程的量子振幅的相对强度。对 \(p+p\to p+p\)，有 \((-g)^2=g^2\)。对 \(n+n\to n+n\)，有 \(g^2\)。到目前为止一切顺利，质子–质子散射和中子–中子散射一样，正合我们对同位旋不变的世界的预期。接下来，对 \(p+n\to p+n\)，图 (c1) 中交换 \(\pi^0\) 给出 \(g(-g)=-g^2\)。哎呀，这可不等于 \(g^2\)。不过，别忘了图 (c2) 中交换带电 π 介子的贡献，它给出 \((\sqrt2g)(\sqrt2g)=2g^2\)。这样就有 \(-g^2+2g^2=g^2\)。三个散射过程算出来果然全都一样。数学又一次奏效了。</p>
+<span class="pageanchor" id="p309"></span>
+<h2 id="sec5">π 介子与核子的耦合及张量方法</h2>
+<p>再用张量和旋量算一遍 π 介子与核子各项耦合的相对强度，也很有启发。</p>
+<p>故事要从海森堡说起。他提出，核子 \(N=\begin{pmatrix}p\\n\end{pmatrix}\) 按 \(SU(2)\) 的二维 \(I=\tfrac12\) 定义表示 \(N^i\) 变换，这里将它写成了列旋量。其变换律为 \(N^i\to U^i{}_jN^j\)。回想一下，\(N^i\) 的厄米共轭记作<sup>∗</sup> \(N_i\)，可写成行旋量<sup>†</sup> \(\bar N=(\bar p\quad\bar n)\)。其变换律为 \(\bar N_i\to\bar N_j(U^\dagger)^j{}_i\)，因而 \(N_iN^i\) 保持不变。正如<a href="iv-4.html">第 IV.4 章</a>详细解释过的，上指标用 \(U\) 变换，下指标用 \(U^\dagger\) 变换。</p>
+<p>我们在<a href="iv-4.html">第 IV.4 章</a>还学过，\(SU(2)\) 的 \(I=1\) 矢量表示碰巧也是伴随表示，可以写成一个无迹张量 \(\phi^i{}_j\)，又可以把它看成一个 \(2\times2\) 厄米矩阵。（这就是我先前提到的那种情形的一个例子，越简单的群往往越容易让初学者犯糊涂！）换句话说，我们可以把三种 π 介子装进一个无迹的 \(2\times2\) 厄米矩阵里：</p>
+\[
+\begin{aligned}
+\phi&=\vec\pi\cdot\vec\tau=\pi_1\tau_1+\pi_2\tau_2+\pi_3\tau_3\\
+&=\begin{pmatrix}\pi_3&\pi_1-i\pi_2\\\pi_1+i\pi_2&-\pi_3\end{pmatrix}
+=\begin{pmatrix}\pi^0&\sqrt2\pi^+\\\sqrt2\pi^-&-\pi^0\end{pmatrix}
+\end{aligned}\tag{10}
+\]
+<p>注意，我们可以在笛卡儿基 \((\pi_1,\pi_2,\pi_3)\) 和圆基 \((\pi^+,\pi^0,\pi^-)\) 之间来去自如。这里为什么出现 \(\sqrt2\)，在讲式 (IV.9.11) 时已解释过。π 介子场按下式变换：</p>
+\[\phi^i{}_j\to{\phi'}^i{}_j=U^i{}_l\phi^l{}_n(U^\dagger)^n{}_j\tag{11}\]
+<p>就群论而言，π 介子和核子各自所属的同位旋表示决定了它们之间的相互作用。正如我们在<a href="iv-4.html">第 IV.4 章</a>学过的，拉格朗日量中的相互作用项只能取如下形式：</p>
+\[\mathcal L=\ldots+fN_i\phi^i{}_jN^j\tag{12}\]
+<p>其中 \(f\) 是某个未知的耦合常数。<sup>‡</sup>重要的是，我们用不着知道强相互作用的细节。群论说了算！</p>
+<p>那么就利用式 (10)，把同位旋不变量 \(N_i\phi^i{}_jN^j\) 写出来：</p>
+\[
+N_i\phi^i{}_jN^j=(\bar p\quad\bar n)\,\vec\pi\cdot\vec\tau\begin{pmatrix}p\\n\end{pmatrix}
+=(\bar p\pi^0p-\bar n\pi^0n)+\sqrt2(\bar p\pi^+n+\bar n\pi^-p)\tag{13}
+\]
+<aside>∗ 其实，早在复习线性代数时我就提到过这一点，<a href="iv-4.html">第 IV.4 章</a>里又讲得更详细些。</aside>
+<aside>† 这里用上横线表示厄米共轭，个中缘由读者眼下不必操心，第 VII.3 章会作解释。</aside>
+<aside>‡ 直到今天，我们仍无法从第一性原理出发，用解析方法把它算出来。</aside>
+<span class="pageanchor" id="p310"></span>
+<p>令人欣慰的是，这里也得出了带电 π 介子与中性 π 介子的耦合强度之比 \(\sqrt2\)，与式 (9) 一致。<sup>∗</sup></p>
+<p>我们在这里所用的办法叫作有效场论方法。<sup>11</sup>聪明的读者，你一定已经看出其中的要害了，群论才不管变换的对象是态、是场，还是别的什么。</p>
+<aside>∗ 有些读者也许注意到，这里看不出 \(g_{p,\pi^+n}\) 和 \(g_{n,\pi^-p}\) 之间的相对负号了。这与<a href="iv-2.html">第 IV.2 章</a>提到过的相位因子的选择有关。</aside>
+<h2 id="sec6">附录　费米–杨振宁模型与维格纳的 \(SU(4)\)</h2>
+<p>在如今已过时的费米–杨振宁模型中，π 介子被看作一个核子和一个反核子的束缚态。不论这种看法是否有助于我们理解 π 介子为何存在，只要同位旋是强相互作用的一种相当好的对称性，群论分类就应当在相应的精度内成立。两种核子构成 \(SU(2)\) 的 \(\tfrac12\) 定义表示，两种反核子也是如此，所以核子–反核子束缚态应当按 \(\tfrac12\otimes\tfrac12=1\oplus0\) 变换。因此，除了对应于同位旋 1 三重态的 π 介子以外，可能还有一个同位旋 0 的单态。这个粒子通常叫作 \(\sigma\)。</p>
+<p>在核物理中，取最低阶近似时，核子间的相互作用与自旋无关。这使得维格纳提出，应将核力的同位旋对称性和自旋对称性，即群 \(SU(2)\otimes SU(2)\)，扩充为 \(SU(4)\supset SU(2)\otimes SU(2)\)。这样，自旋向上和向下的质子、中子这四个态就构成了 \(SU(4)\) 的定义表示 \(\mathbf4\)。明确地写出来就是 \(\mathbf4\to(\mathbf2,\mathbf2)\)，表示将 \(SU(4)\) 限制到 \(SU(2)\otimes SU(2)\) 上时，\(\mathbf4\) 在两个 \(SU(2)\) 下都按二重态变换。对应的四个反核子态显然构成共轭表示 \(\bar{\mathbf4}\)。</p>
+<p>现在把你在<a href="iv-4.html">第 IV.4 章</a>学的东西用起来吧。考虑一个核子和一个反核子组成的 16 个束缚态。在 \(SU(4)\) 下，它们按 \(\mathbf4\otimes\bar{\mathbf4}=\mathbf{15}\oplus\mathbf1\) 变换。为了认出 π 介子和 \(\sigma\) 的这帮假想的亲戚，我们使出惯用的招数，把 \(SU(4)\) 的表示分解为 \(SU(2)\otimes SU(2)\) 的不可约表示：</p>
+\[
+\begin{aligned}
+\mathbf4\otimes\bar{\mathbf4}&\to(\mathbf2,\mathbf2)\otimes(\mathbf2,\mathbf2)=(\mathbf3\oplus\mathbf1,\mathbf3\oplus\mathbf1)\\
+&=(\mathbf3,\mathbf3)\oplus(\mathbf3,\mathbf1)\oplus(\mathbf1,\mathbf3)\oplus(\mathbf1,\mathbf1)
+\end{aligned}\tag{14}
+\]
+<p>\((\mathbf3,\mathbf1)\) 和 \((\mathbf1,\mathbf1)\) 态的自旋为 0，分别对应于 π 介子和 \(\sigma\)。其余 \(9+1=10\) 个态描述自旋为 1 的粒子，即所谓的矢量介子，其中有一个叫作 \(\rho\) 的同位旋三重态 \((\mathbf3,\mathbf3)\)，还有一个叫作 \(\omega\) 的同位旋单态 \((\mathbf1,\mathbf3)\)。</p>
+<aside>译注：原文此处写作 \(9+1=10\)。按式 (14)，这两组态共有 \(3\times3+1\times3=12\) 个，连同自旋为 0 的 4 个态，恰为 16 个。</aside>
+<p>瞧瞧群论的威力！我们用不着弄懂产生介子的强相互作用动力学的种种细节（事实上，恐怕可以说，直到今天我们也还没有完全弄懂有关的物理）。只要维格纳的提议有道理，那么无论细节如何，做一道简单的群论计算就能得出具体的预言。在粒子物理学的黄金时代，实验物理学家会立马冲出去，嘿，你猜怎么着，还真能找到这些粒子，譬如 \(\rho^{\pm,0}\) 和 \(\omega\)。</p>
+<h2 id="sec7">习题</h2>
+<ol>
+<li>已知 \({}^3\mathrm H\) 核（\(pnn\) 束缚态）和 \({}^3\mathrm{He}\) 核（\(ppn\) 束缚态）组成同位旋为 \(\tfrac12\) 的二重态。用同位旋预言 \(p+d\to{}^3\mathrm H+\pi^+\) 和 \(p+d\to{}^3\mathrm{He}+\pi^0\) 的截面之比。</li>
+<li>利用你在习题 IV.3.5 中求出的克莱布施–戈尔丹系数，推导出如下理论预言：在质心系能量约为 \(1238\,\mathrm{MeV}\) 时，\(\frac{\sigma(\pi^++p)}{\sigma(\pi^-+p)}=3\)。提示：\(\pi^-+p\) 的总散射截面应包括 \(\pi^-+p\to\pi^-+p\) 和 \(\pi^-+p\to\pi^0+n\) 两个过程。</li>
+</ol>
+<span class="pageanchor" id="p311"></span>
+<h2 id="sec8">注释</h2>
+<ol>
+<li>那个年头什么事都快得多。才过了三年，查德威克就拿到了诺贝尔奖。</li>
+<li>社会学家 R. K. 默顿命名的“马太效应”，在理论物理学中发挥得淋漓尽致。几个例子见《G Nut》第 169、376 页。</li>
+<li>实际情况稍微复杂些。见 A. Zee，<i>Phys. Rept.</i>，3C (127) (1972)。我们现在知道，即使没有电磁作用，质子和中子的质量也不会相等，因为上夸克与下夸克的质量不同。不过从历史上看，海森堡确实是受 \(M_p\) 与 \(M_n\) 近乎相等这一事实的启发。</li>
+<li>我该说是近似的内部对称性。对于速度远小于光速的现象，伽利略不变性就是近似时空对称性的一个例子。不过这是事后诸葛亮的说法，在狭义相对论问世以前，大家都以为伽利略不变性是精确的。</li>
+<li>特别是，人们曾把 π 介子和 μ 子混为一谈。</li>
+<li>\(\pi^0\) 比 \(\pi^\pm\) 发现得晚，是因为它有一种迅速衰变成两个光子的衰变模式 \(\pi^0\to\gamma+\gamma\)，而当时探测光子比探测带电粒子困难得多。</li>
+<li>很长一段时间，人们都不明白 \(Q\) 和 \(I_3\) 之间为什么会差那么一截。这个问题最终是怎样解决的，随便找一本粒子物理学教科书就能查到。另见<a href="v-2.html">第 V.2 章</a>。</li>
+<li>杨振宁，未发表。见 R. H. Hildebrand，<i>Phys. Rev.</i> 89 (1953)，第 1090 页。</li>
+<li>《QFT Nut》第 139 页。</li>
+<li>S. Gasiorowicz，<i>Elementary Particle Physics</i>，第 293 页。</li>
+<li>20 世纪 60 年代由默里·盖尔曼和莫里斯·莱维、费扎·居尔塞以及其他许多人开创。</li>
+</ol>
+<div class="pager"><a href="iv-i4.html">← IV.i4</a><a href="./">全书目录</a><a href="v-2.html">V.2 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>V.1 Isospin and the Discovery of a Vast Internal Space</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

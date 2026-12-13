@@ -1,0 +1,301 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SU(3) 八重道 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="./">全书目录</a>　/　V.2</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">粒子物理学中的 \(SU(3)\)</a><a href="#sec2">现在得住两层楼了</a><a href="#sec3">\(SU(3)\) 张量的维数</a><a href="#sec4">\(SU(3)\) 不可约表示的乘法</a><a href="#sec5">\(SU(3)\) 的乘法规则</a><a href="#sec6">从 \(\Lambda\) 到八重道</a><a href="#sec7">夸克与三重性</a><a href="#sec8">从部分认识整体——晶场劈裂的对应物</a><a href="#sec9">电荷</a><a href="#sec10">附录　三维空间中的谐振子与 \(SU(3)\)</a><a href="#sec11">习题</a><a href="#sec12">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>V.2</b>　 原书 312–324 页</div><h1>SU(3) 八重道</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<span class="pageanchor" id="p312"></span>
+<p>大多数同行都被陌生的数学吓退了，［西德尼·科尔曼和我］却成了四处传道的八重道门徒。</p>
+<p>——S. L. 格拉肖<sup>1</sup></p>
+<h2 id="sec1">粒子物理学中的 \(SU(3)\)</h2>
+<p>尽管放声大笑吧！20 世纪 60 年代初把顶尖粒子理论物理学家吓退的数学<sup>2</sup>，不过就是 \(SU(3)\) 群，如今的学生照理说三下五除二就该轻松搞定。说起来，读者你在<a href="iv-4.html">第 IV.4 章</a>已经轻松搞定了 \(SU(N)\)。</p>
+<p>\(SU(2)\) 群的赫赫声威遍及整个量子物理学（甚至还波及经典物理学的某些领域），\(SU(3)\) 群却基本上只<sup>∗</sup>在粒子物理学中露面。<sup>3</sup>可它在那里是何等的威风！它登场两次，起初是作为引导人们发现夸克的内部对称群，后来又作为量子色动力学的规范群。</p>
+<p>我们将兵分两路来求 \(SU(3)\) 的表示。第一路在本章，用张量；第二路在<a href="v-3.html">第 V.3 章</a>，把用于 \(SU(2)\) 的阶梯法推广一下。</p>
+<aside>∗ 不过，请参看附录。</aside>
+<h2 id="sec2">现在得住两层楼了</h2>
+<p>从 \(SU(2)\) 的房子搬进 \(SU(3)\) 的房子，我们发现自己如今住上了两层楼。</p>
+<p>回想一下，对 \(SU(2)\) 张量，我们可以用 \(\varepsilon^{ij}\) 消去所有下指标。特别是，\(\psi_i\) 与 \(\psi^i\) 等价。到了 \(SU(3)\) 就不行了。原因在于，\(SU(3)\) 有一点与 \(SU(2)\) 不同，它的反对称符号 \(\varepsilon^{ijk}\) 和 \(\varepsilon_{ijk}\) 都带三个指标。因此，\(\psi^i\) 和 \(\psi_i\) 给出的不可约表示互不等价。倘若故技重施，照搬在 \(SU(2)\) 那里奏效的招数，把 \(\psi_i\) 与 \(\varepsilon^{ijk}\) 缩并，得到的张量<span class="pageanchor" id="p313"></span>\(\psi^{jk}\equiv\varepsilon^{ijk}\psi_i\) 就按带两个上指标的张量变换，而非只带一个。如<a href="iv-1.html">第 IV.1 章</a>所述，被缩并的指标 \(i\) 已经消失了。</p>
+<p>\(\psi^i\) 和 \(\psi_i\) 给出的不可约表示通常记作 \(3\) 和 \(3^*\)。它们不等价。（在物理上，我们将看到夸克对应于 \(3\)，反夸克对应于 \(3^*\)。）因此，和 \(SU(2)\) 的情形不同，对 \(SU(3)\) 我们必须把上、下指标兼有的张量也包括进来。</p>
+<p>不过，与 \(N>3\) 的 \(SU(N)\) 相比，\(SU(3)\) 确有一个重要的简化之处。我们只需考虑上指标全都对称化、下指标也全都对称化的无迹张量 \(\phi^{i_1i_2\ldots i_m}_{j_1j_2\ldots j_n}\)。这个论断我们马上就来证明。于是 \(SU(3)\) 的表示由两个整数 \((m,n)\) 唯一标记，其中 \(m\) 和 \(n\) 分别表示上、下指标的数目。</p>
+<p>还记得吧，对 \(SO(N)\)，只需考虑所有上指标都已对称化的张量<sup>∗</sup>。证明这一点时，我们用了迭代法。这里的做法基本相同。唯一的麻烦在于，现在有了两个整数 \((m,n)\)，原先只有一个，所以我们可以说是要在二维格子上移动了。我们按 \(p\equiv m+n\) 迭代，从格点 \((m,n)=(0,0)\) 出发，走到 \((1,0)\) 和 \((0,1)\)，再走到 \((2,0)\)、\((1,1)\) 和 \((0,2)\)，如此等等，每走一步 \(p\) 增加 1。</p>
+<aside>∗ 还记得吧，\(SO(N)\) 的张量没有下指标。</aside>
+<p>为省口舌，我从一开始就假定，给读者一个上指标之间对称、下指标之间也对称的张量，读者就知道怎样减掉它的迹，使它成为无迹张量。例如，给定 \(T^{ij}_{kl}\)，定义<sup>4</sup></p>
+\[\widetilde T^{ij}_{kl}\equiv T^{ij}_{kl}-\tfrac15(\delta^i_kT^j_l+\delta^j_kT^i_l+\delta^i_lT^j_k+\delta^j_lT^i_k)+\tfrac1{20}(\delta^i_k\delta^j_l+\delta^j_k\delta^i_l)T,\]
+<p>其中 \(T^j_l\equiv T^{ij}_{il}\)，\(T\equiv T^j_j\)。</p>
+<aside>译注　原书末项括号内印作 \(\delta^i_kT^j_l+\delta^j_k\delta^i_l+\delta^i_l\delta^j_k\)，此处据无迹条件订正。</aside>
+<p>现在来证明我们的论断，即对 \(SU(3)\)，只需考虑上指标全都对称化、下指标也全都对称化的无迹张量。</p>
+<p>对以 \((0,0)\)、\((1,0)\) 和 \((0,1)\) 为标记的张量，论断显然成立。</p>
+<p>现在进到 \(p=2\)。第一个出场的是带两个上指标的张量 \(\phi^{ij}\)。像<a href="iv-1.html">第 IV.1 章</a>那样，我们把它拆成对称组合 \(\phi^{\{ij\}}\equiv(\phi^{ij}+\phi^{ji})\) 和反对称组合 \(\phi^{[ij]}\equiv(\phi^{ij}-\phi^{ji})\)（这里用了先前引入的记号 \(\{ij\}\) 和 \([ij]\)）。写出 \(\phi_k\equiv\varepsilon_{ijk}\phi^{[ij]}\)，就可以把反对称组合打发掉。换句话说，带两个上指标的反对称张量的变换方式，和带一个下指标的张量完全一样，后者就是我们已经处理过的 \((0,1)\)。剩下的对称张量 \(\phi^{\{ij\}}\)，现在称为 \((2,0)\)，符合我们的论断。类似地，用 \(\varepsilon^{ijk}\) 就能处理 \((0,2)\)。</p>
+<p>请注意，虽说我们要对付上、下两种指标，可也有两个 \(\varepsilon\) 符号可用，一个能把两个反对称的上指标换成一个下指标，另一个能把两个反对称的下指标换成一个上指标。</p>
+<p>最后轮到带一个上指标和一个下指标的张量。若它的迹不为零，减掉迹就得到 \((1,1)\)。这就处理完了 \(p=2\)。</p>
+<p>从 \(p=2\) 走到 \(p=3\)，我们首先碰到张量 \(\phi^{ijk}\)。分析方法和<a href="iv-1.html">第 IV.1 章</a>对 \(SO(3)\) 所作的分析一样。我们把它拆成对称组合 \(\phi^{\{ij\}k}\equiv(\phi^{ijk}+\phi^{jik})\) 和反对称组合<span class="pageanchor" id="p314"></span> \(\phi^{[ij]k}\equiv(\phi^{ijk}-\phi^{jik})\)。反对称组合 \(\phi^{[ij]k}\) 照例可以不管，因为它的变换方式和带一个上指标、一个下指标的张量 \(\phi^k_l\equiv\varepsilon_{ijl}\phi^{[ij]k}\) 完全一样，也就是已经打发掉的 \((1,1)\)。至于对称组合 \(\phi^{\{ij\}k}\)，加上再减去它的循环置换，就能像<a href="iv-1.html">第 IV.1 章</a>那样写成</p>
+\[\begin{aligned}3\phi^{\{ij\}k}={}&(\phi^{\{ij\}k}+\phi^{\{jk\}i}+\phi^{\{ki\}j})\\&+(\phi^{\{ij\}k}-\phi^{\{jk\}i})+(\phi^{\{ij\}k}-\phi^{\{ki\}j}).\end{aligned}\]
+<p>注意第一对括号里的式子对三个指标完全对称，另两对括号里的式子则分别对 \(ki\) 和 \(kj\) 反对称。因此把后两式分别乘以 \(\varepsilon_{kil}\) 和 \(\varepsilon_{kjl}\) 就可化成双指标张量，而这我们已经处理过了。</p>
+<p>说白了，123 就是 123，管它是 \(SO(3)\) 的 123，还是 \(SU(3)\) 的 123 呢。</p>
+<p>往下就由你接球了。譬如，接下来你会碰到 \(\phi^{ij}_k\)。它的两个上指标可以对称化和反对称化。反对称的那一块包含 \((0,2)\) 和 \((1,0)\)。</p>
+<p>所以，关键就在上面指出的那一点，我们总能拿两个反对称的指标换来另一层楼上的一个指标，从而使 \(p=m+n\) 减少 1。</p>
+<h2 id="sec3">\(SU(3)\) 张量的维数</h2>
+<p>现在来算以 \((m,n)\) 为标记的 \(SU(3)\) 张量 \(\phi^{i_1i_2\ldots i_m}_{j_1j_2\ldots j_n}\) 的维数。你又该飞快地复习一下我们对 \(SO(3)\) 做过些什么了。恕我重复，掰着指头数的时候，手指可不管我们说的是 \(SO(3)\) 还是 \(SU(3)\)。这里碰到的“无非”是个计数问题。根据<a href="iv-1.html">第 IV.1 章</a>的一个结果，\(m\) 个指标对称化后，不同的排法共有<sup>∗</sup> \(\tfrac12(m+1)(m+2)\) 种。因此到这一步，我们的张量有 \(\tfrac14(m+1)(m+2)(n+1)(n+2)\) 个分量。</p>
+<aside>∗ 记号从 \(j\) 换成了 \(m\)，我相信你不是神学家。</aside>
+<p>你当然记得，我们还没加上无迹条件 \(\delta_i^j\phi^{ii_2\ldots i_m}_{jj_2\ldots j_n}=0\)。这就出现了 \(SO(3)\) 和 \(SU(3)\) 之间的关键差别，这回缩并的是一个上指标和一个下指标，不再是两个上指标。条件左边按标记为 \((m-1,n-1)\) 的张量变换。换句话说，必须令张量 \(\phi^{i_1i_2\ldots i_m}_{j_1j_2\ldots j_n}\) 的 \(\tfrac14m(m+1)n(n+1)\) 个线性组合等于 0。于是得出结论，\(SU(3)\) 不可约表示 \((m,n)\) 的维数等于</p>
+\[\begin{aligned}D(m,n)&=\tfrac14(m+1)(m+2)(n+1)(n+2)-\tfrac14m(m+1)n(n+1)\\&=\tfrac12(m+1)(n+1)(m+n+2).\end{aligned}\tag{1}\]
+<p>请牢记，给出 \((m,n)\) 的张量对它的 \(m\) 个上指标对称，对它的 \(n\) 个下指标也对称。</p>
+<span class="pageanchor" id="p315"></span>
+<p>来列出几个低阶不可约表示的维数。</p>
+<table>
+<tr><td>\((1,0)\)</td><td>\(\tfrac12\cdot2\cdot1\cdot3=3\)</td></tr>
+<tr><td>\((1,1)\)</td><td>\(\tfrac12\cdot2\cdot2\cdot4=8\)</td></tr>
+<tr><td>\((2,0)\)</td><td>\(\tfrac12\cdot3\cdot1\cdot4=6\)</td></tr>
+<tr><td>\((3,0)\)</td><td>\(\tfrac12\cdot4\cdot1\cdot5=10\)</td></tr>
+<tr><td>\((2,1)\)</td><td>\(\tfrac12\cdot3\cdot2\cdot5=15\)</td></tr>
+<tr><td>\((2,2)\)</td><td>\(\tfrac12\cdot3\cdot3\cdot6=27\)</td></tr>
+</table>
+<aside>译注　原表第二行作 \(\tfrac12\cdot2\cdot3\cdot4=8\)，据式（1）订正。</aside>
+<p>3、8 和 10 在粒子物理学里都是大明星，27 则牵涉到一则费曼趣闻（见<a href="v-4.html">第 V.4 章</a>）。早在<a href="iv-4.html">第 IV.4 章</a>，谈到盖尔曼惊人地预言了当时尚无人知晓的 \(\Omega^-\) 时，我们就提过 10 了。</p>
+<h2 id="sec4">\(SU(3)\) 不可约表示的乘法</h2>
+<p>用张量法把不可约表示乘起来，你现在差不多算是老手了。其实，对物理学最重要的几种情形恰恰最简单。</p>
+<p>比如考虑 \(3\otimes3^*\)。\(\psi^i\) 和 \(\chi_j\) 的乘积 \(\psi^i\chi_j\) 按张量 \(T^i_j\) 变换。它的迹按平凡表示变换，减掉迹就使它成了无迹张量。用两种不同的记号写出这个重要结果，就是</p>
+\[(1,0)\otimes(0,1)=(1,1)\oplus(0,0)\tag{2}\]
+<p>和</p>
+\[3\otimes3^*=8\oplus1.\tag{3}\]
+<p>写第二种形式时我们用了式（1）。几乎不必再说，一个都没少（\(3\cdot3=9=8+1\)）。</p>
+<p>下一个最容易的例子是</p>
+\[(1,0)\otimes(1,0)=(2,0)\oplus(0,1),\tag{4}\]
+<p>根据式（1），这相当于</p>
+\[3\otimes3=6\oplus3^*.\tag{5}\]
+<p>（这回是 \(3\cdot3=9=6+3\)。）</p>
+<p>那么 \(3\otimes6\)，也就是 \((1,0)\otimes(2,0)\) 呢？先试着自己算算，再往下读。</p>
+<p>把张量 \(\psi^i\) 和 \(\phi^{jk}\)（其中 \(\phi^{jk}=\phi^{kj}\)）明确写出来。乘积 \(T^{ijk}=\psi^i\phi^{jk}\) 是个楼上有三个指标的张量，对 \(jk\) 对称，却不完全对称。那就对 \(ij\) 作对称化，用反对称符号缩并，抽出反对称部分 \(\varepsilon_{mij}\psi^i\phi^{jk}\equiv\zeta^k_m\)。请证明 \(\zeta^k_m\) 无迹，即 \(\zeta^k_k=0\)，因而它对应于<span class="pageanchor" id="p316"></span> \((1,1)=8\)。从 \(T^{ijk}\) 中取走这八个分量，剩下的便是完全对称的三指标张量 \(S^{ijk}\)，即 \((3,0)=10\)。</p>
+<p>这样便得到</p>
+\[(1,0)\otimes(2,0)=(3,0)\oplus(1,1)\tag{6}\]
+<p>和</p>
+\[3\otimes6=10\oplus8.\tag{7}\]
+<p>把式（5）、（3）和（7）合起来，得到</p>
+\[\begin{aligned}3\otimes3\otimes3&=(6\oplus3^*)\otimes3=(6\otimes3)\oplus(3^*\otimes3)\\&=10\oplus8\oplus8\oplus1.\end{aligned}\tag{8}\]
+<p>（\(3^3=27=10+8+8+1\)。）我们将看到，这是粒子物理学中一个大名鼎鼎的结果。</p>
+<p>下一个例子在历史上起过重要作用，它复杂一些，却能给我们启发，教我们怎样处理一般情形。问题是 \(8\otimes8={?}\)</p>
+<p>我们慢慢来，尽量把每一步都写清楚。把 \(\psi^i_j\) 和 \(\chi^k_l\) 乘起来，得到 \(\widetilde T^{ik}_{jl}=\psi^i_j\chi^k_l\)。取出两个迹 \(P^k_j=\psi^i_j\chi^k_i\) 和 \(Q^i_l=\psi^i_j\chi^j_l\)。再取出迹 \(P^j_j=Q^i_i\)，使这两个张量都无迹。到目前为止，我们已经在 \(8\otimes8={?}\) 的右边得到了 \(8\oplus8\oplus1\)。（请读者注意，正如前面某章说过的，字母 \(\widetilde T,\psi,\chi,P,Q\) 都不过是挂指标的衣帽架。可以说，为了教学，我们在“浪费”字母，虽说字母又不要钱。）接下来，从 \(\widetilde T^{ik}_{jl}\) 中减掉所有这些迹，把得到的无迹张量称为 \(T^{ik}_{jl}\)。</p>
+<p>把上指标 \(i\) 和 \(k\) 反对称化，令 \(A^{ik}_{jl}=T^{[ik]}_{jl}\)。你或许以为接下来还得对下指标 \(j\) 和 \(l\) 作对称化和反对称化。可多亏有一个涉及 \(\varepsilon\) 符号的恒等式，不必再费手脚，\(A^{ik}_{jl}\) 对两个下指标 \(j\) 和 \(l\) 就已经对称了。</p>
+<p>为了证明这一点，先定义 \(B_{mjl}\equiv\varepsilon_{ikm}A^{ik}_{jl}\)。我们要证明 \(B_{mjl}\) 对 \(j\) 和 \(l\) 对称。只需证明 \(B_{mjl}\varepsilon^{jln}=\varepsilon_{ikm}\varepsilon^{jln}A^{ik}_{jl}=0\) 即可，而这又是因为按构造 \(A^{ik}_{jl}\) 无迹。（你将在习题 2 中证明这一点。）此外，出于类似的原因，\(B_{mjl}\varepsilon^{mjp}=0\)。于是 \(B_{mjl}\) 完全对称，给出不可约表示 \((0,3)=10^*\)。</p>
+<p>对 \(T^{ik}_{[jl]}\) 走一遍类似的步骤，就得到不可约表示 \((3,0)=10\)。</p>
+<p>从 \(T^{ik}_{jl}\) 中取走 \(T^{[ik]}_{jl}\) 和 \(T^{ik}_{[jl]}\) 后，剩下的对上指标对称，对下指标也对称，因而给出不可约表示 \((2,2)\)。由式（1）可知，这就是 27。</p>
+<p>于是得到</p>
+\[(1,1)\otimes(1,1)=(2,2)\oplus(3,0)\oplus(0,3)\oplus(1,1)\oplus(1,1)\oplus(0,0)\tag{9}\]
+<p>和</p>
+\[8\otimes8=27\oplus10\oplus10^*\oplus8\oplus8\oplus1.\tag{10}\]
+<p>当然，这回照样一个都不能少<sup>5</sup>，\(8\cdot8=64=27+10+10+8+8+1\)。</p>
+<span class="pageanchor" id="p317"></span>
+<h2 id="sec5">\(SU(3)\) 的乘法规则</h2>
+<p>怎样把 \((m,n)\) 和 \((m',n')\) 乘起来呢？</p>
+<p>讲过这么多例子之后，要是我说，求 \(SU(3)\) 一般乘法规则最难的一步，就是给一路上遇到的那些怪物发明一套合适的记号，那可只有一丁点儿是在开玩笑。如果下面读起来吃力，就回头看看刚算过的 \((1,1)\otimes(1,1)\) 的例子。</p>
+<p>\((m,n)\) 和 \((m',n')\) 的乘积是一个有 \(m+m'\) 个上指标和 \(n+n'\) 个下指标的张量。</p>
+<p>我们用 \((m,n;m',n')\) 表示这样一个无迹张量。它有 \(m+m'\) 个上指标，对前 \(m\) 个对称，对后 \(m'\) 个也对称；又有 \(n+n'\) 个下指标，对前 \(n\) 个对称，对后 \(n'\) 个也对称。换句话说，\((m,n;m',n')\) 表示从 \((m,n)\) 与 \((m',n')\) 的乘积中取出所有迹后余下的部分。</p>
+<p>注意，\((m,n;m',n')\) 按定义无迹，当然不同于 \((m,n)\otimes(m',n')\)，后者可没理由无迹。让我们把取迹的过程记下来。</p>
+\[\begin{aligned}
+(m,n)\otimes(m',n')={}&(m,n;m',n')\\
+&\oplus(m-1,n;m',n'-1)\oplus(m,n-1;m'-1,n')\\
+&\oplus(m-1,n-1;m'-1,n'-1)\oplus(m-2,n;m',n'-2)\\
+&\oplus(m-2,n-1;m'-1,n'-2)\\
+&\oplus\ldots\Vert
+\end{aligned}\tag{11}\]
+<p>注意，式（11）说的无非是，从 \((m,n)\otimes(m',n')\) 出发，先从第一组 \(m\) 个上指标中挑一个，与第二组 \(n'\) 个下指标中的一个缩并，再除去所有的迹，就得到 \((m-1,n;m',n'-1)\)。因为 \((m,n)\) 本来就无迹，所以从第一组 \(m\) 个上指标里取一个，与第一组 \(n\) 个下指标中的一个缩并，毫无意义。又因为 \((m,n)\) 和 \((m',n')\) 各自都对上指标对称，对下指标也对称，所以具体挑哪一个上指标和哪一个下指标来缩并都无所谓。顺便说一句，这一切说起来比懂起来难多了。</p>
+<p>接着，从第二组 \(m'\) 个上指标中挑一个，与第一组 \(n\) 个下指标中的一个缩并，再除去所有的迹，就得到 \((m,n-1;m'-1,n')\)。我们如此反复。式（11）中的记号 \(\ldots\Vert\) 表示，没有指标可供缩并时就停下来。</p>
+<p>这一切做完之后，手头便有了一批由 \((m-p,n-q;m'-q,n'-p)\) 这类东西给出的可约表示。注意“可约”二字。和 \(8\otimes8\) 的例子一样，下一步从 \((m-p)\) 个上指标和 \((m'-q)\) 个上指标中各取一个，作反对称化。我们断言，和刚才的具体例子一样，结果对下指标已经对称了。同理，上面这段话里“上”和“下”两个字也可互换。<sup>6</sup>必须强调，\((m,n;m',n')\)（特别是 \((m-p,n-q;m'-q,n'-p)\)）既不对全部上指标对称，<span class="pageanchor" id="p318"></span>也不对全部下指标对称，所以当然不是 \((m+m',n+n')\)。因此，\((m,n;m',n')\) 给出的是可约表示，而非不可约表示。</p>
+<p>用我们的 \(8\otimes8\) 例子来说明这一程序。先有</p>
+\[(1,1)\otimes(1,1)=(1,1;1,1)\oplus(0,1;1,0)\oplus(1,0;0,1)\oplus(0,0;0,0),\tag{12}\]
+<p>接着有</p>
+\[\begin{aligned}
+(1,1;1,1)&=(2,2)\oplus(3,0)\oplus(0,3)\\
+(0,1;1,0)&=(1,1)\\
+(1,0;0,1)&=(1,1)\\
+(0,0;0,0)&=(0,0).
+\end{aligned}\tag{13}\]
+<p>把式（12）和（13）合起来，就重得式（9）。</p>
+<h2 id="sec6">从 \(\Lambda\) 到八重道</h2>
+<p>讲到这里，为了让事情更清楚些，最好插进一点粒子物理学。我尽量长话短说，像画漫画那样勾勒一番。1950 年，一队澳大利亚人<sup>8</sup>发现了 \(\Lambda\) 重子<sup>7</sup>。它的质量约为 \(1115\ \mathrm{MeV}\)，和质子、中子的质量（约 \(939\ \mathrm{MeV}\)）相差不远，其他性质（比如它的自旋也<sup>9</sup>是 \(\tfrac12\)）也与质子 \(p\) 和中子 \(n\) 类似。于是坂田昌一很自然地在 1956 年把海森堡的 \(SU(2)\) 推广到 \(SU(3)\)，提出 \(p,n,\Lambda\) 给出 \(SU(3)\) 的基本表示，也叫定义表示。</p>
+<p>然而大自然对坂田并不友善。很快又发现了别的重子（统称为超子，不过这个名字不必在意），有质量在 \(1190\ \mathrm{MeV}\) 左右的 \(\Sigma^+,\Sigma^0,\Sigma^-\)，还有质量在 \(1320\ \mathrm{MeV}\) 左右的 \(\Xi^-,\Xi^0\)。它们分别组成一个同位旋三重态和一个同位旋二重态。此外，还发现了四种性质类似于三种 \(\pi\) 介子的 \(K\) 介子，记作 \(K^+,K^0\) 和 \(\bar K^0,K^-\)。<sup>10</sup>令人不安的一点是，它们的质量约为 \(495\ \mathrm{MeV}\)，与 \(\pi\) 介子的质量（约 \(138\ \mathrm{MeV}\)）相差颇大。</p>
+<p>这样一来就有了七个自旋为 0 的赝标量介子（称为赝标量，是因为它们在宇称变换即空间反演下是奇的），再加上一些著名理论物理学家提出了一连串理由，论证 \(\Lambda\) 和 \(\Sigma^0\) 的宇称相反，因而不能归在一处，结果好些理论物理学家都跑去寻找<sup>11</sup>有 7 维不可约表示的对称群了。</p>
+<p>但后来终于又发现了一个自旋为 0 的赝标量介子，即质量约为 \(550\ \mathrm{MeV}\) 的 \(\eta\)。此外，更精确的测量证实，\(\Lambda\) 和 \(\Sigma^0\) 的宇称其实相同，都和质子、中子的宇称一样。</p>
+<p>于是盖尔曼<sup>12</sup>和内埃曼各自独立地提出，这八个自旋为 0 的介子<sup>13</sup>和八个自旋为 \(\tfrac12\) 的重子各自给出 \(SU(3)\) 的 8 维伴随表示，用张量记号写就是 \((1,1)\)。</p>
+<p>正如<a href="iv-4.html">第 IV.4 章</a>所说，盖尔曼接着作出了惊人的预言，认为当时已知的九个重子共振态（还记得那一章的 \(N^{*++}\) 吧）属于 \(SU(3)\) 的一个 10 维不可约表示，即 \((3,0)\)。缺的那个粒子，取名为<span class="pageanchor" id="p319"></span> \(\Omega^-\)，很快就找到了。盖尔曼从佛教<sup>14</sup>得到灵感，为了向 8 维伴随表示致敬，把自己的方案称为“八重道”。</p>
+<p>如果说 \(SU(2)\) 算是一种近似对称性，那么 \(SU(3)\) 就是一种破缺得很厉害的对称性了。比如拿 \(\Xi\) 粒子与核子之间的相对质量差<sup>15</sup>来衡量，我们预计预言的精度顶多也就在 \(20\%\) 至 \(30\%\) 左右。群论对重子和介子的质量能说些什么，我们将在<a href="v-4.html">第 V.4 章</a>讨论。</p>
+<h2 id="sec7">夸克与三重性</h2>
+<p>你或许已经注意到，实验中实际观测到的不可约表示 \((m,n)\)，即八重态 \(8=(1,1)\) 和十重态 \(10=(3,0)\)，都满足 \(m-n=0\bmod 3\)。人们很快就明白，\(SU(3)\) 的不可约表示可以按三重性分类，我们把三重性定义为 \((m-n)\bmod 3\)。</p>
+<p>回想一下，早在<a href="i-1.html">第 I.1 章</a>习题 1 里，我们就把群的中心定义为与其他一切元素都对易的所有元素的集合。我们也已经讨论过 \(SU(N)\) 的中心。尽管如此，在这里谈谈 \(SU(3)\) 的中心的物理意义还是值得的。</p>
+<p>\(SU(3)\) 的中心是什么？考虑所有行列式为 1 的 \(3\times3\) 幺正矩阵组成的集合。群中一个矩阵要和所有这些矩阵都对易，就必须与单位矩阵成正比，且行列式为 1。因此比例常数必须是 \(e^{2\pi i/3}\) 的整数次幂。\(SU(3)\) 的中心就是群 \(Z_3\)，由三个元素 \(I,z,z^2\) 组成，其中</p>
+\[z\equiv\begin{pmatrix}e^{2\pi i/3}&0&0\\0&e^{2\pi i/3}&0\\0&0&e^{2\pi i/3}\end{pmatrix}=e^{2\pi i/3}\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}.\tag{14}\]
+<p>（为了强调，我用两种不同形式把它写了出来。）这个“三重性矩阵” \(z\) 作用在基本表示 \(3\) 上，就给它乘上一个相位 \(e^{2\pi i/3}\)。作用在 \(3^*\) 上，\(z\) 就给它乘上相位 \(e^{-2\pi i/3}\)。更一般地，\(z\) 作用在张量 \((m,n)\) 上时，每有一个上指标就乘上一个 \(e^{2\pi i/3}\)，每有一个下指标就乘上一个 \(e^{-2\pi i/3}\)，也就是说，总共乘上 \(e^{2\pi i(m-n)/3}\)。三重性就是这么来的。</p>
+<p>实验观测到的不可约表示恰恰都是三重性为 0 的表示。这一神秘的事实在历史上为探寻强相互作用的基本理论提供了又一条重要线索。</p>
+<p>的确，到这里你完全有理由问<sup>∗</sup>：“基本表示 \(3\) 上哪儿去了？”盖尔曼很快就推算出了给出 \(3\) 的那些粒子的性质，并给它们取名叫夸克<sup>†</sup>，具体说就是上夸克 \(u\)、下夸克 \(d\) 和奇异夸克 \(s\)。那么，共轭表示 \(3^*\) 就由反夸克 \(\bar u,\bar d,\bar s\) 给出。</p>
+<aside>∗ 据说在哥伦比亚大学的一次午餐会上，有人问盖尔曼的正是这个问题。</aside>
+<aside>† 当时还是盖尔曼研究生的 G. 茨威格独立地提出了夸克的概念，不幸的是，他给它们起名叫“王牌”（aces），所幸这个名字没叫开。</aside>
+<span class="pageanchor" id="p320"></span>
+<figure><a href="assets/c39-9-125-379.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c39-9-125-379.png" alt="原书第 320 页图表或公式" width="740" style="aspect-ratio:612.0/201.168"></a></figure>
+<p>图 1　与夸克魔法师合影</p>
+<p>群论非常漂亮地告诉我们，观测到的强相互作用粒子是怎样由夸克和反夸克搭成的。具体说，给出某个不可约表示的张量中，每个上指标对应一个夸克，每个下指标对应一个反夸克。例如，根据式（3），\(3\otimes3^*\) 包含 \(8\)，而如今我们知道，观测到的赝标量介子八重态正是一个夸克与一个反夸克的束缚态，有 \(\bar uu,\bar du,\bar us\) 等等。根据式（8），\(3\otimes3\otimes3\) 也包含 \(8\)，所以质子、中子和它们的那些表亲都是三个夸克的束缚态，有 \(uud,udd,uus\) 等等。有趣的是，按式（8），\(3\otimes3\otimes3\) 还包含 \(10\)，所以大名鼎鼎的 \(\Omega^-\) 也是三个夸克的束缚态，即 \(sss\)。</p>
+<p>你看，三重性无非就是夸克数减去反夸克数，再取模 3 的余数。</p>
+<p>实验物理学家苦寻夸克，徒劳无功。现在人们相信夸克以及更一般地说，三重性非零的粒子，都受到禁闭，也就是说，无法在实验中把它们作为自由粒子产生出来。强相互作用理论面临的一大挑战就是证明禁闭。<sup>16</sup></p>
+<h2 id="sec8">从部分认识整体——晶场劈裂的对应物</h2>
+<p>早在<a href="ii-1.html">第 II.1 章</a>你就学过，一般来说，把群 \(G\) 限制到它的子群 \(H\) 上时，\(G\) 的一个不可约表示 \(r\) 会分解成一批 \(H\) 的不可约表示。正如当时解释的，这完全合乎情理，因为 \(H\) 的变换比 \(G\) 少。可用来把不可约表示 \(r\) 的成员变成彼此的线性组合的变换少了，这些家伙就可以各自结成小圈子了。</p>
+<p>日常生活中，想知道一件东西是怎么装起来的，拆开看看也许就明白了。历史上，粒子物理学家熟悉 \(SU(3)\) 的一个途径，就是提出这样一个问题，<span class="pageanchor" id="p321"></span>把 \(SU(3)\) 限制到 \(SU(2)\) 上时，\(SU(3)\) 的不可约表示是怎样分解的？到 20 世纪 50 年代末，粒子物理学家对海森堡的同位旋已经很熟悉了，因而对 \(SU(2)\) 群也很熟悉。</p>
+<p>从数学上说，至少事后看来，用张量法分解 \(SU(3)\) 的不可约表示几乎不费吹灰之力。只要把指标集 \(i=\{1,2,3\}\) 分成 \(\{1,2\}\) 和 \(\{3\}\) 两个集合即可。引入只许在 \(\{1,2\}\) 中取值的指标 \(a,b,\ldots\)。</p>
+<p>给定一个张量，把指标 \(i\) 换成 \(a\) 或 3。举几个例子比说一大堆话容易讲清楚。考虑 \(SU(3)\) 的基本表示 \(3\)。我们把 \(\psi^i,\ i=1,2,3\) 分成 \(\psi^a,\ a=1,2\) 和 \(\psi^3\)。\(SU(3)\) 的 \(SU(2)\) 子群作用于指标 \(a\)，却不碰指标 3。啰啰唆唆说了半天，无非是说一件明摆着的事，把 \(SU(3)\) 限制<sup>17</sup>到 \(SU(2)\) 上时，\(SU(3)\) 的不可约表示 \(3\) 分解为</p>
+\[3\to2\oplus1.\tag{15}\]
+<aside>译注　上段“\(SU(3)\) 的基本表示”原书误作“\(SU(2)\) 的基本表示”。</aside>
+<p>从物理上说，\(SU(3)\) 把三个夸克 \(u,d,s\) 变成彼此的线性组合，而它的子群 \(SU(2)\)，也就是海森堡的同位旋，只变换 \(u\) 和 \(d\)，不碰 \(s\)。在同位旋变换下，上夸克和下夸克组成二重态，奇异夸克则是单态。</p>
+<p>转到 \(SU(3)\) 的极大子群 \(SU(2)\otimes U(1)\)，就能传达更多信息。这里 \(U(1)\) 表示由 \(SU(3)\) 中形如 \(e^{i\theta Y}\) 的元素组成的群，其中超荷矩阵为</p>
+\[Y=\frac13\begin{pmatrix}1&0&0\\0&1&0\\0&0&-2\end{pmatrix}.\tag{16}\]
+<p>注意 \(Y\) 厄米且无迹，于是 \(e^{i\theta Y}\) 幺正且行列式为 1，因而属于 \(SU(3)\)。换句话说，上夸克和下夸克的超荷都是 \(\tfrac13\)，奇异夸克的超荷为 \(-\tfrac23\)。所以把 \(SU(3)\) 限制到 \(SU(2)\otimes U(1)\) 上时，取代式（15）的便是信息更丰富的 \(3\to(2,1)\oplus(1,-2)\)。以这里的 \((2,1)\) 为例，第一个数指同位旋表示的维数，第二个数是 \(3Y\)。（我放进这个 3，省得老写 \(\tfrac13\)。）把超荷（乘以 3）写在同位旋的下标位置上，用紧凑的记号 \(I_{3Y}\) 往往更方便。例如，刚给出的分解可写成</p>
+\[3\to2_1\oplus1_{-2}.\tag{17}\]
+<p>基本表示或称定义表示的分解，指明了子群 \(H\) 是怎样嵌入 \(G\) 的。由于所有表示都可以用基本表示的乘积构造出来，一旦知道基本表示怎样分解，就知道所有表示怎样分解。</p>
+<p>对式（17）取共轭，得到 \(3^*\to2_{-1}+1_2\)。注意，没有必要写成 \(2^*\)（当然更不必写成 \(1^*\)）。有了这两个基本事实，把表示乘起来就能算出<span class="pageanchor" id="p322"></span> \(SU(3)\) 的高维不可约表示怎样分解。</p>
+<p>例如，\(SU(3)\) 中的乘法法则 \(3\otimes3^*=8\oplus1\) 到了 \(SU(2)\) 中就变成（用式（15））</p>
+\[\begin{aligned}
+3\otimes3^*&=8\oplus1\\
+&\to(2\oplus1)\otimes(2\oplus1)\\
+&=(2\otimes2)\oplus(2\otimes1)\oplus(1\otimes2)\oplus(1\otimes1)\\
+&=3\oplus1\oplus2\oplus2\oplus1.
+\end{aligned}\tag{18}\]
+<p>由此得知</p>
+\[8\to3\oplus1\oplus2\oplus2.\tag{19}\]
+<p>群论告诉我们，介子八重态应当由一个同位旋三重态（\(\pi^+,\pi^0,\pi^-\)）、两个同位旋二重态（\(K^+,K^0\) 和 \(\bar K^0,K^-\)）以及一个同位旋单态（\(\eta\)）组成，与实验观测完全一致。类似地，重子八重态由一个同位旋三重态（\(\Sigma^+,\Sigma^0,\Sigma^-\)）、两个同位旋二重态（我们心爱的质子和中子，还有 \(\Xi^-,\Xi^0\)）以及一个同位旋单态（我们讨论的起点 \(\Lambda\)）组成。注意，分解式（19）是不可约表示 \(8\) 本身的性质，无论我们把它看作包含在 \(3\otimes3^*\) 里，还是包含在 \(3\otimes3\otimes3\) 里，都一样。</p>
+<p>超荷也很容易纳入考虑。利用式（17）及其共轭式 \(3^*\to2_{-1}\oplus1_2\)，并注意到超荷只需直接相加（因为相应的群不过是 \(U(1)\)），就得到式（19）的一个信息更丰富的版本：</p>
+\[8\to3_0\oplus1_0\oplus2_3\oplus2_{-3}.\tag{20}\]
+<p>（比如，前两项就来自 \(2_1\otimes2_{-1}\)。）别忘了下标其实是 \(3Y\)。因此，在八重态 \(8\) 中，同位旋三重态有 \(Y=0\)，两个同位旋二重态分别有 \(Y=\pm1\)，同位旋单态有 \(Y=0\)。</p>
+<p>另一个办法是直接察看有关张量。例如，伴随表示 \(8\) 的分解如下（照先前的说明，把指标 \(i,j\) 拆成 \(a,b\) 和 3）：</p>
+\[\phi^i_j=\{\bar\phi^a_b,\phi^a_3,\phi^3_a,\phi^3_3\},\tag{21}\]
+<p>这里 \(\bar\phi^a_b\) 上方的横线提醒我们它是无迹的。这恰好对应于式（19）。</p>
+<p>第 IX.2 章我们要分解 \(SU(5)\) 的各种表示。在那里做的一切都不过是把这里做过的事稍稍复杂化一些。</p>
+<p>亲爱的读者，你或许已经看出来了，我们在这里做的正是粒子物理学里与晶场劈裂（插曲 IV.i2）相对应的事。</p>
+<h2 id="sec9">电荷</h2>
+<p>理论物理学家脑子里想的也许是同位旋和超荷，实验物理学家却凭电荷辨认粒子。在<a href="v-1.html">第 V.1 章</a>我们看到，质子的 \(I_3=\tfrac12\)，电荷却是 \(Q=1\)，而 \(\pi^+\) 的 \(I_3\) 和 \(Q\) 都等于 1。20 世纪 50 年代初，<span class="pageanchor" id="p323"></span>物理学家提出了经验公式 \(Q=I_3+\tfrac Y2\)，可他们对 \(Q\) 和 \(I_3\) 之间的这种“错位”深感困惑，对这神秘的超荷更是毫无了解。</p>
+<p>可放到 \(SU(3)\) 和八重道的框架里，这个公式忽然就讲得通了。光子与两个 \(SU(3)\) 生成元的某个特定线性组合耦合，而群论告诉我们 \(I_3\) 和 \(\tfrac Y2\) 如何关联。例如，式（20）说，由质子和中子组成的同位旋二重态有 \(Y=1\)，所以电荷为 \(Q=(\tfrac12+\tfrac12,-\tfrac12+\tfrac12)=(1,0)\)，而同位旋三重态（\(\pi\) 介子）有 \(Y=0\)，所以电荷为 \(Q=(1,0,-1)\)。</p>
+<p>然而，这一认识也使人们普遍对夸克的概念产生了怀疑。根据式（17），即 \(3\to2_1\oplus1_{-2}\)，上夸克的电荷必须是</p>
+\[Q=\frac12+\frac12\cdot\frac13=\frac23.\tag{22}\]
+<p>物理学家惯见的都是整数电荷，这下可吃惊不小！下夸克的电荷为 \(-\tfrac13\)。（要一眼看出这一点，只需注意 \(Q_{\mathrm{up}}-Q_{\mathrm{down}}=1\)。）奇异夸克的电荷为 \(Q=0+\tfrac12\cdot\tfrac13\cdot(-2)=-\tfrac13\)。早期寻找夸克，往往就是去找这些古怪的分数电荷。</p>
+<p>我们将在<a href="v-4.html">第 V.4 章</a>回头再谈 \(SU(3)\) 在粒子物理学中的应用<sup>18</sup>，不过得先在下一章里料理一下 \(SU(3)\) 的李代数。</p>
+<h2 id="sec10">附录　三维空间中的谐振子与 \(SU(3)\)</h2>
+<p>我不想给人留下 \(SU(3)\) 只和粒子物理学有关的印象。其实，对称群常常会出人意料地冒出来。三维谐振子就是个简单的例子，描述它的哈密顿量是</p>
+\[H=\frac{\vec p^{\,2}}{2m}+\frac12kr^2=\sum_{i=1}^3\left(\frac{p_i^2}{2m}+\frac12kx_i^2\right)=\sum_{i=1}^3\left(a_i^\dagger a_i+\frac12\right)\hbar\omega,\tag{23}\]
+<p>显然这就是三个彼此独立的一维谐振子的哈密顿量之和。注意，我们按照<a href="iv-2.html">第 IV.2 章</a>附录 1 的办法，引入了三套产生算符和湮灭算符。因此能级为</p>
+\[E_n=\left(n+\frac32\right)\hbar\omega=\left(n_1+n_2+n_3+\frac32\right)\hbar\omega.\tag{24}\]
+<p>注意 \(E_n\) 只依赖于和 \((n_1+n_2+n_3)\)，并不单独依赖于 \(n_1,n_2\) 或 \(n_3\)。</p>
+<p>所以能谱呈现出高度简并，远远超过旋转群 \(SO(3)\) 所要求的简并度。事实上，我们看出哈密顿量其实有更高的对称性，即 \(SU(3)\)，在其作用下 \(a_i\to U_i^{\,j}a_j,\ a_i^\dagger\to(U_i^{\,j})^*a_j^\dagger\)。能量为 \(E_n\) 的本征态由 \(n\) 个产生算符作用于基态得到，即 \(a_{i_1}^\dagger a_{i_2}^\dagger\ldots a_{i_n}^\dagger|0\rangle\)，它显然按带 \(n\) 个下指标（或上指标，取决于你的约定）的 \(SU(3)\) 张量变换。（注意，这里马虎一点也无妨，反正我们只想数数有多少个简并态。）</p>
+<p>现在只需查一下式（1）给出的这个张量的维数，即</p>
+\[\mathcal D_n=\frac12(n+1)(n+2).\tag{25}\]
+<p>来核对一下 \(\mathcal D_3=10\) 这个简单例子。的确，用一看就懂的记号写出来，我们有 \((3,0,0)\)、\((0,3,0)\)、\((0,0,3)\)、\((2,1,0)\)、\((2,0,1)\)、\((1,2,0)\)、\((0,2,1)\)、\((1,0,2)\)、\((0,1,2)\) 和 \((1,1,1)\) 这些态。</p>
+<span class="pageanchor" id="p324"></span>
+<h2 id="sec11">习题</h2>
+<ol>
+<li><a href="iv-4.html">第 IV.4 章</a>讨论过按维数称呼不可约表示时可能出现的歧义。找一个维数与 \((4,0)\) 相同的 \(SU(3)\) 不可约表示。</li>
+<li>补全 \(A^{ik}_{jl}\) 对 \(j\) 和 \(l\) 对称的证明。</li>
+<li>核对 \(\mathcal D_4\) 和 \(\mathcal D_5\)。</li>
+<li>证明三维谐振子的对称群其实是 \(U(3)=SU(3)\otimes U(1)\)。这里的 \(U(1)\) 描述什么？</li>
+</ol>
+<h2 id="sec12">注释</h2>
+<ol>
+<li>《今日物理》（Phys. Today），2008 年 5 月，第 69 页。格拉肖因一项在很大程度上以群论为基础的工作而获得 1979 年诺贝尔奖。</li>
+<li>我在<a href="i-1.html">第 I.1 章</a>提到过的“群论瘟疫”（Gruppenpest）的幽灵，纠缠了物理学界之久，实在出人意料。例如，著名固体物理学家约翰·斯莱特（1900—1976）在自传中写道：“我的论文一传开，就很明显地看出，还有许许多多物理学家跟我一样，对用群论方法处理这个问题感到‘厌恶’。……有人说了诸如‘斯莱特杀死了群论瘟神’（Slater has slain the Gruppenpest）这样的话。我想我做过的其他工作没有一件得到过如此普遍的欢迎。”令我吃惊的是，这本书居然出版于 1975 年！那时，群论早已取得过无数辉煌的成功，描述强、电磁和弱相互作用的标准 \(SU(3)\otimes SU(2)\otimes U(1)\) 理论也已经建立一年左右了。我但愿斯莱特所表达的是 20 世纪 30 年代的情绪，而非 70 年代的。（见 J. C. Slater，Solid State and Molecular Theory，J. Wiley，1975 年。）</li>
+<li>当然，别的领域也不时传来一些动静，譬如核物理学中的埃利奥特模型。</li>
+<li>回想一下，<a href="iv-2.html">第 IV.2 章</a>讨论勒让德多项式时，我们也做过类似的运算。</li>
+<li>《一个都不能少》（Not One Less），http://www.imdb.com/title/tt0209189/?ref_=nv_sr_1。</li>
+<li>S. Coleman，Aspects of Symmetry，第 13 页及以下各页，剑桥大学出版社，1985 年。他是我的博士生导师，所以我的讲法自然跟他的非常接近。</li>
+<li>顺便说一句，\(\Lambda\) 这个名字源于衰变 \(\Lambda\to p+\pi^-\) 中质子和带负电的 \(\pi\) 介子留下的径迹形状。</li>
+<li>墨尔本大学的 V. D. 霍珀和 S. 比斯瓦斯。</li>
+<li>如今我说起来轻巧，其实直到 1958 年，李政道和杨振宁才提出一种测定 \(\Lambda\) 自旋的方法（Phys. Rev. 109（1958），第 1755 页）。现代教科书解释这种方法得花四页多的篇幅，见 S. Gasiorowicz，Elementary Particle Physics，第 214—217 页。粒子物理学的早期历史充满了灵光一现的猜想和凭信念作出的大跨度推断。</li>
+<li>这里又把当年的一大堆混乱一笔带过了。为了确定 \(K^0\) 和 \(\bar K^0\) 的确是两种不同的粒子，实验和理论两方面都付出了艰苦卓绝的努力。</li>
+<li>这一寻找把人们引向了例外群 \(G_2\)。好在大自然待我们不薄，正确的群 \(SU(3)\) 学起来要简单好几个数量级。</li>
+<li>见 G. Johnson，Strange Beauty，1999 年。</li>
+<li>应当指出，坂田虽把重子放到了 \(3\) 里，却确实把介子正确地归到了 \(8\) 里。</li>
+<li>见 http://en.wikipedia.org/wiki/Noble_Eightfold_Path。</li>
+<li>\(K\) 介子和 \(\pi\) 介子之间的相对质量差如此之大，尤其令人不安，以至于有些理论物理学家因此否定了 \(SU(3)\)。如今我们已经明白，为什么和其他强相互作用粒子相比，\(\pi\) 介子的质量会小得出奇，不过那是另一个故事，留待日后再讲。</li>
+<li>虽说已有一些看似有理的论证，至今却还没有确凿的证明。</li>
+<li>更确切地说，这就指明了要怎样把 \(SU(2)\) 嵌入 \(SU(3)\)。我们也可以规定，把 \(SU(3)\) 限制到 \(SU(2)\) 时，\(3\to3\)。严格说来，这相当于规定怎样把 \(SO(3)\) 嵌入 \(SU(3)\)。</li>
+<li>我不妨再提一句，\(SU(3)\) 也显现在核物理学的埃利奥特模型中。例如见 A. Arima，J. Phys. G: Nucl. Part. Phys. 25（1999），第 581 页。</li>
+</ol>
+<div class="pager"><a href="v-1.html">← V.1</a><a href="./">全书目录</a><a href="v-3.html">V.3 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>V.2 The Eightfold Way of SU(3)</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

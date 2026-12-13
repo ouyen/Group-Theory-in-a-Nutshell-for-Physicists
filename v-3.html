@@ -1,0 +1,356 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SU(3) 的李代数及其根矢量 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="./">全书目录</a>　/　V.3</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">八个盖尔曼矩阵</a><a href="#sec2">从梯子到攀爬架</a><a href="#sec3">在攀爬架上爬来爬去</a><a href="#sec4">根矢量</a><a href="#sec5">用根做计算</a><a href="#sec6">几条“经验事实”</a><a href="#sec7">正根和单根</a><a href="#sec8">权图</a><a href="#sec9">有关权图的定理</a><a href="#sec10">附录　\(d\) 符号</a><a href="#sec11">习题</a><a href="#sec12">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>V.3</b>　 原书 325–336 页</div><h1>SU(3) 的李代数及其根矢量</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<span class="pageanchor" id="p325"></span>
+<p>\(SU(3)\) 的李代数究竟是怎么回事？这个问题本身就很重要，而且还能启发我们怎样分析一般的李代数。到第 VI 部分我们就会看到这一点。</p>
+<h2 id="sec1">八个盖尔曼矩阵</h2>
+<p>首先，正如<a href="iv-4.html">第 IV.4 章</a>已经讲过的，我们很容易写下表示 \(SU(3)\) 代数的八个无迹厄米矩阵。它们是泡利矩阵的推广，在粒子物理学中称为盖尔曼矩阵：</p>
+\[
+\begin{aligned}
+\lambda_1&=\begin{pmatrix}0&1&0\\1&0&0\\0&0&0\end{pmatrix},&
+\lambda_2&=\begin{pmatrix}0&-i&0\\i&0&0\\0&0&0\end{pmatrix}\\
+\lambda_4&=\begin{pmatrix}0&0&1\\0&0&0\\1&0&0\end{pmatrix},&
+\lambda_5&=\begin{pmatrix}0&0&-i\\0&0&0\\i&0&0\end{pmatrix}\\
+\lambda_6&=\begin{pmatrix}0&0&0\\0&0&1\\0&1&0\end{pmatrix},&
+\lambda_7&=\begin{pmatrix}0&0&0\\0&0&-i\\0&i&0\end{pmatrix}\\
+\lambda_3&=\begin{pmatrix}1&0&0\\0&-1&0\\0&0&0\end{pmatrix},&
+\lambda_8&=\frac1{\sqrt3}\begin{pmatrix}1&0&0\\0&1&0\\0&0&-2\end{pmatrix}
+\end{aligned}\tag{1}
+\]
+<p>这些矩阵按 \(\operatorname{tr}\lambda_a\lambda_b=2\delta_{ab}\) 归一化。你一定留意到了，三个盖尔曼矩阵 \(\lambda_1,\lambda_2,\lambda_3\) 就是分别给三个泡利矩阵 \(\sigma_1,\sigma_2,\sigma_3\) 添上全是零的第三行和第三列。正如前面指出的，这显然就指明了 \(SU(2)\) 代数怎样嵌入 \(SU(3)\) 代数。</p>
+<span class="pageanchor" id="p326"></span>
+<p>你大概也注意到了，我把八个矩阵分成了以下四组：</p>
+<ol type="a">
+<li>\(\lambda_3\) 和 \(\lambda_8\) 是两个对角的家伙。</li>
+<li>\(\lambda_1\) 和 \(\lambda_2\) 连同 \(\lambda_3\) 构成一个 \(SU(2)\) 子代数。</li>
+<li>\(\lambda_4\) 和 \(\lambda_5\) 跟 \(\lambda_1\) 和 \(\lambda_2\) 基本一样，只不过前一对住在“1-3 区”，后一对住在“1-2 区”。</li>
+<li>\(\lambda_6\) 和 \(\lambda_7\) 也跟 \(\lambda_1\) 和 \(\lambda_2\) 基本一样，只不过它们住在“2-3 区”。</li>
+</ol>
+<p>接下来，注意</p>
+\[
+\begin{aligned}
+[\lambda_4,\lambda_5]&=\left[\begin{pmatrix}0&0&1\\0&0&0\\1&0&0\end{pmatrix},\begin{pmatrix}0&0&-i\\0&0&0\\i&0&0\end{pmatrix}\right]\\
+&=2i\begin{pmatrix}1&0&0\\0&0&0\\0&0&-1\end{pmatrix}\equiv 2i\lambda_{[4,5]}=i(\lambda_3+\sqrt3\lambda_8)
+\end{aligned}\tag{2}
+\]
+<p>你看得出来，我取名为 \(\lambda_{[4,5]}\) 的那个矩阵就是住在 1-3 区的 \(\lambda_3\) 的翻版，它和 \(\lambda_4,\lambda_5\) 一起生成一个 \(SU(2)\) 子代数。</p>
+<p>同样，\(\lambda_6,\lambda_7\) 和一个不妨叫作 \(\lambda_{[6,7]}\) 的矩阵（请你先猜猜，再算出来）一起生成一个 \(SU(2)\) 子代数。这个矩阵就是 \(\lambda_3\) 在 2-3 区的翻版。</p>
+<p>所以，\(SU(3)\) 包含三个彼此重叠的 \(SU(2)\) 子代数，这并不奇怪。它们之所以重叠，是因为 \(SU(3)\) 代数里独立的对角无迹厄米矩阵只有两个，即 \(\lambda_3\) 和 \(\lambda_8\)。（当然，这三个 \(SU(2)\) 子代数非重叠不可，否则 \(SU(3)\) 就成了 \(SU(2)\otimes SU(2)\otimes SU(2)\)，可它肯定不是。<sup>1</sup>）可以说，三个 \(SU(2)\) 得共用两个 \(J_3\)。</p>
+<p>在定义表示（又称基本表示）中，表示生成元的矩阵为<sup>2</sup> \(T^a=\tfrac12\lambda_a\)。</p>
+<p>如<a href="i-3.html">第 I.3 章</a>所述，任一李代数的生成元都满足</p>
+\[
+[T^a,T^b]=if^{abc}T^c\tag{3}
+\]
+<p>其中的结构常数 \(f^{abc}\) 是这个代数所特有的。由于式（3）对该代数的任何表示都成立，我们可以直接算出各盖尔曼矩阵两两之间的对易子，求出 \(SU(3)\) 的 \(f^{abc}\)。结果是</p>
+\[
+\begin{aligned}
+f^{123}&=1\\
+f^{147}&=-f^{156}=f^{246}=f^{257}=f^{345}=-f^{367}=\frac12\\
+f^{458}&=f^{678}=\frac{\sqrt3}2
+\end{aligned}\tag{4}
+\]
+<p>我在式（2）里已经替你算出了 \(f^{453}\) 和 \(f^{458}\)。其余的请你核对一下，至少也要核对几个。别忘了 \(f^{abc}\) 是全反对称的，这一点我们将在第 VI.3 章证明。因此 \(f^{453}=f^{345}\)，你也应该直接算算看。</p>
+<span class="pageanchor" id="p327"></span>
+<p>有一点务必弄清楚，虽说我们是用基本表示中的矩阵确定 \(f^{abc}\) 的，李的关系式（3）却对任何表示中的生成元都成立。<sup>＊</sup></p>
+<p>当然，背诵这些结构常数毫无意义。你会看到，即使到了<a href="v-4.html">第 V.4 章</a>，真要用 \(SU(3)\) 做计算时，我们也用不着这里给出的具体数值。不过，你一定得明白结构常数体现了代数的哪些性质。</p>
+<aside>＊ 如<a href="i-3.html">第 I.3 章</a>所说，我们沿用物理学家的惯例，把生成元和表示生成元的矩阵混为一谈。</aside>
+<h2 id="sec2">从梯子到攀爬架</h2>
+<p>下一步怎么办？我们从处理 \(SU(2)\) 用过的梯子法中寻找灵感，试着把它推广到 \(SU(3)\)。回想一下，在 \(SU(2)\) 的三个生成元 \(J_x,J_y,J_z\) 中，我们把 \(J_z\) 对角化，并定义了 \(J_\pm\equiv J_x\pm iJ_y\)。这样就能把 \(SU(2)\) 代数写成</p>
+\[
+[J_z,J_\pm]=\pm J_\pm,\qquad [J_+,J_-]=2J_z\tag{5}
+\]
+<p>我们采用狄拉克的左矢、右矢记号，把矩阵 \(J_z\) 看作算符，将 \(J_z\) 对应于本征值 \(m\) 的本征矢量写作 \(|m\rangle\)，即 \(J_z|m\rangle=m|m\rangle\)。摆弄一下式（5），我们推得 \(J_+|m\rangle=c_{m+1}|m+1\rangle\) 和 \(J_-|m\rangle=c_m^*|m-1\rangle\)，其中的归一化常数 \(c_m\) 是我们巧妙运用代数求出来的（师从狄拉克！）。于是，我们把各态 \(\ldots,|m-1\rangle,|m\rangle,|m+1\rangle,\ldots\) 想象成梯子上的一根根横档，把 \(J_+\) 和 \(J_-\) 分别看作让我们沿梯子爬上爬下的升算符和降算符。下一步，我们证明了梯子有尽头，\(m\) 的最大值和最小值分别为 \(+j\) 和 \(-j\)。对 \(SO(3)\)，\(j\) 是整数；对 \(SU(2)\)，\(j\) 是整数或半整数。</p>
+<p>你一定得把我们对 \(SU(2)\) 做过的事摸得滚瓜烂熟，因为我们接下来无非是把当时那套推理推广到 \(SU(3)\)。</p>
+<p>从式（1）中 \(\lambda_3\) 和 \(\lambda_8\) 的具体形式看出，生成元 \(T^3\) 和 \(T^8\) 对易，\([T^3,T^8]=0\)，因而可以同时对角化。这时冒出来一点小麻烦，叫作历史。现在我们给 \(T^3\) 改个名字，叫同位旋第三分量 \(I_3\)，而 \(T^8\) 除了差一个归一化因子 \(\tfrac{\sqrt3}2\) 外，就叫超荷 \(Y\)。在给定的不可约表示中，用 \(I_3\) 和 \(Y\) 的本征值刻画各态。换句话说，我们用 \(I_3\) 和 \(Y\) 的共同本征态来表示 \(SU(3)\) 代数，也就是用满足 \(I_3|i_3,y\rangle=i_3|i_3,y\rangle\) 和 \(Y|i_3,y\rangle=y|i_3,y\rangle\) 的右矢 \(|i_3,y\rangle\)。态 \(|i_3,y\rangle\) 是 \(SU(2)\) 中的态 \(|m\rangle\) 的推广。</p>
+<p>这样一来，\(SU(3)\) 的一个不可约表示中的态用两个数标记，因而可以排成二维点阵，梯子就用不上了。</p>
+<p>能同时对角化的独立生成元的最大数目称为李代数的秩。\(SU(2)\) 的秩为 1，我们只能把 \(J_3\) 对角化。相比之下，\(SU(3)\) 的秩为 2。秩为 \(l\)<sup>†</sup> 的李代数的一个不可约表示中的态
+<span class="pageanchor" id="p328"></span>
+用 \(l\) 个数标记，因而可以排成 \(l\) 维点阵。我们把 \(SU(3)\) 的二维点阵叫作攀爬架。</p>
+<aside>† 物理学家大多用 \(r\) 表示秩，数学家则用 \(l\)。为了跟第 VI 部分的讨论接上，这里我们就听数学家的。</aside>
+<p>除了 \(I_3\) 和 \(Y\)，剩下的 \(6=8-2\) 个生成元怎么办？有 \(SU(2)\) 带路，咱们就凭直觉走吧。定义</p>
+\[
+\begin{aligned}
+I_\pm&=T_1\pm iT_2\\
+U_\pm&=T_6\pm iT_7\\
+V_\pm&=T_4\pm iT_5\\
+I_3&=T_3\\
+Y&=\frac2{\sqrt3}T_8
+\end{aligned}\tag{6}
+\]
+<p>粒子物理学家把同位旋的概念加以推广，把由 \(I_\pm\)、\(U_\pm\)、\(V_\pm\) 这三对算符各自生成的 \(SU(2)\) 子代数分别称为 \(I\) 旋、\(U\) 旋和 \(V\) 旋。<sup>＊</sup></p>
+<p>接着，推广式（5），把对易关系（3）改写为</p>
+\[
+[I_3,I_\pm]=\pm I_\pm,\quad [I_3,U_\pm]=\mp\tfrac12U_\pm,\quad [I_3,V_\pm]=\pm\tfrac12V_\pm\tag{7}
+\]
+\[
+[Y,I_\pm]=0,\quad [Y,U_\pm]=\pm U_\pm,\quad [Y,V_\pm]=\pm V_\pm\tag{8}
+\]
+<p>以及</p>
+\[
+[I_+,I_-]=2I_3\tag{9}
+\]
+\[
+[U_+,U_-]=\tfrac32Y-I_3=\sqrt3T_8-T_3\equiv 2U_3\tag{10}
+\]
+\[
+[V_+,V_-]=\tfrac32Y+I_3=\sqrt3T_8+T_3\equiv 2V_3\tag{11}
+\]
+\[
+[I_+,V_-]=-U_-\tag{12}
+\]
+\[
+[I_+,U_+]=V_+\tag{13}
+\]
+\[
+[U_+,V_-]=T_-\tag{14}
+\]
+\[
+[I_+,V_+]=0\tag{15}
+\]
+\[
+[I_+,U_-]=0\tag{16}
+\]
+\[
+[U_+,V_+]=0\tag{17}
+\]
+<aside>译注：式（14）右端原书作 \(T_-\)，按式（6）的记号即 \(I_-\)。</aside>
+<p>把这里列出的关系取厄米共轭，就能得到其他对易关系。例如，从 \(([I_+,V_+])^\dagger\) 就能得到 \([I_-,V_-]\) 的值。</p>
+<p>显然，生成元由三个变成八个，\(SU(3)\) 的对易关系自然比 \(SU(2)\) 的多得多，不过我们很快就会理出头绪来。在此之前，不妨先盯住三个对易关系 \([I_+,I_-]=2I_3\)、\([U_+,U_-]=2U_3\) 和 \([V_+,V_-]=2V_3\)，其中 \(U_3\) 和 \(V_3\) 的定义见上。如前所述，这些对易关系表明，可以把 \(SU(3)\) 想象成三个彼此重叠的 \(SU(2)\)，而 \(I_\pm,U_\pm,V_\pm\) 分别是这三个 \(SU(2)\) 代数的升降算符。</p>
+<aside>＊ 我不知道是谁先挑了 \(I,U,V\) 这几个字母。不过当年我和朋友们念书时，老师教我们这玩意儿，唱的是美国歌曲“I scream, you scream, we all scream for ice cream!”（我尖叫，你尖叫，大家都嚷着要冰激凌！）的改编版。〔译注：\(I,U,V\) 的读音与 I、you、we 相同或相近，I scream 又与 ice cream 谐音。〕</aside>
+<span class="pageanchor" id="p329"></span>
+<h2 id="sec3">在攀爬架上爬来爬去</h2>
+<p>\(SU(2)\) 的梯子到了 \(SU(3)\) 就推广成一种二维攀爬架（一般说来是 \(l\) 维攀爬架）。过去一个态或右矢对应梯子上的一根横档，如今每个右矢 \(|i_3,y\rangle\) 都对应攀爬架或点阵上的一个节点，也就是一个点。把这点阵铺在平面上，一条坐标轴标 \(i_3\)，另一条标 \(y\)。六个生成元 \(I_\pm,U_\pm,V_\pm\) 扮演升降算符 \(J_\pm\) 的角色。过去升降算符把我们从梯子的一档带到另一档，如今则把我们从攀爬架的一个节点带到另一个节点。</p>
+<p>由于 \(I_3,I_\pm\) 之间的对易关系跟 \(J_3,J_\pm\) 之间的完全一样，我们和式（IV.2.5）、（IV.2.6）中一样得到 \(I_\pm|i_3,y\rangle\propto|i_3\pm1,y\rangle\)。\(I_\pm\) 让 \(i_3\) 增加或减少一个单位，丝毫不碰 \(y\)。（这一次我们就懒得写出并求解相当于各 \(c_m\) 的比例常数了。留给你去算吧。）</p>
+<p>接下来，\(U_\pm\) 对 \(|i_3,y\rangle\) 做了什么？用 \(I_3\) 和 \(Y\) 作用于 \(U_\pm|i_3,y\rangle\)，再用式（7）和（8）就知道了。我们得到</p>
+\[
+\begin{aligned}
+I_3U_\pm|i_3,y\rangle&=(U_\pm I_3\mp\tfrac12 U_\pm)|i_3,y\rangle\\
+&=U_\pm(I_3\mp\tfrac12)|i_3,y\rangle\\
+&=(i_3\mp\tfrac12)U_\pm|i_3,y\rangle
+\end{aligned}\tag{18}
+\]
+<p>以及</p>
+\[
+\begin{aligned}
+YU_\pm|i_3,y\rangle&=(U_\pm Y\pm U_\pm)|i_3,y\rangle=U_\pm(Y\pm1)|i_3,y\rangle\\
+&=(y\pm1)U_\pm|i_3,y\rangle
+\end{aligned}\tag{19}
+\]
+<p>由此断定 \(U_\pm|i_3,y\rangle\propto|i_3\mp\tfrac12,y\pm1\rangle\)。（在这番讨论中，正负号显然得上下对应着取。）</p>
+<p>对 \(V_\pm\) 如法炮制，你就会得出 \(V_\pm|i_3,y\rangle\propto|i_3\pm\tfrac12,y\pm1\rangle\)。</p>
+<h2 id="sec4">根矢量</h2>
+<p>这样，算符 \(I_\pm,U_\pm,V_\pm\) 就带着我们在这个点阵上四处移动。每个算符都可以用一个指明位置变化量 \((\Delta i_3,\Delta y)\) 的矢量来刻画。由刚才的计算可知，各算符使我们在 \((i_3,y)\) 平面上发生的位移如下：</p>
+\[
+\begin{aligned}
+I_\pm&:\quad (\pm1,0)\\
+U_\pm&:\quad (\mp\tfrac12,\pm1)\\
+V_\pm&:\quad (\pm\tfrac12,\pm1)
+\end{aligned}\tag{20}
+\]
+<span class="pageanchor" id="p330"></span>
+<figure><a href="assets/c40-6-121-276.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c40-6-121-276.png" alt="原书第 330 页图表或公式" width="740" style="aspect-ratio:612.0/122.76"></a></figure>
+<p>图 1</p>
+<p>与 \(I_\pm,U_\pm,V_\pm\) 分别相联系的矢量 \((\pm1,0),(\mp\tfrac12,\pm1),(\pm\tfrac12,\pm1)\) 称为这个李代数的根矢量，简称根。</p>
+<p>关于根矢量的长度和它们之间的夹角，我们能说些什么呢？</p>
+<p>且慢，两条轴若不按同一方式归一化，这个问题就毫无意义。<sup>＊</sup>先前我们特地把各盖尔曼矩阵 \(\lambda_a\) 按同一方式归一化。回头看式（1）就会发现，在基本表示中，同位旋第三分量为 \(I_3=\tfrac12\lambda_3\)，超荷却是 \(Y=\tfrac1{\sqrt3}\lambda_8\)，由于“历史”原因（即<a href="v-1.html">第 V.1 章</a>提到的盖尔曼–西岛公式），两者归一化的方式不同。</p>
+<p>物理学家向历史低头，通常用 \(I_3\) 和 \(Y\)，可数学这门伟大的艺术才不在乎物理学家在 20 世纪 50 年代是怎么瞎摸索的呢。因此，要想发现关于根矢量的什么普遍真理，最好还是回到 \(T^3=I_3\) 和 \(T^8=\tfrac{\sqrt3}2Y\)。换句话说，得把上面列出的根矢量的第二个分量乘以 \(\tfrac{\sqrt3}2\)。</p>
+<p>用一看就懂的记号，把正确归一化的根矢量写成</p>
+\[
+\begin{aligned}
+\vec I_\pm&=(\pm1,0)\\
+\vec U_\pm&=(\mp\tfrac12,\pm\tfrac{\sqrt3}2)\\
+\vec V_\pm&=(\pm\tfrac12,\pm\tfrac{\sqrt3}2)
+\end{aligned}\tag{21}
+\]
+<p>想想你学过的等边三角形，就会看到一件有趣的事。根矢量全都一样长（长度的平方 \(=1^2+0^2=(\tfrac12)^2+(\tfrac{\sqrt3}2)^2=1\)），它们之间的夹角不是 \(60^\circ\) 就是 \(120^\circ\)。请看图 1，这叫作根图。其实，相邻两个根矢量之间的 \(60^\circ\) 夹角体现的无非是民主，\(\vec I_\pm,\vec U_\pm,\vec V_\pm\) 的地位完全平等。根矢量 \(\vec I_\pm\) 看起来比 \(\vec U_\pm\) 和 \(\vec V_\pm\) 特殊，仅仅是物理学史使然。</p>
+<aside>＊ 度量这个概念在这里悄悄溜了进来。尽管我们讨论的是点阵而非连续空间，依然可以谈论长度和角度。到第 VI.3 章我们还会回过头来讲一般李代数的度量。</aside>
+<aside>译注：这里谈夹角时排除了互为相反数的两个根，它们的夹角为 \(180^\circ\)。</aside>
+<span class="pageanchor" id="p331"></span>
+<p>照这种说法，\(SU(2)\) 的根矢量生活在一维空间里。一维矢量当然就是一个数。</p>
+<h2 id="sec5">用根做计算</h2>
+<p>从根图上，我们能读出各种对易关系。至少能看出哪些对易子应当为零。例如，\([I_-,U_+]=0\)。</p>
+<p>为了说明这一点，先引进几个好用的记号，省点笔墨。把右矢 \(|i_3,y\rangle\) 写成 \(|\vec\omega\rangle\)，也就是说，定义矢量 \(\vec\omega=(i_3,y)\)。于是</p>
+\[
+I_-U_+|\vec\omega\rangle\propto I_-|\vec\omega+\vec U_+\rangle\propto|\vec\omega+\vec U_++\vec I_-\rangle.
+\]
+<p>同样，</p>
+\[
+U_+I_-|\vec\omega\rangle\propto U_+|\vec\omega+\vec I_-\rangle\propto|\vec\omega+\vec I_-+\vec U_+\rangle.
+\]
+<p>因此，\([I_-,U_+]|\vec\omega\rangle\propto|\vec\omega+\vec I_-+\vec U_+\rangle\)。</p>
+<aside>译注：原书在“同样”后重复了上一式的算符次序，这里按对易子的定义对调了次序。相加的矢量应采用同一坐标约定；若根取式（21）的形式，则 \(\vec\omega=(i_3,\tfrac{\sqrt3}2y)\)。</aside>
+<p>比例因子完全可能为零。倘若不为零，与 \([I_-,U_+]\) 相联系的根矢量就会指向 \(\vec I_-+\vec U_+\) 的方向。可是看看图 1，那个方向上压根儿没有根矢量。因此 \([I_-,U_+]=0\)。</p>
+<p>稍加练习，你从根图上几乎一眼就能看出某些对易子必定为零。</p>
+<p>反过来，矢量 \(\vec I_++\vec U_+\) 指向 \(\vec V_+\) 的方向，果然，\([I_+,U_+]\propto V_+\)。在第 VI.4 章，我们将大量运用这类推理。</p>
+<h2 id="sec6">几条“经验事实”</h2>
+<p>从 \(SU(3)\) 这个例子，我们观察到几条“经验事实”。</p>
+<p>所有根矢量都一样长。</p>
+<p>它们之间的夹角都取些“漂亮”的值，绝不会是 \(17^\circ\) 之类的角度。</p>
+<p>两个根之和有时等于另一个根，有时却不是根。</p>
+<p>不过，一个根加上它自己，所得的和在根中找不到。换句话说，若 \(\vec\alpha\) 是根，则 \(2\vec\alpha\)（例如 \(2\vec V_+=(1,\sqrt3)\)）就不是根。</p>
+<p>好啦，黑羊白羊的笑话我就不再讲了。不过，亲爱的读者，请试一试，对一般李代数证明或推翻这些说法。到第 VI 部分我还会回过头来谈它们。</p>
+<h2 id="sec7">正根和单根</h2>
+<p>还有两个关于根的概念也很自然地浮现出来。这里有六个根生活在二维空间里。我们应该用不着把六个根一一指定，指定两个就够了。首先，六个根中有三个无非就是另外三个乘以 \((-1)\)。</p>
+<p>要定义正根，得先约定坐标轴的先后次序，这里我们把 \(T^3\) 排在 \(T^8\) 前面。一个根的第一个非零分量若为正，就称这个根为正根。由式（21）看出，\(\vec I_+,\vec U_-,\vec V_+\) 是正根。</p>
+<span class="pageanchor" id="p332"></span>
+<p>通俗地说，凡是“大致朝东”的根，我们就定义为正根。注意，哪些根为正取决于我们偏爱哪条轴。要是我们把 \(T^8\) 排在 \(T^3\) 前面，就该把 \(\vec I_+,\vec U_+,\vec V_+\) 叫作正根了。</p>
+<p>三个正根 \(\vec I_+,\vec U_-,\vec V_+\) 中，任一个都能写成另外两个的线性组合。因此，三个正根中任选两个都可以作为基础，但有一种选法特别顺眼。通俗地说，\(\vec U_-\) 和 \(\vec V_+\) 一左一右夹着 \(\vec I_+\)，即 \(\vec I_+\) 落在 \(\vec U_-\) 和 \(\vec V_+\) 所围成的楔形或锥形区域里。注意 \(\vec I_+=\vec U_-+\vec V_+\)。于是，更数学化的定义就自然冒出来了。</p>
+<p>给定 \(l\) 维空间里的一组正根，若任何正根都可以写成其中某一子集里的根的线性组合，且系数都非负，就称这个子集为一组单根。因此，\(\vec U_-\) 和 \(\vec V_+\) 就是 \(SU(3)\) 的两个单根。</p>
+<p>到目前为止，我一直小心翼翼地区分算符（例如 \(U_+\)）和与它相联系的根矢量 \(\vec U_+\)。既然你已经懂得这些概念，往后我就常常把箭头省掉了。</p>
+<h2 id="sec8">权图</h2>
+<p>给定 \(SU(3)\) 的一个不可约表示 \(R\)，我们可以把表示中的每个态画成 \((i_3,i_8)=(i_3,\tfrac{\sqrt3}2y)\) 平面上的一个点。这些点组成一个点阵，称为 \(R\) 的权图，正是 \(SU(2)\) 的梯子恰如其分的推广。权图里的点数对应于 \(R\) 的维数。（回想一下，\(SU(2)\) 的不可约表示 \(j\) 的梯子有 \(2j+1\) 档。）</p>
+<aside>译注：这里计数时要把重合的点按重数计算，例如图 3 中心的两个态。</aside>
+<p>根矢量把我们从权图上的一点带到另一点。它们推广了把我们从梯子的一档带到另一档的升降算符 \(J_\pm\)。既然我们谈的是有限维表示，拿一连串根矢量作用在给定的态上，要么会把我们带出权图（即给出零），要么就可能兜兜转转又把我们带回出发点。</p>
+<p>有一点对大多数读者来说应该不言自明，但还是值得留意。对一个给定的李代数，根图只有一张，权图却有许多张，每个不可约表示各有一张。</p>
+<p>来看看几个典型的表示是怎么回事。先看定义表示 \(\mathbf3\)，为方便起见，用粒子物理中的名称来标记表示中的态。\(u\) 夸克位于 \((i_3,\tfrac{\sqrt3}2y)=(\tfrac12,\tfrac1{2\sqrt3})\)，\(d\) 夸克位于 \((-\tfrac12,\tfrac1{2\sqrt3})\)，\(s\) 夸克位于 \((0,-\tfrac1{\sqrt3})\)。权图由三个点组成，它们构成一个倒立的等边三角形。见图 2。</p>
+<p>式（21）所列的根把我们从权图上一点带到另一点，正如对 \(SU(2)\) 而言，\(J_\pm\) 把我们从梯子的一档带到相邻的一档。例如，</p>
+\[
+\left(0,-\frac1{\sqrt3}\right)+\vec V_+
+=\left(0,-\frac1{\sqrt3}\right)+\left(\frac12,\frac{\sqrt3}2\right)
+=\left(\frac12,\frac1{2\sqrt3}\right)\tag{22}
+\]
+<p>换句话说，\(\vec V_+\) 把 \(s\) 夸克变成了 \(u\) 夸克。</p>
+<span class="pageanchor" id="p333"></span>
+<figure><a href="assets/c40-9-120-365.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c40-9-120-365.png" alt="原书第 333 页图表或公式" width="740" style="aspect-ratio:612.0/194.04"></a></figure>
+<p>图 2</p>
+<p>的确，你可以验证，只要要求式（21）中的根把 \((i_3,\tfrac{\sqrt3}2y)\) 平面上的三个点连起来，这三个点的位置和权图就都定下来了。类似地，对 \(SU(2)\)，一旦要求梯子有尽头，就不能从任意的 \(m\) 值出发，它必须是整数或半整数。事实上，既然 \(SU(3)\) 包含三个彼此重叠的 \(SU(2)\) 代数，这个论证基本上就是把处理 \(SU(2)\) 时的论证照搬一遍。\(I\) 旋之所以显得比 \(U\) 旋和 \(V\) 旋享有特权，仅仅是因为我们画图时选了横轴来表示 \(i_3\)。</p>
+<p>可是跟 \(I_\pm\) 相比，\(U_\pm\) 和 \(V_\pm\) 丝毫也不是什么二等公民。细心的读者也许已经发现，我在式（10）和（11）里悄悄做了定义，\([U_+,U_-]=2U_3\equiv\tfrac32Y-I_3=\sqrt3T_8-T_3\)，\([V_+,V_-]=2V_3\equiv\tfrac32Y+I_3=\sqrt3T_8+T_3\)。不出所料，你马上就能验证，\(d\) 夸克和 \(s\) 夸克组成一个 \(U\) 旋二重态。</p>
+<p>请画出 \(\mathbf3^*\) 的权图，作为练习。</p>
+<p>我们还可以再做一个例子。要求各根把八个点连起来，就能确定那个著名的八重态的权图，盖尔曼把核子及其表亲都安顿在这个八重态里。也可以从质子的已知位置 \((\tfrac12,\tfrac{\sqrt3}2)\) 出发。我们已经知道，\(\vec I_-\) 把质子变成位于 \((-\tfrac12,\tfrac{\sqrt3}2)\) 的中子。拿 \(\vec U_-\) 作用在质子上试试，\((\tfrac12,\tfrac{\sqrt3}2)+(\tfrac12,-\tfrac{\sqrt3}2)=(1,0)\)。我们来到了 \(\Sigma^+\) 超子的位置。（见图 3。）</p>
+<p>假如再用一次 \(\vec U_-\)，这回作用在 \(\Sigma^+\) 超子上，得到的就是零，正如把 \(SU(2)\) 的生成元 \(J_-\) 作用在梯子最底下一档会得到零一样。（再看图 3。）另一方面，用 \(\vec V_-\) 作用在 \(\Sigma^+\) 上，就把我们带到 \((1,0)+(-\tfrac12,-\tfrac{\sqrt3}2)=(\tfrac12,-\tfrac{\sqrt3}2)\)，我们认得这就是 \(\Xi^0\)。就这样，我们构造出了盖尔曼提出的重子八重态 \(\mathbf8\)。</p>
+<p>现在请你用根矢量作出 \(\mathbf{10}\) 的权图，作为练习。见图 4。</p>
+<span class="pageanchor" id="p334"></span>
+<figure><a href="assets/c40-10-121-322.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c40-10-121-322.png" alt="原书第 334 页图表或公式" width="740" style="aspect-ratio:612.0/159.192"></a></figure>
+<p>图 3</p>
+<figure><a href="assets/c40-10-377-623.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c40-10-377-623.png" alt="原书第 334 页图表或公式" width="740" style="aspect-ratio:612.0/194.832"></a></figure>
+<p>图 4</p>
+<h2 id="sec9">有关权图的定理</h2>
+<p>显然，由于根矢量具有六角对称性，各张权图也都呈现出六角对称性。关于权图的形状<sup>＊</sup>，可以证明各种定理。例如，图 5 示意画出的那种边界就不可能出现。粗略地说，权图必须向外凸。为了证明这一点，我们把各态按图中所示标记出来。</p>
+<aside>＊ 注意，对 \(SU(2)\) 来说，压根儿就没有这个概念。</aside>
+<aside>译注：这里的“六角对称性”泛指六角点阵所体现的对称性。各表示的权图都具有 \(SU(3)\) 的外尔群对称性，但未必在旋转 \(60^\circ\) 后保持不变，例如图 2 和图 4。</aside>
+<span class="pageanchor" id="p335"></span>
+<figure><a href="assets/c40-11-119-228.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c40-11-119-228.png" alt="原书第 335 页图表或公式" width="740" style="aspect-ratio:612.0/86.328"></a></figure>
+<p>图 5</p>
+<p>（图 5 中阴影部分表示权图内部。）</p>
+<p>沿着权图的顶边，我们不断用 \(I_-\) 往下降，直到抵达态 \(|a\rangle\)，这时 \(I\) 旋梯子就到了尽头，\(I_-|a\rangle=0\)。如图所示，\(V_-|a\rangle=\beta|b\rangle\)，\(I_-|b\rangle=\gamma|c\rangle\)，其中 \(\beta\) 和 \(\gamma\) 是两个克莱布施–戈尔丹系数。把 \(I_-\) 作用在 \(V_-|a\rangle=\beta|b\rangle\) 两边，便得到</p>
+\[
+\begin{aligned}
+I_-V_-|a\rangle&=\beta I_-|b\rangle=\beta\gamma|c\rangle\\
+&=([I_-,V_-]+V_-I_-)|a\rangle=[I_-,V_-]|a\rangle=0
+\end{aligned}\tag{23}
+\]
+<p>最后一个等号由式（15）得出。所以 \(\beta\) 和 \(\gamma\) 至少有一个为零，也可能两个都为零，这就表明图上画的情形不允许出现。例如，在 \(\mathbf{10}\) 中，态 \(|b\rangle\) 不存在，边界沿 \(U_-\) 方向延伸。相比之下，在 \(\mathbf8\) 中，有 \(|b\rangle\) 而没有 \(|c\rangle\)，边界到了 \(|b\rangle\) 处也沿 \(U_-\) 方向延伸。</p>
+<p>显然，从 \(SU(3)\) 代数由三个彼此重叠的 \(SU(2)\) 代数组成这一事实，我们也能看出 \(SU(3)\) 权图的许多性质。例如，沿 \(U\) 方向把权图切成一条条，我们应该看到各态整整齐齐地排成一个个 \(U\) 旋多重态。比如，我们已经看到，在重子八重态 \(\mathbf8\) 中，质子和 \(\Sigma^+\) 组成一个 \(U\) 旋二重态。</p>
+<p>在<a href="v-1.html">第 V.1 章</a>，我们用同位旋把涉及同位旋多重态中不同成员的过程联系了起来。完全同样，我们也可以用 \(U\) 旋把涉及 \(\Sigma^+\) 的过程同涉及质子的过程联系起来。由此对 \(\Sigma^+\) 的行为作出的预言得到了实验的证实，因此我们对 \(SU(3)\) 的正确性颇有信心。下一章，我们将进一步探究 \(SU(3)\) 群论能告诉我们些什么。</p>
+<h2 id="sec10">附录　\(d\) 符号</h2>
+<p>顺便提一句，在粒子物理的某些应用中，有时若能有一个类似于 \(\{\sigma_a,\sigma_b\}=2\delta^{ab}\) 的关系式，会很有用。盖尔曼矩阵满足<sup>＊</sup></p>
+\[
+\{\lambda_a,\lambda_b\}=\frac43\delta^{ab}+2d^{abc}\lambda_c\tag{24}
+\]
+<aside>＊ 再说一次，在本书讲到这里时，指标 \(a,b,c\) 写成上标还是下标都无关紧要。</aside>
+<span class="pageanchor" id="p336"></span>
+<p>其中的 \(d\) 符号为</p>
+\[
+\begin{aligned}
+d^{118}&=d^{228}=d^{338}=-d^{888}=\frac1{\sqrt3}\\
+d^{448}&=d^{558}=d^{668}=d^{778}=-\frac1{2\sqrt3}\\
+d^{146}&=d^{157}=-d^{247}=d^{256}=d^{344}=d^{355}=-d^{366}=-d^{377}=\frac12.
+\end{aligned}\tag{25}
+\]
+<p>至少核对其中几个。还得再次强调，这些反对易关系只是泡利矩阵和盖尔曼矩阵的性质，并不属于李代数。跟 \(f\) 符号（即结构常数）不同，\(d\) 符号并不适用于所有表示。</p>
+<h2 id="sec11">习题</h2>
+<ol><li>利用根矢量作出 \(\mathbf{10}\) 的权图。</li></ol>
+<h2 id="sec12">注释</h2>
+<ol>
+<li>正如我在另一本书里提过的，我的一位老师默夫·戈德伯格（Murph Goldberger）碰到逻辑有毛病的说法时，最爱来上一句：“要是我姑妈长了俩蛋，她就是我叔叔啦！”</li>
+<li>如序言所说，这里的指标 \(a,b,c\) 写成上标还是下标，没有什么特别的意义。</li>
+</ol>
+<div class="pager"><a href="v-2.html">← V.2</a><a href="./">全书目录</a><a href="v-4.html">V.4 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>V.3 The Lie Algebra of SU(3) and Its Root Vectors</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>
