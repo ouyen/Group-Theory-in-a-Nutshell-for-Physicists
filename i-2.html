@@ -53,7 +53,7 @@ div.entry span{color:var(--muted)}
 @media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
 </style>
 <header><div class="bar"><b><a href="./">全书目录</a>　/　I.2</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
-<main id="top"><nav aria-label="章节目录"><a href="#sec1">置换群与凯莱定理</a><a href="#sec2">轮换与对换</a><a href="#sec3">置换的乘法规则</a><a href="#sec4">单位元的平方根</a><a href="#sec5">等价类</a><a href="#sec6">有关类的三件事</a><a href="#sec7">轮换结构与整数分拆</a><a href="#sec8">二面体群 D_n</a><a href="#sec9">四元数群 \mathcal Q</a><a href="#sec10">考克斯特群</a><a href="#sec11">正规子群</a><a href="#sec12">导出子群</a><a href="#sec13">单群不含（非平凡的）正规子群</a><a href="#sec14">正规子群、陪集与商群</a><a href="#sec15">预告</a><a href="#sec16">附录 1　合成列与极大正规子群</a><a href="#sec17">附录 2　对易子与换位子群</a><a href="#sec18">练习</a><a href="#sec19">注释</a></nav><article>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">置换群与凯莱定理</a><a href="#sec2">轮换与对换</a><a href="#sec3">置换的乘法规则</a><a href="#sec4">单位元的平方根</a><a href="#sec5">等价类</a><a href="#sec6">有关类的三件事</a><a href="#sec7">轮换结构与整数分拆</a><a href="#sec8">二面体群 \(D_n\)</a><a href="#sec9">四元数群 \(\mathcal Q\)</a><a href="#sec10">考克斯特群</a><a href="#sec11">正规子群</a><a href="#sec12">导出子群</a><a href="#sec13">单群不含（非平凡的）正规子群</a><a href="#sec14">正规子群、陪集与商群</a><a href="#sec15">预告</a><a href="#sec16">附录 1　合成列与极大正规子群</a><a href="#sec17">附录 2　对易子与换位子群</a><a href="#sec18">练习</a><a href="#sec19">注释</a></nav><article>
 <div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
 <div class="meta"><b>I.2</b>　 原书 55–69 页</div><h1>有限群</h1>
 <div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
@@ -194,7 +194,7 @@ div.entry span{color:var(--muted)}
 <p>顺便说一句，给定群 \(G\)，求它的导出子群有算法可循，这活儿可以打发计算机或者学生去做。要是导出子群非平凡，我们立刻就知道 \(G\) 不是单群。</p>
 <aside>译注：这里还须按上文约定排除导出子群等于 \(G\) 的情形，见附录 2 的完全群。</aside>
 <p>设 \(f\) 是群 \(G\) 到自身的一个同态<sup>6</sup>映射，也就是说，这个映射满足 \(f(g_1)f(g_2)=f(g_1g_2)\)。证明 \(f\) 的核，即所有映到单位元的元素组成的集合，是 \(G\) 的正规子群。练习！</p>
-<aside>* 一条著名的定理说，当 \(n\ge5\) 时，\(A_n\) 是单群。我们将在第 II.3 章证明 \(A_5\) 是单群。</aside>
+<aside>* 一条著名的定理说，当 \(n\ge5\) 时，\(A_n\) 是单群。我们将在<a href="ii-3.html">第 II.3 章</a>证明 \(A_5\) 是单群。</aside>
 <h2 id="sec14">正规子群、陪集与商群</h2>
 <p>设 \(G\triangleright H\)。再说一遍，这意味着凡是与子群 \(H\) 中的元素等价的元素，也都在 \(H\) 里。这可真让 \(H\) 与众不同了，我们马上就会看到。</p>
 <p>有了正规子群，我们就有本事组成一种叫陪集的东西，并构造出另一个群，叫作商群。</p>
@@ -304,7 +304,7 @@ div.entry span{color:var(--muted)}
 </article></main>
 <script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
 <script>
-renderMathInElement(document.querySelector('article'),{strict:'ignore'});
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
 for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
 if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
 const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}

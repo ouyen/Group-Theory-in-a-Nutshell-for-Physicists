@@ -1,0 +1,171 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>量子力学与群论：宇称、布洛赫定理与布里渊区 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="./">全书目录</a>　/　III.1</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">量子力学是线性的</a><a href="#sec2">简并曾经是个谜</a><a href="#sec3">对称性意味着简并</a><a href="#sec4">从简并到群表示</a><a href="#sec5">与舒尔引理的联系：群论能告诉你什么，又有哪些事它无能为力</a><a href="#sec6">宇称</a><a href="#sec7">布洛赫定理和布里渊区</a><a href="#sec8">附录：射线表示或射影表示</a><a href="#sec9">习题</a><a href="#sec10">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>III.1</b>　 原书 161–167 页</div><h1>量子力学与群论：宇称、布洛赫定理与布里渊区</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<!--p1-->
+<h2 id="sec1">量子力学是线性的</h2>
+<p>我在研习物理学（也学了一点数学）的过程中，常常惊叹于物理学家和数学家这两群人，想来想去竟会想到一块儿去。说起来，因把群论引入量子力学而荣获诺贝尔奖的尤金·维格纳<sup>1</sup>就写过一篇影响深远的文章，<sup>2</sup>谈数学在物理学中何以有效得不可思议。<sup>3</sup>他把数学形容为“一份奇妙的厚礼，我们既不明白它的来由，也不配享有它”。在物理学中，量子力学一问世，表示论就活了起来。<sup>∗</sup></p>
+<p>在量子力学里，物理系统，无论是分子、场还是弦，其状态都用波函数 \(\Psi\) 描述。波函数依照薛定谔方程随时间演化，</p>
+\[i\hbar\frac{\partial}{\partial t}\Psi=H\Psi\tag{1}\]
+<p>这里的 \(\hbar\) 表示普朗克常数，<sup>†</sup>我们在<a href="i-3.html">第 I.3 章</a>已经见过它。令<sup>‡</sup> \(\Psi(t)=\psi e^{-i\mathcal E t/\hbar}\)，其中 \(\psi\) 依赖于坐标而与时间无关，就得到本征值方程</p>
+\[H\psi=\mathcal E\psi\tag{2}\]
+<p>在最初等的情形下，哈密顿量 \(H\) 是个线性微分算符。例如，粒子在一维势场中运动时，\(H=-\frac{1}{2m}\frac{d^2}{dx^2}+V(x)\)。也有别的情形，比方说，带自旋的粒子处在磁场 \(\vec B\) 中，这时 \(H=\vec B\cdot\vec S\)，其中 \(\vec S\) 为自旋算符。按物理学家对严谨性的要求，就我们这里的目的而言，<!--p2-->大可把任何线性算符，包括 \(H\) 在内，都看作矩阵，<sup>4</sup>尽管这矩阵常常是无穷维的。</p>
+<aside>∗ 正如我在前言里说过的，我假定大多数读者跟量子力学至少有点头之交。显然，我在这里能讲的，只限于领会群论在量子力学中的作用所必需的那一点知识。</aside>
+<aside>† 在本书后面，我常会选取使 \(\hbar=1\) 的单位制。</aside>
+<aside>‡ 这里我用 \(\mathcal E\)，把更常用的 \(E\) 留到后面再用。</aside>
+<h2 id="sec2">简并曾经是个谜</h2>
+<p>哈密顿量 \(H\) 的本征函数为 \(\psi^\alpha\)，相应的本征值为 \(\mathcal E^\alpha\)，指标<sup>∗</sup> \(\alpha\) 可以有无穷多个取值。</p>
+\[H\psi^\alpha=\mathcal E^\alpha\psi^\alpha\tag{3}\]
+<p>（这里暂时停用重复指标求和约定。）</p>
+<p>一般说来，若 \(\alpha\ne\beta\)，则 \(\mathcal E^\alpha\ne\mathcal E^\beta\)。可是，在所有这些本征函数 \(\psi^\alpha\) 中，往往有那么一组（称之为 \(\psi^a\)，其中 \(a=1,\ldots,d\)），其本征值一模一样，姑且记为 \(E\)，即</p>
+\[H\psi^a=E\psi^a,\qquad a=1,\ldots,d\tag{4}\]
+<p>假定这样的本征函数只有有限多个，即 \(d< \infty\)。我们就说这组本征函数 \(\psi^a\) 有 \(d\) 重简并。要紧的是，\(E\) 与 \(a\) 无关。</p>
+<p>在量子物理学初创时期，简并的存在让人大惑不解。把一个矩阵对角化，得到的本征值通常各不相同。人们逐渐明白，简并背后一定有个缘故。（也别忘了，要在实验中把简并的来龙去脉弄清楚，得下多大的功夫！在原子光谱学里，实验物理学家只能测出能量差 \(|\mathcal E^\alpha-\mathcal E^\beta|\)，简并使得许多条谱线叠在了一起。经过艰苦卓绝的实验工作，情况才算弄清楚。）</p>
+<aside>∗ 跟本书中大多数场合一样，指标写在上面还是下面，并没有什么特别的含义。</aside>
+<h2 id="sec3">对称性意味着简并</h2>
+<p>人们终于意识到，简并有个很自然的解释。在量子力学中，变换由幺正算符 \(T\) 实现。假设有一组变换使 \(H\) 保持不变，即</p>
+\[T^\dagger HT=H\tag{5}\]
+<p>那么，正如<a href="i-1.html">第 I.1 章</a>所述，这些变换构成一个群 \(G\)。如果变换 \(T\) 和 \(T'\) 分别使 \(H\) 不变，那么先做 \(T'\) 再做 \(T\) 所得到的变换 \(T\cdot T'\) 显然也使 \(H\) 不变。<!--p3-->这些 \(T\) 就构成了一个对称群。举例来说，\(G\) 可以是旋转群 \(SO(3)\)。由于 \(T\) 是幺正的，\(T^\dagger=T^{-1}\)，可将式（5）写成</p>
+\[HT=TH\tag{6}\]
+<p>既然 \(T\) 使 \(H\) 保持不变，它作用于 \(\psi^a\) 所得的就是 \(H\) 的一个能量同为 \(E\) 的本征态。具体说来，若 \(H\psi^a=E\psi^a\)，则由式（6）有</p>
+\[H(T\psi^a)=HT\psi^a=TH\psi^a=TE\psi^a=E(T\psi^a)\tag{7}\]
+<p>既然 \(\psi'{}^a=T\psi^a\) 是 \(H\) 的能量为 \(E\) 的本征态，它就必定是这些 \(\psi^a\) 的线性组合，即 \(\psi^a\to\psi'{}^a=(D(T))^{ab}\psi^b\)。如果先做变换 \(T_1\)，再做变换 \(T_2\)，合起来相当于做变换 \(T_2T_1\)，那么 \(D(T_2T_1)=D(T_2)D(T_1)\)。</p>
+<p>量子力学有一点至关重要，当然就是它跟经典力学不同，它是线性的，态的线性叠加仍是允许的态。考虑由这 \(d\) 个简并本征态张成的线性矢量空间，也就是由这些 \(\psi^a\) 的一切线性组合 \(\sum_a c_a\psi^a\) 构成的集合，这里 \(c_a\) 是一组数。在这个空间上，哈密顿量 \(H\) 无非就是一个 \(d\times d\) 的单位矩阵乘以 \(E\)。</p>
+<h2 id="sec4">从简并到群表示</h2>
+<p>有了上面这一番铺垫，现在你可以看出，这 \(d\) 个简并本征态 \(\psi^a\) 给出了群 \(G\) 的一个 \(d\) 维不可约表示。</p>
+<p>如果我们知道，或者能猜出，\(G\) 是什么群，\(d\) 有哪些可能的取值也就随之确定了，因为群论规定了 \(G\) 可能有哪些不可约表示。这一点对量子物理学，尤其是粒子物理学的发展，起了极其重要的作用。</p>
+<p>反过来，有了关于简并的实验资料，我们就可以倒过来推理，试着确定 \(G\) 可能是什么群。特别是，\(G\) 至少得有一个 \(d\) 维不可约表示。</p>
+<p>所以，在量子物理学中，</p>
+<table><tr><td>\(G\Longrightarrow\) 简并　和　\(G\Longleftarrow\) 简并</td></tr><tr><td>\(d=\) 简并度 \(=\) 不可约表示的维数</td></tr></table>
+<p>“简并”这个词（英语的 degenerate 也有“堕落”之意）在日常用语里颇有贬义，可在量子物理学史上却大受欢迎，因为简并能让我们窥见背后的对称群。</p>
+<p>举个例子，20 世纪 50 年代发现的亚核粒子中，有八种重子（也就是“重的粒子”，重是跟电子相比而言的，其中包括质子和中子），质量大致相等。粒子物理学家们争先恐后地寻找有八维不可约表示的群（详见第 V.2 章）。</p>
+<!--p4-->
+<h2 id="sec5">与舒尔引理的联系：群论能告诉你什么，又有哪些事它无能为力</h2>
+<p>读者现在可以看出，<a href="ii-2.html">第 II.2 章</a>推导舒尔引理的过程与这里的讨论完全平行。<sup>5</sup>在那里，群 \(G\) 的一个不可约表示中有一批 \(d\times d\) 矩阵 \(D(g)\)，跟它们全都对易的那个 \(H\)，就对应于这里的哈密顿量。舒尔告诉我们，在这个 \(d\) 维子空间里，哈密顿量 \(H\) 就等于某个常数乘以单位矩阵。我们说 \(d\) 个能级简并，意思恰恰就是这个。</p>
+<p>直觉博士溜达过来。“回头一看，这事儿几乎是明摆着的嘛。要是有个对称群能把一批态彼此变来变去，而按定义，这个群又使哈密顿量保持不变，那你自然会想，这些态的能量应该都一样。从某种意义上说，哈密顿量分不清这些态。”</p>
+<p>其实，要是一批态构成对称群的一个可约表示，舒尔引理就更显神通了。这时，在某组基下，表示矩阵具有分块对角形式，</p>
+\[D(g)=\left(\begin{array}{c|c|c|c}\ddots&0&0&0\\\hline 0&D^{(r)}(g)&0&0\\\hline 0&0&D^{(s)}(g)&0\\\hline 0&0&0&\ddots\end{array}\right)\qquad \forall g\in G\tag{8}\]
+<p>于是我们知道，哈密顿量具有如下形式（见<a href="ii-2.html">第 II.2 章</a>的讨论）</p>
+\[H=\left(\begin{array}{c|c|c|c}\ddots&0&0&0\\\hline 0&E^{(r)}I&0&0\\\hline 0&0&E^{(s)}I&0\\\hline 0&0&0&\ddots\end{array}\right)\tag{9}\]
+<p>在许多情形下，靠这一招，我们几乎不费吹灰之力就能把哈密顿量对角化。我们知道，按能级划分，这些态分成一组组简并态（\(d^{(r)}\) 个态的能量为 \(E^{(r)}\)，\(d^{(s)}\) 个态的能量为 \(E^{(s)}\)，等等），而群论会告诉我们 \(d^{(r)}\)、\(d^{(s)}\) 这些数各是多少。</p>
+<p>可是，群论当然没法告诉你各个 \(E^{(r)}\) 是多少。</p>
+<p>不妨这么想。改变哈密顿量，同时保持对称群不变。比如，考虑带有中心力势 \(V(r)\) 的薛定谔方程。设想让 \(V(r)\) 平滑地改变。能级会有升有降，但只要 \(V\) 仍然只依赖于 \(r\)，不分别依赖于 \(x\)、\(y\)、\(z\)，能谱中由旋转对称性导致的简并就不会改变。</p>
+<!--p5-->
+<h2 id="sec6">宇称</h2>
+<p>做了这么一点铺垫，我们来看第一个例子。这个例子简单得近乎可笑，用到的群也简单得可笑。考虑一个在一维势场中运动的粒子，假设 \(V(x)=V(-x)\)。这时，哈密顿量 \(H=-\frac{1}{2m}\frac{d^2}{dx^2}+V(x)\) 在对称群 \(Z_2\) 的作用下保持不变。这个群由恒等变换和反射 \(r:x\to-x\) 组成。给定一个本征函数 \(\psi(x)\)，反射作用于它，得到<sup>∗</sup> \(r\psi(x)=\psi(-x)\)。根据前面的讨论，它与 \(\psi(x)\) 的能量相同。</p>
+<p>群论告诉我们，\(Z_2\) 只有两个不可约表示，一个里头 \(r=1\)，另一个里头 \(r=-1\)（更确切地说，在这两个表示中，分别用 \(1\) 和 \(-1\) 来表示 \(r\)）。前一种情形下，\(\psi(x)=\psi(-x)\)，后一种情形下，\(\psi(x)=-\psi(-x)\)。总之，若 \(V(x)=V(-x)\)，那么薛定谔方程的解可以选成偶函数或奇函数。你大概从接触量子力学的头一天起就知道这件事了。这可是抡起大铁锤砸开一颗花生的经典范例。</p>
+<aside>∗ 咬文嚼字的人会坚持把作用于 \(x\) 的变换跟作用于 \(\psi(x)\) 的变换区分开来，多引进几个符号，诸如 \(r\) 和 \(T_r\)，说不定还要发明几个花哨的字眼来吓唬小孩。</aside>
+<h2 id="sec7">布洛赫定理和布里渊区</h2>
+<p>下一个应用就颇有些分量了，它对固体物理学有根本性的重要意义。还是一个粒子在一维势场 \(V(x)\) 中运动，这回假定势具有周期性，\(V(x+a)=V(x)\)，除此以外不作任何规定。对称群由元素 \(\{\ldots,T^{-1},I,T,T^2,\ldots\}\) 组成，其中 \(T\) 表示平移一个晶格间距 \(a\)，即 \(x\to Tx=x+a\)。</p>
+<p>因为这个群是阿贝尔群，它的不可约表示只能是一维的。于是 \(\psi'(x)\equiv T\psi(x)=\zeta\psi(x)\)，也就是说，\(T\) 由一个复数 \(\zeta\) 表示。又因为波函数已经归一化，\(\int dx\,|\psi'(x)|^2=\int dx\,|\psi(x)|^2\)，所以 \(|\zeta|=1\)。这样就可以写成 \(\zeta=e^{ika}\)，其中 \(k\) 为实数（量纲为长度的倒数）。由于 \(e^{i(ka+2\pi)}=e^{ika}\)，我们可以把 \(k\) 限制在以下范围内，</p>
+\[-\frac{\pi}{a}\le k\le\frac{\pi}{a}\tag{10}\]
+<p>这个范围就是布里渊区最简单的例子。<sup>†</sup></p>
+<p>对于由 \(N\) 个格点组成的一维晶格，我们施加周期性边界条件，因而要求 \(T^N=I\)。对称群正是我们熟悉的循环群 \(Z_N\)。于是由条件 \(e^{iNka}=1\) 可得 \(k=(2\pi/Na)j\)，其中 \(j\) 为整数。当 \(N\) 大到宏观数量级时，相邻两个 \(j\) 值所对应的 \(k\) 的间隔 \(\Delta k\) 是 \(2\pi/Na\) 量级的无穷小量，所以我们不妨把 \(k\) 当作从 \(-\frac{\pi}{a}\) 到 \(\frac{\pi}{a}\) 的连续变量。<sup>6</sup></p>
+<aside>† 不消说，这么几句远远道不尽这门学问的妙处，可这本书毕竟不是固体物理学教材。</aside>
+<!--p6-->
+<p>有一种既方便又合乎惯例的写法，</p>
+\[\psi(x)=e^{ikx}u(x)\tag{11}\]
+<p>其中 \(u(x+a)=u(x)\)。这个说法就是著名的布洛赫定理。（当然，任何 \(\psi(x)\) 都可以写成式（11）的形式，定理真正的内容在于 \(u(x+a)=u(x)\) 这个条件。）</p>
+<p>请注意，这是个普遍的结论，完全不依赖于 \(V(x)\) 的具体形式。给定一个具体的 \(V(x)\)，做法就是把式（11）代入薛定谔方程，求出与各个允许的能量本征值相应的 \(u(x)\)。这些本征值当然依赖于 \(k\)，因此可写成 \(E_n(k)\)。当 \(k\) 取遍允许范围内的各个值时，\(E_n(k)\) 也随之变化，扫出由指标 \(n\) 标记的各条能带。</p>
+<p>群论在量子力学中的这两个应用固然都很重要，涉及的却都是结构比较简单的阿贝尔群。大家都知道，在量子力学诞生之初，群论最负盛名的应用是在原子光谱学中，涉及非阿贝尔旋转群 \(SO(3)\)。不过，要讨论这个应用，还得等到我们在第 IV.2 章和第 IV.3 章求出它的不可约表示之后。</p>
+<h2 id="sec8">附录：射线表示或射影表示</h2>
+<p>量子力学有个奇特之处，波函数 \(\psi\) 和 \(e^{i\alpha}\psi\) 描述的是完全相同的态，其中 \(e^{i\alpha}\) 是任意相位因子。换句话说，由于薛定谔方程（1）是线性的，波函数的确定可以相差一个相位因子。因此，先做变换 \(T_1\) 再做变换 \(T_2\) 时，我们先前推导出的群表示条件 \(D(T_2T_1)=D(T_2)D(T_1)\) 应当推广为 \(D(T_2T_1)=e^{i\alpha(T_2,T_1)}D(T_2)D(T_1)\)，其中 \(\alpha(T_2,T_1)\) 如记号所示，依赖于 \(T_1\) 和 \(T_2\)。<sup>7</sup>这种推广了的群表示有时称为射线表示或射影表示。可以添上一个相位因子，这份自由催生了群表示论中一门研究余循环<sup>8</sup>的学问。</p>
+<h2 id="sec9">习题</h2>
+<ol><li>设 \(\psi^a\) 是一组简并波函数，在某个对称群的作用下按 \(\psi^a\to\psi'{}^a=(D(T))^{ab}\psi^b\) 变换。证明 \(D(T_2T_1)=D(T_2)D(T_1)\)。</li></ol>
+<h2 id="sec10">注释</h2>
+<ol>
+<li>我念本科时，尤金·维格纳是普林斯顿物理系的幕后大佬，诺贝尔奖得主，亲眼见证过量子力学的诞生，诸如此类。系主任夫人教过我一首五行打油诗，唱的是：<p>尤金这人真灵巧，<br>造台性爱机，妙中妙，<br>不管是凹是凸，<br>男女用着都舒服，<br>一洗就净更叫好。</p></li>
+<li>E. P. Wigner，<i>Comm. Pure Appl. Math.</i> 13（1960），第 1 页。</li>
+<li>为纪念维格纳这篇文章发表三十周年，有人出版了一本文集。见 A. Zee，〈对称性在基础物理学中不可思议的有效性〉（“The Unreasonable Effectiveness of Symmetry in Fundamental Physics”），载 R. S. Mickens 编，<i>Mathematics and Science</i>，World Scientific，1990 年。</li>
+<!--p7-->
+<li>如今人们觉得，这种说法是物理学家把高深的数学庸俗化了，可在当年，这当然是理论物理学中极为深刻的洞见。维尔纳·海森堡把自己休假期间做的工作拿给帕斯夸尔·约尔当看，据说约尔当当场叫了起来：“嘿，哥们儿，这些都是矩阵呀！”这是一个博士后告诉我的版本。在比较正统的说法里，向海森堡介绍矩阵的功劳通常归于马克斯·玻恩。</li>
+<li>我们甚至有先见之明，连字母都用了同一个，嘿嘿。</li>
+<li>另见插曲 VII.i2。</li>
+<li>严谨的讨论见 S. Weinberg，<i>The Quantum Theory of Fields</i>，第 1 卷，第 50–53 页。</li>
+<li>有兴趣深入了解的读者可参阅 L. D. Faddeev，<i>Phys. Lett.</i> 145B（1984），第 81 页。有关文献颇多，我最熟悉的一篇是 Y-S. Wu 和 A. Zee，<i>Phys. Lett.</i> 152B（1985），第 98 页。</li>
+</ol>
+<div class="pager"><a href="ii-i3.html">← II.i3</a><a href="./">全书目录</a><a href="iii-2.html">III.2 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>III.1 Quantum Mechanics and Group Theory: Parity, Bloch’s Theorem, and the Brillouin Zone</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ const list=h.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

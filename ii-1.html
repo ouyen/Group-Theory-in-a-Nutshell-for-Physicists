@@ -211,7 +211,7 @@ D^\dagger(g)D(g)&=\rho^{-1}W^\dagger\widetilde D(g)^\dagger W\rho^2W^\dagger\wid
 \end{aligned}\tag{14}\]
 <p>其中第三个等号由 (12) 得来。</p>
 <p>幺正性定理证毕。看看 \(\widetilde D(g)\) 本来就幺正时这个定理是怎样起作用的，很有启发。此时 \(H=N(G)I\)，其中 \(N(G)\) 是群中元素的数目，所以 \(W=I\)，\(\rho=\sqrt{N(G)}I\) 与单位矩阵成正比，因而 \(D(g)=\rho\widetilde D(g)\rho^{-1}=\widetilde D(g)\)。</p>
-<p>注意，迄今所举的例子中，表示矩阵几乎全是实矩阵，很少是复矩阵。实幺正矩阵当然是正交的。<sup>∗</sup>换句话说，若 \(D(g)\) 是实的，则对所有 \(g\) 都有 \(D^T(g)D(g)=I\)。第 II.4 章我们将推导判定一个给定的不可约表示是实的还是复的准则。</p>
+<p>注意，迄今所举的例子中，表示矩阵几乎全是实矩阵，很少是复矩阵。实幺正矩阵当然是正交的。<sup>∗</sup>换句话说，若 \(D(g)\) 是实的，则对所有 \(g\) 都有 \(D^T(g)D(g)=I\)。<a href="ii-4.html">第 II.4 章</a>我们将推导判定一个给定的不可约表示是实的还是复的准则。</p>
 <aside>∗ 若需要温习这一点，请看线性代数回顾。</aside>
 <h2 id="sec10">紧致与非紧致</h2>
 <p>对物理学家来说，自然会去看看幺正性定理在有限群之外是否也成立。嗯，对 \(SO(2)\) 当然成立，\(R(\theta)^TR(\theta)=I\)，<a href="i-3.html">第 I.3 章</a>里我们几乎是直接从定义出发，明明白白地验证了这一点。其实，根据那里的讨论，对任意维数的旋转群都成立。在马虎的物理学家看来，有限，无限，有什么区别？除非有人证明不收敛，否则一律假定收敛。先开枪，后问话。群的表示一般说来当然都得是幺正的嘛。</p>
@@ -242,7 +242,7 @@ D(g)D(g')&=(D^{(r)}(g)\otimes D^{(s)}(g))(D^{(r)}(g')\otimes D^{(s)}(g'))\\
 \[\chi(c)=\sum_{a\alpha}D(g)_{a\alpha,\,a\alpha}=\left(\sum_a D^{(r)}(g)_{aa}\right)\left(\sum_\alpha D^{(s)}(g)_{\alpha\alpha}\right)=\chi^{(r)}(c)\chi^{(s)}(c)\tag{17}\]
 <p>照例，\(c\) 表示群元素 \(g\) 所属的类。直积表示的特征标等于构成它的各个表示的特征标之积。这和前面提过的说法恰好相映成趣，直和表示的特征标等于构成它的各个表示的特征标之和。</p>
 <p>注意，这番讨论中没有哪一步要求表示 \(r\) 和 \(s\) 是不可约的。</p>
-<p>在物理中，从给出表示的那些对象来考虑问题，往往很有用。用 \(\phi_a\)，\(a=1,\ldots,d_r\)，表示这样 \(d_r\) 个对象，它们在变换下变成彼此的线性组合，从而给出表示 \(r\)。同样，用 \(\xi_\alpha\)，\(\alpha=1,\ldots,d_s\)，表示给出表示 \(s\) 的 \(d_s\) 个对象。那么，\(d_rd_s\) 个对象 \(\phi_a\xi_\alpha\) 就给出了直积表示 \(r\otimes s\)。到第 III.1 章我们就会看到，在量子力学中，这些抽象的数学对象实际上以波函数的形式出现。</p>
+<p>在物理中，从给出表示的那些对象来考虑问题，往往很有用。用 \(\phi_a\)，\(a=1,\ldots,d_r\)，表示这样 \(d_r\) 个对象，它们在变换下变成彼此的线性组合，从而给出表示 \(r\)。同样，用 \(\xi_\alpha\)，\(\alpha=1,\ldots,d_s\)，表示给出表示 \(s\) 的 \(d_s\) 个对象。那么，\(d_rd_s\) 个对象 \(\phi_a\xi_\alpha\) 就给出了直积表示 \(r\otimes s\)。到<a href="iii-1.html">第 III.1 章</a>我们就会看到，在量子力学中，这些抽象的数学对象实际上以波函数的形式出现。</p>
 <p>最后，让我引一段维格纳谈起冯·诺伊曼给他的那篇论文时说的话：“没过多久，我便沉醉在矢量与矩阵、波函数与算符构成的迷人世界里。正是这份抽印本领我走进了表示论的大门，它的优美与明晰使我着迷。这类东西总能让人油然生出几分虔敬，出于这份虔敬，我把这篇论文珍藏了许多年。”</p>
 <p>希望你也觉得它同样迷人。</p>
 <h2 id="sec12">习题</h2>
@@ -265,7 +265,7 @@ D(g)D(g')&=(D^{(r)}(g)\otimes D^{(s)}(g))(D^{(r)}(g')\otimes D^{(s)}(g'))\\
 </article></main>
 <script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
 <script>
-renderMathInElement(document.querySelector('article'),{strict:'ignore'});
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
 for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
 if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
 const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}

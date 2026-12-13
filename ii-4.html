@@ -1,0 +1,264 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>实表示、伪实表示、复表示与平方根的个数 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="./">全书目录</a>　/　II.4</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">复不复？</a><a href="#sec2">共轭表示</a><a href="#sec3">对相似变换 \(S\) 的一个限制——实与伪实</a><a href="#sec4">实表示当真是实的</a><a href="#sec5">非复表示的一个不变双线性型</a><a href="#sec6">验实器</a><a href="#sec7">检验验实器</a><a href="#sec8">平方根的个数</a><a href="#sec9">各元素平方的表示矩阵之和</a><a href="#sec10">把一个群元素写成两个平方的乘积，有多少种写法？</a><a href="#sec11">习题</a><a href="#sec12">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>II.4</b>　 原书 136–145 页</div><h1>实表示、伪实表示、复表示与平方根的个数</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<!--p1-->
+<h2 id="sec1">复不复？</h2>
+<p>有人给我们一个数 \(z\)，一眼就能看出它是不是复的。（正式说来，我们得看看 \(z\) 是否等于它的复共轭 \(z^*\)。）可要是有人给我们一堆矩阵 \(D(g)\)，它们给出了群 \(G\) 的一个不可约表示<sup>∗</sup> \(r\)，那么这个不可约表示是不是复的，也许就没法一眼看出来了。</p>
+<p>即便 \(D(g)\) 的元素有一部分甚至全部是复的，也未必就意味着表示 \(r\) 是复的。一堆看上去是复的表示矩阵，说不定跟它们的复共轭等价。换句话说，即便 \(D(g)^*\ne D(g)\)，也有可能存在一个 \(S\)，使得</p>
+\[D(g)^*=SD(g)S^{-1}\tag{1}\]
+<p>对所有 \(g\in G\) 都成立。表示矩阵 \(D(g)\) 看上去也许不像是实的，可它们跟自己的复共轭也许“暗地里”有个相似变换把二者联系起来，因而并非真的就是复的。光看外表可不行。</p>
+<h2 id="sec2">共轭表示</h2>
+<p>往下讲之前，先来确认一下 \(D(g)^*\) 的确构成一个表示。我们把它记作 \(r^*\)，称为 \(r\) 的共轭表示。这很容易，只消对 \(D(g_1)D(g_2)=D(g_1g_2)\) 取复共轭，就得到 \(D(g_1)^*D(g_2)^*=D(g_1g_2)^*\)。</p>
+<p>还有一点也几乎不言自明。表示 \(r^*\) 的特征标为 \(\chi^{(r^*)}(c)=\operatorname{tr}D(g)^*=(\operatorname{tr}D(g))^*=\chi^{(r)}(c)^*\)，也就是 \(r\) 的特征标的复共轭。这里用 \(c\) 表示 \(g\) 所属的共轭类。</p>
+<aside>∗ 为了让式子清爽些，我把 \(D(g)\) 的上标 \((r)\) 略去了。除非另行说明，接下来我们都只关注某个特定的表示。</aside>
+<!--p2-->
+<p>我们面对的问题是，\(r\) 和 \(r^*\) 这两个表示究竟等不等价？</p>
+<p>学到这里，你已经知道该对式（1）取迹，把未知的 \(S\) 消掉。于是，若 \(r\) 与 \(r^*\) 等价，就有 \(\chi^{(r^*)}(c)=\chi^{(r)}(c)\)。换句话说，特征标都是实的。</p>
+<p>由此可见，只要有一个特征标 \(\chi^{(r)}(c)\) 是复的，\(r^*\) 与 \(r\) 就不等价。我们称表示 \(r\) 和 \(r^*\) 为复表示。举个再简单不过的例子，\(A_4\) 的两个一维表示 \(\mathbf{1}'\) 和 \(\mathbf{1}''\) 都是复表示，且互为共轭。</p>
+<p>反过来，若特征标 \(\chi^{(r)}(c)\) 都是实的，就有 \(\chi^{(r^*)}(c)=\chi^{(r)}(c)^*=\chi^{(r)}(c)\)，也就是说，\(r\) 和 \(r^*\) 的特征标相同。不过，乍看之下，这一点并不能直接推出式（1），只是强烈暗示它成立，毕竟特征标相等对所有共轭类都成立。</p>
+<p>到这里，我们已把不可约表示一分为二，分成复的和非复的。现在我们来证明，非复表示还可以进一步细分。</p>
+<p>弄清一个表示是不是复的，本身就很有意思。除此之外，这番讨论还深受高能理论物理学家的关注。你一定听说过反物质和反粒子。在量子场论中，若一个粒子在某个对称群的作用下按表示 \(r\) 变换，那么它的反粒子<sup>1</sup> 就按表示 \(r^*\) 变换。</p>
+<h2 id="sec3">对相似变换 \(S\) 的一个限制——实与伪实</h2>
+<p>假定给定的不可约表示不是复的。将式（1）转置，得到 \(D(g)^\dagger=D(g)^{*T}=(S^{-1})^T D(g)^T S^T\)。注意到表示矩阵是幺正的，因而 \(D(g)^\dagger=D(g^{-1})\)，我们得到</p>
+\[D(g^{-1})=(S^{-1})^T D(g)^T S^T\tag{2}\]
+<p>这就告诉我们 \(D(g^{-1})\) 和 \(D(g)\) 有什么关系。</p>
+<p>显然，我们的策略是把这个关系用两次，把 \(D(g)\) 和它自己联系起来，从而得到 \(S\) 必须满足的一个条件。在上式中把 \(g^{-1}\) 换成 \(g\)，得到 \(D(g)=(S^{-1})^T D(g^{-1})^T S^T=(S^{-1})^T(SD(g)S^{-1})S^T=(S^{-1}S^T)^{-1}D(g)(S^{-1}S^T)\)。（这里我们用到了式（2）及其转置，还用到了初等恒等式 \((M^{-1})^T=(M^T)^{-1}\)。）换句话说，\(S^{-1}S^T\) 与所有 \(g\) 的 \(D(g)\) 都对易。再次搬出舒尔引理，便知 \(S^{-1}S^T=\eta I\)，也就是 \(S^T=\eta S\)，其中 \(\eta\) 是某个常数。于是 \(S=(S^T)^T=\eta S^T=\eta^2 S\)，故 \(\eta=\pm1\)。结论是 \(S^T=\pm S\)，换句话说，\(S\) 要么对称，要么反对称。</p>
+<p>若 \(S\) 对称，我们就称 \(r\) 为实表示。</p>
+<p>若 \(S\) 反对称，我们就称 \(r\) 为伪实表示。</p>
+<p>由线性代数复习部分习题 8 的结果可知，表示 \(r\) 只有在维数为偶数时才可能是伪实的。</p>
+<p>当然，我们见过的许多表示明摆着就是实的，也就是说，矩阵 \(D(g)\) 的元素全是实数。在这种情形下，\(S\) 就是单位矩阵。</p>
+<!--p3-->
+<p>下面我们来证明，除去式（1）未能确定的一个整体常数因子，\(S\) 还是幺正的。由式（1）有 \(SD(g)=D(g)^*S=(D(g)^{-1})^T S\)，所以 \(S=D(g)^T SD(g)\)。取厄米共轭，得到 \(S^\dagger=D(g)^\dagger S^\dagger D(g)^*\)。现在把 \(S^\dagger\) 和 \(S\) 乘起来，检验一下幺正性。我们有 \(S^\dagger S=D(g)^\dagger S^\dagger D(g)^*D(g)^T SD(g)=D(g)^\dagger S^\dagger SD(g)\)，因而 \(DS^\dagger S=S^\dagger SD\)。这样，\(S^\dagger S\) 就与所有 \(g\) 的 \(D(g)\) 都对易，因而必定正比于单位矩阵。你也许已经注意到，至今还没有什么条件能把 \(S\) 的尺度定下来。换句话说，我们可以给 \(S\) 乘上一个常数，使 \(S^\dagger S=I\)。</p>
+<h2 id="sec4">实表示当真是实的</h2>
+<p>直觉博士溜达过来，说道：“难道你不觉得，要是一个表示是实的，它就真该是实的吗？也就是说，在某组基底下，矩阵 \(D(g)\) 的元素应该全是实数，甭来什么‘它跟自己的复共轭通过一个相似变换联系起来’那一套。咱们见过的例子，哪一个不是这样！”</p>
+<p>要证明这一点，我们需要一条引理。给定一个幺正对称矩阵 \(U\)（也就是说，一个恰好又是对称的幺正矩阵），就存在一个幺正对称矩阵 \(W\)，使 \(W^2=U\)。说得宽松一点，幺正对称矩阵的平方根也是幺正对称的。请容我把这条引理的证明推到第 IV.4 章，留作习题。</p>
+<p>有了这条引理，又已知 \(S\) 是幺正对称的，我们就可以写 \(S=W^2\)，其中 \(W\) 幺正对称，这意味着 \(W^{-1}=W^\dagger=W^*\)。于是式（1）给出</p>
+\[\begin{aligned}&W^2D(g)W^{-2}=D(g)^*\\
+\Rightarrow\quad &WD(g)W^{-1}=W^{-1}D(g)^*W\\
+&\qquad=W^*D(g)^*(W^{-1})^*=(WD(g)W^{-1})^*.
+\end{aligned}\tag{3}\]
+<p>这样，表示矩阵 \(D'(g)\equiv WD(g)W^{-1}\) 就都是实的了。</p>
+<h2 id="sec5">非复表示的一个不变双线性型</h2>
+<p>用 \(x\) 表示一组按 \(d_r\) 维不可约表示 \(r\) 变换的 \(d_r\) 个量，于是 \(x\to D(g)x\)。同样，用 \(y\) 表示另外 \(d_r\) 个按 \(r\) 变换的量，于是 \(y\to D(g)y\)。（把 \(x\) 和 \(y\) 想成两个列矢量。）和前面一样，为了让式子清爽些，把 \(D(g)\) 的上标 \(r\) 略去。</p>
+<p>现在来证明一条重要的<sup>2</sup>定理。</p>
+<p>若不可约表示 \(r\) 是实的或伪实的，则 \(y^T Sx\) 是一个不变双线性型。</p>
+<p>要看出这一点，对式（1）两边取逆，得到 \(D^T(g)=SD^\dagger(g)S^{-1}\)。于是</p>
+\[y^T Sx\to y^T D(g)^T SD(g)x=y^T SD^\dagger(g)S^{-1}SD(g)x=y^T Sx\tag{4}\]
+<p>果然不变。</p>
+<p>反过来，若 \(y^T Sx\) 不变，就意味着 \(D(g)^T SD(g)=S\)，从而 \(SD(g)=D(g)^*S\)，于是 \(D\) 与 \(D^*\) 等价。</p>
+<!--p4-->
+<p>总之，当且仅当不可约表示是实的或伪实的，才存在不变双线性型。</p>
+<h2 id="sec6">验实器</h2>
+<p>给定一个不可约表示，怎么才能知道它是实的、伪实的，还是复的呢？</p>
+<p>我们想造一台验实器，这样，拿到一个表示，就可以给它验验实。</p>
+<p>动手造之前，先来玩一个如今已经很熟悉的游戏。任取 \(X\)，构造</p>
+\[S\equiv\sum_{g\in G}D(g)^T XD(g)\]
+<p>于是 \(D(g)^T SD(g)=\sum_{g'\in G}D(g)^T D(g')^T XD(g')D(g)=S\)。由于这对所有 \(g\) 都成立，我们发现 \(y^T Sx\) 是一个不变双线性型，即 \(y^T Sx\to y^T D(g)^T SD(g)x=y^T Sx\)。可我们刚刚证明过，这个双线性型的存在意味着 \(D\) 和 \(D^*\) 等价。</p>
+<p>所以，如果这个不可约表示是复的，那么为了避免矛盾，这个 \(S=\sum_{g\in G}D(g)^T XD(g)\) 就必须为零。</p>
+<p>和前面一样，现在把它明明白白地写出来。在眼下的讨论中，先把区分上下指标的约定搁在一边，所有指标一律写成上标。（原因在于，对幺正矩阵来说，转置不像取厄米共轭那样，是个“自然”的运算。）</p>
+<p>既然对任意 \(X\) 都有 \(S=0\)，就取一个只有第 \(i\) 行第 \(l\) 列的元素非零且等于 1 的 \(X\)。于是 \((D(g)^T XD(g))^{jk}=(D(g)^T)^{ji}(D(g))^{lk}=D(g)^{ij}D(g)^{lk}\)。这样，取 \(S=0\) 的第 \(jk\) 个矩阵元，就得到</p>
+\[\sum_{g\in G}D(g)^{ij}D(g)^{lk}=0\tag{5}\]
+<p>妙的是，这对任意 \(i,j,k,l\) 都成立。令 \(j=l\) 并求和，再利用 \(D(g)\) 是个表示这一事实（当然啦！），便有 \(D(g)^{ij}D(g)^{jk}=D(g^2)^{ik}\)。于是我们发现 \(\sum_{g\in G}D(g^2)=0\)，取迹便得，若表示是复的，则 \(\sum_{g\in G}\chi(g^2)=0\)。</p>
+<p>要是表示不是复的呢？</p>
+<p>那么，正如我们先前所发现的，\(S^T=\eta S\)，其中 \(\eta=\pm1\)。对 \(S=\sum_{g\in G}D(g)^T XD(g)\) 取转置，得到 \(S^T=\sum_{g\in G}D(g)^T X^T D(g)=\eta\sum_{g\in G}D(g)^T XD(g)\)。再一次，令 \(X\) 只有第 \(i\) 行第 \(l\) 列的元素非零。于是第二个等号两边的第 \(jk\) 个矩阵元给出 \(\sum_{g\in G}D(g)^{lj}D(g)^{ik}=\eta\sum_{g\in G}D(g)^{ij}D(g)^{lk}\)。令 \(i=j\)、\(k=l\) 并求和，得到</p>
+\[\sum_{g\in G}\chi(g^2)=\eta\sum_{g\in G}\chi(g)\chi(g)=\eta N(G)\tag{6}\]
+<p>最后一步用到了特征标的正交性（别忘了，我们已假定 \(\chi\) 不是复的）。</p>
+<!--p5-->
+<p>这样，我们那台靠得住的验实器就造好了。对于不可约表示 \(r\)（这里恢复上标 \((r)\)），有</p>
+\[\sum_{g\in G}\chi^{(r)}(g^2)=\eta^{(r)}N(G),\qquad
+\eta^{(r)}=\begin{cases}1&\text{实表示}\\-1&\text{伪实表示}\\0&\text{复表示}\end{cases}\tag{7}\]
+<p>所以，要给不可约表示 \(r\) 验验实，只要查特征标表，算出那个模样古怪的和 \(\sum_{g\in G}\chi^{(r)}(g^2)\) 就行。表示是实的，结果就是 \(+N(G)\)；是伪实的，就是 \(-N(G)\)；是复的，就是 \(0\)。<sup>∗</sup></p>
+<p>这时候，我们齐声高喊：“特征标是类函数！”在 \(\sum_{g\in G}\chi(g^2)\) 中，对群元素求和便化为对共轭类求和。这里需要一条小小的引理。若两个元素 \(g_1\) 和 \(g_2\) 彼此共轭，那么它们的平方 \(g_1^2\) 和 \(g_2^2\) 也彼此共轭。留作习题！</p>
+<aside>∗ 要是算出来的结果不属于这三种可能，你最好查查自己有没有算错。所以这台验实器几乎可以说是万无一失。</aside>
+<h2 id="sec7">检验验实器</h2>
+<p>来试试咱们崭新的验实器。首先注意，平凡表示实得不能再实了，对它而言，和 \(\sum_{g\in G}\chi(g^2)\) 平平凡凡地就给出 \(N(G)\)，所以 \(\eta=+1\)。验实器告诉我们，平凡表示是实的。真是太谢谢你了。</p>
+<p>拿群 \(S_3\) 当试验品吧。它的特征标表我们在<a href="ii-3.html">第 II.3 章</a>已经算过了，现在请你翻出来看看。三个共轭类各取一个代表元，平方后分别是 \(I^2=I\)（当然啦）、\((123)^2=(132)\) 和 \((12)^2=I\)。于是，查看 \(\overline{\mathbf{1}}\) 的特征标，算出这个和为 \(1\cdot1+2\cdot1+3\cdot1=6\)。\(\overline{\mathbf{1}}\) 果然是实的。（也可以用别的办法得出这个结论。\(\overline{\mathbf{1}}\) 的 \(1\times1\) 表示矩阵明摆着就是实的，而且我们知道，\(\overline{\mathbf{1}}\) 的维数是奇数，不可能是伪实的。）</p>
+<p>对 \(S_3\) 的 \(\mathbf{2}\)，这个和给出 \(1\cdot2+2\cdot(-1)+3\cdot2=6\)。这样，连 \(\mathbf{2}\) 的具体形式都不用写出来，我们就知道它是实的了。</p>
+<p>糊涂虫激动地插嘴说：“验实器不灵！还记得我把 \(\mathbf{2}\) 的表示矩阵猜错了那回事吗？所以我特地把<a href="ii-3.html">第 II.3 章</a>里给出的正确矩阵背了下来。我看它们分明就是复的！”</p>
+<p>我们当初算出的 \(\mathbf{2}\) 的表示矩阵的确如下：</p>
+\[\begin{aligned}
+I&\approx\begin{pmatrix}1&0\\0&1\end{pmatrix},&
+(123)&\approx\begin{pmatrix}\omega&0\\0&\omega^*\end{pmatrix},&
+(132)&\approx\begin{pmatrix}\omega^*&0\\0&\omega\end{pmatrix},\\
+(12)&\approx\begin{pmatrix}0&1\\1&0\end{pmatrix},&
+(23)&\approx\begin{pmatrix}0&\omega^*\\\omega&0\end{pmatrix},&
+(31)&\approx\begin{pmatrix}0&\omega\\\omega^*&0\end{pmatrix}.
+\end{aligned}\]
+<p>糊涂虫说得没错，它们当中确有几个是复的，可他忘了我们随时都可以作一个相似变换。考虑幺正矩阵 \(V=\frac{1}{\sqrt{2}}\begin{pmatrix}1&i\\i&1\end{pmatrix}\)。</p>
+<!--p6-->
+<p>把这里列出的矩阵记作 \(D^{(\mathbf{2})}(g)\)。请验证 \(V^\dagger D^{(\mathbf{2})}(g)V\) 都是实矩阵。我在<a href="ii-3.html">第 II.3 章</a>故意没点破这一点，就是为了在这里给大家上一课。</p>
+<p>下一个例子是 \(A_4\) 的 \(\mathbf{1}'\)，它显然是复的。回想一下，\(A_4\) 有四个共轭类，除单位元外，各类代表元的平方如下：\(((12)(34))^2=I\)、\((123)^2=(132)\)、\((132)^2=(123)\)。所以式（7）中的和给出 \(1\cdot1+3\cdot1+4\cdot(\omega+\omega^*)=4(1+\omega+\omega^*)=0\)。</p>
+<h2 id="sec8">平方根的个数</h2>
+<p>上学时我们学过，一个数的平方根可不止一个，而是有两个。<sup>3</sup> 同样，给定 \(G\) 的一个元素 \(f\)，用 \(\sigma_f\) 表示 \(f\) 的平方根的个数，换句话说，就是方程 \(g^2=f\) 的不同解的个数。</p>
+<p>回想<a href="i-2.html">第 I.2 章</a>，我们学过，如果一个群的元素个数是偶数，那么除了单位元之外，至少还有一个元素的平方是单位元。现在我们已经“长大了”，想多知道一些，想知道这样的元素究竟有多少个，也就是 \(\sigma_I\) 等于多少。</p>
+<p>关键在于注意到式（7）里出现了 \(g^2\)。因此可以把我们那台靠得住的验实器写成</p>
+\[\sum_f\sigma_f\chi^{(r)}(f)=\eta^{(r)}N(G)\tag{8}\]
+<p>注意，\(\sigma_f\) 是群的性质，与表示 \(r\) 无关。既然已经把 \(r\) 恢复了，就来用行正交性。用 \(\chi^{(r)*}(f')\) 乘式（8）再求和，得到</p>
+\[\begin{aligned}
+\sum_r\left(\sum_f\sigma_f\chi^{(r)}(f)\right)\chi^{(r)*}(f')
+&=\sum_r\eta^{(r)}\chi^{(r)*}(f')N(G)\\
+&=\sum_f\sigma_f\left(\sum_r\chi^{(r)}(f)\chi^{(r)*}(f')\right)\\
+&=\sum_f\sigma_f\frac{N(G)}{n_c}\delta_{cc'}=\sigma_{f'}N(G).
+\end{aligned}\tag{9}\]
+<p>第一个等号来自式（8）。第三个等号来自行正交性，其中 \(c\) 和 \(c'\) 分别表示 \(f\) 和 \(f'\) 所属的共轭类。我们在记号上稍微偷了点懒，\(\delta_{cc'}\) 的意思是，只有 \(f\) 和 \(f'\) 属于同一类时才有贡献，第四个等号也就随之成立了。因子 \(n_c\) 约掉了。于是我们得到一个有趣的结果</p>
+\[\sigma_f=\sum_r\eta^{(r)}\chi^{(r)}(f)\tag{10}\]
+<p>我们去掉了 \(\chi^{(r)}\) 上的复共轭符号 \(*\)，因为对于复表示，\(\eta^{(r)}=0\)，所以复的特征标横竖不会对这个和有贡献。</p>
+<!--p7-->
+<p>妙就妙在，手头有了特征标表，只要知道每一个不可约表示是实的、伪实的还是复的（也就是说，知道所有 \(r\) 的 \(\eta^{(r)}\)），我们就能确定任意群元素有多少个平方根。特别地，单位元<sup>∗</sup> \(I\) 的平方根个数为</p>
+\[\sigma_I=\sum_r\eta^{(r)}d_r=\sum_{r=\text{实}}d_r-\sum_{r=\text{伪实}}d_r\tag{11}\]
+<p>换句话说，就是所有实不可约表示的维数之和减去所有伪实不可约表示的维数之和。</p>
+<p>特别地，对于没有伪实不可约表示的群，单位元的平方根个数等于不可约表示的维数之和 \(\sum_r d_r\)。</p>
+<aside>译注：依式（11），上句中的求和应只遍及实不可约表示。若还有复不可约表示，它们的维数不计入，见下例。</aside>
+<aside>∗ 那位术语老兄告诉我们，单位元的平方根叫作对合元。</aside>
+<p>拿 \(A_3=Z_3\) 来试试这些结果吧。在接下来的讨论中，最好把<a href="ii-3.html">第 II.3 章</a>给出的那些特征标表摆在面前，除非你已经把它们都背下来了。<sup>4</sup> 回想一下，这个群有三个不可约表示，\(\mathbf{1}\)、\(\mathbf{1}'\) 和 \(\mathbf{1}''\)。我们有 \(\sigma_{(123)}=\sum_r\eta^{(r)}\chi^{(r)}(123)=1\)，因为 \(\mathbf{1}'\) 和 \(\mathbf{1}''\) 都是复的，剩下的只有平凡的恒等表示对求和有贡献。的确，问一句 \(g^2=(123)\)，只有一个答案，\(g=(132)\)。</p>
+<p>同样，\(\sigma_I=1\cdot1+0\cdot1+0\cdot1=1\)，这表明在 \(Z_3\) 中，\(I\) 只有一个平方根，就是 \(I\) 自己。</p>
+<p>\(Z_2\) 呢？它有两个实不可约表示。所以 \(\sigma_I=2\)，单位元有两个平方根，恰好就是我们早年上学时学到的！那么 \(Z_4\) 呢？它有两个实不可约表示和两个复不可约表示。单位元还是有两个平方根。</p>
+<p>接着试试 \(A_4\)。它没有伪实不可约表示，有两个实不可约表示（即 \(\mathbf{1}\) 和 \(\mathbf{3}\)），还有两个复不可约表示（这里用不着）。于是 \(\sigma_I=1+3=4\)。没错，在 \(A_4\) 中，单位元 \(I\) 果然有四个平方根 \(\{I,(12)(34),(23)(41),(13)(24)\}\)。</p>
+<p>数学的威力万岁！</p>
+<p>再来数数 \(A_4\) 中 \((12)(34)\) 的平方根。应该有 0 个。根据式（10），\(\sigma_f\) 等于实不可约表示的特征标之和减去伪实不可约表示的特征标之和，可这里一个伪实不可约表示也没有。所以 \(\sigma_{(12)(34)}=1+(-1)=0\)，对了。至于 \((123)\) 有几个平方根，就留给你算吧。</p>
+<p>接下来，\(S_4\) 的单位元有几个平方根？代入公式，得到 \(\sigma_I=1+1+2+3+3=10\) 个。把它们一个个数过来很有启发性。我把每个共轭类的一个代表元列出来，后面跟着该类中的元素个数，得到 \(\{I\to1;\ (12)(34)\to3;\ (12)\to6\}\)，合计 \(1+3+6=10\)。这 10 个元素的平方的确都是单位元。</p>
+<!--p8-->
+<h2 id="sec9">各元素平方的表示矩阵之和</h2>
+<p>既然已有式（7）给出了各元素平方的特征标之和，我们不妨把志向放得更高些，问问关于各元素平方的表示矩阵之和，我们能说些什么。</p>
+<p>给定一个不可约表示，定义 \(A\equiv\sum_g D(g^2)\)。我们来玩一个如今早已熟得不能再熟的游戏。考虑</p>
+\[\begin{aligned}D^{-1}(g')AD(g')&=D^{-1}(g')\left(\sum_g D(g^2)\right)D(g')\\
+&=\sum_g D(g'^{-1}gg'g'^{-1}gg')=A.
+\end{aligned}\]
+<p>于是由舒尔引理，\(A=cI\)。对这个等式取迹，马上就能确定常数 \(c\)（我顺便把上标 \((r)\) 也恢复了）：</p>
+\[\begin{aligned}
+\sum_g\operatorname{tr}D^{(r)}(g^2)&=cd_r=\sum_g\chi^{(r)}(g^2)=\sum_f\sigma_f\chi^{(r)}(f)\\
+&=\sum_s\eta^{(s)}\sum_f\chi^{(s)*}(f)\chi^{(r)}(f)=\eta^{(r)}N(G).
+\end{aligned}\tag{12}\]
+<p>第四个等号用到了式（10），第五个等号用到了列正交性。这样我们就证明了</p>
+\[\sum_g D^{(r)}(g^2)=N(G)(\eta^{(r)}/d_r)I\tag{13}\]
+<h2 id="sec10">把一个群元素写成两个平方的乘积，有多少种写法？</h2>
+<p>到这里，你也许已经看出，沿着同一条思路还能玩出什么新花样了。设 \(f\) 为群 \(G\) 的任意一个元素（换个话题，就得给字母重新分配差事，字母总共才那么几个嘛）。用 \(D^{(r)}(f^2)\) 左乘式（13），得到 \(\sum_g D^{(r)}(f^2g^2)=N(G)(\eta^{(r)}/d_r)D^{(r)}(f^2)\)。取迹得</p>
+\[\sum_g\chi^{(r)}(f^2g^2)=N(G)(\eta^{(r)}/d_r)\chi^{(r)}(f^2)\]
+<p>现在对 \(f\) 求和：</p>
+\[\sum_f\sum_g\chi^{(r)}(f^2g^2)=N(G)\frac{\eta^{(r)}}{d_r}\sum_f\chi^{(r)}(f^2)=\frac{(N(G)\eta^{(r)})^2}{d_r}\tag{14}\]
+<p>第二个等号我用到了式（7）。要再往下走，就得使出和先前一样的“花招”。给定 \(G\) 的一个元素 \(h\)，用 \(\tau_h\) 表示方程 \(f^2g^2=h\) 的解的个数。于是式（14）可写为 \(\sum_h\tau_h\chi^{(r)}(h)=(N(G)\eta^{(r)})^2/d_r\)。任取 \(G\) 中的一个元素 \(h'\)，用 \(\chi^{(r)*}(h')\) 乘上式，再对 \(r\) 求和，得到</p>
+<!--p9-->
+\[\begin{aligned}
+\sum_r\left(\sum_h\tau_h\chi^{(r)}(h)\right)\chi^{(r)*}(h')
+&=N(G)^2\sum_r\frac{(\eta^{(r)})^2}{d_r}\chi^{(r)*}(h')\\
+&=\sum_h\tau_h\left(\sum_r\chi^{(r)}(h)\chi^{(r)*}(h')\right)\\
+&=\sum_h\tau_h\frac{N(G)}{n_c}\delta^{cc'}=\tau_{h'}N(G).
+\end{aligned}\tag{15}\]
+<aside>译注：原书定义 \(\tau_h\) 时将方程写作 \(f^2g^2=h^2\)，按紧随其后的求和式及式（15）、（16），右边应为 \(h\)。</aside>
+<p>第三个等号用到了行正交性。显然（也和先前的讨论一样），\(c\) 和 \(c'\) 分别表示 \(h\) 和 \(h'\) 所属的共轭类，而 \(\delta^{cc'}\) 只挑出那些和 \(h'\) 同类的 \(h\)（这样的 \(h\) 有 \(n_c\) 个）。于是得到</p>
+\[\tau_h=N(G)\sum_r(\eta^{(r)})^2\chi^{(r)}(h)/d_r\tag{16}\]
+<p>和先前一样，我们有理由去掉复共轭符号。</p>
+<p>特别地，我们来问问，把单位元写成两个平方的乘积 \(I=f^2g^2\)，一共有多少种不同的写法？答案是</p>
+\[\tau_I=N(G)\sum_r(\eta^{(r)})^2\tag{17}\]
+<p>由于对实和伪实不可约表示有 \((\eta^{(r)})^2=1\)，对复不可约表示则为零，所以这里的和就等于实和伪实不可约表示的总数。妙的是，把这个数乘以群的阶，就得到了方程 \(f^2g^2=I\) 的解的个数！跟式（11）比一比，现在我们连不可约表示的维数都不必知道了。</p>
+<p>赶紧拿 \(A_3\) 来检验一下这个结果。把单位元写成两个平方的乘积，有 \((132)^2(123)^2=I\)、\((123)^2(132)^2=I\) 和 \(I^2I^2=I\)。再看我们的结果，式（17）给出 \(3\sum_r1=3\cdot1=3\)，对上了。（显然，在眼下的语境里，\(\sum_r1\) 只遍及非复不可约表示。）</p>
+<p>接着看 \(S_3\)。把单位元写成两个平方的乘积，有多少种写法？除了刚才为 \(A_3\) 列出的那几种，还有 \((23)^2(12)^2=I\) 这样的写法，两个位置上都可以取任意对换，所以这类有 \(3\cdot3=9\) 种。再加上 \(I^2(12)^2=I\)、\((12)^2I^2=I\) 这样的写法，共 \(3\cdot2=6\) 种。于是总计 \(3+9+6=18\) 种，而式（17）给出 \(6\sum_r1=6\cdot3=18\)，又对上了。</p>
+<p>有些读者也许已经意识到，咱们可以沿着这条路一路开下去，算算给定 \(G\) 中的一个元素 \(k\)，方程 \(f^2g^2h^2=k^2\) 有多少个解。</p>
+<h2 id="sec11">习题</h2>
+<ol>
+<li>证明，矩阵 \(D(g)^T\) 和 \(D(g)^*\) 不同，前者并不构成一个表示。</li>
+<li>证明，彼此共轭的元素，其平方也彼此共轭。</li>
+<li>验证正方形的不变群 \(D_4\) 的二维不可约表示是实的。从几何上看，这一点几乎不言自明。</li>
+<!--p10-->
+<li>给 \(A_4\) 的 \(\mathbf{3}\) 验验实。</li>
+<li>给 \(S_4\) 的 \(\mathbf{3}\) 验验实。</li>
+<li>证明四元数群的 \(\mathbf{2}\) 是伪实的。</li>
+<li>\(A_4\) 中的 \((123)\) 有几个平方根？</li>
+<li>对 \(S_4\)，求出 \(\sigma_{(12)(34)}\)、\(\sigma_{(123)}\)、\(\sigma_{(12)}\) 和 \(\sigma_{(1234)}\)，并对照乘法表核实答案。</li>
+<li>对 \(A_5\)，求出 \(\sigma_I\)、\(\sigma_{(12)(34)}\)、\(\sigma_{(123)}\)、\(\sigma_{(12345)}\) 和 \(\sigma_{(12354)}\)，并对照乘法表核实答案。</li>
+<li>对 \(A_4\) 中的 \(\sum_g D^{(r)}(g^2)\)，验证式（13）。</li>
+<li>对 \(A_4\)，验证关于 \(f^2g^2=I\) 的解的个数的结果。</li>
+</ol>
+<h2 id="sec12">注释</h2>
+<ol>
+<li>例如，夸克按 \(SU(3)\) 的 \(\mathbf{3}\) 变换，反夸克则按 \(\mathbf{3}^*\) 变换。我们将在第 V 和第 IX 部分详细讨论这一点。</li>
+<li>这里所说的不变双线性型的存在，对中微子质量很重要。见第 VII.4 章。</li>
+<li>我敢说，这可让我们大多数人大开了一回眼界！</li>
+<li>这么占用你的磁盘空间，恐怕不太划算。</li>
+</ol>
+<div class="pager"><a href="ii-3.html">← II.3</a><a href="./">全书目录</a><a href="ii-i1.html">II.i1 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>II.4 Real, Pseudoreal, Complex Representations, and the Number of Square Roots</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ const list=h.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

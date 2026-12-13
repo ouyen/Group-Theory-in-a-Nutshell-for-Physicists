@@ -1,0 +1,147 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>弗罗贝尼乌斯群 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="./">全书目录</a>　/　II.i3</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">弗罗贝尼乌斯群 \(T_{13}\) 的展示</a><a href="#sec2">共轭类与不可约表示</a><a href="#sec3">注</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>II.i3</b>　 原书 154–157 页</div><h1>弗罗贝尼乌斯群</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<!--p1-->
+<h2 id="sec1">弗罗贝尼乌斯群 \(T_{13}\) 的展示</h2>
+<p>有空的时候，你不妨也发明一两个群玩玩。还真有不少绝顶聪明的人这么干过。</p>
+<p>你已经知道什么是循环群、什么是直积群，因而也就认识群 \(Z_{13}\otimes Z_3\) 了。它有两个元素 \(a\) 和 \(b\)，满足</p>
+\[a^{13}=I\quad\text{且}\quad b^3=I\tag{1}\]
+<p>而且 \(a\) 和 \(b\) 彼此对易，也就是说，</p>
+\[bab^{-1}=a\tag{2}\]
+<p>这当然等价于 \(ba=ab\)。这个群有 \(13\cdot3=39\) 个元素，形如 \(g=a^mb^n\)，其中 \(0\le m\le12\)，\(0\le n\le2\)。</p>
+<p>弗罗贝尼乌斯嫌这太小儿科，提议把式（2）改成</p>
+\[bab^{-1}=a^r\tag{3}\]
+<p>其中 \(r\) 是个待定的整数。等价地说，就是 \(ba=a^rb\)。</p>
+<p>把式（3）中的变换连做三次，得到</p>
+\[a=IaI=b^3ab^{-3}=b^2a^rb^{-2}=b(bab^{-1})^rb^{-1}=ba^{r^2}b^{-1}=a^{r^3}\tag{4}\]
+<p>因此，要想前后一致，就得满足一个颇为奇特的数论条件 \(r^3=1\pmod{13}\)。</p>
+<p>来看看 \(r=3\) 这个解。果然，\(3^3=27=2\cdot13+1\)。</p>
+<p>这样得到的群叫作弗罗贝尼乌斯群 \(Z_{13}\rtimes Z_3=T_{13}\)。它的展示为</p>
+\[\langle a,b\mid a^{13}=I,\ b^3=I,\ bab^{-1}=a^3\rangle\tag{5}\]
+<p>那位术语老兄告诉我们，这个怪模怪样的符号 \(\rtimes\) 叫作半直积。依我听来，这名字多少有点儿底气不足。</p>
+<!--p2-->
+<h2 id="sec2">共轭类与不可约表示</h2>
+<p>这里我们想把第二篇里发展起来的那套威力十足的工具用在 \(T_{13}\) 上，求出它的不可约表示。</p>
+<p>群 \(T_{13}\) 有 \(13\cdot3=39\) 个元素，形如 \(g=a^mb^n\)，其中 \(0\le m\le12\)，\(0\le n\le2\)。这跟 \(Z_{13}\otimes Z_3\) 一模一样，当然，两个群的结构却大不相同。咱们来算算 \(T_{13}\) 的各个等价类。</p>
+<p>首先，照例有个只含单位元的“单元素类” \(\{I\}\)。其次，由群的定义，\(bab^{-1}=a^3\)，于是就有等价关系 \(a\sim a^3\sim a^9\)。这就给出一个类</p>
+\[C_3:\{a,a^3,a^9\}\tag{6}\]
+<p>可是还有 \(ba^2b^{-1}=(bab^{-1})^2=(a^3)^2=a^6\)，以及 \(ba^6b^{-1}=a^{18}=a^5\)。这样，我们又找到了一个类</p>
+\[C_3^{\prime}:\{a^2,a^5,a^6\}\tag{7}\]
+<p>同理，还能得到两个类</p>
+\[C_3^*:\{a^4,a^{10},a^{12}\}\tag{8}\]
+<p>和</p>
+\[C_3^{\prime *}:\{a^7,a^8,a^{11}\}\tag{9}\]
+<p>（例如，\(ba^7b^{-1}=a^{7\cdot3}=a^{21}=a^{13+8}=a^8\)。）用不着我多说，这里面的数论可真不少。</p>
+<p>除了这五个类以外，还有形如 \(a^mb\) 和 \(a^mb^2\) 的元素，特别是 \(b\)。先从 \(a^{-1}ba=a^{-1}a^3b=a^2b\) 算起，也就是说，\(b\sim a^2b\)。接下来，\(a^{-1}(a^2b)a=a^{-1}a^2a^3b=a^4b\)。注意，等算到 \(a^{12}b\)，下一步就有 \(a^{-1}(a^{12}b)a=a^{-1}a^{12}a^3b=a^{14}b=ab\)。这样继续下去，就得到这个类</p>
+\[C_{13}^{(1)}:\{b,ab,a^2b,\ldots,a^{11}b,a^{12}b\}\]
+<p>同理，还有一个类</p>
+\[C_{13}^{(2)}:\{b^2,ab^2,a^2b^2,\ldots,a^{11}b^2,a^{12}b^2\}\]
+<p>群 \(T_{13}\) 有七个等价类，所以根据<a href="ii-2.html">第 II.2 章</a>的一个定理，它有七个不可约表示。于是，我们得找出六个整数 \(d_i\)，使得</p>
+\[1+\sum_{i=1}^6d_i^2=39\tag{10}\]
+<p>先来看看除了平凡表示 \(\mathbf{1}\) 以外，还有没有别的一维表示。</p>
+<!--p3-->
+<p>如果 \(a\) 和 \(b\) 都只是数，那么条件 \(bab^{-1}=a^3\) 就简化为 \(a^2=1\)，但条件 \(a^{13}=1\) 又不允许 \(a=-1\)。因此，\(a=1\)，而条件 \(b^3=1\) 则容许三种可能，\(b=1,\omega,\omega^*\)（和以前一样，\(\omega=e^{\frac{2\pi i}{3}}\) 表示三次单位根），分别对应于三种可能的一维表示。我们把这些表示称为 \(\mathbf{1}\)、\(\mathbf{1}'\) 和 \(\mathbf{1}^{\prime *}\)。</p>
+<p>找到了 \(\mathbf{1}'\) 和 \(\mathbf{1}^{\prime *}\) 这一对互为共轭的表示之后，接下来就要找四个整数，使它们的平方和等于 \(36\)。唯一的可能是 \(3^2+3^2+3^2+3^2=36\)。（另一种可能 \(5^2+3^2+1^2+1^2=25+9+1+1=36\) 已经排除了，因为所有的一维表示我们都找齐了。）</p>
+<p>为了求出这四个三维不可约表示，我们选择把 \(a\) 对角化。先从条件 \(b^3=I\) 入手，用下面的矩阵来表示 \(b\)</p>
+\[b=\begin{pmatrix}0&1&0\\0&0&1\\1&0&0\end{pmatrix}\tag{11}\]
+<p>定义 \(\rho=e^{\frac{2\pi i}{13}}\)，即十三次单位根。那么 \(a\) 的对角元可以是 \(\rho\) 的任意整数次幂。回顾线性代数时我们已经知道，用式（11）中的 \(b\) 做相似变换 \(bab^{-1}\)，就会使各个对角元循环移位。因此，如果选 \(\rho\) 作为 \(a\) 的第一个对角元，那么由条件 \(bab^{-1}=a^3\) 就能确定</p>
+\[a=\begin{pmatrix}\rho&0&0\\0&\rho^3&0\\0&0&\rho^9\end{pmatrix}\tag{12}\]
+<p>这当然是自洽的，因为 \((\rho^9)^3=\rho^{27}=\rho\)。把这个不可约表示叫作 \(\mathbf{3}\)。</p>
+<p>同理，在不可约表示 \(\mathbf{3}'\) 中，</p>
+\[a=\begin{pmatrix}\rho^2&0&0\\0&\rho^6&0\\0&0&\rho^5\end{pmatrix}\tag{13}\]
+<p>而 \(b\) 仍由式（11）给出。</p>
+<p>另外两个不可约表示可以通过取复共轭得到。在 \(\mathbf{3}^*\) 和 \(\mathbf{3}^{\prime *}\) 中，表示 \(a\) 的矩阵分别为</p>
+\[a=\begin{pmatrix}\rho&0&0\\0&\rho^3&0\\0&0&\rho^9\end{pmatrix}^*=\begin{pmatrix}\rho^{12}&0&0\\0&\rho^{10}&0\\0&0&\rho^4\end{pmatrix}\tag{14}\]
+<p>和</p>
+\[a=\begin{pmatrix}\rho^2&0&0\\0&\rho^6&0\\0&0&\rho^5\end{pmatrix}^*=\begin{pmatrix}\rho^{11}&0&0\\0&\rho^7&0\\0&0&\rho^8\end{pmatrix}\tag{15}\]
+<!--p4-->
+<p>表示 \(a\) 和 \(b\) 的这些三维矩阵，行列式全都等于 \(1\)（例如，在式（15）中，\(\det a=\rho^{11+7+8}=\rho^{26}=1\)）。根据<a href="ii-1.html">第 II.1 章</a>证明的一个基本定理，这些矩阵必定是幺正的，一眼看去，果然如此。在第 IV.4 章我们会学到，所有行列式等于 \(1\) 的 \(3\times3\) 幺正矩阵构成群 \(SU(3)\)。因此，弗罗贝尼乌斯群 \(T_{13}\) 是 \(SU(3)\) 的一个子群<sup>1</sup>。</p>
+<p>在那之前，你可以自己找找别的弗罗贝尼乌斯群，找着玩儿。比方说，把 \(13\) 换成 \(7\) 试试。</p>
+<h2 id="sec3">注</h2>
+<aside>1. 这样一来，要弄清 \(T_{13}\) 的种种性质，比如它的两个不可约表示的直积如何分解，最简单的办法就是利用 \(SU(3)\) 的性质（我们将在第五篇中推导这些性质），弄清楚把 \(SU(3)\) 的不可约表示限制到 \(T_{13}\) 上时，它们会怎样分解。</aside>
+<div class="pager"><a href="ii-i2.html">← II.i2</a><a href="./">全书目录</a><a href="iii-1.html">III.1 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>II.i3 Frobenius Groups</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ const list=h.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

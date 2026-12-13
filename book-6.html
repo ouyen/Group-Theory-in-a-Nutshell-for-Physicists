@@ -1,0 +1,649 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>线性代数简要回顾 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="./">全书目录</a>　/　预备</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">线性方程组</a><a href="#sec2">矩阵登场</a><a href="#sec3">把问题倒过来看</a><a href="#sec4">指标和矩形矩阵登场</a><a href="#sec5">矩阵相乘与克罗内克 δ</a><a href="#sec6">爱因斯坦重复指标求和约定</a><a href="#sec7">不可交换，却可结合</a><a href="#sec8">转置</a><a href="#sec9">迹</a><a href="#sec10">简短小结</a><a href="#sec11">逆矩阵</a><a href="#sec12">给矩阵求逆</a><a href="#sec13">行列式和拉普拉斯展开</a><a href="#sec14">逐次计算行列式</a><a href="#sec15">右逆等于左逆</a><a href="#sec16">行列式与置换</a><a href="#sec17">行列式的一般性质</a><a href="#sec18">计算行列式</a><a href="#sec19">将矩阵化成对角形式来求行列式</a><a href="#sec20">拉普拉斯展开的证明</a><a href="#sec21">行列式与反对称符号</a><a href="#sec22">求逆矩阵的克拉默公式</a><a href="#sec23">再来个阶段小结</a><a href="#sec24">厄米共轭</a><a href="#sec25">不可逆的矩阵</a><a href="#sec26">本征矢量和本征值</a><a href="#sec27">厄米矩阵和实对称矩阵</a><a href="#sec28">复矢量空间中的标量积</a><a href="#sec29">一种有用的记法</a><a href="#sec30">矩阵的对角化</a><a href="#sec31">厄米矩阵的对角化</a><a href="#sec32">同时对角化</a><a href="#sec33">数一数分量</a><a href="#sec34">矩阵的函数</a><a href="#sec35">再谈行列式</a><a href="#sec36">关于矩阵行列式的一条有用的恒等式</a><a href="#sec37">矩阵的直积</a><a href="#sec38">狄拉克的左矢和右矢记法</a><a href="#sec39">附录 1　极分解</a><a href="#sec40">附录 2　复矩阵和复对称矩阵</a><a href="#sec41">习题</a><a href="#sec42">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>预备</b>　 原书 1–33 页</div><h1>线性代数简要回顾</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<!--p1-->
+<p>代数慷慨大方，人们向她索取一份，她往往给得更多。</p>
+<p>——让-巴蒂斯特·勒龙·达朗贝尔（1717—1783）</p>
+<p>线性代数是门美丽的学问，几乎和群论一样美。不过，谁在比呢？</p>
+<p>我写这篇回顾，本是为了那些想学群论、却需要有人帮忙回忆线性代数中若干关键结果的读者。后来内容越写越多，部分原因是我想从容道来，讲清矩阵和行列式这些基本概念是怎样自然而然出现的。尤其是求逆矩阵的克拉默公式，我想一步一步推导出来，免得它突然从天而降。于是到头来，我决定把这篇回顾放在开头。</p>
+<p>当然，我无意在这里全面讲授线性代数。* 我们只着重讲群论要用到的部分。</p>
+<h2 id="sec1">线性方程组</h2>
+<p>小时候，我曾跟“鸡兔同笼问题”打了一架。也许有的读者也有过这种遭遇？一个农夫把 \(x\) 只鸡和 \(y\) 只兔子关在一个笼子里。他数出 7 个头、22 条腿。笼子里鸡兔各有多少只？我纳闷了。农夫干吗不直接把鸡和兔子分开数？难道这就是那些疯疯癫癫的农夫得学线性代数的缘故？</p>
+<p>其实，和我幼时的想法相反，大家公认线性代数是数学中最美的学科之一，处处都是优雅的定理。这里我会走一条最通俗的路，避开泛泛之谈，从具体例子出发，一步步搭起所需的框架。</p>
+<aside>* 显然，追求数学严谨性的批评家以及诸如此类的人士也请另寻高明。他们应该把这篇文章看成给不熟悉线性代数（或记得有些模糊）的人写的“速成粗讲”。</aside>
+<!--p2-->
+<p>咱们先放下 \(x+y=7,\,2x+4y=22\)，把抽象程度提高一级，考虑</p>
+\[ax+by=u\tag{1}\]
+\[cx+dy=v\tag{2}\]
+<p>从式（1）的 \(d\) 倍减去式（2）的 \(b\) 倍，得到</p>
+\[(da-bc)x=du-bv\tag{3}\]
+<p>于是</p>
+\[x=\frac{du-bv}{ad-bc}=\frac1{ad-bc}(d,-b)\begin{pmatrix}u\\v\end{pmatrix}\tag{4}\]
+<p>注意，一个行矢量和一个列矢量的标量积* 就这样自然出现了。给定行矢量 \(\vec P^T=(p,q)\) 和列矢量 \(\vec Q=\begin{pmatrix}r\\s\end{pmatrix}\)，它们的标量积定义为 \(\vec P^T\cdot\vec Q=(p,q)\begin{pmatrix}r\\s\end{pmatrix}=pr+qs\)。（\(\vec P\) 上的上标 \(T\) 到时候再解释。）</p>
+<p>同样，从式（1）的 \(c\) 倍减去式（2）的 \(a\) 倍，得到</p>
+\[(cb-ad)y=cu-av\tag{5}\]
+<p>于是</p>
+\[y=-\frac{cu-av}{ad-bc}=\frac1{ad-bc}(-c,a)\begin{pmatrix}u\\v\end{pmatrix}\tag{6}\]
+<p>（取 \(a=1,b=1,c=2,d=4,u=7,v=22\)，就有 \(x=3,y=4\)。当然，这对读者来说都是小儿科。）</p>
+<h2 id="sec2">矩阵登场</h2>
+<p>把式（4）和（6）打个包，矩阵的概念便呼之欲出了。†</p>
+\[\begin{pmatrix}x\\y\end{pmatrix}=\frac1{ad-bc}\begin{pmatrix}du-bv\\-cu+av\end{pmatrix}=\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}\begin{pmatrix}u\\v\end{pmatrix}\tag{7}\]
+<p>第二个等号说明了怎样定义 \(2\times2\) 矩阵对两分量列矢量的作用。一个 \(2\times2\) 矩阵作用在两分量列矢量上，按如下方式产生一个两分量列矢量。把矩阵第一行看成两分量行矢量，它与原列矢量的标量积给出新矢量的第一分量。同样，把矩阵第二行看成两分量行矢量，它与原列矢量的标量积给出第二分量。想来读这篇回顾的大多数人已经熟悉矩阵怎样作用在列矢量上了。</p>
+<aside>* 也叫点积。</aside>
+<aside>† “矩阵”（matrix）一词来自拉丁语的“子宫”，后者又源于“mater”（母亲）一词。这个术语是 J. J. 西尔维斯特引入的。</aside>
+<!--p3-->
+<p>再举一例，</p>
+\[\begin{pmatrix}a&b\\c&d\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}ax+by\\cx+dy\end{pmatrix}\tag{8}\]
+<p>这时我们就发现，式（1）和（2）可以写成</p>
+\[\begin{pmatrix}a&b\\c&d\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}u\\v\end{pmatrix}\tag{9}\]
+<p>定义矩阵 \(M=\begin{pmatrix}a&b\\c&d\end{pmatrix}\)，再记 \(\vec x=\begin{pmatrix}x\\y\end{pmatrix}\) 和 \(\vec u=\begin{pmatrix}u\\v\end{pmatrix}\)，就能把式（9）写成</p>
+\[M\vec x=\vec u\tag{10}\]
+<p>于是，给定矩阵 \(M\) 和矢量 \(\vec u\)，我们的问题就是找一个矢量 \(\vec x\)，使 \(M\) 作用在它上面会产生 \(\vec u\)。</p>
+<h2 id="sec3">把问题倒过来看</h2>
+<p>数学和物理中常有这样的事，把问题倒过来<sup>1</sup>，换个新角度看，眼前或许就会展开一片广阔天地。有些读者也许知道，把式（10）掉个头写成 \(\vec u=M\vec x\)，会大有收获。我们可以暂且忘掉给定 \(\vec u\) 求 \(\vec x\) 这回事，把它看成矩阵 \(M\) 将矢量 \(\vec x\) 变为矢量 \(\vec u\) 的线性变换，也就是 \(M:\vec x\to\vec u\)。</p>
+<p>既然有了矩阵把一个矢量变成另一个矢量的概念，就可以接着问，假如又来一个矩阵 \(N\)，把 \(\vec u\) 变成另一个矢量，叫它 \(\vec p\) 吧，那会怎么样？</p>
+\[\vec p=N\vec u=NM\vec x=P\vec x\tag{11}\]
+<p>最后一个等号定义了矩阵 \(P\)。到这一步，也许我们更感兴趣的是两个矩阵 \(N\) 和 \(M\) 怎么相乘才能构成另一个矩阵 \(P=NM\)，干脆把矢量 \(\vec p,\vec u,\vec x\) 统统“甩掉”<sup>2</sup>，至少先甩一阵子。</p>
+<p>矩阵乘法是群论的中心主题之一。我们马上就会看到，式（11）告诉我们怎样确定乘积 \(NM\)，不过得先引入指标。</p>
+<h2 id="sec4">指标和矩形矩阵登场</h2>
+<p>要把这里关于 \(2\times2\) 矩阵的讨论推广到 \(n\times n\) 矩阵，字母就有用光的危险。于是，我们只好请出指标这项奇妙的发明。</p>
+<p>写成 \(M=\begin{pmatrix}M_{11}&M_{12}\\M_{21}&M_{22}\end{pmatrix}\)。这里我们采用了再标准不过的约定，用 \(M_{ij}\) 表示 \(M\) 第 \(i\) 行、第 \(j\) 列的元素。</p>
+<!--p4-->
+<p>头一回见到这种写法的读者，请写出下面这个 \(3\times3\) 矩阵的 \(M_{31}\) 和 \(M_{23}\)，确认自己弄懂了行列的约定。</p>
+\[M=\begin{pmatrix}a&b&c\\d&e&f\\g&h&i\end{pmatrix}\tag{12}\]
+<p>答案见尾注。<sup>3</sup></p>
+<p>从鸡兔同笼问题出发，我们一路走到了方阵。不过，完全可以定义有 \(m\) 行 \(n\) 列的 \(m\times n\) 矩形矩阵。其实，一个列矢量就可以看成有 \(m\) 行、只有一列的矩形矩阵。一个行矢量则是有一行 \(n\) 列的矩形矩阵。</p>
+<p>矩形矩阵* 得“配得上”才能相乘。于是，一个 \(m\times n\) 矩形矩阵右边可以乘一个 \(n\times p\) 矩形矩阵，得到一个 \(m\times p\) 矩形矩阵。</p>
+<p>写成 \(\vec x=\begin{pmatrix}x_1\\x_2\end{pmatrix}\) 和 \(\vec u=\begin{pmatrix}u_1\\u_2\end{pmatrix}\)（这就相当于把矢量看成两行一列的矩形矩阵），就能把式（10）（换句话说，就是我们出发时的方程（1）和（2））重写成 \(u_i=M_{i1}x_1+M_{i2}x_2=\sum_{j=1}^2M_{ij}x_j\)，其中 \(i=1,2\)。</p>
+<h2 id="sec5">矩阵相乘与克罗内克 δ</h2>
+<p>现在立刻就能推广到 \(n\) 维矢量和 \(n\times n\) 矩阵。只要让指标 \(i,j\) 遍取 \(1,\ldots,n\)，把求和号的上限扩展到 \(n\) 即可。</p>
+\[u_i=\sum_{j=1}^nM_{ij}x_j\tag{13}\]
+<p>于是由式（11）得出矩阵乘法法则，</p>
+\[p_i=\sum_{j=1}^nN_{ij}u_j=\sum_{j=1}^n\sum_{k=1}^nN_{ij}M_{jk}x_k=\sum_{k=1}^nP_{ik}x_k\tag{14}\]
+<p>因此，\(P=NM\) 意味着</p>
+\[P_{ik}=\sum_{j=1}^nN_{ij}M_{jk}\qquad\text{（乘法法则）}\tag{15}\]
+<p>现在用 \(I_{ij}=\delta_{ij}\) 定义单位矩阵 \(I\)，其中克罗内克 δ 符号 \(\delta_{ij}\) 定义为</p>
+\[\delta_{ij}=\begin{cases}1&i=j\\0&i\ne j\end{cases}\tag{16}\]
+<aside>* 除矢量外，我们很少遇到矩形矩阵。<a href="ii-2.html">第 II.2 章</a>证明舒尔引理时会遇上一次。</aside>
+<!--p5-->
+<p>换句话说，\(I\) 的非对角元全为零，对角元全等于 1。特别是 \(n=2\) 时，\(I=\begin{pmatrix}1&0\\0&1\end{pmatrix}\)。</p>
+<p>由式（15）可知 \((IM)_{ik}=\sum_{j=1}^n\delta_{ij}M_{jk}=M_{ik}\)。同样，\((MI)_{ik}=M_{ik}\)。换句话说，\(IM=MI=M\)。</p>
+<p>如果读者对矩阵乘法还有点没把握，现在正好拿几个具体的数值例子练练手。<sup>4</sup>也请做一下习题 1—5，其中引入了初等矩阵的概念，所得结果以后要用。</p>
+<p>我在这里还要提一下看待矩阵乘法的另一种方式，以后会派上用场。把 \(M\) 的 \(n\) 列看成 \(n\) 个不同的列矢量 \(\vec\psi^{(k)}\)，\(k=1,\ldots,n\)。按定义，\(\vec\psi^{(k)}\) 的第 \(j\) 个分量等于 \(M_{jk}\)。（加括号有点迂腐，无非强调 \(k\) 是不同列矢量的标号。）于是，示意地写出来就是</p>
+\[M=\left(\vec\psi^{(1)},\ldots,\vec\psi^{(k)},\ldots,\vec\psi^{(n)}\right)\tag{17}\]
+<p>例如，对式（12）的 \(3\times3\) 矩阵，\(\vec\psi^{(1)}=\begin{pmatrix}a\\d\\g\end{pmatrix}\)，\(\vec\psi^{(2)}=\begin{pmatrix}b\\e\\h\end{pmatrix}\)，\(\vec\psi^{(3)}=\begin{pmatrix}c\\f\\i\end{pmatrix}\)。</p>
+<p>同样，把 \(P\) 的 \(n\) 列看成 \(n\) 个不同的列矢量 \(\vec\phi^{(k)}\)，\(k=1,\ldots,n\)，按定义 \(\vec\phi^{(k)}\) 的第 \(j\) 个分量等于 \(P_{jk}\)。这样看来，式（15）说的就是用矩阵 \(N\) 作用在 \(\vec\psi^{(k)}\) 上得到 \(\vec\phi^{(k)}\)。</p>
+\[P=\left(\vec\phi^{(1)},\ldots,\vec\phi^{(n)}\right)=NM=\left(N\vec\psi^{(1)},\ldots,N\vec\psi^{(n)}\right)\tag{18}\]
+<h2 id="sec6">爱因斯坦重复指标求和约定</h2>
+<p>现在请注意，凡是出现求和号，被求和的指标总是重复出现。例如，式（15）中的求和号指示我们对指标 \(j\) 求和，果然 \(j\) 在 \(N_{ij}M_{jk}\) 中出现两次，而指标 \(i\) 和 \(k\) 各只出现一次，有时称为自由指标。</p>
+<p>请看，自由指标在式（15）左边的 \(P_{ik}\) 中也出现了。理当如此，等号两边的指标得配得上。反过来，已经求过和的指标 \(j\) 绝不能出现在左边。</p>
+<p>正如你能看出的（爱因斯坦也看出来了），许多式子里的求和号都是多余的。只要大家约定，凡是重复的指标，例如这里的 \(j\)，一律默认为对它求和，就可以把求和号省掉。在物理文献中，爱因斯坦是最早推广这种重复指标求和法的人之一，不少物理学家把这看作爱因斯坦的一项重要贡献。<sup>5</sup>我们将采用这个约定，于是式（15）简写为 \(P_{ik}=N_{ij}M_{jk}\)。</p>
+<p>被求和的指标（这里就是 \(j\)）有时叫作哑指标。自由指标 \(i,k\) 则取固定值，具体取什么值可以由我们自由指定。下面这条不言自明的真理似乎不值一提，却有时会让某些初学者迷糊。哑指标叫什么名字，毫无关系。</p>
+<!--p6-->
+<p>例如，若处理的是 \(n\times n\) 矩阵，就有 \(N_{1j}M_{j3}=N_{1m}M_{m3}=N_{1h}M_{h3}=N_{11}M_{13}+N_{12}M_{23}+\cdots+N_{1n}M_{n3}\)。</p>
+<h2 id="sec7">不可交换，却可结合</h2>
+<p>矩阵乘法不可交换，也就是说，一般而言 \(NM\ne MN\)，因为两个和 \(\sum_jN_{ij}M_{jk}\) 和 \(\sum_jM_{ij}N_{jk}\) 没理由相等。你可以举几个例子验证一下。比如，定义矩阵 \(\sigma_3=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\) 和 \(\sigma_1=\begin{pmatrix}0&1\\1&0\end{pmatrix}\)，则 \(\sigma_3\sigma_1=-\sigma_1\sigma_3\ne\sigma_1\sigma_3\)。</p>
+<p>不过，矩阵乘法满足结合律，\((AB)C=A(BC)\)。我们硬算一通来证明。\(((AB)C)_{ik}=(AB)_{ij}C_{jk}=A_{il}B_{lj}C_{jk}\)，而 \((A(BC))_{ik}=A_{ij}(BC)_{jk}=A_{ij}B_{jl}C_{lk}\)。这两个式子是一样的，因为按爱因斯坦约定，两个式子都要对指标 \(j\) 和 \(l\) 求和。它们是哑指标，改个名字又何妨。</p>
+<p>请牢记</p>
+\[NM\ne MN\qquad\text{但}\quad(AB)C=A(BC)\tag{19}\]
+<h2 id="sec8">转置</h2>
+<p>现在回头说说先前写 \(P^T\cdot Q\) 时偷偷塞进去的上标 \(T\)。矩阵 \(M\) 的转置记作 \(M^T\)，按定义就是把 \(M\) 的行列互换。换句话说，\((M^T)_{ij}=M_{ji}\)。列矢量转置后是行矢量，反之亦然。</p>
+<p>有这么一条小小的* 却很重要的定理。乘积的转置等于各因子转置后按相反顺序相乘，</p>
+\[(NM)^T=M^TN^T\tag{20}\]
+<p>证明如下。\(((NM)^T)_{ij}=(NM)_{ji}=N_{jk}M_{ki}=N^T_{kj}M^T_{ik}=M^T_{ik}N^T_{kj}=(M^TN^T)_{ij}\)。注意，其中三个式子对指标 \(k\) 求了和。</p>
+<h2 id="sec9">迹</h2>
+<p>矩阵的迹是个重要概念，定义为各对角元之和，</p>
+\[\operatorname{tr}M=\sum_iM_{ii}=M_{ii}\tag{21}\]
+<p>第二个等号用上了爱因斯坦求和约定。例如 \(\operatorname{tr}\begin{pmatrix}a&b\\c&d\end{pmatrix}=a+d\)。</p>
+<p>另一条重要定理说，尽管 \(AB\) 和 \(BA\) 一般并不相等，它们的迹却总相等，</p>
+\[AB\ne BA\qquad\text{但}\quad\operatorname{tr}AB=\operatorname{tr}BA\tag{22}\]
+<aside>* 顺便说一句，由此可知，将习题 1—3 转置便可推出习题 4。</aside>
+<!--p7-->
+<p>证明如下。\(\operatorname{tr}AB=(AB)_{ii}=A_{ij}B_{ji}\)，而 \(\operatorname{tr}BA=(BA)_{ii}=B_{ij}A_{ji}\)。不过，指标 \(i,j\) 都要求和，所以两个式子其实完全相同。换句话说，只消给指标改个名，\(B_{ij}A_{ji}=B_{ji}A_{ij}=A_{ij}B_{ji}\)。最后一个等号无非说数的乘法可交换。</p>
+<p>利用这一点和结合律，我们看到迹具有循环性，</p>
+\[\operatorname{tr}ABC=\operatorname{tr}(AB)C=\operatorname{tr}C(AB)=\operatorname{tr}CAB\tag{23}\]
+<p>在取迹符号下，矩阵乘积中的因子可以循环置换。特别地，式（23）中的迹还等于 \(\operatorname{tr}BCA\)。</p>
+<h2 id="sec10">简短小结</h2>
+<p>简要回顾一下到目前为止我们做了些什么。从一组线性方程中，我们抽象出矩阵的概念，接着自然就走到了矩阵相乘。我们发现矩阵乘法可结合，却不可交换。转置、取迹之类的运算也顺理成章地冒了出来。</p>
+<p>可是，出发时的那组线性方程，我们还没解呢。马上就来解。</p>
+<h2 id="sec11">逆矩阵</h2>
+<p>还有一点很容易看出。当 \(n=1\) 时，一个 \(n\times n\) 矩阵 \(M\) 就退化成普通的数 \(m\)。若 \(m\ne0\)，它就有一个逆 \(m^{-1}\)，使得 \(m^{-1}m=1\)。实际上，\(m^{-1}=1/m\)。</p>
+<p>我们或许可以指望，若矩阵 \(M\) 满足某个类似于 \(m\ne0\) 的条件，它就有一个逆矩阵 \(M^{-1}\)，使得 \(M^{-1}M=I\)。（你愿意的话，尽可把这称为物理学家直觉的一个例子。）我们马上就会发现那是个什么条件。</p>
+<p>如果 \(M\) 当真有逆矩阵，那么引出这整场讨论的式（10），即方程 \(M\vec x=\vec u\)（比如鸡兔同笼问题），只要两边左乘 \(M^{-1}\)，立刻就能解出来，</p>
+\[\vec x=I\vec x=M^{-1}M\vec x=M^{-1}\vec u\tag{24}\]
+<p>知道了 \(M^{-1}\)，只消用它作用在 \(\vec u\) 上，就得到 \(\vec x\)。</p>
+<p>我们说得好像 \(M^{-1}\) 的存在还只是假设，其实把式（24）和（7）一比，马上就能读出任意 \(2\times2\) 矩阵 \(M=\begin{pmatrix}a&b\\c&d\end{pmatrix}\) 的逆矩阵 \(M^{-1}\)，即</p>
+\[M^{-1}=\frac1{\mathcal D }\begin{pmatrix}d&-b\\-c&a\end{pmatrix}\tag{25}\]
+<p>其中定义了</p>
+\[\mathcal D \equiv ad-bc\tag{26}\]
+<p>验算一下！这个举足轻重的量 \(\mathcal D \) 称为矩阵 \(M\) 的行列式，记作 \(\det M\)。</p>
+<!--p8-->
+<p>请注意，\(M^{-1}\) 存在，当且仅当行列式 \(\mathcal D =\det M\) 不为零。你在学校里学过，一个数 \(m\) 要有逆，必须满足 \(m\ne0\)。条件 \(\mathcal D \ne0\) 就是把这个条件推广到了 \(2\times2\) 矩阵。</p>
+<h2 id="sec12">给矩阵求逆</h2>
+<p>那个有名的笑话你一定听过吧，讲的是一个工程师、一个物理学家和一个数学家头一回去新西兰。没听过？</p>
+<p>那好，一个工程师、一个物理学家和一个数学家在新西兰坐火车旅行，看见一只黑羊。工程师大叫道：“瞧，新西兰的羊是黑色的！”物理学家反驳道：“这话可不能这么说。不过且慢，要是再看见一只黑羊，也许再来一只，我们就差不多能断定，新西兰所有的羊都是黑色的了。”数学家冷笑道：“你们只能说，在新西兰，凡是我们从这列火车上能看见的羊，朝着火车的那一面是黑色的。”</p>
+<p>我们的策略是，既然已经明确证明一般的 \(2\times2\) 矩阵有逆，就试着去求一般的 \(3\times3\) 矩阵的逆。要是求得出来，照理论物理的标准，我们就差不多算是证明了（听见数学家们的嘲笑声震天响了吗？）一般的 \(n\times n\) 矩阵有逆。</p>
+<p>其实，我们先给 \(2\times2\) 和 \(3\times3\) 矩阵求逆，再指望从中看出规律，这番做法很能体现许多理论物理研究实际进行时的精神（教科书里写的那种“天才灵光一闪”法可就不同了）。</p>
+<p>为了求一般的 \(3\times3\) 矩阵的逆，我们用穷人的笨办法，去解式（1）和（2）的三元版本，</p>
+\[ax+by+cz=u\tag{27}\]
+\[dx+ey+fz=v\tag{28}\]
+\[gx+hy+iz=w\tag{29}\]
+<p>最初等的办法大概是消掉一个未知数，比如 \(z\)。作组合 \(i(27)-c(29)\)，得到</p>
+\[(ai-cg)x+(bi-ch)y=iu-cw\tag{30}\]
+<p>再作组合 \(i(28)-f(29)\)，得到</p>
+\[(di-fg)x+(ei-fh)y=iv-fw\tag{31}\]
+<p>这样一来，我们就把问题化成了以前解过的问题<sup>6</sup>，即方程组</p>
+\[a'x+b'y=u'\tag{32}\]
+\[c'x+d'y=v'\tag{33}\]
+<!--p9-->
+<p>其中 \(a'=ai-cg\)，其余类推。式（4）、（6）和（7）已经给出了它的解，即 \(x=\frac{d'u'-b'v'}{a'd'-b'c'}\) 等。注意，当 \(i\to0\) 时，分子分母都趋于零。例如，\(a'd'-b'c'\to cgfh-chfg=0\)。所以分子分母必有公因子 \(i\)。约去这个因子，得到</p>
+\[x=\frac{(ei-fh)u-(bi-ch)v+(bf-ce)w}{aei-bdi-afh-ceg+cdh+bfg}\tag{34}\]
+<p>和式（4）比较一下。我诚邀初次见到这个结果的读者把 \(y\) 和 \(z\) 解出来。我等你。</p>
+<p>令 \(M=\begin{pmatrix}a&b&c\\d&e&f\\g&h&i\end{pmatrix}\)，\(\vec x=\begin{pmatrix}x\\y\\z\end{pmatrix}\)，\(\vec u=\begin{pmatrix}u\\v\\w\end{pmatrix}\)，把三个线性方程（27）、（28）和（29）写成 \(M\vec x=\vec u\)。</p>
+<p>接下来，把我们（也包括你！）刚刚求得的解（式（34）是其中一部分）写成 \(\vec x=M^{-1}\vec u\)，就能读出所求的逆矩阵 \(M^{-1}\)。</p>
+<p>例如，矩阵 \(M^{-1}\) 第一行第三列的元素等于 \((M^{-1})_{13}=(bf-ce)/\mathcal D \)。（看出为什么了吗？）这里我们又一次把分母，这回是式（34）的分母，定义为 \(M\) 的行列式 \(\mathcal D \)，</p>
+\[\mathcal D =\det M=aei-bdi-afh-ceg+cdh+bfg\tag{35}\]
+<p>既然你已经解出了 \(y\) 和 \(z\)，现在就能把整个 \(M^{-1}\) 写出来了。</p>
+<h2 id="sec13">行列式和拉普拉斯展开</h2>
+<p>顺便说一下，当然也可以靠蛮力求出 \(M^{-1}\)。在 \(2\times2\) 情形，把它写成 \(\begin{pmatrix}p&r\\q&s\end{pmatrix}\)，再由 \(\begin{pmatrix}p&r\\q&s\end{pmatrix}\begin{pmatrix}a&b\\c&d\end{pmatrix}=\begin{pmatrix}1&0\\0&1\end{pmatrix}\) 包含的四个方程求出四个未知数 \(p,q,r,s\)。（例如，其中一个方程是 \(pa+rc=1\)。）\(3\times3\) 的情形也一样，要解九个方程求九个未知数。</p>
+<p>显然，不论是这种蛮力法，还是我们刚用过的把问题反复化为已解问题的办法，都不容易推广到 \(n\times n\) 的情形。</p>
+<p>换个办法，盯住矩阵 \(M=\begin{pmatrix}a&b\\c&d\end{pmatrix}\) 的行列式 \(\mathcal D =ad-bc\) 看。妙的是，若定义 \(A=d,B=-c,C=-b,D=a\)，就可以用四种（数数看，四种）不同的方式写出 \(\mathcal D \)，即</p>
+\[\mathcal D =aA+bB=cC+dD=aA+cC=bB+dD\tag{36}\]
+<p>你会说，这也太傻了。无非是把 \(a,b,c,d\) 换成大写字母，再添上几个正负号。</p>
+<p>的确，表面上看是这样，不过要紧的是抓住这一点，\(\mathcal D \) 有四种不同的写法。这就叫拉普拉斯展开，冠以此名的那位仁兄可真是个聪明人。</p>
+<!--p10-->
+<p>请注意，</p>
+\[\begin{pmatrix}A&C\\B&D\end{pmatrix}\begin{pmatrix}a&b\\c&d\end{pmatrix}=\mathcal D \begin{pmatrix}1&Y\\X&1\end{pmatrix}\tag{37}\]
+<p>这里符号 \(X,Y\) 表示尚未知晓的元素。式（36）中 \(\mathcal D \) 的第三和第四种写法保证了右边矩阵的对角元都等于 1。</p>
+<p>下面证明 \(X\) 和 \(Y\) 都为零。</p>
+<p>由矩阵乘法可见，式（37）中 \(\mathcal D  X=aB+cD\)。和式（36）中 \(\mathcal D \) 的第四种写法 \(\mathcal D =bB+dD\) 一比，就看出这是把 \(\begin{pmatrix}a&b\\c&d\end{pmatrix}\) 中的 \(b\to a\)、\(d\to c\) 后所得矩阵 \(\begin{pmatrix}a&a\\c&c\end{pmatrix}\) 的行列式。由式（26）可知，这个矩阵的行列式等于 \(ac-ac\)，一切受过教育的<sup>7</sup>人都同意这等于零。至于 \(Y\) 也等于零，就留给你去论证。这样，我们求得逆矩阵 \(M^{-1}=\frac1{\mathcal D }\begin{pmatrix}A&C\\B&D\end{pmatrix}\)，和式（7）、（25）的结果一致。</p>
+<aside>译注　原书此处写作 \(X=aB+cD\)。按式（37），左边应为 \(\mathcal D  X\)，此处已补上行列式因子。</aside>
+<p>到这里，读者也许正暗自发笑，给一个 \(2\times2\) 矩阵求逆，这恐怕是天底下最啰唆的办法了。可是在数学和理论物理中，绕着圈子兜上一阵子，往往比靠蛮力直奔目标更划算。</p>
+<p>看看上面讨论中的规律到了 \(3\times3\) 情形还管不管用。对于矩阵 \(M=\begin{pmatrix}a&b&c\\d&e&f\\g&h&i\end{pmatrix}\)，由式（35）有 \(\mathcal D =aei-bdi-afh-ceg+cdh+bfg\)。</p>
+<p>注意，在 \(2\times2\) 情形，式（36）的拉普拉斯展开给了我们 \(2+2=4\) 种写 \(\mathcal D \) 的办法。即（i）写成第一行两个元素 \(a,b\) 的线性组合，（ii）写成第二行两个元素 \(c,d\) 的线性组合，（iii）写成第一列两个元素 \(a,c\) 的线性组合，（iv）写成第二列两个元素 \(b,d\) 的线性组合。于是穷人推想，在 \(3\times3\) 情形，\(\mathcal D \) 应该有 \(3+3=6\) 种写法。</p>
+<p>果然，在 \(3\times3\) 情形，归并各项就能写成</p>
+\[\mathcal D =aA+bB+cC\tag{38}\]
+<p>这是第一行三个元素 \(a,b,c\) 的线性组合，对应于写法（i）。观察式（35），有</p>
+\[A\equiv(ei-fh),\quad B\equiv-(di-fg),\quad C\equiv(dh-eg)\tag{39}\]
+<p>而且，我们认出 \(A\equiv(ei-fh)\) 正是把 \(M\) 中 \(a\) 所在的行和列划掉之后得到的 \(2\times2\) 矩阵 \(\begin{pmatrix}e&f\\h&i\end{pmatrix}\) 的行列式，</p>
+\[\begin{pmatrix}\xcancel a&\xcancel b&\xcancel c\\\xcancel d&e&f\\\xcancel g&h&i\end{pmatrix}\tag{40}\]
+<p>同样，\(B\equiv-(di-fg)\) 是划掉 \(b\) 所在的行和列之后得到的 \(2\times2\) 矩阵的行列式，不过这回还要乘上 \((-1)\)。至于 \(C\) 是什么，就留给你去弄清楚了。</p>
+<!--p11-->
+<p>因此，在这个例子中，行列式是这样求出来的。</p>
+<ol>
+<li>在指定的一行（即第一行）中取一个元素。</li>
+<li>划掉这个元素所在的行和列。</li>
+<li>计算所得 \(2\times2\) 矩阵的行列式。</li>
+<li>把这个元素乘以该行列式。</li>
+<li>对这一行的每个元素重复以上步骤。</li>
+<li>正负号交替相加。</li>
+</ol>
+<p>换句话说，求三阶行列式的问题化成了以前解过的求二阶行列式的问题。</p>
+<h2 id="sec14">逐次计算行列式</h2>
+<p>这给了我们一个手算行列式的有效办法，可以算三阶的，甚至可以算更高阶的，那就看你的体力了。行列式的一种标准记法是把矩阵两边的圆括号换成两条竖线。于是，我们已经得出</p>
+\[\begin{vmatrix}a&b&c\\d&e&f\\g&h&i\end{vmatrix}=a\begin{vmatrix}e&f\\h&i\end{vmatrix}-b\begin{vmatrix}d&f\\g&i\end{vmatrix}+c\begin{vmatrix}d&e\\g&h\end{vmatrix}\tag{41}\]
+<p>给初次见到这个式子的读者举个数值例子，</p>
+\[\begin{vmatrix}2&0&1\\3&1&1\\1&2&1\end{vmatrix}=2\begin{vmatrix}1&1\\2&1\end{vmatrix}+\begin{vmatrix}3&1\\1&2\end{vmatrix}=2(1-2)+(6-1)=3\tag{42}\]
+<p>注意，这种计算行列式的办法也适用于二阶情形。</p>
+<p>第一行没什么特别的。毫不奇怪，式（35）中的 \(\mathcal D \) 也可以写成第二行各元素的线性组合，</p>
+\[\mathcal D =dD+eE+fF\tag{43}\]
+<p>其中</p>
+\[D\equiv-(bi-ch),\quad E\equiv(ai-cg),\quad F\equiv-(ah-bg)\tag{44}\]
+<p>换句话说，和上面的式（41）如出一辙。比如，\(F\) 就是划掉第二行和第三列之后剩下的 \(2\times2\) 矩阵的行列式添个负号，</p>
+\[\begin{pmatrix}a&b&\xcancel c\\\xcancel d&\xcancel e&\xcancel f\\g&h&\xcancel i\end{pmatrix}\tag{45}\]
+<!--p12-->
+<p>第三行也请照样做一遍。先算好，确认自己掌握了，再往下读。你应该得到</p>
+\[\mathcal D =gG+hH+iI\tag{46}\]
+<p>其中</p>
+\[G\equiv(bf-ce),\quad H\equiv-(af-cd),\quad I\equiv(ae-bd)\tag{47}\]
+<p>说到底，行和列有什么区别？这里毫无区别。我们也可以把 \(\mathcal D \) 按第一列作拉普拉斯展开，写成这一列各元素的线性组合，</p>
+\[\mathcal D =aA+dD+gG\tag{48}\]
+<p>这回也一样，盯着式（35）看一眼，就能毫不费事地写下</p>
+\[A\equiv(ei-fh),\quad D\equiv-(bi-ch),\quad G\equiv(bf-ce)\tag{49}\]
+<p>\(A,D,G\) 的表达式显然和已有的结果一致。算第二列和第三列的乐趣就留给你了。</p>
+<p>显然，用式（41）的办法求行列式，可以挑任何一行或一列作拉普拉斯展开。聪明人会挑零最多的行或列。还拿式（42）的数值例子说明，这回改按第二列展开，</p>
+\[\begin{vmatrix}2&0&1\\3&1&1\\1&2&1\end{vmatrix}=\begin{vmatrix}2&1\\1&1\end{vmatrix}-2\begin{vmatrix}2&1\\3&1\end{vmatrix}=(2-1)-2(2-3)=3\tag{50}\]
+<p>与式（42）一致。</p>
+<p>现在可以沿用二阶情形那个费劲的办法求 \(M^{-1}\) 了，</p>
+\[\begin{pmatrix}A&D&G\\B&E&H\\C&F&I\end{pmatrix}\begin{pmatrix}a&b&c\\d&e&f\\g&h&i\end{pmatrix}=\mathcal D \begin{pmatrix}1&X_1&X_2\\X_3&1&X_4\\X_5&X_6&1\end{pmatrix}\tag{51}\]
+<p>右边矩阵中的那些 1 仍由我们手头 \(\mathcal D \) 的各种展开式保证。接下来证明统称为 \(X\) 的那些元素都为零。例如，按矩阵乘法，\(\mathcal D  X_1=bA+eD+hG\)。看看式（48），这就是作替换 \((a,d,g)\to(b,e,h)\) 后所得矩阵</p>
+\[\begin{pmatrix}b&b&c\\e&e&f\\h&h&i\end{pmatrix}\tag{52}\]
+<p>的行列式，显然为零。（只消按第三列作拉普拉斯展开算一下。）</p>
+<aside>译注　和式（37）后一样，原书此处 \(X_1\) 前漏了因子 \(\mathcal D \)，已补上。</aside>
+<p>注意，第一列和第二列一模一样。本着在新西兰看羊的那位物理学家的精神，我们不妨提出一条引理。矩阵若有两列相同，行列式就为零。两行相同也是如此。</p>
+<!--p13-->
+<p>（其实，眼尖的读者大概还记得，解释式（37）中 \(X,Y\) 为什么为零时，我就用到了这条引理的二阶情形。）</p>
+<p>于是，得到</p>
+\[M^{-1}=\frac1{\mathcal D }\begin{pmatrix}A&D&G\\B&E&H\\C&F&I\end{pmatrix}\tag{53}\]
+<h2 id="sec15">右逆等于左逆</h2>
+<p>到目前为止，我们求得的是左逆。求右逆有个简单的窍门。把 \(M^{-1}M=I\) 转置，得到 \(M^T(M^{-1})^T=I\)。也就是说，\(M^T\) 的右逆恰是 \((M^{-1})^T\)。既然 \(M=\begin{pmatrix}a&b\\c&d\end{pmatrix}\) 的左逆是 \(\frac1{\mathcal D }\begin{pmatrix}A&C\\B&D\end{pmatrix}\)（不妨就拿二阶情形说明），那么 \(M^T=\begin{pmatrix}a&c\\b&d\end{pmatrix}\) 的右逆就是 \(\frac1{\mathcal D }\begin{pmatrix}A&B\\C&D\end{pmatrix}\)。可是，字母这些弯弯曲曲的玩意儿，无非是腓尼基人留给我们的符号。只消让字母 \(b,c\) 互换名字，\(B,C\) 也互换名字，就能断定 \(M=\begin{pmatrix}a&b\\c&d\end{pmatrix}\) 的右逆是 \(\frac1{\mathcal D }\begin{pmatrix}A&C\\B&D\end{pmatrix}\)，跟 \(M\) 的左逆完完全全、一丝不差。三阶的情形也一样。当然，你也可以直接相乘，验证左逆也能当右逆。</p>
+<p>逆就是逆，无须分左右。我们将会看到，群也享有这条重要性质。</p>
+<h2 id="sec16">行列式与置换</h2>
+<p>做完这些“小儿科”，现在可以对付 \(n\times n\) 的情形了。</p>
+<p>二阶矩阵的 \(\mathcal D \) 有 \(2=2!\) 项，三阶矩阵的有 \(6=3!\) 项，看来 \(n\) 阶矩阵的 \(\mathcal D \) 该有 \(n!\) 项。\(n\) 个物件的置换个数恰是 \(n!\)，这提示我们，\(\mathcal D \) 是对置换求的一个和。</p>
+<p>显然，这时候还继续写字母 \(a,b,c,\ldots\)，准得吃败仗。我们请出指标这一手魔术。</p>
+<p>先热热身，用矩阵元 \(M_{ij}\) 写出 \(\mathcal D \) 的已知表达式（还是那句话，自己动手写会很有教益）。对 \(n=2\)，</p>
+\[\mathcal D =ad-bc=M_{11}M_{22}-M_{12}M_{21}\tag{54}\]
+<aside>译注　原书式（54）误作 \(ac-bd\)，据式（26）和右端改正。</aside>
+<p>对 \(n=3\)，</p>
+\[\begin{aligned}\mathcal D &=aei-bdi-afh-ceg+cdh+bfg\\&=M_{11}M_{22}M_{33}+M_{13}M_{21}M_{32}+M_{12}M_{23}M_{31}\\&\quad-M_{12}M_{21}M_{33}-M_{11}M_{23}M_{32}-M_{13}M_{22}M_{31}\end{aligned}\tag{55}\]
+<p>盯着 \(\mathcal D \) 的这些表达式看一阵，试试能否写出一般 \(n\) 的表达式。式（55）中的规律很清楚。写下 \(M_{1(\ )}M_{2(\ )}M_{3(\ )}\)，把 \(1,2,3\) 的全部 \(3!\) 种置换逐一填入空位，偶置换前添 \(+\) 号，奇置换前添 \(-\) 号。</p>
+<!--p14-->
+<p>相信你能看出，一般表达式为</p>
+\[\mathcal D =\sum_P\operatorname{sign}(P)M_{1P(1)}M_{2P(2)}M_{3P(3)}\cdots M_{nP(n)}\tag{56}\]
+<p>看着也许复杂，用话说起来其实很简单。求和遍及 \(n\) 个物件的 \(n!\) 个置换。置换 \(P\) 把有序集 \((123\ldots n)\) 变成 \((P(1)P(2)P(3)\ldots P(n))\)。每一项都是 \(n\) 个矩阵元 \(M_{iP(i)}\)（\(i=1,\ldots,n\)）的乘积，再乘上 \(\operatorname{sign}(P)=\pm1\)，置换 \(P\) 为偶时取正，为奇时取负。请就 \(n=2,3\) 验证一下。</p>
+<h2 id="sec17">行列式的一般性质</h2>
+<p>现在可以推导出行列式的种种性质了。</p>
+<ol>
+<li>把矩阵 \(M\) 任意一行的所有元素乘以 \(\lambda\)，则 \(\mathcal D \to\lambda\mathcal D \)。
+<p>这很清楚。假如挑第五行，那么在式（56）中 \(M_{5P(5)}\to\lambda M_{5P(5)}\)，于是 \(\mathcal D \) 就有了上述性质。特别地，把 \(M\) 任意一行的所有元素都变号，\(\mathcal D \) 就变号。注意，我强调的是“所有”。</p>
+</li>
+<li>互换任意两行，\(\mathcal D \) 变号。
+<p>为说得具体些，也为书写方便，假设互换前两行。新矩阵 \(M'\) 的元素和原矩阵 \(M\) 的关系是（\(k=1,\ldots,n\)），\(i\ne1,2\) 时 \(M'_{ik}=M_{ik}\)（也就是说，头两行以外什么都不动），而 \(M'_{1k}=M_{2k},M'_{2k}=M_{1k}\)。由式（56），</p>
+\[\begin{aligned}\mathcal D (M')&=\sum_P\operatorname{sign}(P)M'_{1P(1)}M'_{2P(2)}M'_{3P(3)}\cdots M'_{nP(n)}\\&=\sum_P\operatorname{sign}(P)M_{1P(2)}M_{2P(1)}M_{3P(3)}\cdots M_{nP(n)}\\&=-\sum_Q\operatorname{sign}(Q)M_{1Q(1)}M_{2Q(2)}M_{3Q(3)}\cdots M_{nQ(n)}\\&=-\mathcal D (M)\end{aligned}\tag{57}\]
+<p>倒数第二个等号处，我们用 \(Q=PX\) 定义置换 \(Q\)，其中置换 \(X\) 交换 1 和 2，其余 \(n-2\) 个整数不动。（置换乘法凭直觉应该就很清楚，先作一个置换 \(X\)，再作置换 \(P\)。其实，这里已经露出了<a href="i-1.html">第 I.1 章</a>要讨论的群乘法的端倪。）</p>
+<aside>译注　式（57）第三行原书的 \(M_{2Q(1)}\) 据置换定义改为 \(M_{2Q(2)}\)。</aside>
+</li>
+<li>矩阵若有任意两行相同，其行列式为零。
+<p>由性质 2 立即可知。若交换相同的两行，矩阵原封不动，行列式却变号。</p>
+</li>
+<li>把任意一行（比如第 \(j\) 行）乘以数 \(\lambda\)，再从另一行（比如第 \(i\) 行）中减去所得结果，\(\mathcal D \) 不变。
+<!--p15-->
+<p>具体说来，取 \(i=3,j=5\)。令 \(M_{3k}\to M_{3k}-\lambda M_{5k}\)（\(k=1,\ldots,n\)），这样就改变了矩阵。于是由式（56），</p>
+\[\begin{aligned}\mathcal D &\to\sum_P\operatorname{sign}(P)M_{1P(1)}M_{2P(2)}(M_{3P(3)}-\lambda M_{5P(3)})M_{4P(4)}M_{5P(5)}\cdots M_{nP(n)}\\&=\mathcal D -\lambda\sum_P\operatorname{sign}(P)M_{1P(1)}M_{2P(2)}M_{5P(3)}M_{4P(4)}M_{5P(5)}\cdots M_{nP(n)}\\&=\mathcal D \end{aligned}\tag{58}\]
+<p>最后一个等号来自性质 3，因为写出的求和式是一个第三行和第五行相同的矩阵的行列式。</p>
+</li>
+<li>把“行”字换成“列”字，上述各条仍然成立。
+<p>证明再简单不过，把你的脑袋转 \(90^\circ\) 就行了。</p>
+</li>
+</ol>
+<p>一路跟着做了习题的读者会认出，这里说的操作正是习题 1—5 所讲的初等行变换和列变换。</p>
+<p>既然行列可以互换，就有</p>
+\[\det M=\det M^T\tag{59}\]
+<h2 id="sec18">计算行列式</h2>
+<p>在简单情形下，靠这些性质就能很快算出行列式。再拿式（42）的例子说明，</p>
+\[\begin{vmatrix}2&0&1\\3&1&1\\1&2&1\end{vmatrix}=\begin{vmatrix}0&0&1\\1&1&1\\-1&2&1\end{vmatrix}=\begin{vmatrix}1&1\\-1&2\end{vmatrix}=2-(-1)=3\tag{60}\]
+<p>从第一列减去第三列的 2 倍，得到第一个等号。按第一行作拉普拉斯展开，得到第二个等号。显然，目的是让某一行（或列）里的零尽可能多。初次见到这套做法的读者，当然应该练习一下。自己编些数值习题。（再换个办法算行列式来核对答案，有计算机的话也可以用它核对。）</p>
+<p>这套做法可以系统化。给定任意矩阵 \(M\)，应用上面列出的各种规则，尽量多造些零出来，每一步都小心保持行列式不变。马上就会看到，我们能把 \(M\) 变成一个上三角矩阵，对角线下方所有元素都等于 0。</p>
+<p>动手吧。从第二行减去第一行的 \(M_{21}/M_{11}\) 倍。（若 \(M_{11}=0\) 怎么办，留给你想。）新矩阵 \(M'\) 有 \(M'_{21}=0\)，即 \(M'\) 第二行第一列的元素为零。擦掉 \(M'\) 上的撇号。接着，从第三行减去第一行的 \(M_{31}/M_{11}\) 倍。新矩阵 \(M'\) 有 \(M'_{31}=0\)。擦掉 \(M'\) 上的撇号。重复这一过程，直到对 \(k>1\) 都有 \(M_{k1}=0\)，也就是直到整个第一列只剩下一个非零元素。</p>
+<!--p16-->
+<p>接着，从第三行减去第二行的 \(M_{32}/M_{22}\) 倍。新矩阵 \(M'\) 有 \(M'_{32}=0\)。擦掉 \(M'\) 上的撇号。重复这一过程，直到对 \(k>2\) 都有 \(M_{k2}=0\)，也就是直到第二列从第二行往下只剩一个非零元素。</p>
+<aside>译注　原书说“整个第二列”，但上述步骤没有消去 \(M_{12}\)。</aside>
+<p>最后得到如下形式的上三角矩阵，</p>
+\[M=\begin{pmatrix}*&*&*&\cdots&*\\0&*&*&\cdots&*\\0&0&*&\cdots&*\\\vdots&\vdots&\vdots&\ddots&\vdots\\0&0&0&\cdots&*\end{pmatrix}\tag{61}\]
+<p>这里 \(*\) 表示一般不为零的元素。我们成功达到了既定目标，让对角线下方的所有元素都成了零。</p>
+<p>整个过程中，\(M\) 的行列式始终不变。现在可以先按第一列、再按第二列等依次作拉普拉斯展开，算出行列式。由此可见，\(\mathcal D (M)\) 就等于式（61）中各对角元的乘积。</p>
+<p>还是用式（42）那个数值例子说明本节的做法，</p>
+\[\begin{vmatrix}2&0&1\\3&1&1\\1&2&1\end{vmatrix}=\begin{vmatrix}2&0&1\\0&1&-\frac12\\0&2&\frac12\end{vmatrix}=\begin{vmatrix}2&0&1\\0&1&-\frac12\\0&0&\frac32\end{vmatrix}=2\cdot1\cdot\frac32=3\tag{62}\]
+<p>从第二行和第三行分别减去第一行的适当倍数，得到第一个等号。从第三行减去第二行的适当倍数，得到第二个等号。结果（当然）和已经算过三遍的结果一致。</p>
+<h2 id="sec19">将矩阵化成对角形式来求行列式</h2>
+<p>老老实实做过习题 1—3 的读者会认出，为得到式（61）而用的手法就是三种初等行变换。单为求行列式，到了式（61）大可停手。不过也可以接着用三种初等列变换，把非对角元统统干掉。</p>
+<p>第一步，把第一列乘以 \(M_{12}/M_{11}\)，再从第二列减去所得结果。新矩阵 \(M'\) 有 \(M'_{12}=0\)，也就是 \(M'\) 第一行第二列、位于对角线上方的那个元素也为零。擦掉 \(M'\) 上的撇号。从第三列减去第一列和第二列各自的适当倍数，就能把 \(M_{13}\) 和 \(M_{23}\) 置为 0。接下来请你继续。最后会得到一个对角矩阵。</p>
+<p>最好就用式（62）的例子来说明。这里 \(M_{12}\) 已经是 0，第一步免了。分两步干掉 \(M_{13}\) 和 \(M_{23}\)，</p>
+<!--p17-->
+\[\begin{vmatrix}2&0&1\\0&1&-\frac12\\0&0&\frac32\end{vmatrix}=\begin{vmatrix}2&0&0\\0&1&-\frac12\\0&0&\frac32\end{vmatrix}=\begin{vmatrix}2&0&0\\0&1&0\\0&0&\frac32\end{vmatrix}\tag{63}\]
+<p>说到做到，最后果然得到了对角矩阵。注意，这个过程中对角元不受影响，所以行列式当然还是 3。</p>
+<p>实际干活时，如今很少有物理学家会手算超过三阶的矩阵的行列式，除非那个矩阵里到处是零。</p>
+<h2 id="sec20">拉普拉斯展开的证明</h2>
+<p>有了行列式的一般表达式（56），现在可以证明拉普拉斯展开了。把它写成（用的都是大家小学里学过的东西）</p>
+\[\mathcal D =\sum_P M_{1P(1)}[\operatorname{sign}(P)M_{2P(2)}M_{3P(3)}\cdots M_{nP(n)}]\tag{64}\]
+<p>即第一行各元素 \(M_{1j}\)（\(j=1,\ldots,n\)）的线性组合，系数由方括号里的量给出。想必不少读者已经看出，方括号里的式子求和后，除去一个可能的正负号，正好是一个 \((n-1)\times(n-1)\) 矩阵的行列式，这件案子差不多可以了结了。我想试着用话来描述方括号里的东西，不过有时候，数学表达式本身比描述它的文字说得清楚得多，这或许就是一例。尽管如此，还是让我试试。</p>
+<p>为具体起见，令 \(n=4,P(1)=3\)。这时 \(\mathcal D \) 中 \(M_{13}\) 的系数为 \((-1)^{3-1}\{\sum_Q\operatorname{sign}(Q)M_{2Q(2)}M_{3Q(3)}M_{4Q(4)}\}\)，其中置换 \(Q\) 定义如下。既然 \(P(1)\) 已经钉死是 3，就写 \(P(2)=\alpha,P(3)=\beta,P(4)=\gamma\)，其中 \(\alpha,\beta,\gamma\) 是按某种次序排列的 \(1,2,4\)。于是，对 \(Q\) 的求和遍及形如 \(Q(2)=\alpha,Q(3)=\beta,Q(4)=\gamma\) 的所有 \(Q\)。花括号里的量恰好是在 \(M\) 中划掉第一行和第三列后所得 \(3\times3\) 矩阵的行列式。</p>
+<p>一般说来，定义 \(\widetilde M(\cancel j,\cancel i)\) 为在 \(M\) 中划掉第 \(j\) 行和第 \(i\) 列后所得的 \((n-1)\times(n-1)\) 矩阵。于是式（64）可写为</p>
+\[\mathcal D =\sum_P M_{1,P(1)}(-1)^{P(1)-1}\det\widetilde M(\cancel1,\cancel{P(1)})\tag{65}\]
+<aside>译注　式（65）照录原书。这里应让 \(P(1)\) 遍取 \(1,\ldots,n\) 各一次。若仍对所有置换 \(P\) 求和，每项会重复 \((n-1)!\) 次。</aside>
+<p>这就给出了按第一行的拉普拉斯展开。请你写出按任意一行和任意一列作拉普拉斯展开的相应表达式。</p>
+<p>这样，我们便从式（56）导出了行列式的递推结构（上面的例子中已经碰到过），可以用 \((n-1)\) 阶行列式来表示 \(n\) 阶行列式。</p>
+<h2 id="sec21">行列式与反对称符号</h2>
+<p>用带 \(n\) 个指标的反对称符号 \(\varepsilon^{ijk\ldots m}\)，就能紧凑地写出 \(n\) 阶矩阵的行列式。这个符号由两条性质定义，</p>
+<!--p18-->
+\[\varepsilon^{\ldots l\ldots m\ldots}=-\varepsilon^{\ldots m\ldots l\ldots}\quad\text{且}\quad\varepsilon^{12\ldots n}=1\tag{66}\]
+<p>每个指标只能取 \(1,2,\ldots,n\)。第一条性质说，互换任意一对指标，\(\varepsilon\) 就变号。因此，两个指标相等时 \(\varepsilon\) 为零。（注意，这样一来第二条性质就只是规定归一化。）例如，\(n=2\) 时，\(\varepsilon^{12}=-\varepsilon^{21}=1\)，其余分量全为零。\(n=3\) 时，\(\varepsilon^{123}=\varepsilon^{231}=\varepsilon^{312}=-\varepsilon^{213}=-\varepsilon^{132}=-\varepsilon^{321}=1\)，其余分量全为零。</p>
+<p>于是，任意矩阵 \(M\) 的行列式由下式给出，</p>
+\[\varepsilon^{pqr\ldots s}\det M=\varepsilon^{ijk\ldots m}M^{ip}M^{jq}M^{kr}\cdots M^{ms}\tag{67}\]
+<p>这里对重复指标 \(ijk\ldots m\) 求和。你很容易看出它怎么起作用。例如，取 \(pqr\ldots s=123\ldots n\)，右边对重复指标求和，就恰好重现了行列互换后的式（56）。第 IV.1 章讨论特殊正交群时，关系式（67）会极为重要。</p>
+<h2 id="sec22">求逆矩阵的克拉默公式</h2>
+<p>1750 年，瑞士数学家加布里埃尔·克拉默发表了求 \(n\times n\) 矩阵的逆的公式，</p>
+\[(M^{-1})_{ij}=\frac1{\mathcal D }(-)^{i+j}\det\widetilde M(\cancel j,\cancel i)\tag{68}\]
+<p>前面已定义过，矩阵 \(\widetilde M(\cancel j,\cancel i)\) 是在 \(M\) 中划掉第 \(j\) 行和第 \(i\) 列后所得的 \((n-1)\times(n-1)\) 矩阵。照例，\(\mathcal D =\det M\)。其实，式（25）就是克拉默公式最简单的例子（\(n=2\)）。</p>
+<p>注意，\(\widetilde M(\cancel j,\cancel i)\) 的定义中 \(i,j\) 调换了位置。就拿式（53）的三阶例子来说，\(M^{-1}\) 的 \((1,3)\) 元的分子（即 \(G\)）等于 \((bf-ce)\)，这是在 \(M\) 中划掉 \((3,1)\) 元即 \(g\) 所在的行和列后所得二阶矩阵的行列式（注意，是 \((3,1)\)，可别看成 \((1,3)\)！）。</p>
+<aside>译注　原书将该矩阵元直接称作 \(G\)。按式（53），该元为 \(G/\mathcal D \)。</aside>
+<p>这番话说起来拗口，在黑板上一比画却很容易。总之，诚邀勤奋的读者算一算 \(M_{ki}(M^{-1})_{ij}\)（重复指标求和约定有效），验证克拉默公式。当然，你会用到式（56）。</p>
+<h2 id="sec23">再来个阶段小结</h2>
+<p>我们已经走了好长一段路，该再作一次阶段小结了。在寻求逆矩阵 \(M^{-1}\) 的过程中，我们遇到了行列式这个极重要的概念。我们学会了用拉普拉斯展开计算行列式 \(\mathcal D (M)\)，还发现了 \(\mathcal D (M)\) 的一些性质。任何矩阵都能在保持行列式不变的条件下化为上三角形式和对角形式。至于最初引我们上路的逆矩阵 \(M^{-1}\)，它的各个元素都由行列式之比给出。</p>
+<!--p19-->
+<h2 id="sec24">厄米共轭</h2>
+<p>倘若我没弄错，正如物质现实的世界存在一样，还存在着一整个世界，它是数学真理的总和，只有靠心智才能进入。两个世界同样独立于我们而存在，同为上帝所造。</p>
+<p>——夏尔·厄米<sup>8</sup></p>
+<p>我完全赞同厄米。毫无疑问，宇宙各处的智慧生物想必都已认识到厄米共轭的重要性。</p>
+<p>在我们的讨论中，对记作 \(a,b,c,d,\ldots\) 的矩阵元，要求是能对它们作加、减、乘、除四则运算。（比如，计算克拉默公式就需要这些运算。）能做这四种运算的代数结构称为域或除代数。物理学家日常打交道的当然是实数和复数。<sup>9</sup></p>
+<p>因此，尽管到目前为止举例时我们偏爱简单的实数，一般说来还是应该把矩阵元看成复数。</p>
+<p>给定矩阵 \(M\)，它的复共轭 \(M^*\) 定义为各元素由 \((M^*)_{ij}=(M_{ij})^*\) 给出的矩阵。只需把 \(M\) 的每个元素都取复共轭，就得到 \(M^*\)。</p>
+<p>\(M^*\) 的转置，即 \((M^*)^T=(M^T)^*\)（请验证这个等式），称为 \(M\) 的厄米共轭，以纪念法国数学家夏尔·厄米，记作 \(M^\dagger\)。事实表明，厄米共轭在量子物理中具有根本的重要性。</p>
+<p>元素全是实数的矩阵叫作实矩阵。说得正式一点，若 \(M^*=M\)，则 \(M\) 为实矩阵。</p>
+<p>满足 \(M^T=M\) 的矩阵叫作对称矩阵。</p>
+<p>满足</p>
+\[M^\dagger=M\tag{69}\]
+<p>的矩阵叫作厄米矩阵。我们将会看到，厄米矩阵有许多讨人喜欢的性质。实对称矩阵是厄米矩阵的一个特例。</p>
+<h2 id="sec25">不可逆的矩阵</h2>
+<p>式（68）中 \(\mathcal D =\det M\) 出现在分母里，多少让人担心。从小就有人告诫我们，离等于零的分母远一点。</p>
+<p>若 \(\mathcal D =0\)，式（68）告诉我们 \(M^{-1}\propto1/\mathcal D \) 不存在，因而最初那个问题 \(M\vec x=\vec u\) 也就没有 \(\vec x=M^{-1}\vec u\) 这样的解了。举一个例子就能讲清是怎么回事。假设要我们解 \(\begin{pmatrix}2&1\\6&3\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}u\\v\end{pmatrix}\)，即 \(2x+y=u\)，\(6x+3y=v\)。</p>
+<!--p20-->
+<p>相应矩阵 \(M\) 的行列式等于 \(2\cdot3-1\cdot6=0\)，所以逆矩阵 \(M^{-1}\) 不存在。随意给定 \(u,v\)，一般说来无解。（把第一个方程乘以 3，再和第二个比较就明白了。只有当 \(v\) 碰巧等于 \(3u\) 时才有解。）</p>
+<p>可是，万一 \(\vec u\) 也为零呢？换句话说，假设要我们解</p>
+\[M\vec x=\vec0\tag{70}\]
+<p>那么，在那个所谓的解 \(\vec x=M^{-1}\vec u\) 中，右边成了 \(0/0\)，看来有解还颇有几分指望。在刚才的例子里，令 \(u=0,v=0\)，则 \(y=-2x\) 就是解。事实上，解有无穷多个。若 \(\vec x\) 是 \(M\vec x=\vec0\) 的解，则对任意数 \(s\)，\(s\vec x\) 也是解。（在例子中，只有 \(x\) 和 \(y\) 的比值是固定的。）</p>
+<p>最后，若 \(\mathcal D \ne0\)，则 \(M\vec x=\vec0\) 没有非平凡解（即 \(\vec x\ne\vec0\) 的解）。因为这时逆矩阵存在，于是 \(\vec x=M^{-1}\vec0=\vec0\)。</p>
+<p>归根结底，\(M\vec x=\vec0\) 有解（\(\vec x=\vec0\) 除外），当且仅当 \(\det M=0\)。</p>
+<h2 id="sec26">本征矢量和本征值</h2>
+<p>矩阵 \(M\) 作用在任意一个矢量 \(\vec x\) 上，一般会把它变成另一个矢量 \(\vec y=M\vec x\)，指的方向和 \(\vec x\) 的方向大不相同。</p>
+<p>有个有趣的问题。有没有一个特别的矢量，叫它 \(\vec\psi\) 吧，使得对某个复数 \(\lambda\) 有 \(M\vec\psi=\lambda\vec\psi\)？</p>
+<p>有这种特殊性质的矢量称为矩阵 \(M\) 的本征矢量。数 \(\lambda\) 称为与本征矢量 \(\vec\psi\) 对应的本征值。换句话说，\(M\) 作用在 \(\vec\psi\) 上，只把 \(\vec\psi\) 伸缩了一个因子 \(\lambda\)，没有把它转到别的方向去。显然，在所有可能的矢量中，\(\vec\psi\) 十分特别。</p>
+<p>注意，若 \(\vec\psi\) 是本征矢量，那么乘以任意非零数 \(s\) 后，\(s\vec\psi\) 也是本征矢量。本征矢量的归一化可以由我们自由选定。</p>
+<p>到目前为止，我们说的是一个本征矢量，不过马上就会看到，\(n\times n\) 矩阵一般有 \(n\) 个本征矢量，各自对应一个本征值。</p>
+<p>那么，现在来解</p>
+\[M\vec\psi=\lambda\vec\psi\tag{71}\]
+<p>给定 \(M\)，\(\vec\psi\) 和 \(\lambda\) 都是有待确定的未知量。方程（71）称为本征值问题。</p>
+<p>第一步，把式（71）改写成 \((M-\lambda I)\vec\psi=0\)。我们认出这就是式（70）的一个例子。若 \(\vec\psi\ne0\)，由前面的讨论可知</p>
+\[\det(M-\lambda I)=0\tag{72}\]
+<p>矩阵 \((M-\lambda I)\) 与 \(M\) 仅在对角线上有区别，原来的 \(M_{ii}\) 换成了 \(M_{ii}-\lambda\)（这里暂时停用重复指标求和约定）。作拉普拉斯展开，可见对 \(n\times n\) 矩阵 \(M\)，\(\det(M-\lambda I)\) 是关于 \(\lambda\) 的 \(n\) 次多项式。</p>
+<!--p21-->
+<p>把 \(\lambda\) 视为未知数，根据代数基本定理，方程（72）有 \(n\) 个解。</p>
+<p>为了讲得清楚，先对 \(n=2\) 建立理论。对 \(M=\begin{pmatrix}a&b\\c&d\end{pmatrix}\)，本征值方程就是一个简单的二次方程</p>
+\[\begin{vmatrix}a-\lambda&b\\c&d-\lambda\end{vmatrix}=(a-\lambda)(d-\lambda)-bc=\lambda^2-(a+d)\lambda+ad-bc=0\]
+<p>有两个解 \(\lambda_\pm=\frac12[(a+d)\pm\sqrt{(a-d)^2+4bc}]\)。</p>
+<p>本征矢量呢？对这两个 \(\lambda\) 中的每一个，相应的本征矢量 \(\begin{pmatrix}x\\y\end{pmatrix}\) 由 \(\begin{pmatrix}a-\lambda&b\\c&d-\lambda\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=0\) 确定，如前所述，还差一个任意常数因子。观察一下就知道，解可以写成 \(\begin{pmatrix}b\\\lambda-a\end{pmatrix}\) 或 \(\begin{pmatrix}\lambda-d\\c\end{pmatrix}\)。事实上，这两个矢量彼此成比例的条件 \(b/(\lambda-a)=(\lambda-d)/c\) 恰好给出上面关于 \(\lambda\) 的二次方程。因此，可以把两个本征矢量取为</p>
+\[\vec\psi_+=\begin{pmatrix}b\\\lambda_+-a\end{pmatrix}=\begin{pmatrix}\lambda_+-d\\c\end{pmatrix}\quad\text{和}\quad\vec\psi_-=\begin{pmatrix}\lambda_--d\\c\end{pmatrix}=\begin{pmatrix}b\\\lambda_--a\end{pmatrix}\tag{73}\]
+<aside>译注　式（73）沿用原书等号，意为相差非零常数因子的本征矢量视为等同。应选取其中非零的表达式。</aside>
+<p>一定要弄清楚，本征矢量有两个，\(\vec\psi_+\) 对应 \(\lambda_+\)，\(\vec\psi_-\) 对应 \(\lambda_-\)。（往后省去本征矢量上方的箭头。）注意，两个本征矢量各自的整体归一化留给我们自己选。</p>
+<h2 id="sec27">厄米矩阵和实对称矩阵</h2>
+<p>这里 \(a,b,c,d\) 是四个复数，所以本征值 \(\lambda_\pm\) 一般是复数。现在注意，若 \(M\) 恰为厄米矩阵，即 \(M=M^\dagger=M^{*T}\)，也就是说，若 \(\begin{pmatrix}a&b\\c&d\end{pmatrix}=\begin{pmatrix}a^*&c^*\\b^*&d^*\end{pmatrix}\)，从而 \(a,d\) 是实数，\(c=b^*\)，那么 \(\lambda_\pm=\frac12[(a+d)\pm\sqrt{(a-d)^2+4|b|^2}]\)。本征值保证是实数！不过请注意，式（73）的本征矢量仍是复的。</p>
+<p>弄懂了二阶情形，就很容易对一般的 \(n\) 阶情形证明同一定理。由于 \(n\) 次多项式方程一般有 \(n\) 个解，我们用指标 \(a=1,\ldots,n\) 标记本征值 \(\lambda_a\) 和相应的本征矢量 \(\psi_a\)。它们满足本征值方程</p>
+\[M\psi_a=\lambda_a\psi_a\tag{74}\]
+<p>对本征值方程取厄米共轭，得到 \(\psi_a^\dagger M^\dagger=\psi_a^\dagger\lambda_a^*\)，再右乘 \(\psi_b\)，就有 \(\psi_a^\dagger M^\dagger\psi_b=\lambda_a^*\psi_a^\dagger\psi_b\)。另一方面，给本征值方程左乘 \(\psi_b^\dagger\)，得到 \(\psi_b^\dagger M\psi_a=\lambda_a\psi_b^\dagger\psi_a\)。</p>
+<p>一般说来，到此为止了。两个方程，一个含 \(M\)，另一个含 \(M^\dagger\)。现在假设 \(M\) 是厄米的，\(M=M^\dagger\)。把两个方程中第一个的指标 \(a\leftrightarrow b\) 互换，再相减，得到 \(0=(\lambda_a-\lambda_b^*)\psi_b^\dagger\psi_a\)。</p>
+<!--p22-->
+<p>令 \(a=b\)，于是 \(\lambda_a=\lambda_a^*\)，这意味着 \(\lambda_a\) 是实数（和二阶情形一致）。厄米矩阵的本征值全是实数。</p>
+<p>取 \(a\ne b\)。一般而言，\(\lambda_a\ne\lambda_b\)，于是断定 \(\psi_b^\dagger\psi_a=0\)。厄米矩阵的不同本征矢量在复内积下正交。（若由于某种原因 \(\lambda_a=\lambda_b\)，就出现了量子力学里所谓的简并。见<a href="iii-1.html">第 III.1 章</a>。）</p>
+<p>已经提过，实对称矩阵只是厄米矩阵的一个特例。注意，实对称矩阵不但本征值为实数，本征矢量也可取为实矢量。二阶情形一目了然。请对一般情形加以证明。</p>
+<p>总之，厄米矩阵的本征值为实数，本征矢量彼此正交，即 \(a\ne b\) 时 \(\psi_b^\dagger\psi_a=0\)。这条定理对后面的发展很重要。既然 \(\psi_a^\dagger\psi_a=\sum_{i=1}^n(\psi_a)_i^*(\psi_a)_i\) 当然不为零（对 \(\psi_a\ne0\) 而言），我们总能把本征矢量归一化，令 \(\psi_a\to\psi_a/(\psi_a^\dagger\psi_a)^{1/2}\)，使得 \(\psi_a^\dagger\psi_a=1\)。于是，</p>
+\[H=H^\dagger\quad\Rightarrow\quad\lambda_a=\lambda_a^*\quad\text{且}\quad\psi_a^\dagger\psi_b=\delta_{ab}\tag{75}\]
+<p>有的读者也许知道，本征值和本征矢量的概念在量子力学中居于核心地位。特别是，物理上的可观测量用厄米算符表示，宽泛地说，就是用厄米矩阵表示。量子力学假定它们的本征值是可以测量的量。比如，哈密顿量是厄米的，它的本征值就是量子系统的能级。因此，厄米矩阵的本征值为实数这条定理，对量子力学至关重要。仍请参阅<a href="iii-1.html">第 III.1 章</a>。</p>
+<h2 id="sec28">复矢量空间中的标量积</h2>
+<p>最初在日常的欧几里得空间学习矢量时，我们就明白，标量积 \(\vec v\cdot\vec w=v^Tw=\sum_{i=1}^nv_iw_i\) 能告诉我们矢量的长度和彼此间的夹角。对于复矢量，式（75）的定理提示我们，标量积的自然推广既要取转置也要取复共轭，也就是取厄米共轭。两个复矢量 \(\phi,\psi\) 的标量积定义为 \(\phi^\dagger\psi=\phi^{*T}\psi=\sum_{i=1}^n\phi_i^*\psi_i\)。这样，非零复矢量的长度平方 \(\psi^\dagger\psi\) 显然是正实数。</p>
+<h2 id="sec29">一种有用的记法</h2>
+<p>现在引入一种在物理学好几个领域都很常用的记法。迄今为止，矢量和矩阵带的指标都写成下标。我唯一的理由是，初学者一上来就看见上标，大概会有点晕。不管怎样，现在我颁令，复矢量一律带上指标，写成 \(\psi^i\)。接下来，对每个带上指标的矢量 \(\phi^i\)，引入一个带下指标的矢量，定义为</p>
+<!--p23-->
+\[\phi_i\equiv\phi^{i*}\tag{76}\]
+<p>确切地说，右边是 \((\phi^i)^*\)，即 \(\phi^i\) 的复共轭。</p>
+<p>往最浅处想，你可以把这看成偷懒的小把戏，只为省得写复共轭符号 \(*\)。不过，这么一来，两个复矢量的标量积就写成了</p>
+\[\phi^\dagger\psi=\phi_i\psi^i\tag{77}\]
+<p>右边是 \(\sum_i\phi_i\psi^i=\sum_i\phi^{i*}\psi^i\) 的简写。</p>
+<p>现在可以给爱因斯坦重复指标求和约定再添一条规矩。一个上指标必须和一个下指标配对求和。我们决不让两个上指标配对求和，也决不让两个下指标配对求和。照这个规矩，矩阵 \(M\) 就得写成 \(M^i{}_j\)，这样矢量 \(M\psi\) 就由 \((M\psi)^i=M^i{}_j\psi^j\) 给出。于是，从某种意义上说，上指标是行指标，下指标是列指标。这与下面的事实吻合。在标量积（77）\(\phi^\dagger\psi=\phi_i\psi^i\) 中，矢量 \(\phi^\dagger\) 是行矢量，即一个 \(1\times n\) 矩形矩阵，下指标标记那 \(n\) 个不同的列。</p>
+<h2 id="sec30">矩阵的对角化</h2>
+<p>现在可以说明怎样把一般的 \(n\times n\) 矩阵 \(M\)（未必厄米）对角化。把 \(M\) 的 \(n\) 个本征值和本征矢量分别记作 \(\lambda_a\) 和 \(\psi_a\)，\(a=1,\ldots,n\)。定义 \(n\times n\) 矩阵</p>
+\[S=(\psi_1,\psi_2,\ldots,\psi_n)\tag{78}\]
+<p>也就是说，\(S\) 的第 \(a\) 列就是 \(\psi_a\)。（式（17）已引入这种记法，不过如今我们老练多了，箭头和小括号都省掉。）例如，对前面那个二阶矩阵，\(S=(\psi_+,\psi_-)\)，其中 \(\psi_\pm\) 由式（73）给出。</p>
+<p>把 \(n\times n\) 矩阵 \(S\) 的逆写成</p>
+\[S^{-1}=\begin{pmatrix}\phi_1\\\phi_2\\\vdots\\\phi_n\end{pmatrix}\tag{79}\]
+<p>这里每个 \(\phi_a\) 都应看成行矢量。\(S^{-1}S=I\) 意味着 \(\phi_a\psi_b=\delta_{ab}\)，即行矢量 \(\phi_a\) 和列矢量 \(\psi_b\) 彼此满足正交归一关系。</p>
+<p>用这种记法可见，\(M\) 和 \(S\) 的乘积为</p>
+\[MS=(M\psi_1,M\psi_2,\ldots,M\psi_n)=(\lambda_1\psi_1,\lambda_2\psi_2,\ldots,\lambda_n\psi_n)\tag{80}\]
+<!--p24-->
+<p>\(S\) 的第 \(a\) 列乘上了数 \(\lambda_a\)。左乘 \(S^{-1}\) 得</p>
+\[S^{-1}MS=\begin{pmatrix}\lambda_1&0&0&\cdots&0\\0&\lambda_2&0&\cdots&0\\0&0&\lambda_3&\cdots&0\\0&0&0&\ddots&\vdots\\0&0&0&\cdots&\lambda_n\end{pmatrix}\equiv\operatorname{diag}\{\lambda_1,\lambda_2,\ldots,\lambda_n\}=\Lambda\tag{81}\]
+<p>（这里引入的记法 \(\operatorname{diag}\{\ldots\}\) 不言自明，显然很有用。）</p>
+<p>给定 \(M\)，\(S^{-1}MS\) 定义了用 \(S\) 对 \(M\) 所作的相似变换。这里，用式（78）特定的 \(S\) 作相似变换，已经把 \(M\) 变成对角矩阵，对角线上排着 \(M\) 的本征值。凭直觉想，这再合理不过了。相似变换中的 \(S\) 把标准基矢量 \(\begin{pmatrix}1\\0\\\vdots\\0\end{pmatrix}\)、\(\begin{pmatrix}0\\1\\\vdots\\0\end{pmatrix}\) 等变成各个本征矢量 \(\psi_a\)。在这些 \(\psi_a\) 组成的基底中，矩阵 \(M\) 把每个基矢量都伸缩一个因子 \(\lambda_a\)。随后，矩阵 \(S^{-1}\) 又把本征矢量 \(\psi_a\) 变回标准基矢量。因此，\(S^{-1}MS\) 的总效果就由矩阵 \(\Lambda\) 简单地描述了。</p>
+<p>还要注意，本征矢量 \(\psi_a\) 无须归一化。</p>
+<p>偶尔稍微严谨一点，的确有好处。不妨问问，有没有无法对角化的矩阵？往下读之前，试试能否举出一个例子。（提示，试几个简单的二阶矩阵。）仔细检查这里给出的构造，找找暗藏的假设。果然，我们不知不觉中假定了 \(S\) 有逆。这一般成立，不过对某些例外的 \(M\)，\(S\) 的行列式可能为零。习题 9 会进一步探讨这一点。</p>
+<h2 id="sec31">厄米矩阵的对角化</h2>
+<p>上面讨论的是一般的 \(M\)。如果 \(M\) 是厄米矩阵，就可以说得更多。由先前的讨论可知，本征值 \(\lambda_a\) 是实数，本征矢量正交，即当 \(a\ne b\) 时，\(\psi_a^\dagger\psi_b=0\)。</p>
+<p>给上一节的 \(S\) 起个新名字，\(U=(\psi_1,\psi_2,\ldots,\psi_n)\)。把本征矢量归一化，就能写成 \(\psi_a^\dagger\psi_b=\delta_{ab}\)，也就是说 \(\phi_a=\psi_a^\dagger\)。换句话说，\(S^{-1}=\begin{pmatrix}\psi_1^\dagger\\\psi_2^\dagger\\\vdots\\\psi_n^\dagger\end{pmatrix}\)，即 \(U^\dagger\)。恒等式 \(S^{-1}S=I\) 变成</p>
+\[U^\dagger U=I\tag{82}\]
+<p>满足式（82）的矩阵 \(U\) 称为幺正矩阵。</p>
+<p>为以后使用，顺便提一下，满足条件</p>
+\[O^TO=I\tag{83}\]
+<!--p25-->
+<p>的实矩阵 \(O\) 称为正交矩阵。若 \(U\) 恰好是实的，条件（82）就化为（83）。换句话说，实幺正矩阵是正交矩阵。</p>
+<p>现在重复上一节的论证，\(MU=(\lambda_1\psi_1,\lambda_2\psi_2,\ldots,\lambda_n\psi_n)\)，且 \(U^\dagger MU=\Lambda\equiv\operatorname{diag}\{\lambda_1,\lambda_2,\ldots,\lambda_n\}\)。加上 \(M\) 为厄米矩阵这一条件，就多得到了两条信息，\(\Lambda\) 是实的，\(U\) 是幺正的。</p>
+<p>我们又得到一条以后会常用的重要定理。若 \(M\) 是厄米矩阵，就能通过幺正变换把它对角化。也就是说，对厄米矩阵 \(M\)，存在幺正矩阵 \(U\)，使得</p>
+\[U^\dagger MU=\Lambda\tag{84}\]
+<p>为实对角矩阵。</p>
+<p>当 \(M\) 为实对称矩阵时，又有一个特例。前面学过，它的本征值是实数，本征矢量也可以取实矢量。这意味着 \(U\) 既是幺正矩阵，又是正交矩阵。为了强调这一点，给 \(U\) 起个新名字 \(O\)。对实对称矩阵 \(M\)，存在正交矩阵 \(O\)，使得</p>
+\[O^TMO=\Lambda\tag{85}\]
+<p>为实对角矩阵。</p>
+<p>应用前面式（22）关于迹的定理，得到</p>
+\[\operatorname{tr} S^{-1}MS=\operatorname{tr} SS^{-1}M=\operatorname{tr} M=\operatorname{tr}\Lambda=\sum_a\lambda_a\tag{86}\]
+<p>矩阵的迹就是它的本征值之和。特别地，若 \(M\) 为厄米矩阵，\(\operatorname{tr} U^\dagger MU=\operatorname{tr} M=\operatorname{tr}\Lambda\)。若 \(M\) 为实对称矩阵，\(\operatorname{tr} O^TMO=\operatorname{tr} M=\operatorname{tr}\Lambda\)。</p>
+<p>用先前讨论过的记法（见式（77）），矩阵 \(U^\dagger MU\) 写成</p>
+\[(U^\dagger MU)^i{}_j=(U^\dagger)^i{}_k M^k{}_l U^l{}_j\tag{87}\]
+<p>讨论复矩阵、厄米矩阵和幺正矩阵时，这种带上下指标的记法会极为有用，例如在<a href="ii-2.html">第 II.2 章</a>就会看到。讨论实矩阵和正交矩阵时，仍可以把所有指标都写成下标。</p>
+<h2 id="sec32">同时对角化</h2>
+<p>给定两个矩阵 \(A,B\)，假设我们设法把 \(A\) 对角化了。也就是说，找到一个矩阵 \(S\)，使 \(A^d=S^{-1}AS\) 为对角矩阵。在新基底下，\(B\) 没有理由也成为对角矩阵。不过，若 \(A\) 和 \(B\) 对易，事情就会如此。</p>
+<p>首先，对任意两个 \(n\times n\) 矩阵 \(M,N\)，定义对易子 \([M,N]\equiv MN-NM\)。因此，若 \(A,B\) 对易，就有 \([A,B]=0\)。</p>
+<!--p26-->
+<p>为证明上述论断，对等于零的对易子作相似变换，</p>
+\[\begin{aligned}0&=S^{-1}[A,B]S=S^{-1}ABS-S^{-1}BAS\\&=S^{-1}ASS^{-1}BS-S^{-1}BSS^{-1}AS\\&=A^dB^d-B^dA^d=[A^d,B^d]\end{aligned}\tag{88}\]
+<p>在第四个等号处，我们只是定义了 \(B^d\equiv S^{-1}BS\)。不过，上面的等式实际上告诉我们，\(B^d\) 是对角矩阵。只要把这个矩阵方程的 \(ij\) 元写出来，</p>
+\[0=(A^dB^d)_{ij}-(B^dA^d)_{ij}=\sum_k A^d_{ik}B^d_{kj}-\sum_k B^d_{ik}A^d_{kj}=(A^d_{ii}-A^d_{jj})B^d_{ij}\tag{89}\]
+<p>因此，对 \(i\ne j\)，若 \(A^d_{ii}\ne A^d_{jj}\)，非对角元就有 \(B^d_{ij}=0\)。换句话说，\(B^d\) 是对角矩阵。</p>
+<p>万一对某个特定的 \(i,j\) 有 \(A^d_{ii}=A^d_{jj}\) 呢？为方便叙述，重新给行列编号，让 \(i=1,j=2\)，并记 \(a=A^d_{11}=A^d_{22}\)。于是 \(A^d\) 的西北角正比于二阶单位矩阵 \(I_2\)，</p>
+\[A^d=\begin{pmatrix}aI_2&0&0&0&0\\0&A^d_{33}&0&0&0\\0&0&A^d_{44}&0&0\\0&0&0&\ddots&0\\0&0&0&0&\ddots\end{pmatrix}\tag{90}\]
+<p>假定 \(A^d\) 的对角元中只有 \(A^d_{11}\) 和 \(A^d_{22}\) 这一对相等，就可断定，除了西北角的 \(2\times2\) 分块以外，\(B^d\) 已呈对角形式。现在只消盯住这个二阶矩阵，通过相似变换把它对角化。由于 \(A^d\) 在这一角正比于单位矩阵，在这次相似变换下保持不变。</p>
+<p>到此，你就能把这个论证推广到 \(A^d\) 有三个相等对角元的情形，依此类推。</p>
+<p>两个矩阵若对易，就能同时对角化。这条重要定理在本书中会反复用到，值得再说一遍。若 \([A,B]=0\)，且对某个 \(S\)，\(A^d=S^{-1}AS\) 是对角矩阵，则用同一个 \(S\) 得到的 \(B^d=S^{-1}BS\) 也是对角矩阵。</p>
+<aside>译注　这里假定两个矩阵各自都可对角化。若 \(A\) 有简并本征值，须按上文在简并子空间内进一步选基，才能得到同时将两者对角化的 \(S\)。任意将 \(A\) 对角化的 \(S\) 未必都行。</aside>
+<h2 id="sec33">数一数分量</h2>
+<p>来数一数各种矩阵的独立分量。一个 \(n\times n\) 复矩阵 \(M\) 有 \(n^2\) 个复分量，即 \(2n^2\) 个实分量。厄米性条件（69）实际上相当于 \(n+2\cdot\frac12n(n-1)=n^2\) 个实条件，因为对角元必须是实数，而对角线下方的元素由对角线上方的元素决定。由此可见，厄米矩阵 \(H\) 有 \(2n^2-n^2=n^2\) 个实分量。特别地，一般的厄米矩阵在 \(n=2\) 时有四个实分量，在 \(n=3\) 时有九个实分量。</p>
+<!--p27-->
+<p>同样，幺正条件（82）相当于 \(n^2\) 个实条件。因此，\(n\times n\) 幺正矩阵 \(U\) 也有 \(n^2\) 个实分量。</p>
+<p>第 IV.4 章我们将会看到，一般的幺正矩阵 \(U\) 总能用一个厄米矩阵 \(H\) 来指定。这句话的确和这里数出来的结果一致。</p>
+<h2 id="sec34">矩阵的函数</h2>
+<p>给定一个由幂级数定义的函数 \(f(x)=\sum_{k=0}^\infty a_kx^k\)，对某个矩阵 \(M\)，我们可以用幂级数 \(f(M)=\sum_{k=0}^\infty a_kM^k\) 定义 \(f(M)\)。例如，定义 \(e^M\equiv\sum_{k=0}^\infty M^k/k!\)。既然知道矩阵怎样相乘、相加，这个级数就完全说得通。（当然，给定的级数收不收敛是另一回事。）不过，在使用各种恒等式时必须小心，有的能推广，有的未必能。比如，对实数 \(a\)，有恒等式 \(e^ae^a=e^{2a}\)，它可以把二项式定理应用于两个级数的乘积（这里是一个级数的平方）来证明。这个恒等式立刻就能推广，于是 \(e^Me^M=e^{2M}\)。可是，若两个矩阵 \(M_1\) 和 \(M_2\) 不对易，一般就有 \(e^{M_1}e^{M_2}\ne e^{M_1+M_2}\)。</p>
+<p>设 \(M\) 可以对角化，从而 \(M=S^{-1}\Lambda S\)，其中 \(\Lambda=\operatorname{diag}\{\lambda_1,\lambda_2,\ldots,\lambda_N\}\) 为对角矩阵。由于 \(M^k=(S^{-1}\Lambda S)\cdots(S^{-1}\Lambda S)=S^{-1}\Lambda^kS\)，有</p>
+\[f(M)=\sum_{k=0}^\infty a_kS^{-1}\Lambda^kS=S^{-1}f(\Lambda)S\tag{91}\]
+<p>而 \(\Lambda\) 是对角矩阵，\(\Lambda^k\) 容易算得，\(\Lambda^k=\operatorname{diag}\{\lambda_1^k,\lambda_2^k,\ldots,\lambda_N^k\}\)，所以 \(f(\Lambda)\) 就是以 \(f(\lambda_j)\) 为对角元的对角矩阵。矩阵一旦对角化，它的函数就好算了。</p>
+<p>还要注意，</p>
+\[\operatorname{tr} f(M)=\operatorname{tr} S^{-1}f(\Lambda)S=\operatorname{tr} f(\Lambda)\tag{92}\]
+<p>函数 \(f(x)\) 不一定非得在 \(x=0\) 附近作泰勒展开。比如，为了定义矩阵的对数 \(\log M\)，可以用级数 \(\log x=\log(1-(1-x))=-\sum_{n=1}^\infty\frac1n(1-x)^n\)。</p>
+<p>特别地，我们知道了</p>
+\[\operatorname{tr}\log M=\operatorname{tr}\log\Lambda=\sum_a\log\lambda_a=\log\prod_a\lambda_a\tag{93}\]
+<h2 id="sec35">再谈行列式</h2>
+<p>要继续往前走，得证明一条关于行列式的定理，</p>
+\[\det AB=\det A\det B\tag{94}\]
+<p>乘积的行列式等于各行列式的乘积。</p>
+<!--p28-->
+<p>为证明这一点，得回头看看先前计算行列式时和习题中讨论过的初等行、列变换。请翻回式（61）前后的讨论。把实现初等行、列变换的矩阵一概记为 \(E\)。（这些 \(E\) 有时叫作初等矩阵。）我们需要一系列“小”引理，留给你验证。</p>
+<p><strong>引理 1　</strong>一个 \(E\) 的逆是另一个 \(E\)。例如，\(E=\begin{pmatrix}1&0\\s&1\end{pmatrix}\) 的逆为 \(E=\begin{pmatrix}1&0\\-s&1\end{pmatrix}\)。</p>
+<p><strong>引理 2　</strong>有 \(\det EM=\det E\det M\)。例如，把一行乘以 \(s\) 所对应的 \(E\)，其行列式等于 \(s\)，而 \(EM\) 的行列式的确等于 \(M\) 的行列式乘以 \(s\)。同样，对相应的列变换，有 \(\det ME=\det E\det M\)。</p>
+<p><strong>引理 3　</strong>正如讨论式（61）时所示，任何矩阵 \(M\) 都能用各种初等变换化为对角矩阵 \(D\)，于是 \(D=EE\cdots EME\cdots E\)。这种示意记法应该很清楚，各个 \(E\) 泛指初等矩阵。但由引理 1，这就意味着 \(M=EE\cdots EDE\cdots E\)。</p>
+<p><strong>引理 4　</strong>引理 3 中的 \(D\) 本身就有 \(E\) 的形式（也就是说，当它去乘一个矩阵，比如说从右边乘，就把那个矩阵的每一列各乘以自己的一个对角元）。换句话说，任何矩阵都可写成</p>
+\[M=EEE\cdots E\tag{95}\]
+<p>于是反复应用引理 2，\(\det M=\det E\det(EE\cdots E)\) 就是若干个 \(\det E\) 的乘积。按照构造，允许使用的 \(E\) 满足 \(\det E\ne0\)（也就是说，在得到式（95）的途中不许把一行乘以 0）。有个例外，不过很简单。若 \(D\) 的对角元中有零，\(D\) 就没有 \(E\) 的形式，此时 \(\det M=\det D=0\)。</p>
+<p>现在可以证明定理了。令 \(C=AB\)，写成 \(C=EE\cdots EB\)。于是，反复应用这些引理，得到 \(\det C=\det E\det E\cdots\det(EB)=\det E\det E\cdots\det E\det B=\det(E\cdots)\det B=\det A\det B\)。定理得证。</p>
+<p>在式（94）中取 \(B=A^{-1}\)，得到</p>
+\[\det A^{-1}=(\det A)^{-1}\tag{96}\]
+<p>更一般地，反复取 \(B=A\)，得到</p>
+\[\det A^n=(\det A)^n\tag{97}\]
+<p>整数 \(n\) 可正可负。</p>
+<p>这里还有个巧妙的直观论证。按行列式的定义，\(\det AB\) 是对 \(A\) 和 \(B\) 的矩阵元做各种算术运算得到的初等代数式。把它看成 \(B\) 的矩阵元的多项式。假设 \(\det B=0\)，那么存在非零矢量 \(\vec v\) 使 \(B\vec v=0\)。因而 \(AB\vec v=0\)，于是 \(\det AB=0\)。换句话说，不论 \(A\) 是什么，只要 \(\det B\) 为零，\(\det AB\) 就为零。因此，\(\det B\) 必是 \(\det AB\) 的一个因子，即对某个 \(\rho\) 有 \(\det AB=\rho\det B\)。</p>
+<!--p29-->
+<p>不过，由式（59）和（20），有 \(\det AB=\det(AB)^T=\det B^TA^T\)，所以照同样的论证，对某个 \(\phi\) 有 \(\det AB=\phi\det A^T=\phi\det A\)。由此得出 \(\det AB=\det A\det B\)。矩阵 \(A\) 和 \(B\) 权利平等。</p>
+<h2 id="sec36">关于矩阵行列式的一条有用的恒等式</h2>
+<p>上一节的定理意味着 \(\det S^{-1}MS=\det S^{-1}(MS)=\det(MS)S^{-1}=\det MSS^{-1}=\det M\)。所以，若 \(M\) 可对角化，就有 \(\det M=\det\Lambda=\prod_{a=1}^n\lambda_a\)。矩阵的行列式等于它的本征值的乘积。</p>
+<p>于是由式（93）得到一条有用的恒等式，</p>
+\[\det M=e^{\operatorname{tr}\log M}\tag{98}\]
+<p>等价的写法是 \(\log\det M=\operatorname{tr}\log M\)。</p>
+<p>注意，仿效牛顿和莱布尼茨，对式（98）取变分，得到</p>
+\[\delta\det M=e^{\operatorname{tr}\log M}\operatorname{tr}\,\delta(\log M)=(\det M)\operatorname{tr} M^{-1}\delta M=(\det M)\sum_{ij}(M^{-1})_{ij}\delta M_{ji}\tag{99}\]
+<p>这就相当于给出了求逆矩阵 \(M^{-1}\) 的 \(ij\) 元的公式，当然与克拉默公式一致。</p>
+<h2 id="sec37">矩阵的直积</h2>
+<p>给定 \(n\times n\) 矩阵 \(C_{ab}\)（\(a,b=1,\ldots,n\)）和 \(\nu\times\nu\) 矩阵 \(\Gamma_{\alpha\beta}\)（\(\alpha,\beta=1,\ldots,\nu\)），定义直积 \(M=C\otimes\Gamma\) 为下式给出的 \(n\nu\times n\nu\) 矩阵，</p>
+\[M_{a\alpha,\,b\beta}=C_{ab}\Gamma_{\alpha\beta}\tag{100}\]
+<p>（把 \(M\) 的两个指标看成 \(a\alpha\) 和 \(b\beta\)，符号 \(a\alpha\) 和 \(b\beta\) 各取遍 \(n\nu\) 个值。）例如，给定二阶矩阵 \(\tau=\begin{pmatrix}0&-i\\i&0\end{pmatrix}\) 和某个 \(n\) 阶矩阵 \(C\)，则 \(M=C\otimes\tau\) 是 \(2n\times2n\) 矩阵 \(\begin{pmatrix}0&-iC\\iC&0\end{pmatrix}\)。</p>
+<p>由于 \(M_{a\alpha,b\beta}M'_{b\beta,c\gamma}=C_{ab}\Gamma_{\alpha\beta}C'_{bc}\Gamma'_{\beta\gamma}=(C_{ab}C'_{bc})(\Gamma_{\alpha\beta}\Gamma'_{\beta\gamma})\)，两个直积矩阵相乘特别容易，</p>
+\[MM'=(C\otimes\Gamma)(C'\otimes\Gamma')=(CC'\otimes\Gamma\Gamma')\tag{101}\]
+<p>直积是用小矩阵构造大矩阵的一种方便办法。我们将在第 II.1、IV.8 和 VII.1 章用到直积记法。</p>
+<h2 id="sec38">狄拉克的左矢和右矢记法</h2>
+<p>现在介绍狄拉克的左矢和右矢记法。说也奇怪，偶尔会有几个学生觉得这种优雅又极其实用的记法难懂。也许一沾上物理学中一个令人肃然起敬的大名，就让人联想到什么高深莫测的东西，比如狄拉克方程* 或狄拉克单极子。</p>
+<!--p30-->
+<p>可老天爷啊，这只是一种极其讨人喜欢的记法。让我用能想象到的最通俗的方式来解释。</p>
+<p>要讨巧地解释左矢和右矢，可以借用一句俗话，“尾巴摇狗”。我们留下尾巴，把狗扔掉。我已经把本征矢量写成了 \(\psi_a\)，\(a=1,\ldots,n\)。这里 \(a\) 是本征矢量的标号，告诉我们说的是哪个本征矢量。注意，我们省略了指明 \(\psi_a\) 各分量的指标。若要说得具体，就把 \(\psi_a\) 的第 \(j\) 个分量写作 \(\psi_a^j\)。常常省略 \(j\) 的一个原因是，\(\psi_a^j\) 的具体数值依赖于基底。我们的朋友也许用的是另一个基底，和我们的基底由相似变换 \(S\) 联系起来。于是，她的本征矢量的第 \(j\) 个分量 \(\psi'{}^j_a\)（为求一清二楚，不妨改用另一个希腊字母记作 \(\phi_a^j\)）就由 \(\psi'{}^j_a=\phi_a^j=S_{jl}\psi_a^l\) 给出。</p>
+<p>啰唆了这么多，你看出来了，符号 \(\psi_a^j\) 里最要紧的就是 \(a\)！尤其是字母 \(\psi\)，实在多余，比 \(j\) 还多余得多。要我说，它就是个挂 \(a\) 用的衣帽架。狄拉克天才的灵光一闪，说我们干脆把 \(\psi_a^j\) 写成 \(|a\rangle\) 好了，这就叫右矢（ket）。其共轭 \((\psi_a^j)^*\) 看成行矢量，写作 \(\langle a|\)，叫左矢（bra）。因此，取厄米共轭时，\(|a\rangle\leftrightarrow\langle a|\)。顺便说，bra 和 ket 这两个怪词是狄拉克把 bracket（括号，如 \(\langle\cdot\rangle\)）一词拆开来发明的。</p>
+<p>于是，标量积 \(\sum_j(\psi_a^j)^*\psi_a^j\) 写作 \(\langle a|a\rangle\)，若 \(\psi_a\) 已妥善归一化，它就等于 1。同样，\(\sum_j(\psi_b^j)^*\psi_a^j\) 写作 \(\langle b|a\rangle\)，正交归一性表示成</p>
+\[\langle b|a\rangle=\delta_{ba}\tag{102}\]
+<p>狄拉克记法有一大好处。我们觉得什么标号最能刻画那个右矢或左矢，就可以把什么标号放进 \(|\rangle\) 或 \(\langle|\) 里。例如，给定矩阵 \(M\)，可以把本征值为 \(\lambda\) 的本征矢量记作 \(|\lambda\rangle\)，即用 \(M|\lambda\rangle=\lambda|\lambda\rangle\) 定义 \(|\lambda\rangle\)。</p>
+<p>用狄拉克记法把先前证明过的那条关于厄米矩阵本征值的重要定理再证明一遍。对 \(M|\lambda\rangle=\lambda|\lambda\rangle\) 取厄米共轭，得到 \(\langle\lambda|M^\dagger=\langle\lambda|\lambda^*\)。再和 \(|\rho\rangle\) 缩并，得到 \(\langle\lambda|M^\dagger|\rho\rangle=\lambda^*\langle\lambda|\rho\rangle\)。另一方面，把 \(M|\rho\rangle=\rho|\rho\rangle\) 和 \(\langle\lambda|\) 缩并，给出 \(\langle\lambda|M|\rho\rangle=\rho\langle\lambda|\rho\rangle\)。若 \(M=M^\dagger\)，两式相减得到 \(0=(\lambda^*-\rho)\langle\lambda|\rho\rangle\)。这就意味着，取 \(\rho=\lambda\) 时（因而 \(\langle\lambda|\lambda\rangle\ne0\)），\(\lambda\) 是实数，而当 \(\lambda^*\ne\rho\) 时，\(\langle\lambda|\rho\rangle=0\)。</p>
+<p>当然，这个证明和先前的证明一模一样，不过省去了许多不必要的符号，比如 \(\psi,a,b\)，看起来清爽多了。</p>
+<p>狄拉克记法还有个好处，研究矩阵 \(M\) 时不必先选定具体的基底。设 \(|i\rangle\)，\(i=1,2,\ldots,n\) 构成一组正交归一的完备右矢，即 \(\sum_{i=1}^n|i\rangle\langle i|=I\)。我们常省掉求和号，写成 \(I=|i\rangle\langle i|\)。于是 \(M\) 在这个基底下的具体分量由 \(\langle i|M|j\rangle=M^i{}_j\) 给出。这样一来，换基底就很容易。设 \(|p\rangle\)，\(p=1,2,\ldots,n\) 构成另一组正交归一的完备右矢。</p>
+<aside>* 例如，见第 VII.3 章。</aside>
+<!--p31-->
+<p>于是 \(\langle p|M|q\rangle=\langle p|i\rangle\langle i|M|j\rangle\langle j|q\rangle\)。（我们只是插入了两次 \(I\)，省略了求和号。换句话说，这里的左边无非就是 \(\langle p|IMI|q\rangle\)。）这恰好是相似变换 \(M'{}^p{}_q=(S^{-1})^p{}_i M^i{}_j S^j{}_q\)，其中变换矩阵 \(S^j{}_q=\langle j|q\rangle\)。（注意，\((S^{-1})^p{}_i S^i{}_q=\langle p|i\rangle\langle i|q\rangle=\langle p|q\rangle=\delta^p{}_q\)。）狄拉克记法的好处看出来了，既省得费事在 \(M\) 上加撇号，也不用“浪费”一个字母 \(S\)。这些看起来也许是小事，不过用惯了这种记法，光是少了些杂七杂八的东西，就能让许多方程清楚多了。第 IV.2 章我们会用这种记法。</p>
+<p>结束这篇线性代数简短回顾时，我想说一句，达朗贝尔那番话的确很有法国味儿。尽管如此，我还是希望你同意他的话。</p>
+<p>头一回接触线性代数的读者，大可放心跳过下面的附录，至少眼下如此。</p>
+<h2 id="sec39">附录 1　极分解</h2>
+<p>任意矩阵 \(M\) 都可以写成 \(M=HU\)，其中 \(H\) 为厄米矩阵，\(U\) 为幺正矩阵。</p>
+<p>这推广了复数通常的极分解 \(z=re^{i\theta}\)。</p>
+<p>证明如下。矩阵 \(MM^\dagger\) 是厄米矩阵，本征值是实数。这些本征值非负，因为由 \(MM^\dagger|\lambda\rangle=\lambda|\lambda\rangle\) 可得 \(\lambda=\langle\lambda|MM^\dagger|\lambda\rangle=\langle\lambda|M|\rho\rangle\langle\rho|M^\dagger|\lambda\rangle=|\langle\lambda|M|\rho\rangle|^2\ge0\)。换句话说，存在幺正矩阵 \(V\) 和各元素非负的实对角矩阵 \(D^2\)，使得</p>
+\[MM^\dagger=VD^2V^\dagger=VDV^\dagger VDV^\dagger=(VDV^\dagger)(VDV^\dagger)=H^2\tag{103}\]
+<p>这里 \(H\equiv VDV^\dagger\) 是厄米矩阵。从某种意义上说，我们给 \(MM^\dagger\) 开了平方根。（注意，\(D\) 也可选为非负实对角矩阵。）定义矩阵 \(U=H^{-1}M\)，这里假定 \(H\) 没有零本征值，其余情形留给你处理。现在直接计算证明 \(U\) 是幺正的，\(UU^\dagger=H^{-1}MM^\dagger H^{-1}=H^{-1}H^2H^{-1}=I\)。定理得证。</p>
+<p>前面数过复矩阵、厄米矩阵和幺正矩阵的实分量，果然 \(2n^2=n^2+n^2\)。注意，这个分解是唯一的，不过并不特别吸引人。</p>
+<aside>译注　这里的唯一性指 \(M\) 可逆且选取正定的 \(H\) 时。若 \(M\) 奇异，幺正因子一般不唯一。</aside>
+<h2 id="sec40">附录 2　复矩阵和复对称矩阵</h2>
+<p>极分解定理（附录 1）有不少有用的应用，例如在粒子物理中。</p>
+<p>给定 \(n\times n\) 复矩阵 \(M\)，把它<sup>10</sup>写成极分解 \(M=HU=VDV^\dagger U\)。于是有</p>
+\[V^\dagger MW=D\tag{104}\]
+<p>这里 \(W=U^\dagger V\) 为幺正矩阵，\(D\) 为正实对角矩阵。用 \(\Psi\) 表示相位矩阵 \(\operatorname{diag}\{e^{i\psi_1},\ldots,e^{i\psi_n}\}\)，则 \(\Psi^\dagger D\Psi=D\)。于是，式（104）确定两个幺正矩阵 \(V,W\) 时，还留有 \(V\to V\Psi\) 和 \(W\to W\Psi\) 的自由。</p>
+<p>再设 \(M=M^T\) 是对称的。<sup>11</sup>把 \(V^\dagger MW=D\) 转置得到 \(W^TM^TV^*=W^TMV^*=D\)。现在比较 \(V^\dagger MW=D\) 和 \(W^TMV^*=D\)。</p>
+<p>你也许忍不住想断定 \(W=V^*\)，不过还得先处理一些相位自由度。还是令 \(\Phi^2\) 为任意相位矩阵（写成平方是为了后面方便）。</p>
+<p>在方程 \(W^TMV^*=D\) 中把 \(D\) 换成 \(D=\Phi^{*2}D\Phi^2\)，就断定 \(W=V^*\Phi^2\)。于是方程 \(V^\dagger MW=D\) 变成 \(\Phi^{*2}W^TMW=D\)。给这个方程左乘 \(\Phi\)，右乘 \(\Phi^*\)，得到 \(W'^TMW'=D\)，其中 \(W'=W\Phi^*\)。</p>
+<!--p32-->
+<p>去掉撇号，我们已经证明，对复对称矩阵 \(M\)，总存在幺正矩阵 \(W\)，使得</p>
+\[W^TMW=D\tag{105}\]
+<p>其中 \(D\) 为正实对角矩阵。注意，这里出现的是 \(W^T\)，可别看成 \(W^\dagger\)。</p>
+<aside>译注　一般情形下 \(D\) 的对角元为非负实数，奇异矩阵会有零对角元。上述只调整相位的论证适用于正且互异的奇异值，简并时还须在相应子空间内选基。</aside>
+<p>值得指出的是，一般说来，\(D\) 的对角元并非 \(M\) 的本征值，因为 \(\det(D-\lambda I)=\det(W^TMW-\lambda I)\ne\det(M-\lambda I)\)。不等号的缘由是 \(W\) 虽幺正，却未必正交。同理，\(\operatorname{tr} M\ne\operatorname{tr} D\)。</p>
+<h2 id="sec41">习题</h2>
+<ol>
+<li>设 \(E=\begin{pmatrix}0&1\\1&0\end{pmatrix}\)，\(M\) 为二阶矩阵。证明矩阵 \(EM\) 可由 \(M\) 互换第一、二行得到。</li>
+<li>设 \(E=\begin{pmatrix}s_1&0\\0&s_2\end{pmatrix}\)，\(M\) 为二阶矩阵。证明把 \(M\) 第一行各元素乘以 \(s_1\)，第二行各元素乘以 \(s_2\)，就得到矩阵 \(EM\)。</li>
+<li>设 \(E=\begin{pmatrix}1&0\\s&1\end{pmatrix}\)，\(M\) 为二阶矩阵。证明把 \(M\) 的第一行乘以 \(s\) 再加到第二行，就得到矩阵 \(EM\)。同样，对矩阵 \(E=\begin{pmatrix}1&s\\0&1\end{pmatrix}\)，把 \(M\) 的第二行乘以 \(s\) 再加到第一行就得到 \(EM\)。</li>
+<li>习题 1—3 实现的三种操作称为初等行变换。这里定义的各个 \(E\) 称为初等矩阵。怎样对任意二阶矩阵 \(M\) 实现相应的三种初等列变换？提示，给 \(M\) 右乘适当的 \(E\)。</li>
+<li>设 \(e=\begin{pmatrix}1&0&0\\0&0&1\\0&1&0\end{pmatrix}\)。证明给三阶矩阵 \(M\) 右乘 \(e\) 就互换了 \(M\) 中的两列，给 \(M\) 左乘 \(e\) 就互换了 \(M\) 中的两行。</li>
+<li>把初等行、列变换推广到 \(n\times n\) 矩阵。</li>
+<li>设 \(c=\begin{pmatrix}0&0&1\\1&0&0\\0&1&0\end{pmatrix}\)，\(d\) 为三阶对角矩阵。证明相似变换 \(c^{-1}dc\) 对 \(d\) 的对角元作循环置换。</li>
+<li>证明若 \(n\) 为奇数，\(n\) 阶反对称矩阵的行列式为零。</li>
+<li>将矩阵 \(M=\begin{pmatrix}a&1\\0&b\end{pmatrix}\) 对角化。证明若 \(a=b\)，则 \(M\) 不可对角化。</li>
+<li>把可对角化矩阵 \(M\) 的本征值满足的多项式方程写成 \(\lambda^n+\sum_{k=1}^nc_k\lambda^{n-k}=0\)。证明矩阵 \(M\) 满足方程 \(M^n+\sum_{k=1}^nc_kM^{n-k}=0\)。</li>
+<li>直接计算证明，当 \(a,b,c\) 为实数时，无迹矩阵 \(M=\begin{pmatrix}c&a-b\\a+b&-c\end{pmatrix}\) 的本征值具有 \(\lambda=\pm w\) 的形式，其中 \(w\) 为实数或纯虚数。证明 \(b=0\) 时，本征值为实数。说出这一结果验证了哪条定理。</li>
+<li>让习题 11 中的矩阵取复数值。求它的本征值。什么情况下本征值变为实数？</li>
+<!--p33-->
+<li>十九世纪关于矩阵的定理当然有不少。给定 \(m\times n\) 矩阵 \(A\) 和 \(n\times m\) 矩阵 \(B\)，西尔维斯特定理说 \(\det(I_m+AB)=\det(I_n+BA)\)。请对 \(A,B\) 都是可逆方阵的情形证明此定理。</li>
+<li>证明 \((M^{-1})^T=(M^T)^{-1}\) 和 \((M^{-1})^*=(M^*)^{-1}\)。由此有 \((M^{-1})^\dagger=(M^\dagger)^{-1}\)。</li>
+<li>由 \(M_{ij}=x_j^{i-1}\) 定义的 \(n\) 阶矩阵 \(M\) 在随机矩阵理论等领域起着重要作用。证明 \(\det M\)，即所谓的范德蒙德行列式，等于 \(\prod_{i< j}(x_i-x_j)\)（至多相差一个整体正负号）。提示，写出 \(n=2,3\) 时的 \(M\)，看看是怎么回事。</li>
+<li>设三角形三个顶点的笛卡儿坐标分别为 \((x_i,y_i)\)，\(i=1,2,3\)。证明三角形的面积由下式给出，
+\[\text{三角形面积}=\frac12\det\begin{pmatrix}x_1&x_2&x_3\\y_1&y_2&y_3\\1&1&1\end{pmatrix}\]
+<p>有趣的是，这个表达式是射影几何概念的开端，并在理论物理近来的发展中起着关键作用（例如，见 Henriette Elvang 和 Yu-tin Huang 所著《规范理论与引力中的散射振幅》（Scattering Amplitudes in Gauge Theory and Gravity），第 203 页）。</p>
+<aside>译注　原式给出有向面积。若顶点顺序任意，求通常的面积须取绝对值。</aside>
+</li>
+</ol>
+<h2 id="sec42">注释</h2>
+<ol>
+<li>菲利普·罗斯讲过一个作家的故事，那人每天午饭前写一句话，午饭后再把这句话倒过来。见《Fearful》，第 97 页。</li>
+<li>这里体现了法国高级烹饪的一条基本原则，默里·盖尔曼使它在粒子物理学界流行起来。见《Fearful》，第 178 页。矩阵相当于野鸡，矢量相当于小牛肉。</li>
+<li>\(M_{31}=g,M_{23}=f\)。</li>
+<li>假定你能拿朋友给出的答案，或能做矩阵乘法的计算机程序给出的答案，来核对自己的答案。</li>
+<li>见《爱因斯坦引力论精要》（Einstein Gravity in a Nutshell），第 46 页，尤其是脚注。</li>
+<li>关于把问题化成以前解过的问题，也有一个工程师、物理学家和数学家的著名笑话。不过，这回笑话拿不食人间烟火的数学家开涮，倒让讲求实际的工程师占了上风。</li>
+<li>我们暗中假定了这里讨论的矩阵的元素是实数或复数，乘法可交换。因此，对元素为四元数的矩阵，线性代数的一些标准定理并不成立。用术语说，实数或复数各自构成一个域，四元数却不构成域。</li>
+<li>加斯东·达布，《学术颂词与演说》（Éloges académiques et discours），巴黎，Hermann，1912 年，第 142 页。</li>
+<li>有些读者也许知道，继复数之后的下一个除代数是 W. R. 哈密顿发明的四元数。复数 \(a+bi\) 推广为四元数 \(a+bi+cj+dk\)，其中 \(a,b,c,d\) 是实数，并规定“四元数单位”满足 \(i^2=j^2=k^2=-1\)，以及 \(ij=-ji=k\)、\(jk=-kj=i\) 和 \(ki=-ik=j\)。注意，\((a-bi-cj-dk)(a+bi+cj+dk)=a^2+b^2+c^2+d^2\)，这让我们能做四元数除法。麻烦在于，四元数乘法不可交换（概念上须与矩阵乘法的不可交换性区别开来），因此，对元素为四元数的矩阵，我们证明过的许多定理都不成立。例如，矩阵 \(\begin{pmatrix}q_1&q_1\\q_2&q_2\end{pmatrix}\) 的行列式，按第一行作拉普拉斯展开就等于零，按第一列展开却未必为零。</li>
+<li>在粒子物理中，这里的 \(M\) 代表夸克或轻子的质量矩阵，这番讨论说明了怎样把这类质量矩阵对角化。见第 VII.4 章。</li>
+<li>中微子的马约拉纳质量矩阵就具有这种形式。见第 VII.4 章。</li>
+</ol>
+<div class="pager"><a href="book-5.html">← 序</a><a href="./">全书目录</a><a href="i-1.html">I.1 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>A Brief Review of Linear Algebra</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ const list=h.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

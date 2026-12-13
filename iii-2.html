@@ -1,0 +1,191 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>群论与简谐运动：零模 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="./">全书目录</a>　/　III.2</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">群论在量子力学中的作用比在经典力学中更重要</a><a href="#sec2">弹簧和质点组成的简谐系统</a><a href="#sec3">群论的威力</a><a href="#sec4">零模</a><a href="#sec5">三角形“分子”</a><a href="#sec6">习题</a><a href="#sec7">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>III.2</b>　 原书 168–175 页</div><h1>群论与简谐运动：零模</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<!--p1-->
+<h2 id="sec1">群论在量子力学中的作用比在经典力学中更重要</h2>
+<p>许多初学物理的学生没有意识到，从数学上说，量子力学可以说比经典力学简单。量子力学是线性的，经典力学却是非线性的。</p>
+<p>就拿单个粒子的 \(F=ma\) 来说，即 \(m\dfrac{d^2\vec x}{dt^2}=-\vec\nabla V(\vec x)\)。设 \(\vec x_1(t)\) 和 \(\vec x_2(t)\) 是两个解。取两个数 \(a_1,a_2\)，毫无道理说线性组合 \(\vec x(t)=a_1\vec x_1(t)+a_2\vec x_2(t)\) 也是解。譬如在中心力问题中，你可不能把两条椭圆轨道相加，得到另一条轨道。反过来，若 \(\psi_1(t)\) 和 \(\psi_2(t)\) 是薛定谔方程 \(i\hbar\dfrac{\partial}{\partial t}\psi=H\psi\) 的解，那么 \(\psi(t)=a_1\psi_1(t)+a_2\psi_2(t)\) 也是解。由此看来，在某种意义上，经典力学比量子力学难得多。<sup>∗</sup></p>
+<p>正如<a href="iii-1.html">第 III.1 章</a>所解释的，正是由于线性叠加原理，群论在量子力学中的作用才比在经典力学中重要得多。对于使 \(H\) 保持不变的那些对称变换，波函数给出了它们的一个表示。</p>
+<aside>∗ 当然，经典力学更容易领会，因为它更贴近我们的日常经验。我们甚至还可以说，谁也不懂量子力学，恰恰因为它离我们的日常经验和逻辑实在太远了。</aside>
+<h2 id="sec2">弹簧和质点组成的简谐系统</h2>
+<p>经典力学中有个例外，那就是力 \(\vec\nabla V(\vec x)\) 对 \(\vec x\) 呈线性的情形，也就是经典力学中大名鼎鼎的简谐振动。考虑一个典型的例子<sup>†</sup>，\(N\) 个质量相等的粒子由理想弹簧连在一起，在<!--p2-->\(D\) 维空间中运动。我们所要用的坐标，就是各粒子相对于平衡位置的位移。用 \(x_a^i\)（\(i=1,2,\ldots,D\)）表示第 \(a\) 个粒子（\(a=1,\ldots,N\)）的坐标。把各粒子共有的质量吸收到弹簧常数里，将牛顿定律写成如下形式<sup>∗</sup></p>
+\[\frac{d^2x_a^i}{dt^2}=-\sum_{b=1}^N\sum_{j=1}^D H^{ia,jb}x_b^j \tag{1}\]
+<aside>† 人们常用这个模型来研究分子振动。</aside>
+<aside>∗ 特别地，对于在一维空间中运动的单个粒子，我们就得到熟悉的 \(\dfrac{d^2x}{dt^2}=-Hx\)。</aside>
+<p>（这里我们又暂时搁置了重复指标求和约定。）这个方程组完全是线性的，因而解的线性组合也是解。</p>
+<p>具体说来，把坐标 \(x_a^i\) 集合成一个 \(DN\) 维矢量 \(x^A\)，\(A=1,2,\ldots,DN\)。令<sup>†</sup> \(x^A(t)=x^A\sin(\omega t+\phi)\)，就得到本征值方程（现在恢复重复指标求和约定）</p>
+\[H^{AB}x^B=\omega^2x^A \tag{2}\]
+<aside>† 这里的 \(\phi\) 是个无关紧要的相移。要是你熟悉用复数来处理振荡现象，那就更方便了，令 \(x^A(t)=x^Ae^{i\omega t}\) 即可。</aside>
+<p>大家都知道，式（2）与量子力学中的本征值问题有着相同的数学形式。其实，大家也都知道，包括声波在内的各类简谐运动（以式（2）为代表），曾给量子力学的创立，尤其是薛定谔方程的提出，带来过灵感。</p>
+<p>一般说来，实对称矩阵 \(H\) 有 \(DN\) 个本征值 \(\omega_\alpha^2\) 和相应的本征矢量 \(x_\alpha^A\)，其中 \(\alpha=1,2,\ldots,DN\)。给定 \(\alpha\)，矢量 \(x_\alpha^A\) 就描述了第 \(\alpha\) 个本征模，也叫简谐振动模式，其本征频率的平方为 \(\omega_\alpha^2\)。</p>
+<p>举两个例子，这一切就都清楚了。</p>
+<h2 id="sec3">群论的威力</h2>
+<p>即使在比较简单的情形下，要把 \(DN\times DN\) 矩阵 \(H^{AB}\) 写出来也可能相当麻烦（见<a href="iii-3.html">第 III.3 章</a>附录），写出来了还叫人不忍卒睹。可是，假如弹簧和质点组成的系统，也就是这个“分子”，具有某种对称性，\(H\) 就会在某个变换群下保持不变。群论的惊人威力这时就显现出来了。只需一张特征标表，再加上一点物理直觉，我们往往连 \(H\) 都不必写出来，就能弄清楚有哪些简谐振动模式。运气好的话，甚至还能知道不少有关本征频率的事。</p>
+<p>先来勾勒一下这里要用的方法，说到底就是应用舒尔引理及其推论。对称变换作用于各质点，就给出了对称群 \(G\) 的一个 \(DN\) 维表示 \(D(g)\)。既然知道坐标 \(x_a^i\) 在变换 \(g\) 下如何变化，原则上就很容易写出 \(D(g)\)，尽管实际动手时还得费些琐碎的工夫。好在我们已经学过，往往只要知道表示的特征标就够了。一旦知道特征标，<!--p3-->我们就知道 \(D(g)\) 如何分解成 \(G\) 的不可约表示，情形如式（II.2.7）所示。为了方便大家，我把它再抄一遍：</p>
+\[D(g)=\begin{pmatrix}\ddots&0&0&0&0\\0&D^{(r)}(g)&0&0&0\\0&0&\ddots&0&0\\0&0&0&D^{(s)}(g)&0\\0&0&0&0&\ddots\end{pmatrix}\qquad \forall\,g\in G \tag{3}\]
+<p>还记得吧，不可约表示 \(r\) 出现的次数 \(n_r\) 可由下面两式确定：</p>
+\[\begin{aligned}\sum_c n_c\chi^*(c)\chi(c)&=\sum_c n_c\sum_{r,s} n_rn_s\chi^{*(r)}(c)\chi^{(s)}(c)\\&=N(G)\sum_{r,s}n_rn_s\delta^{rs}=N(G)\sum_r(n_r)^2\end{aligned}\tag{4}\]
+<p>以及</p>
+\[\sum_c n_c\chi^{*(r)}(c)\chi(c)=\sum_c n_c\sum_s n_s\chi^{*(r)}(c)\chi^{(s)}(c)=N(G)n_r \tag{5}\]
+<p>于是舒尔引理告诉我们，在写出式（3）所用的基底下，\(H\) 具有如下形式：</p>
+\[H=\begin{pmatrix}\ddots&0&0&0&0\\0&\omega_{(r)}^2 I_{d^r}&0&0&0\\0&0&\ddots&0&0\\0&0&0&\omega_{(s)}^2 I_{d^s}&0\\0&0&0&0&\ddots\end{pmatrix}\tag{6}\]
+<p>其中 \(I_d\) 是 \(d\times d\) 单位矩阵。</p>
+<p>群论不能告诉我们本征频率 \(\omega_{(r)}\) 是多少，这显然与系统的细节有关，也就是物理学中有时所谓的动力学问题。不过，群论确实能告诉我们有多少个模式具有本征频率 \(\omega_{(r)}\)。这个数就是不可约表示 \(r\) 的维数 \(d_r\)。这与量子力学里的情形完全类似。群论能确定能谱中各能级的简并情况，却不能告诉我们这些能级的能量是多少。</p>
+<h2 id="sec4">零模</h2>
+<p>讲了这么一大套形式理论，大家想必很欢迎我兑现先前的诺言，举几个例子。教学中有个问题，就是例子该选得多简单（我在<a href="ii-3.html">第 II.3 章</a>已经谈过）。例子太简单，容易叫人打哈欠，更糟的是，还可能让人看不出，甚至怀疑刚刚建立的这套理论有什么威力。可要是例子太复杂，又可能既见不到树木，也见不到森林。不管怎样，我们还是从一个简单得近乎可笑的例子开始吧。两个质点（质量相等）用一根弹簧连起来，在一维空间里运动。见图 1。</p>
+<!--p4-->
+<figure><img loading="lazy" src="assets/c21-4-119-153.png" alt="原书第 171 页图表或公式" width="740" style="aspect-ratio:612.0/26.928"></figure>
+<p>图 1</p>
+<p>一看就能写出牛顿运动方程 \(\dfrac{d^2x_1}{dt^2}=-(x_1-x_2)\) 和 \(\dfrac{d^2x_2}{dt^2}=-(x_2-x_1)\)，当然也马上就能解出来。不过这可不是我们的目的，我们想看看群论这套方法是怎样运作的。</p>
+<p>由运动方程可以直接读出<sup>1</sup></p>
+\[H=\begin{pmatrix}1&-1\\-1&1\end{pmatrix}\tag{7}\]
+<p>（本章里，凡是无关紧要的常数，我都要把它们吸收掉。）</p>
+<p>这里的对称群是 \(S_2\)，由单位元 \(I\) 和交换粒子 1、2 的元素 \((12)\) 组成。构造特征标表易如反掌，几乎用不上第 II.2 和 II.3 章里那些威力强大的定理<sup>∗</sup>。不过，往下读之前，请务必自己动手把这张表列出来，练习练习。</p>
+<aside>∗ 比如，\(1^2+1^2=2\)。</aside>
+<p>表就在这里。</p>
+\[\begin{array}{ccc|cc}S_2&n_c&c&1&\bar1\\\hline &1&I&1&1\\Z_2&1&(12)&1&-1\end{array}\tag{8}\]
+<p>这个群有两个元素，分成两个类，每类各含一个元素。它有两个不可约表示，称为 \(1\) 和 \(\bar1\)，在这里也叫偶表示和奇表示。</p>
+<p>两个质点给出的 \(DN=2\cdot1=2\) 维表示很简单，就是 \(D(I)=\begin{pmatrix}1&0\\0&1\end{pmatrix}\) 和 \(D((12))=\begin{pmatrix}0&1\\1&0\end{pmatrix}\)（用的基底与式（7）相同）。</p>
+<p>换到使 \(D(g)\) 对角化、分成两个 \(1\times1\) 矩阵块的基底，也就是说，在这个基底下 \(D((12))=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\)，舒尔引理就迫使 \(H\) 取式（6）的对角形式，即<sup>†</sup> \(H=\begin{pmatrix}0&0\\0&2\end{pmatrix}\)。</p>
+<aside>† 注意到式（7）中 \(\operatorname{tr}H=2\)，\(\det H=0\)，就很容易确定 \(H\) 的形式。</aside>
+<p>我们看到有个模式的 \(\omega=0\)，这就叫作零模。<sup>2</sup> 要明白它的含义，回想一下，我们求解随时间的变化时，曾令 \(x^A(t)=x^A\sin(\omega t+\phi)\)。频率为零，即 \(\omega=0\)，其实并不意味着 \(x^A(t)\) 与时间无关。牛顿方程与薛定谔方程不同，它含有对时间的二阶导数，所以当 \(\omega=0\) 时，\(x^A(t)\) 完全可以是时间的一次函数。现在我们认出来了，这个零模就是整个系统的质心以某个恒定速度所做的运动。本征频率之所以为零，恰恰是因为两个质点以相同的速度运动，弹簧一点儿也没被拉伸。</p>
+<!--p5-->
+<figure><img loading="lazy" src="assets/c21-5-120-234.png" alt="原书第 172 页图表或公式" width="740" style="aspect-ratio:612.0/90.288"></figure>
+<p>图 2</p>
+<p>当然，要知道这些，哪儿用得着搬出群论这套花里胡哨的玩意儿！只消看一眼式（7）中的 \(H\)，就能看出有个本征值为零。事实上，这由 \(\det H=0\) 立刻就能推出。相应的本征矢量为 \(x^A=(1,1)\)，说的还是那回事，两个质点并驾齐驱。</p>
+<p>我们再三强调过，单凭群论是没法知道非零本征频率是多少的。不过，线性代数告诉我们，既然 \(H\) 是实对称矩阵，另一个本征矢量就必定与已有的本征矢量 \((1,1)\) 正交，因而只能取 \(x^A=(1,-1)\)。让 \(H\) 作用在它上面，一看便知 \(\omega^2=2\)。这叫作呼吸模，叫这个名字的道理一目了然。两个质点朝相反的方向运动，整个系统一胀一缩，就跟呼吸一样。</p>
+<p>用式（4）和（5）也能得出这一切。两个质点给出的 \(DN=2\cdot1=2\) 维表示，连写都不必写出来，我们就知道特征标是 \(\chi(I)=2\)（照例，这就是表示的维数）和 \(\chi((12))=0\)（因为按定义，交换矩阵 \(D((12))\) 的对角元都为零）。由式（4）和（5）很容易推出 \(n_1=1\)，\(n_{\bar1}=1\)。</p>
+<p>嘿，这可真是抡起大铁锤砸花生米！</p>
+<h2 id="sec5">三角形“分子”</h2>
+<p>下一个例子是图 2 中的三角形分子，它的运动局限于二维平面内。换句话说，这个分子由三个一模一样的冰球组成，球与球之间用相同的弹簧连接，在没有摩擦的冰面上滑行。这个问题可就没那么简单了。其实，光是写出矩阵 \(H\) 就够费劲的，<sup>3</sup> 不过我说过，妙就妙在有了群论，我们可以省掉这番工夫。</p>
+<p>这里的不变群是 \(S_3\)，我们在<a href="ii-3.html">第 II.3 章</a>已经构造过它的特征标表：</p>
+\[\begin{array}{ccc|ccc}S_3&n_c&&1&\bar1&2\\\hline &1&I&1&1&2\\Z_3&2&(123),(132)&1&1&-1\\Z_2&3&(12),(23),(31)&1&-1&0\end{array}\tag{9}\]
+<p>这个群由六个元素组成，分成三个等价类。不可约表示只有三个，按维数分别称为 \(1\)、\(\bar1\) 和 \(2\)。</p>
+<!--p6-->
+<p>三角形分子给了我们一个 \(DN=3\cdot2=6\) 维表示，它的特征标我们几乎立刻就能写出来，\(\chi(c)=\begin{pmatrix}6\\0\\2\end{pmatrix}\)。为照顾一部分读者，咱们回想一下这是怎么来的。那个 6 就是表示的维数。之所以有 \(\chi((123))=0\)，是因为这个变换把每个质点，也就是每个“原子”，都挪了位置，因而表示矩阵的对角元全为零。最后，\(\chi((12))=2\)，因为原子 3 的 \(x\) 和 \(y\) 坐标都原封未动。</p>
+<aside>译注：原书这里仅置换原子编号。若考虑图 2 中分子在平面内的实际对称变换，交换原子 1 和 2 的反射也会作用于原子 3 的位移矢量。沿反射轴的分量不变，垂直分量反号，故 \(\chi((12))=0\)。此时 \(\sum_r n_r^2=6\)，\(n_1=n_{\bar1}=1\)，\(n_2=2\)。下文的呼吸模属 \(1\)，旋转零模属 \(\bar1\)。正文计算照录原书。</aside>
+<p>代入式（4），得 \(1\cdot6^2+2\cdot0^2+3\cdot2^2=6\sum_r n_r^2\)，所以 \(\sum_r n_r^2=8\)。可能的解有（i）\(1^2+1^2+1^2+1^2+1^2+1^2+1^2+1^2=8\)，（ii）\(1^2+1^2+1^2+1^2+2^2=8\)，以及（iii）\(2^2+2^2=8\)。</p>
+<p>不过，别忘了零模。我们知道有两个，分别是整个系统沿 \(x\) 方向和沿 \(y\) 方向的平移。它们在不变群下给出一个二维表示，因此我们知道不可约表示 \(2\) 至少出现一次，这就排除了解（i）。（话说回来，给定的表示要分解成八个一维的部分，怎么想也不大可能。）</p>
+<p>正如我们在<a href="ii-3.html">第 II.3 章</a>说过的，群论给出的种种约束环环相扣，扣得这么紧，我们尽可以忘掉许多事，比如刚才关于平移的物理论证，反正我们总要代入式（5）去算。把它写成 \(n_r=\sum_c n_c\chi^{*(r)}(c)\chi(c)/N(G)\)，便得到</p>
+\[\begin{aligned}
+n_1&=(1\cdot1\cdot6+2\cdot1\cdot0+3\cdot1\cdot2)/6=2\\
+n_{\bar1}&=(1\cdot1\cdot6+2\cdot1\cdot0+3\cdot(-1)\cdot2)/6=0\\
+n_2&=(1\cdot2\cdot6+2\cdot(-1)\cdot0+3\cdot0\cdot2)/6=2
+\end{aligned}\tag{10}\]
+<p>正确的是解（iii），\(2^2+2^2=8\)，即 \(n_1=2\)，\(n_{\bar1}=0\)，\(n_2=2\)。</p>
+<p>在这个例子里，式（6）具体写出来如下（别忘了 \(DN=2\cdot3=6\)，所以 \(H\) 是个 \(6\times6\) 矩阵）：</p>
+\[H=\begin{pmatrix}
+\omega_{(1)}^2&0&0&0&0&0\\
+0&\omega_{(1)}^{\prime 2}&0&0&0&0\\
+0&0&\omega_{(2)}^2&0&0&0\\
+0&0&0&\omega_{(2)}^2&0&0\\
+0&0&0&0&\omega_{(2)}^{\prime 2}&0\\
+0&0&0&0&0&\omega_{(2)}^{\prime 2}
+\end{pmatrix}\tag{11}\]
+<p>把物理直觉和数学洞察力结合起来，就不难弄清这些简谐振动模式。我们已经知道有两个平移零模，如图 3a 所示。还有一个旋转零模，如图 3b 所示。</p>
+<p>糊涂虫（Confusio）嘀咕道：“不该有两个吗，一个顺时针，一个逆时针？”</p>
+<p>不对，牛顿方程里出现的是对时间的二阶导数，因此具有时间反演不变性。逆时针运动就是把顺时针运动的时间反过来。换个说法，注意式（2）确定的是 \(\omega^2\)，而非 \(\omega\)。再说，糊涂虫也不可能说得对，<!--p7-->因为照他的算法，平移零模也得算出四个来，沿 \(\pm x\) 和 \(\pm y\) 方向各一个，哪儿还会只有两个！</p>
+<figure><img loading="lazy" src="assets/c21-7-120-419.png" alt="原书第 174 页图表或公式" width="740" style="aspect-ratio:612.0/236.808"></figure>
+<p>图 3</p>
+<p>这样，两个一维表示中的一个就有着落了。从物理上看，我们认得出呼吸模，它在 \(S_3\) 下不变，因而给出一个一维表示。见图 3c。</p>
+<p>另一个二维表示呢？线性代数告诉我们，实对称矩阵的本征矢量可以取成两两正交的。六个本征矢量中我们已经知道了四个（两个平移、一个旋转、一个呼吸），余下的二维子空间就很容易确定了。这两个模式如图 3d 所示。</p>
+<p>要是想确定频率的实际数值，就得求一个 \(DN\times DN\) 矩阵的本征值。\(DN\) 很大时，最后也许只好求助于数值方法。<sup>4</sup> 不过，群论仍能帮上忙。在这里讨论的例子中，我们知道式（11）里有三个频率为零，所以只需处理一个 \(3\times3\) 矩阵，就不必对付那个 \(6\times6\) 矩阵了。此外，由群论得知三个本征值中有两个相等，因此我们知道本征值方程必定具有 \((\lambda-a)(\lambda-b)^2=0\) 的形式。</p>
+<h2 id="sec6">习题</h2>
+<ol>
+<li>两个质点用一根弹簧连起来，在一维空间里运动。让我们把这个“简单得近乎可笑”的例子弄得稍微复杂一点，让两个质点的质量不相等。先别写任何方程，你觉得还会有零模吗？</li>
+<li>用大正交定理（II.2.2）推导出投影到所需模式上的投影算符。</li>
+</ol>
+<!--p8-->
+<h2 id="sec7">注释</h2>
+<ol>
+<li>用<a href="iii-3.html">第 III.3 章</a>附录给出的方法推导这个结果也很有启发性。当 \(D=1\) 时，所有矢量都只是数，特别地，\(\hat X_{12}^0=1\)，且 \(V=\frac12 x_{12}^2=\frac12(x_1-x_2)^2=\frac12\sum_{a,b}x_a H^{ab}x_b\)。</li>
+<li>后来发现，这在量子场论和凝聚态物理中是个重要概念。</li>
+<li>用<a href="iii-3.html">第 III.3 章</a>附录的方法写出 \(H\) 并不难（就是繁琐）。A. Nussbaum 在 <i>Am. J. Phys.</i> 36（1968），第 529 页，明确写出了这个矩阵。D. E. O’Connor 在 <i>Am. J. Phys.</i> 39（1971），第 847 页，给出了解。</li>
+<li>Nussbaum 就是这么做的（见上一条注释）。</li>
+</ol>
+<div class="pager"><a href="iii-1.html">← III.1</a><a href="./">全书目录</a><a href="iii-3.html">III.3 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>III.2 Group Theory and Harmonic Motion: Zero Modes</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ const list=h.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

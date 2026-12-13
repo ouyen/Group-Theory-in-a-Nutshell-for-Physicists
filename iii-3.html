@@ -1,0 +1,175 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>物理定律中的对称性：拉格朗日量与哈密顿量 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="./">全书目录</a>　/　III.3</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">物理学的好戏都在作用量里</a><a href="#sec2">局域与整体</a><a href="#sec3">物理定律与对称性</a><a href="#sec4">哈密顿量</a><a href="#sec5">形式体系在理论物理中的作用</a><a href="#sec6">请记住，不变性比协变性来得容易</a><a href="#sec7">对称性与守恒</a><a href="#sec8">附录　简谐运动</a><a href="#sec9">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>III.3</b>　 原书 176–181 页</div><h1>物理定律中的对称性：拉格朗日量与哈密顿量</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<!--p1-->
+<h2 id="sec1">物理学的好戏都在作用量里</h2>
+<p>早在<a href="i-1.html">第 I.1 章</a>，我们就谈过物理定律的不变性，这是我们学习群论的一个动机。就运动方程而言，我们的意思很清楚：在对称变换下，方程的左右两边必须以相同的方式变换。特别是，就旋转不变性而言，力和加速度都必须像矢量那样变换，\(\vec F=m\vec a\) 才说得通。否则，牛顿的力学定律就要取决于我们把笛卡儿坐标轴朝哪个方向摆了。更一般地说，物理学的运动方程中，每一项都必须以相同的方式变换。我们称这样的方程为协变方程。</p>
+<p>这里我们要看看另外几种表述，在这些表述中，对称性表现得更加简单明了。为了照顾那些对经典力学中拉格朗日量和哈密顿量这两个概念还不熟悉，或是已有些生疏的读者，我们先来个闪电式的复习<sup>1</sup>，先讲拉格朗日量，稍后再讲哈密顿量。第 IV.9 章以及第五篇和第七篇的若干章会用到拉格朗日量，至于哈密顿量，我们在<a href="iii-1.html">第 III.1 章</a>就已经用过了。</p>
+<p>对于在势场中做一维运动的粒子，牛顿用他的 \(ma=F\) 告诉我们，</p>
+\[m\frac{d^2q}{dt^2}=-V'(q)\tag{1}\]
+<p>其中 \(q\) 是粒子的位置。后来拉格朗日<sup>2</sup>等人发现，这可以表述为一个作用量原理，作用量由如下积分定义：</p>
+\[S(q)\equiv\int dt\,L\left(\frac{dq}{dt},q\right)=\int dt\left[\frac12m\left(\frac{dq}{dt}\right)^2-V(q)\right]\tag{2}\]
+<p>在粒子做一维运动这个最简单的例子中，拉格朗日量就是动能减去势能，</p>
+\[L=\frac12m\left(\frac{dq}{dt}\right)^2-V(q)\tag{3}\]
+<!--p2-->
+<p>作用量原理说的是什么呢？</p>
+<p>作用量 \(S(q)\) 是路径 \(q(t)\) 的泛函<sup>3</sup>。我们给每条路径都配上一个实数，就是沿这条特定的路径 \(q(t)\) 算出的作用量 \(S(q)\)。接下来，原理吩咐我们对 \(S(q)\) 做变分，条件是保持初、末位置 \(q(t_i)=q_i\) 和 \(q(t_f)=q_f\) 不变。</p>
+<p>使作用量 \(S(q)\) 取极值的那条路径 \(q(t)\) 就满足牛顿定律。在理论物理中，往往真理越深刻，证明越简单。这里的证明也简单得几乎叫人发笑。对作用量做变分，</p>
+\[\delta S(q)=\int dt\,\delta L\left(\frac{dq}{dt},q\right)=\int dt\left(\frac{\delta L}{\delta\frac{dq}{dt}}\delta\frac{dq}{dt}+\frac{\delta L}{\delta q}\delta q\right)\tag{4}\]
+<p>利用 \(\delta\frac{dq}{dt}=\frac{d(q+\delta q)}{dt}-\frac{dq}{dt}=\frac{d\delta q}{dt}\)，对式（4）的第一项做分部积分，得到</p>
+\[\delta S=\int dt\left(\frac{d}{dt}\left(\frac{\delta L}{\delta\frac{dq}{dt}}\right)-\frac{\delta L}{\delta q}\right)\delta q(t)\tag{5}\]
+<aside>译注：原书式（5）右边漏了一个整体负号，不影响下文令 \(\delta S=0\) 得到的方程。</aside>
+<p>由于初、末位置固定，边界项为零。当 \(\delta S\) 为零时，作用量取极值。又因为 \(\delta q(t)\) 是任意的，于是就有了欧拉–拉格朗日方程</p>
+\[\frac{d}{dt}\left(\frac{\delta L}{\delta\frac{dq}{dt}}\right)-\frac{\delta L}{\delta q}=0\tag{6}\]
+<p>为了说得精确些，且容我咬文嚼字一番，强调一下这些记号的含义。我们姑且把 \(L(a,b)\) 当作两个变量 \(a\) 和 \(b\) 的普通函数。所谓 \(\frac{\delta L}{\delta\frac{dq}{dt}}\)，就是先求 \(\frac{\partial L(a,b)}{\partial a}\)，然后令 \(a=\frac{dq}{dt}\)，\(b=q(t)\)。同样，所谓 \(\frac{\delta L}{\delta q}\)，就是先求 \(\frac{\partial L(a,b)}{\partial b}\)，然后令 \(a=\frac{dq}{dt}\)，\(b=q(t)\)。</p>
+<p>从莱布尼茨的记号换到牛顿的记号 \(\dot f(x)=\frac{df}{dx}\)，我们就可以把欧拉–拉格朗日方程（5）写成优雅<sup>4</sup>而紧凑的形式</p>
+\[\frac{\delta\dot L}{\delta\dot q}=\frac{\delta L}{\delta q}\tag{7}\]
+<aside>译注：原书此处所指的方程应为式（6）。式（7）左边的点表示对整个 \(\frac{\delta L}{\delta\dot q}\) 求时间导数。</aside>
+<p>把这个方程适当地推广到量子场，就有了宇宙中一切已知动力学的基础（到第七篇和第八篇，我们终究会再谈到这一点）。</p>
+<p>把它用到拉格朗日量（3）上，就得到式（1）。因为 \(\frac{\delta L}{\delta\frac{dq}{dt}}=m\frac{dq}{dt}\)，\(\frac{\delta L}{\delta q}=-V'(q)\)，所以式（6）说的是 \(\frac{d}{dt}(m\frac{dq}{dt})+V'(q)=0\)，也就是 \(ma=F\)。</p>
+<p>注意，拉格朗日量定义中的负号绝对少不得。对于谐振子，\(V(q)=\frac12kq^2\)，运动方程（6）就是 \(m\ddot q=-kq\)，一眼就能看出它的解是<sup>∗</sup> \(q\propto e^{-i\omega t}\)，其中 \(\omega=\sqrt{k/m}\)。</p>
+<aside>∗ 按照惯例，不言而喻要取实部。</aside>
+<!--p3-->
+<h2 id="sec2">局域与整体</h2>
+<p>人们说牛顿运动方程在时间上是“局域的”，它告诉我们下一瞬间会发生什么。相比之下，作用量原理是“整体的”，要沿着各种可能的轨迹分别积分，再挑出最好的那一条。<sup>5</sup>这两种表述在数学上完全等价，不过，和运动方程的做法比起来，作用量原理有许多好处。<sup>6</sup>其中最重要的也许是，通过所谓的狄拉克–费曼路径积分，作用量可以直接引导我们理解量子力学。不过那是另一个故事，留待下回再讲吧。</p>
+<p>从历史上看，作用量原理的灵感来自费马的光的最短时间原理。顺便说一句，这条原理一直可以追溯到亚历山大里亚的海伦（约公元 65 年）。最短时间原理带着浓浓的目的论味道，仿佛光，尤其是日光，竟然懂得怎样节省时间。这种味道完全不合后理性时代人们的胃口。可在费马的时代<sup>7</sup>，人们满口都是上帝的旨意、大自然的和谐之类近乎神学的说辞，所以谁也不怀疑，光自有神明指引，会走那条最精打细算的路。光的最短时间原理大获成功之后，物理学家自然也想给实物粒子找一条类似的原理。</p>
+<p>理查德·费曼回忆说，他头一回听到作用量原理时，简直震撼极了。的确，正如上文已经暗示的那样，费曼对理论物理所做的几项最深刻的贡献，就是以作用量原理为基础的。</p>
+<h2 id="sec3">物理定律与对称性</h2>
+<p>本章开头我提到，如果运动方程中的各项都以相同的方式变换，我们就说这条物理定律具有某种对称性。用最小作用量原理来表述，对称性的存在就更容易说清了：作用量 \(S\) 在对称变换下必须是不变的，也就是说，\(S\) 不变。换句话说，\(S\) 必须像单态那样变换。再换个说法，\(S\) 属于对称群的平凡表示。道理同样很清楚，否则每条路径所对应的作用量 \(S\) 就要取决于我们把笛卡儿坐标轴朝哪个方向摆了。</p>
+<p>关于作用量的这些说法，在大多数<sup>∗</sup>情况下也都适用于拉格朗日量，即 \(L\) 在对称变换下必须保持不变。最简单的例子是一个粒子在球对称势场中运动。拉格朗日量很容易写下来，因为我们知道，用一个矢量 \(\vec q\) 只能构成一个独立的不变量，就是标量积 \(\vec q\cdot\vec q\)。所以 \(L\) 必须具有如下形式（与式（3）比较）：\(L=\frac12m(\frac{d\vec q}{dt}\cdot\frac{d\vec q}{dt})-V(|\vec q|)\)，其中 \(|\vec q|=(\vec q\cdot\vec q)^{1/2}\) 表示矢量 \(\vec q\) 的长度。大家对旋转群实在太熟悉了，在这里拿它来做例子几乎教不了大家什么。</p>
+<aside>∗ 留这个余地，是为了照顾到这样的情形：\(\delta L\) 虽非零，却是对时间的全导数，所以在初、末条件固定时，\(\delta S\) 仍然为零。</aside>
+<!--p4-->
+<p>一般来说，所涉及的对称群可能远没有旋转群那么眼熟。例如，可以用六根一模一样的弹簧把四个质量相等的质点连成一个正四面体。这时，对称群就是我们在第二篇里结识的老朋友 \(A_4\)。</p>
+<h2 id="sec4">哈密顿量</h2>
+<p>拉格朗日发明了拉格朗日量之后，哈密顿就发明了哈密顿量。<sup>∗</sup></p>
+<p>给定拉格朗日量 \(L(\dot q,q)\)，把动量定义为 \(p=\frac{\delta L}{\delta\dot q}\)，把哈密顿量定义为</p>
+\[H(p,q)=p\dot q-L(\dot q,q)\tag{8}\]
+<p>这里自然约定，要用 \(p\) 把右边的 \(\dot q\) 消去。</p>
+<p>举个简单的例子来说明这套手续。给定式（3）中的拉格朗日量 \(L(\dot q,q)=\frac12m\dot q^2-V(q)\)，就有 \(p=m\dot q\)，这恰好就是我们通常所说的动量。于是哈密顿量为</p>
+\[H(p,q)=p\dot q-L(\dot q,q)=p\dot q-\frac12m\dot q^2+V(q)=\frac{p^2}{2m}+V(q)\tag{9}\]
+<p>最后一步里我们写了 \(\dot q=p/m\)。你应该认得出最后这个式子就是总能量，也就是动能 \(\frac{p^2}{2m}\) 与势能 \(V(q)\) 之和。哈密顿量代表系统的总能量。</p>
+<p>给定哈密顿量 \(H(p,q)\)，哈密顿提出了如下方程<sup>8</sup>：</p>
+\[\dot q=\frac{\partial H}{\partial p},\qquad \dot p=-\frac{\partial H}{\partial q}\tag{10}\]
+<p>对于式（9）中的哈密顿量，这两个方程就是 \(\dot q=\frac{p}{m}\) 和 \(\dot p=-\frac{\partial V}{\partial q}\)。把第一个方程代入第二个，就得到 \(m\ddot q=-V'(q)\)，这样就找回了正确的运动方程。</p>
+<h2 id="sec5">形式体系在理论物理中的作用</h2>
+<p>讲究实用的理论物理学家会问，引进拉格朗日量和哈密顿量有什么用？他们说不定会哼一声，这几种表述还不都是把牛顿运动方程改写了一下嘛。的确，理论物理文献中满是这样的论文，许多同行看了都不屑一顾，说这不过是玩弄形式。其中大多数也的确该扔进历史的垃圾堆。不过在少数几个例子中，尤其是拉格朗日量和哈密顿量这两个例子（否则我们也就不会在这里谈它们了），形式体系后来竟然起了举足轻重的作用，还给进一步的发展指明了方向。到第 IV.9 章我们就会看到，从拉格朗日量出发，蹦上两步就到了量子场论。</p>
+<aside>∗ 关于哈密顿量，当然还有远比这里讲的多得多的内容，不过我们只需要知道这么多。</aside>
+<!--p5-->
+<p>至于哈密顿量，大家都知道，当海森堡把 \(q\) 和 \(p\)，从而也把 \(H\)，提升为算子时，量子力学就诞生了。（其实，<a href="iii-1.html">第 III.1 章</a>里我们已经用到了这一点。）第 IV.2 章我们还要进一步讨论。</p>
+<h2 id="sec6">请记住，不变性比协变性来得容易</h2>
+<p>给定拉格朗日量，我们得做变分才能得到运动方程。平常用用，我们大可一直用运动方程。可是，一旦对称性走上前台，唱起主角，要让拉格朗日量保持不变，可比让运动方程保持协变容易多了。对于我们熟悉的旋转群，这点好处微乎其微。可碰到更复杂的对称性时，找出正确的拉格朗日量通常要比找出正确的运动方程容易得多。举个例子<sup>9</sup>，爱因斯坦在探索他的引力理论时，选择了从运动方程入手。他要是去找相应的拉格朗日量，本可以少吃不少苦头。</p>
+<h2 id="sec7">对称性与守恒</h2>
+<p>物理学里没有免费的午餐！我的意思是说，物理学里到处都是守恒定律，能量守恒、动量守恒、角动量守恒、宇宙中的夸克数守恒，数也数不完。埃米·诺特或许称得上有史以来思想最深邃的女物理学家。她有一个极其深刻的洞见：每一条守恒定律都与拉格朗日量的一种连续对称性相联系。例如，角动量守恒对应于作用量在旋转群 \(SO(3)\) 下的不变性。</p>
+<p>群论又一次君临天下。事实上，每一个守恒量都对应于李代数的一个生成元。这里我没法再细讲下去<sup>10</sup>，先提一下诺特所揭示的守恒与对称性之间的关系，以后用得着。</p>
+<h2 id="sec8">附录　简谐运动</h2>
+<p>考虑 \(N\) 个质量相等的质点，用弹簧（当然是理想弹簧）连在一起，在 \(D\) 维空间中运动。和<a href="iii-2.html">第 III.2 章</a>一样，用 \(x_a^i\)（\(i=1,2,\ldots,D\)）表示第 \(a\) 个粒子（\(a=1,\ldots,N\)）偏离平衡位置的微小位移的各个分量。那么，若只保留关于 \(x\) 的最低阶项，拉格朗日量就具有如下形式：</p>
+\[L=\sum_{a=1}^N\sum_{i=1}^D\frac12m\left(\frac{dx_a^i}{dt}\right)^2-\sum_{a,b=1}^N\sum_{i,j=1}^D x_a^i H^{ia,jb}x_b^j\tag{11}\]
+<p>由于 \(x\) 衡量的是偏离平衡位置的程度，势能中关于 \(x\) 的一次项必定为零，剩下的就是关于 \(x\) 的二次项。（与 \(x\) 无关的项不会出现在欧拉–拉格朗日方程中。）</p>
+<p>把坐标 \(x_a^i\) 组装成一个 \(DN\) 维矢量 \(x^A\)，\(A=1,2,\ldots,DN\)。那么，无论对称群 \(G\) 是什么，\(x^A\) 都给出它的一个表示。在对称变换下，\(x^A\to W^{AB}x^B\)，
+<!--p6-->
+其中 \(W\) 是某一组矩阵。要使拉格朗日量保持不变，实对称矩阵 \(H\) 必须满足 \(W^THW=H\)。</p>
+<p>把矩阵 \(H\) 明明白白算出来，或许能给我们一些启发。考虑 \(N\) 个质量相等的粒子的拉格朗日量 \(L=\frac12m\sum_a(\frac{d\vec X_a}{dt})^2-\sum_{a< b}V(\vec X_a-\vec X_b)\)。用 \(\vec X_a^0\) 表示平衡位置，写成 \(\vec X_a(t)=\vec X_a^0+\vec x_a(t)\)。引进一看就懂的记号 \(\vec X_{ab}\equiv\vec X_a-\vec X_b\)，\(\vec X_{ab}^0\equiv\vec X_a^0-\vec X_b^0\)，以及 \(\vec x_{ab}\equiv\vec x_a-\vec x_b\)。接着，把 \(\sum_{a< b}V(\vec X_a-\vec X_b)\) 按微小位移 \(\vec x_{ab}\) 展开到二阶。按照平衡位置的定义，一次项加起来为零。</p>
+<p>保留到 \(x\) 的一阶，就有 \(|\vec X|=|\vec X^0+\vec x|=\sqrt{(\vec X^0)^2+2\vec X^0\cdot\vec x+\vec x^{\,2}}\simeq|\vec X^0|+\hat X^0\cdot\vec x\)，其中 \(\hat X^0\equiv\vec X^0/|\vec X^0|\) 是沿 \(\vec X^0\) 方向的单位矢量。</p>
+<p>举例来说，取 \(V(\vec X_{ab})\) 的形式为 \(f(|\vec X_{ab}|-l)\)，比如让 \(l\) 表示弹簧的原长。若 \(f(|\vec X|-l)=\frac12k(|\vec X|-l)^2\)，且 \(l=|\vec X^0|\)，那么在简谐近似下就得到</p>
+\[L=\frac12m\sum_a\left(\frac{d\vec x_a}{dt}\right)^2-\sum_{a< b}\frac12k(\hat X_{ab}^0\cdot\vec x_{ab})^2\tag{12}\]
+<p>要求运动方程，把 \(L\) 代进式（6）就行了。其实还可以更省事。我们只需注意，\(L\) 中的势能项是所有这些 \(x\) 的二次型，所以式（6）中的 \(\frac{\delta L}{\delta q}\) 项对这些 \(x\) 是线性的。这样就得到了一般情形下的式（III.2.1）。</p>
+<p>从式（12）可以看出，\(H\) 的显式表达式可能有点乱。比如前面提过的那个正四面体“分子”玩具模型，到处都会冒出 \(\sqrt3\) 之类的因子。不过，正如<a href="iii-2.html">第 III.2 章</a>所解释的，群论的威力就在于，为了达到许多目的，我们未必需要详细知道 \(H\) 的样子（何况玩具模型给出的 \(H\)，用到真实分子上也未必靠得住）。</p>
+<h2 id="sec9">注释</h2>
+<ol>
+<li>任何一本经典力学教科书里都有详细讨论。<i>G Nut</i> <a href="ii-3.html">第 II.3 章</a>的讲法尤其平易近人。</li>
+<li>约瑟夫·路易，拉格朗日伯爵（1736—1813），从 18 岁起就着手研究等时曲线问题，用今天的话说，就是求泛函极值的问题。（顺便说一句，他出生时取名朱塞佩·洛多维科·拉格朗贾（Giuseppe Lodovico Lagrangia），那时还没有“意大利人”这个说法。）一年左右之后，他写信给当时首屈一指的数学家莱昂哈德·欧拉（1707—1783），说自己已经解决了等周问题，即在周长给定的曲线中，找出围成的面积最大的那一条。欧拉自己也一直在苦苦钻研这个问题，却慷慨地把全部功劳都归给了这个十几岁的青年。后来，他又推荐拉格朗日接替自己出任普鲁士科学院数学部主任。</li>
+<li>泛函就是以函数为自变量的函数。这里 \(S\) 是 \(q(t)\) 的函数。你给 \(S\) 一个 \(q(t)\)，它就吐出一个数。</li>
+<li>普林斯顿大学有座教堂模样的哥特式建筑，每一扇彩色玻璃窗上都镶着一个物理学的基本方程。其中一个就是式（7）。</li>
+<li>人们自然会想到用作用量原理来比喻人生。</li>
+<li>见 <i>G Nut</i>，第 141 页。</li>
+<li>皮埃尔·费马（1601 年或 1607/08 年？—1665 年）。关于费马的出生年份，学术界争论得如此激烈，起因是他父亲结过两次婚，两位妻子各给他生了个儿子，他把两个儿子都取名叫皮埃尔。见 K. Barner，<i>NTM</i> 9（4）（2001），第 209 页。</li>
+<li>我们说哈密顿方程具有辛结构。把 \(q\) 和 \(p\) 打包成一个二维矢量 \(Z=\begin{pmatrix}q\\p\end{pmatrix}\)。于是 \(\frac{dZ_i}{dt}=\varepsilon_{ij}\frac{\partial H}{\partial Z_j}\)，其中全反对称符号由 \(\varepsilon_{12}=+1=-\varepsilon_{21}\) 定义。第 IV.8 章我们会研究辛群，它是用反对称符号 \(J\) 定义的，而 \(J\) 是 \(\varepsilon\) 的推广。</li>
+<li>见 <i>G Nut</i>，第 VI.1 章。</li>
+<li>例如可参阅 <i>G Nut</i>，<a href="ii-4.html">第 II.4 章</a>。证明其实很简单。</li>
+</ol>
+<div class="pager"><a href="iii-2.html">← III.2</a><a href="./">全书目录</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>III.3 Symmetry in the Laws of Physics: Lagrangian and Hamiltonian</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ const list=h.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

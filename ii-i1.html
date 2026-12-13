@@ -86,7 +86,7 @@ div.entry span{color:var(--muted)}
 <p>为了排除 \(n=5\)，把 \(\vec t'\) 绕 \(z\) 轴再转过 \(2\pi/n\)（转向和上次相同），把 \(\vec t'\) 旋转后得到的矢量叫作 \(\vec t''\)。这样，\(\vec t\) 和 \(\vec t''\) 的夹角就是 \(2\cdot 2\pi/n=4\pi/n\)。见图 3。于是平移矢量 \(\vec t+\vec t''\)（注意是加号！）的长度为 \(2\left|\cos\frac{2\pi}{n}\right|\)（注意这里是 \(2\pi\)，别写成 \(\pi\)）。同样，用初等三角学就能得到这个结果，或者取平方，</p>
 <p>\[(\vec t+\vec t'')^2=2\left(1+\cos\frac{4\pi}{n}\right)=4\cos^2\frac{2\pi}{n}.\]</p>
 <p>根据假设，\(|\vec t+\vec t''|\) 必须至少为 \(1\)，所以 \(\left|\cos\frac{2\pi}{n}\right|\ge\frac12\)。（加绝对值号，是因为当 \(n=2,3\) 时，\(\cos\frac{2\pi}{n}\) 为负。）由于 \(\cos\frac{2\pi}{5}=(\sqrt5-1)/4\approx 0.309\)，当 \(n=5\) 时，这个不等式不成立。<sup>∗</sup>关键在于，\(|\cos\theta|\) 的图线在 \(\theta=\frac{2\pi}{4}\) 处有个朝下的尖点，恰好触及零，而 \(\frac{2\pi}{5}\) 离 \(\frac{2\pi}{4}\) 实在太近了。</p>
-<aside>∗ 回想一下第 II.3 章末尾关于黄金分割比的那条注。你也许会觉得 \(n=4\) 时这个不等式也不成立，但在这种情况下，\(\vec t+\vec t''\) 其实根本算不上一个非零矢量。</aside>
+<aside>∗ 回想一下<a href="ii-3.html">第 II.3 章</a>末尾关于黄金分割比的那条注。你也许会觉得 \(n=4\) 时这个不等式也不成立，但在这种情况下，\(\vec t+\vec t''\) 其实根本算不上一个非零矢量。</aside>
 <p>还有一个稍微简单些的证明。<sup>8</sup>前面的步骤照旧，一直做到选好单位，使 \(\vec t\) 的长度为 \(1\) 为止。在一条对称轴上取一点 \(A\)，设 \(A\) 经 \(\vec t\) 平移后到达 \(B\) 点。见图 4。设 \(B\) 绕 \(A\) 旋转 \(2\pi/n\) 后到达 \(B'\) 点。同样，设 \(A\) 绕 \(B\) 旋转 \(2\pi/n\) 后到达 \(A'\) 点。\(A'\) 和 \(B'\) 之间的距离等于 \(1+2\sin\left(\frac{2\pi}{n}-\frac{\pi}{2}\right)=1-2\cos\frac{2\pi}{n}\)，根据假设，它必须等于某个非负整数 \(k\)。这就意味着 \(\cos\frac{2\pi}{n}=\frac12(1-k)\)。由于余弦值介于 \(-1\) 和 \(+1\) 之间，非负整数 \(k\) 只能取 \(0,1,2,3\)，分别对应于 \(n=6,4,3,2\)。
 <!--p4-->
 （其实 \(n=2\) 的情形是平凡的，所以实际上只有三种情形。我鼓励大家把每种情形的四边形 \(ABA'B'\) 都画一画。）</p>
@@ -109,12 +109,12 @@ div.entry span{color:var(--muted)}
 <li>美籍华裔数学家王浩和英国物理学家罗杰·彭罗斯也做出了重要贡献。见马丁·加德纳，<i>Sci. Am.</i>（1976 年），第 110 页。</li>
 <li>那时，物理学家能找到的群论书只有外尔那一本，而据维格纳说，这本书“对大多数人来说太艰深了”。于是利奥·西拉德力劝维格纳自己写一本教科书。该书于 1931 年出版，至今仍被奉为经典。</li>
 </ol>
-<div class="pager"><a href="ii-2.html">← II.2</a><a href="./">全书目录</a></div>
+<div class="pager"><a href="ii-4.html">← II.4</a><a href="./">全书目录</a><a href="ii-i2.html">II.i2 →</a></div>
 <footer>原著 © 2016 Princeton University Press · <i>II.i1 Crystals Are Beautiful</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
 </article></main>
 <script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
 <script>
-renderMathInElement(document.querySelector('article'),{strict:'ignore'});
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
 for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
 if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
 const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}

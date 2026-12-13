@@ -1,0 +1,160 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>欧拉 φ 函数、费马小定理与威尔逊定理 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="./">全书目录</a>　/　II.i2</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">群 \(G_n\)</a><a href="#sec2">欧拉 \(\varphi\) 函数</a><a href="#sec3">附录 1　一个引理的证明</a><a href="#sec4">附录 2　威尔逊定理</a><a href="#sec5">附录 3　物理学家证明费马小定理的办法</a><a href="#sec6">习题</a><a href="#sec7">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>II.i2</b>　 原书 150–153 页</div><h1>欧拉 φ 函数、费马小定理与威尔逊定理</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<!--p1-->
+<p>快答！\(10^{10}\) 除以 \(11\)，余数是多少？<sup>1</sup></p>
+<p>问完这道题，我再讲个故事，<sup>2</sup>说的是影响深远的<sup>3</sup>诺贝尔奖得主、物理学家肯·威尔逊。一次，费曼在加州理工学院给研究生上讨论课，逮到肯·威尔逊跟同学说悄悄话。费曼问他在说什么，他说他们在讨论威尔逊定理。费曼当即把威尔逊叫到黑板前，让他陈述并证明威尔逊定理。</p>
+<h2 id="sec1">群 \(G_n\)</h2>
+<p>我们已有好几次见识到群论与数论之间的密切联系。这里我们来探讨其中的一种联系。<sup>4</sup></p>
+<p>设 \(n\) 为某个正整数。用 \(G_n\) 表示满足 \(1\le m\le n-1\) 且与 \(n\) 的最大公因数为 \(1\) 的所有整数 \(m\) 构成的集合。换句话说，\(m\) 和 \(n\) 除了 \(1\) 以外没有公因数，因而二者互素。例如，\(9\) 和 \(16\) 都不是素数，却彼此互素。</p>
+<p>我断言，\(G_n\) 在模 \(n\) 乘法下构成一个群。</p>
+<p>考虑 \(G_n\) 中的两个元素 \(m_1\) 和 \(m_2\)。我们要证明封闭性，即 \(m_1m_2\bmod n\in G_n\)。</p>
+<p>为此，先注意到，按假设 \(m_1\) 与 \(n\) 没有公因数，\(m_2\) 与 \(n\) 也没有公因数，所以 \(m_1m_2\) 与 \(n\) 除了 \(1\) 以外没有公因数。可是 \(m_1m_2\bmod n\) 与 \(n\) 呢？我们来用反证法。假定 \(m_1m_2\bmod n\) 与 \(n\) 的最大公因数为 \(d>1\)。换句话说，存在整数 \(k\) 和 \(j\)，使 \(n=kd\)，\(m_1m_2\bmod n=jd\)。于是对某个整数 \(l\)，有 \(m_1m_2=jd+ln=(j+lk)d\)。（往后，凡是从上下文看得出哪些量是整数的地方，我就不再一一说明了。）这样一来，\(m_1m_2\) 与 \(n\) 的最大公因数就是 \(d>1\)，这与刚才说的矛盾。封闭性得证，即 \(m_1m_2\bmod n=m_3\)。例如，\(G_9\) 由整数 \(m=1,2,4,5,7,8\) 组成，而 \(7\cdot8\bmod9=2\)，\(2\cdot7\bmod9=5\)，等等。</p>
+<!--p2-->
+<p>结合律显然成立。</p>
+<p>其次，单位元就是 \(1\)。</p>
+<p>最后，为了证明逆元存在，我们需要一个引理。</p>
+<p>引理　给定最大公因数为 \(1\) 的整数 \(a\) 和 \(b\)，则存在整数 \(x\) 和 \(y\)，使得 \(xa+yb=1\)。</p>
+<p>例如，取 \(a=16\)、\(b=9\)，我们有<sup>5</sup> \(4\cdot16-7\cdot9=1\)。注意，解并不唯一，我们还有 \(9\cdot9-5\cdot16=1\)。试上几个例子，也许你就看出这条引理为什么成立了。附录 1 给出了一个证明。</p>
+<p>把引理用到 \(m\) 和 \(n\) 上。由 \(xm+yn=1\) 可知 \(xm=1\pmod n\)。因此 \(x\) 就是 \(m\) 的逆元。</p>
+<p>至此，我们证明了 \(G_n\) 是一个群。事实上，它还是个阿贝尔群。</p>
+<h2 id="sec2">欧拉 \(\varphi\) 函数</h2>
+<p>\(G_n\) 的阶，即 \(G_n\) 中元素的个数，称为欧拉 \(\varphi\) 函数，记作 \(\varphi(n)\)。</p>
+<p>我们已经看到 \(\varphi(9)=6\)。阶为 \(6\)（或任何一个比较小的正整数）的群并不多，所以我们猜想，\(G_9\) 其实就是我们已经遇到过的某个群。凭直觉猜猜看？留作习题！再举一例，\(G_{16}\) 由 \(1,3,5,7,9,11,13,15\) 组成，所以 \(\varphi(16)=8\)。你以前碰到过 \(G_{16}\) 这个群吗？留作习题！</p>
+<p>这时欧拉<sup>6</sup>证明了一条定理。若 \(a\) 与 \(n\) 的最大公因数为 \(1\)，则</p>
+\[a^{\varphi(n)}=1\pmod n \tag{1}\]
+<p>要证明这条极不显然的定理，只需用到<a href="i-1.html">第 I.1 章</a>提过的、差不多是群论里最初等的一条定理。任取有限群 \(G\) 的一个元素 \(g\)，让它不断自乘，那么 \(g^{N(G)}\) 就是单位元。现在就来证明。用 \(a\) 除以 \(n\)，取余数 \(m\)，于是 \(m< n\)（换句话说，\(a=nk+m\)）。我断言 \(m\) 与 \(n\) 的最大公因数是 \(1\)，否则 \(a\) 与 \(n\) 的最大公因数就不会是 \(1\) 了。（要看清这一点，只需注意，若 \(m=bf\)、\(n=cf\) 且 \(f>1\)，则 \(a=(ck+b)f\)，于是 \(a\) 与 \(n\) 就有公因数 \(f\)。）因此 \(m\in G_n\)。\(G_n\) 的阶记作 \(\varphi(n)\)，故 \(m^{\varphi(n)}=1\pmod n\)。于是</p>
+\[a^{\varphi(n)}=(nk+m)^{\varphi(n)}=m^{\varphi(n)}+\varphi(n)m^{\varphi(n)-1}nk+\cdots=1\pmod n.\]
+<p>由此立刻就能推出费马小定理（叫它“小”定理，是为了与费马大定理相区别）。若 \(p\) 为素数，且 \(a\) 不是 \(p\) 的倍数，则</p>
+\[a^{p-1}=1\pmod p \tag{2}\]
+<p>证明　当 \(p\) 为素数时，\(G_p=\{1,2,\ldots,p-1\}\)，\(\varphi(p)=p-1\)。用欧拉定理即可。</p>
+<p>特别地，\(10^{10}=10^{11-1}=1\pmod{11}\)，本节开头的问题就有了答案。<sup>7</sup>再者，由 \(a=1\pmod n\) 和 \(b=1\pmod n\) 可推出 \(ab=1\pmod n\)，所以我们还有 \(10^{10^{10}}=1\pmod{11}\)，如此等等。拿这些没用的知识去震一震你的朋友吧！</p>
+<p>费马小定理还可以换个说法。若 \(p\) 为素数，且 \(a\) 不是 \(p\) 的倍数，则 \(a^{p-1}-1\) 能被 \(p\) 整除。</p>
+<!--p3-->
+<p>希望这段短短的插曲已经让你相信，群论能在数论中发挥重要作用。</p>
+<h2 id="sec3">附录 1　一个引理的证明</h2>
+<p>先说几条关于模运算的基本事实。</p>
+<p>若 \(a=b\pmod n\)，则 \(ka=kb\pmod n\)，但反过来显然不一定成立。</p>
+<p>若 \(a=b\pmod n\) 且 \(c=d\pmod n\)，则 \(ac=bd\pmod n\)。</p>
+<p>正文中那条引理的证明用的是反复约化的办法。不失一般性，设 \(a>b\)。说存在 \(x\) 和 \(y\) 使得 \(xa+yb=1\)，就是说我们能解出方程 \(xa=1\pmod b\)。令 \(a=a'\pmod b\)，其中 \(a'< a\)。假如能解出 \(xa'=1\pmod b\)，我们也就解出了 \(xa=1\pmod b\)。（注意，由 \(xa'=jb+1\) 和 \(a=a'+lb\) 得 \(xa=(j+xl)b+1\)，即 \(xa=1\pmod b\)。）</p>
+<p>这样，我们就把由 \((a,b)\) 确定的问题化成了由 \((b,a')\) 确定的问题（由于 \(b>a'\)，这里我们把两个整数的角色对调了）。再走一步，问题就化成了由 \((a',b')\) 确定的问题，其中 \(a'>b'\)。每走一步，总有一个整数严格变小，所以两个整数中终究会有一个变成 \(1\)，这就大功告成了。</p>
+<h2 id="sec4">附录 2　威尔逊定理</h2>
+<p>有了这段插曲里我们证明的第一条定理，几乎不费吹灰之力就能证明威尔逊定理。这条定理由拉格朗日于 1771 年首次证明，发现它的是约翰·威尔逊，时间在 1770 年前后，不过早在公元 1000 年前后，伊本·海赛姆就已知道它了。爱德华·华林于 1770 年公布了这条定理，但他和他的学生威尔逊都没能证明它。</p>
+<p>威尔逊定理　\((n-1)!+1\) 能被 \(n\) 整除，当且仅当 \(n\) 是素数。（例如，\(5\) 是素数，\(4!+1=25\) 能被 \(5\) 整除，而 \(6\) 不是素数，\(5!+1=121\) 不能被 \(6\) 整除。）换句话说，\((n-1)!=-1\pmod n\) 当且仅当 \(n\) 是素数。</p>
+<p>证明　若 \(n\) 不是素数，那么在整数集合 \(\{1,2,\ldots,n-1\}\) 中就能找到它的因数，因而 \((n-1)!\) 能被 \(n\) 整除，即 \((n-1)!=0\pmod n\)。</p>
+<p>反之，若 \(n\) 为素数，我们已证明整数集合 \(\{1,2,\ldots,n-1\}\) 在模 \(n\) 乘法下构成群 \(G_n\)。\(1\) 的逆元是它自己，即 \(1\)，而 \(n-1\) 的逆元也是它自己（因为 \((n-1)^2=n^2-2n+1=1\pmod n\)）。余下的整数 \(\{2,\ldots,n-2\}\) 中每一个的逆元，都能在这个含 \(n-3\) 个整数的子集中找到。（例如，在 \(G_7\) 中，\(2\) 的逆元是 \(4\)，\(3\) 的逆元是 \(5\)，等等。）这句话意味着 \((n-1)!=(n-1)\cdot1=n-1\pmod n\)，其中第一个等号成立，是因为阶乘中除 \(n-1\) 和 \(1\) 外的整数都两两抵消了。由此即得 \((n-1)!=-1\pmod n\)。证毕。<sup>8</sup></p>
+<aside>译注　这里约定 \(n>1\)。合数中 \(n=4\) 是原文整除论断的例外，但 \(3!+1=7\) 不能被 \(4\) 整除，定理仍成立。若 \(n=m^2\) 且 \(m\ge3\)，则阶乘里有 \(m\) 和 \(2m\) 两个因子。其余合数可分解为两个不同的真因数之积。素数情形中，\(n=2\) 可直接验证。对奇素数，若 \(x\) 自身为逆元，则 \(n\) 整除 \((x-1)(x+1)\)，故 \(x\) 只能与 \(1\) 或 \(-1\) 同余，其余元素确能两两配对。</aside>
+<h2 id="sec5">附录 3　物理学家证明费马小定理的办法</h2>
+<p>古特弗罗因德和利特尔<sup>9</sup>给出了一个漂亮的、物理学家风格的费马小定理证明。我在这里满足于证明这个定理的一个初级版本，把推广它的挑战留给读者。<sup>10</sup></p>
+<p>我们现在来证明 \(a=2\) 时的式（2）。设 \(p\) 为素数，考虑由 \(p\) 个伊辛自旋排成的一个环。<sup>∗</sup>物理学家把由 \(p\) 个正、负号排成的序列叫作“自旋构型”（例如，\(p=5\) 时，\({+}{+}{-}{-}{+}\) 就是一个构型）。我们按如下方法把 \(2^p\) 个可能的构型划分成等价类。若沿环平移能把一个构型变成另一个，就定义这两个构型等价。（例如，当 \(p=5\) 时，\({+}{+}{-}{-}{+}\)、\({+}{-}{-}{+}{+}\)、\({-}{-}{+}{+}{+}\)、\({-}{+}{+}{+}{-}\) 和 \({+}{+}{+}{-}{-}\) 这 \(5\) 个构型彼此等价。见图 1。）这样的等价类每个都含有 \(p\) 个构型。顺便说一句，这就相当于我们早在<a href="i-1.html">第 I.1 章</a>证明过的那个命题，即 \(p\) 为素数时，\(Z_p\) 没有非平凡的真子群。所有自旋都是 \(+\) 的构型很特殊，它只跟自己等价。所有自旋都是 \(-\) 的构型也一样。</p>
+<aside>∗ 我假定读者知道什么是伊辛自旋，毕竟看这本书的书名，读者多少也在以物理学家自居嘛。要是不知道，总还可以上网查。</aside>
+<!--p4-->
+<figure><img loading="lazy" src="assets/c17-4-126-217.png" alt="原书第 153 页图表或公式" width="740" style="aspect-ratio:612.0/72.072"></figure>
+<p>图 1</p>
+<p>由此可见，除这两个特殊构型以外的 \(2^p-2\) 个构型，自然而然地分成了若干个等价类，每类有 \(p\) 个构型。因此 \(2^p-2\) 能被 \(p\) 整除。可是 \(2^p-2\) 显然又是个偶数。于是 \(2^p-2\) 能被 \(2p\) 整除，从而 \(2^{p-1}-1\) 能被 \(p\) 整除。换句话说，\(2^{p-1}=1\pmod p\)。</p>
+<aside>译注　这里 \(a=2\)，依式（2）的前提须排除 \(p=2\)，故 \(p\) 与 \(2\) 互素。</aside>
+<h2 id="sec6">习题</h2>
+<ol>
+<li>认出 \(G_{10}\) 是哪个群。</li>
+<li>证明 \(G_9=Z_6\)。</li>
+<li>证明 \(G_{16}=Z_4\otimes Z_2\)。</li>
+</ol>
+<h2 id="sec7">注释</h2>
+<ol>
+<li>\(10^{10}=11\times909090909+1\)。</li>
+<li>P. Ginsparg，arXiv:1407.1855v1，第 16 页。</li>
+<li>在《我记忆中的肯·威尔逊》（“My Memory of Ken Wilson”）一文中，我谈到了威尔逊给我的职业生涯带来的影响。见 B. E. Baaquie、K. Huang、M. E. Peskin 和 K. K. Phua 主编的《肯·威尔逊纪念文集：重整化、格点规范理论、算符乘积展开与量子场》（Ken Wilson Memorial Volume: Renormalization, Lattice Gauge Theory, the Operator Product Expansion and Quantum Fields），世界科学出版社，2015 年。</li>
+<li>这里我沿用阿姆斯特朗的论述。</li>
+<li>设想一场赛马，时间是量子化的。每个单位时间内，两匹马分别跑 \(a\) 和 \(b\) 个距离单位。证明只要调整每匹马获准奔跑的时间长短，我们总能安排一匹马恰好以一个马鼻子的微弱优势获胜。</li>
+<li>莱昂哈德·欧拉集中注意力的本领非同寻常。他极其多产，平均每年发表的著述超过 800 个印刷页。失明之后很长一段时间里，他仍然保持着这样的产量，办法是在身旁的一块石板上写字，由一班助手把他写的东西一一抄录下来。一天傍晚，他正跟一个孙子玩耍，写下“我死了”几个字，便倒地身亡。见 L. Reimer 和 W. Reimer 著《数学家也是人》（Mathematicians Are People, Too），第 80 页。</li>
+<li>还有个更初等的办法。注意到 \(100/11=9+1/11\)，于是 \(10^4/11=100(9+1/11)=900+9+1/11\)，如此类推。</li>
+<li>关于一个“物理学家的证明”，见 E. Staring 和 M. Staring，Am. J. Phys. 51(5)（1983）。</li>
+<li>H. Gutfreund 和 W. A. Little，Am. J. Phys. 50(3)（1982）。</li>
+<li>要是办不到，就去查查上一条注释里引用的那篇论文吧。</li>
+</ol>
+<div class="pager"><a href="ii-i1.html">← II.i1</a><a href="./">全书目录</a><a href="ii-i3.html">II.i3 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>II.i2 Euler’s ϕ-Function, Fermat’s Little Theorem, and Wilson’s Theorem</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ const list=h.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>
