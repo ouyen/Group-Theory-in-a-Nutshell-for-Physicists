@@ -1,0 +1,142 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>凝聚态物理中意外出现的狄拉克方程 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="./">全书目录</a>　/　VII.i2</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">无相互作用的跳跃电子</a><a href="#sec2">费米海</a><a href="#sec3">狄拉克方程的涌现</a><a href="#sec4">从无质量狄拉克方程到有质量狄拉克方程</a><a href="#sec5">注</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>VII.i2</b>　 原书 497–500 页</div><h1>凝聚态物理中意外出现的狄拉克方程</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<span class="pageanchor" id="p497"></span>
+<p>听我讲完洛伦兹群是怎样牵着我们的鼻子一路走到狄拉克方程的，你大概会以为，这个方程该是相对论物理的专利。其实，人们发现狄拉克方程竟会在固体中自然而然地涌现出来，这可是理论物理中一桩有趣的惊喜。</p>
+<h2 id="sec1">无相互作用的跳跃电子</h2>
+<p>考虑量子哈密顿量</p>
+\[H=-t\sum_j(f_{j+1}^\dagger f_j+f_j^\dagger f_{j+1})\tag{1}\]
+<p>它描述一维晶格（图 1）上无相互作用的电子，格点用 \(j\) 标记。这里，\(f_j^\dagger\) 和 \(f_j\) 分别在格点 \(j\) 上产生和湮灭一个电子。因此，\(H\) 中第一项从格点 \(j\) 取走一个电子，把它放到格点 \(j+1\) 上，实际上描述的就是电子以振幅 \(t\) 从格点 \(j\) 跳到格点 \(j+1\)。第二项是 \(H\) 的厄米性所要求的，实际上描述的是电子往反方向跳，从格点 \(j+1\) 跳到格点 \(j\)。我们略去了电子的自旋标记。既然假定电子之间没有相互作用，就可以把自旋向上和自旋向下的电子分开处理。这差不多是固体物理里最简单的模型了。想了解它，费曼的“大一物理讲义”是个好去处。</p>
+<p>接下来，作傅里叶变换<sup>∗</sup> \(f_j=\frac{1}{\sqrt N}\sum_k e^{ikaj}f(k)\)，其中 \(a\) 是格点间距。我们还给这个有 \(N\) 个格点的晶格加上周期性边界条件，这样晶格实际上就围成了一个环，格点 \(N+1\) 也就是格点 1。既然 \(j\) 和 \(N+j\) 只是同一格点的两个不同标记，波数 \(k\) 就必须满足 \(e^{ikaj}=e^{ika(N+j)}\)，即 \(e^{ikNa}=1\)。由此可知 \(k=\left(\frac{2\pi}{Na}\right)n\)，其中 \(n\) 取从 \(-\tfrac12 N\) 到 \(\tfrac12 N\) 之间的整数。</p>
+<aside>∗ 我没有给傅里叶变换另起一个符号，比如 \(\tilde f(k)\)。我相信你自能分辨出我们是在位置空间还是在动量空间。</aside>
+<span class="pageanchor" id="p498"></span>
+<figure><a href="assets/c55-2-119-185.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c55-2-119-185.png" alt="原书第 498 页图表或公式" width="740" style="aspect-ratio:612.0/52.272"></a></figure>
+<p>图 1</p>
+<p>于是 \(k\) 的允许范围是 \(-\frac{\pi}{a} < k\leq\frac{\pi}{a}\)，这就定义了布里渊区。相邻两个 \(k\) 值的间距为 \(\Delta k=\frac{2\pi}{Na}\)，当 \(N\to\infty\) 时，间距趋于零，\(k\) 就从离散变量变成了连续变量。这些都是固体物理的基础知识，为方便你阅读，在这里复习一下。</p>
+<p>在量子力学中，波 \(e^{ikaj}\) 描述动量为 \(p=\hbar k\) 的态。在连续极限下，\(a\to 0\)，\(aj\to x\)，这个波就成了熟悉的德布罗意波 \(e^{ipx/\hbar}\)。我们将不再区分波数 \(k\) 和动量 \(p\)。为了让式子清爽些，下文选取的单位使 \(a=1\)、\(\hbar=1\)。需要时，你随时可以借助量纲分析把它们补回去。</p>
+<p>为了求出能谱，把哈密顿量写成更方便的形式 \(H=-t\sum_j(f_{j+1}^\dagger+f_{j-1}^\dagger)f_j\)，再把 \(f_j=\frac{1}{\sqrt N}\sum_k e^{ikj}f(k)\) 代进去，利用傅里叶恒等式 \(\sum_j e^{ikj}=N\delta_{k,0}\)，得到</p>
+\[H=-t\sum_k\sum_q(e^{-iq}+e^{iq})\left(\frac1N\sum_j e^{-iqj}e^{ikj}\right)f^\dagger(q)f(k)=-2t\sum_k\cos k\,f^\dagger(k)f(k)\tag{2}\]
+<p>因此，我们产生一个动量为 \(k\) 的电子时，它的能量就等于</p>
+\[\varepsilon(k)=-2t\cos k\tag{3}\]
+<p>见图 2。</p>
+<figure><a href="assets/c55-2-640-859.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c55-2-640-859.png" alt="原书第 498 页图表或公式" width="740" style="aspect-ratio:612.0/173.448"></a></figure>
+<p>图 2</p>
+<span class="pageanchor" id="p499"></span>
+<h2 id="sec2">费米海</h2>
+<p>狄拉克方程在哪儿呢？连个影子也没有！到目前为止，这里压根儿没有半点相对论的味道。事实上，在能谱底部，撇开一个无关紧要的相加常数，能量的形式是 \(\varepsilon(k)\simeq 2t\left(\tfrac12 k^2\right)\equiv\frac{k^2}{2m_{\rm eff}}\)。电子具有非相对论的牛顿力学能量，有效质量为 \(m_{\rm eff}\propto t^{-1}\)。</p>
+<p>可在金属里，我们要处理的电子可远不止一个，数目之大达到了宏观量级。由于电子遵守泡利不相容原理，每个量子态里只能放一个电子。于是我们往系统里填电子，一直填到某个费米能量<sup>∗</sup> \(\varepsilon_F=-2t\cos k_F\) 为止，这个能量由电子密度决定（见图 2）。这样就形成了所谓的费米海。</p>
+<p>现在假定我们加进一个电子，它的能量刚刚高出费米海面。以 \(\varepsilon_F\) 为起点量它的能量，以 \(+k_F\) 为起点量它的动量。我们感兴趣的是比 \(\varepsilon_F\) 小得多的能量，即 \(E\equiv\varepsilon-\varepsilon_F\ll\varepsilon_F\)，以及比 \(k_F\) 小得多的动量，即 \(p\equiv k-k_F\ll k_F\)。于是这个电子的能量与动量之间有如下线性关系</p>
+\[E=\left.\frac{\partial\varepsilon}{\partial k}\right|_{k=k_F}p=v_Fp\tag{4}\]
+<p>这里我们定义了费米速度 \(v_F\)。</p>
+<p>这些动量为 \(k\simeq k_F+p\) 的电子称为“右行电子”，理由很明显，它们正在向“右”运动（说得严格些，比方说，是在沿环顺时针运动）。对式（4）作傅里叶变换，就能写出描述右行电子的波函数 \(\psi_R\) 的运动方程，即</p>
+\[\left(\frac{\partial}{\partial t}+v_F\frac{\partial}{\partial x}\right)\psi_R=0\tag{5}\]
+<p>解为 \(\psi_R\propto e^{-i(Et-px)}\)，其中 \(E\) 和 \(p\) 的关系如式（4）所示。</p>
+<p>同样，动量为 \(k\simeq-k_F+p\) 的电子满足能量与动量的关系 \(E=-v_Fp\)（其中 \(p < 0\)）。这些电子称为“左行电子”，描述它们的波函数满足</p>
+\[\left(\frac{\partial}{\partial t}-v_F\frac{\partial}{\partial x}\right)\psi_L=0\tag{6}\]
+<h2 id="sec3">狄拉克方程的涌现</h2>
+<p>引入双分量波函数 \(\psi=\begin{pmatrix}\psi_L\\\psi_R\end{pmatrix}\)，就可以把式（5）和（6）这两个方程合成一个方程</p>
+\[\left(\frac{\partial}{\partial t}-v_F\sigma_3\frac{\partial}{\partial x}\right)\psi=0\tag{7}\]
+<aside>∗ 如果你对这些完全陌生，就得找一本固体物理教科书来看看了。</aside>
+<span class="pageanchor" id="p500"></span>
+<p>我们选取空间和时间的单位，使 \(v_F=1\)。再从左边乘上 \(i\sigma_1\)，就可以把式（7）写成更熟悉的形式</p>
+\[i\left(\sigma_1\frac{\partial}{\partial t}+i\sigma_2\frac{\partial}{\partial x}\right)\psi=i\gamma^\mu\partial_\mu\psi=0\tag{8}\]
+<p>其中 \(\gamma^0=\sigma_1\) 和 \(\gamma^1=i\sigma_2\) 满足克利福德代数 \(\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}\)。</p>
+<p>真叫人惊叹，在完全非相对论的情形下，竟然涌现出了 \((1+1)\) 维时空中的无质量狄拉克方程 \(i\not\partial\,\psi=0\)！显然，关键在于看出，费米海的存在迫使能量与动量之间呈线性关系。</p>
+<h2 id="sec4">从无质量狄拉克方程到有质量狄拉克方程</h2>
+<p>你也许想知道，有没有可能从无质量狄拉克方程走到有质量狄拉克方程 \((i\not\partial-m)\psi=0\) 呢？</p>
+<p>首先，你大概已经注意到，在无质量狄拉克方程（8）中，右行和左行分量 \(\psi_R\) 和 \(\psi_L\) 只是被打包放在了一起。其实它们彼此根本不搭话。换句话说，它们各自独立地满足一个外尔方程。这与<a href="vii-3.html">第 VII.3 章</a>和<a href="vii-4.html">第 VII.4 章</a>的一般讨论完全吻合，只不过这里讲的是 \((1+1)\) 维时空。有质量狄拉克方程</p>
+\[(i\gamma^\mu\partial_\mu-m)\psi=\left(i\sigma_1\frac{\partial}{\partial t}+i\sigma_2\frac{\partial}{\partial x}-m\right)\psi=0\tag{9}\]
+<p>却把 \(\psi_R\) 和 \(\psi_L\) 联系在了一起。</p>
+<aside>译注：式（9）照原书排印。按式（8）及 \(\gamma^1=i\sigma_2\)，括号中的空间导数项应为 \(-\sigma_2\frac{\partial}{\partial x}\)。</aside>
+<p>因此，从物理上说，只有当晶格尺度上存在某种物理机制，能把右行电子和左行电子联系起来时，才可能涌现出有质量狄拉克方程。事实证明，当“能带”半满时（即 \(k_F=\pi/2\) 时），有一种称为佩尔斯不稳定性的晶格畸变，恰好起到这个作用。要是展开来细讲，我们就离本书的范围太远了。<sup>1</sup></p>
+<h2 id="sec5">注</h2>
+<ol><li>例如，见《QFT Nut》第 V.5 章。</li></ol>
+<div class="pager"><a href="vii-i1.html">← VII.i1</a><a href="./">全书目录</a><a href="vii-i3.html">VII.i3 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>VII.i2 The Unexpected Emergence of the Dirac Equation in Condensed Matter Physics</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

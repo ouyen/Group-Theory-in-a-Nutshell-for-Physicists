@@ -1,0 +1,211 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>氢原子中隐藏的 SO(4) 代数 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="./">全书目录</a>　/　VII.i1</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">意想不到的简并</a><a href="#sec2">轨道闭合提供的线索</a><a href="#sec3">晋升为算符</a><a href="#sec4">\(SO(4)\) 现身了</a><a href="#sec5">求能谱</a><a href="#sec6">附录 1　\(SO(4)\) 的对称无迹张量</a><a href="#sec7">附录 2　元素周期表与“偶然”简并</a><a href="#sec8">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>VII.i1</b>　 原书 491–496 页</div><h1>氢原子中隐藏的 SO(4) 代数</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<span class="pageanchor" id="p491"></span>
+<h2 id="sec1">意想不到的简并</h2>
+<p>在量子力学课上，学生要学着求解势为 \(V(r)=-\kappa/r\) 的薛定谔方程，把结果用到氢原子上。为此得走一遍物理学里处理偏微分方程的种种标准步骤，建立球坐标系，用球谐函数分离变量，求解由此得到的径向微分方程，等等。<sup>1</sup> 一般说来，势若具有球对称性，能级就用三个量子数 \(n,l,m\) 来标记，其中 \(m=-l,-l+1,\ldots,l-1,l\)，其取值范围我们已在<a href="iv-2.html">第 IV.2 章</a>用群论确定了。在眼下这个问题中，\(l=0,1,\ldots,n-1\)，共取 \(n\) 个值。令人吃惊的是，等到一切尘埃落定，给定 \(n\) 的能量本征值竟然与角量子数 \(l\) 无关。</p>
+<p>请注意，这里的简并程度远远超过了<a href="iii-1.html">第 III.1 章</a>讲过的旋转不变性所保证的程度。对称群 \(SO(3)\) 只告诉我们，属于给定 \(l\) 的 \(2l+1\) 个态能量相同，与 \(m\) 无关。给定 \(n\)，如果能量还与 \(l\) 无关，简并度就增加到</p>
+\[\sum_{l=0}^{n-1}(2l+1)=n^2\tag{1}\]
+<p>这种额外的简并叫作偶然简并或动力学简并。不过，亲爱的读者，你一定已经颇有见识，想必会怀疑，这么奇妙的简并恐怕并非偶然。</p>
+<p>泡利第一个看出，这种额外的简并有其群论根源。<sup>2</sup> 有一条线索是，只要势 \(V(r)\) 仅依赖于 \(r\)，就有 \(2l+1\) 重简并，而这种动力学简并却是平方反比定律所特有的。</p>
+<span class="pageanchor" id="p492"></span>
+<h2 id="sec2">轨道闭合提供的线索</h2>
+<p>另一条线索是，在牛顿力学中，\(1/r\) 势中的轨道是闭合的。初学者常常觉得这理所当然，殊不知，轨道竟能闭合，乍看之下简直是个奇迹。</p>
+<p>你不妨这样想。为了确定一条椭圆轨道，我们从牛顿定律求出 \(dr/dt\) 和 \(d\theta/dt\) 的表达式，进而得到 \(d\theta/dr\) 的表达式。一个周期内，\(r\) 从最小值（此时行星到达近日点）增至最大值，再回到最小值。与此同时，角度 \(\theta\) 的变化量是 \(\Delta\theta=2\int_{r_{\min}}^{r_{\max}}dr\,\frac{d\theta}{dr}\)。对于任意的 \(V(r)\)，没有理由认为这个量一定等于 \(2\pi\)（或其整数倍），而这是轨道闭合的必要条件。</p>
+<p>可是说来也妙，<sup>3</sup> 当 \(V(r)=-\kappa/r\) 时，恰好有 \(\Delta\theta=2\pi\)。（事实上，在爱因斯坦引力理论中，有效势与 \(1/r\) 不成正比，行星轨道并不闭合。水星近日点的进动就为广义相对论提供了一项经典检验。）</p>
+<p>拉普拉斯第一个明白，这个看似神秘的现象源于一个守恒矢量 \(\vec{\mathcal L}\equiv\frac1m\vec L\times\vec p+\kappa\frac{\vec r}{r}\) 的存在，如今我们称之为拉普拉斯–龙格–楞次矢量。（这里 \(\vec L=\vec r\times\vec p\) 表示守恒的角动量矢量，\(m\) 是行星的质量。）算一算时间导数 \(\dot{\vec{\mathcal L}}\)，你就能验证，在平方反比中心力作用下，\(\vec{\mathcal L}\) 是守恒的。<sup>4</sup> 再强调一次，相比之下，对任意 \(V(r)\)，\(\vec L\) 都守恒。由于 \(\vec L\) 既垂直于 \(\vec r\) 又垂直于 \(\vec p\)，运动就完全局限在一个与 \(\vec L\) 垂直的平面内。而 \(\vec{\mathcal L}\) 则位于这个轨道平面内。</p>
+<p>在近日点和远日点，\(\vec p\) 与 \(\vec r\) 垂直，此时矢量 \(\vec{\mathcal L}\) 沿着 \(\vec r\) 所在的直线。我们可以把常矢量 \(\vec{\mathcal L}\) 的指向取为朝向近日点，这样一来，近日点的位置就不变了。可见，\(\vec{\mathcal L}\) 守恒意味着轨道闭合。</p>
+<aside>译注：按上文定义的符号，\(\vec{\mathcal L}\) 实际上指向远日点。将它整体变号即可使它指向近日点，守恒性和轨道闭合的结论不变。</aside>
+<h2 id="sec3">晋升为算符</h2>
+<p>到目前为止，我们说的都是经典力学。转到氢原子的量子力学时，简单的几步是把行星换成电子，把太阳换成原子核，再令 \(\kappa=e^2\)（对类氢原子则为 \(Ze^2\)）。更重要的一步是把各种物理量晋升为厄米算符，它们满足</p>
+\[[r_i,p_j]=i\hbar\delta_{ij}\tag{2}\]
+<p>以及</p>
+\[[L_i,r_j]=i\hbar\varepsilon_{ijk}r_k,\qquad [L_i,p_j]=i\hbar\varepsilon_{ijk}p_k\tag{3}\]
+<p>此外，\(\vec L\) 生成 \(SO(3)\) 代数，</p>
+\[[L_i,L_j]=i\hbar\varepsilon_{ijk}L_k\tag{4}\]
+<p>式（3）和（4）中的对易关系说的无非是 \(\vec r,\vec p,\vec L\) 都按矢量的方式变换。<sup>5</sup></p>
+<span class="pageanchor" id="p493"></span>
+<p>由于 \(\vec L\) 和 \(\vec p\) 不对易，我们得留心拉普拉斯–龙格–楞次矢量中 \(\vec L\) 与 \(\vec p\) 的先后次序。按量子力学的标准做法，我们把 \(\vec{\mathcal L}\) 的经典表达式修改为</p>
+\[\vec{\mathcal L}\equiv\frac1{2m}(\vec L\times\vec p-\vec p\times\vec L)+\kappa\frac{\vec r}{r}\tag{5}\]
+<p>这样它就成了厄米算符，因而是可观测量。</p>
+<p>在经典力学中我们说，对于哈密顿量</p>
+\[H=\frac{p^2}{2m}-\frac{\kappa}{r}\tag{6}\]
+<p>有 \(d\vec{\mathcal L}/dt=0\)。现在这句话换成了</p>
+\[[H,\vec{\mathcal L}]=0\tag{7}\]
+<p>（你很容易验证这一点）。</p>
+<p>拉普拉斯–龙格–楞次矢量显然是个矢量，所以除了（3）和（4）以外，还得添上一条对易关系</p>
+\[[L_i,\mathcal L_j]=i\hbar\varepsilon_{ijk}\mathcal L_k\tag{8}\]
+<h2 id="sec4">\(SO(4)\) 现身了</h2>
+<p>接下来自然要问，各个 \(\mathcal L\) 分量之间的对易关系如何？计算倒很直接，只是相当繁琐，<sup>6</sup> 结果是</p>
+\[[\mathcal L_i,\mathcal L_j]=i\hbar\varepsilon_{ijk}\left(\frac{-2H}{m}\right)L_k\tag{9}\]
+<p>这个关键结果有几个值得注意的妙处。</p>
+<ol>
+<li>哈密顿量出现在代数中，扮演的角色却跟<a href="iii-1.html">第 III.1 章</a>里大不相同。那里，代数的生成元与 \(H\) 对易。这里，\(H\) 竟从代数里冒出来了。</li>
+<li>定义
+\[M_i\equiv\sqrt{-\frac{m}{2H}}\,\mathcal L_i\tag{10}\]
+这样就可以把（9）换成
+\[[M_i,M_j]=i\hbar\varepsilon_{ijk}L_k\tag{11}\]
+注意，这样做之所以有意义，全靠 \(H\) 与 \(L\) 和 \(\mathcal L\) 都对易。</li>
+<li>作用在 \(H\) 的本征值为 \(E\) 的本征态 \(|E\rangle\)（即满足 \(H|E\rangle=E|E\rangle\) 的态）上时，我们实际上可以把 \(H\) 换成 \(E\)。要紧的是，如果只考虑束缚态，也就是 \(E< 0\) 的情形，那么 \(\sqrt{-m/(2H)}\) 就是实数，\(M_i\) 也就跟 \(L_i\) 一样是厄米的。我们还可以毫不费力地把（8）换成
+\[[L_i,M_j]=i\hbar\varepsilon_{ijk}M_k\tag{12}\]
+</li>
+</ol>
+<span class="pageanchor" id="p494"></span>
+<p>瞧！对易关系（4）、（12）和（11）刻画的正是我们在<a href="i-3.html">第 I.3 章</a>首次给出的 \(SO(4)\) 李代数。氢原子的动力学里竟藏着一个 \(SO(4)\) 代数。</p>
+<p>我们照<a href="i-3.html">第 I.3 章</a>的办法做下去（也可以照第 VII.2 和 VII.3 章的办法，只消这里那里去掉几个 \(i\)）。定义 \(A_{\pm i}=(L_i\pm M_i)/2\)。于是 \(SO(4)\) 代数分解成两个 \(SU(2)\) 代数，这一套大家现在已经熟悉了，</p>
+\[[A_{+i},A_{+j}]=i\hbar\varepsilon_{ijk}A_{+k}\tag{13}\]
+\[[A_{-i},A_{-j}]=i\hbar\varepsilon_{ijk}A_{-k}\tag{14}\]
+<p>以及</p>
+\[[A_{+i},A_{-j}]=0\tag{15}\]
+<p>于是 \(SO(4)\) 的不可约表示就用 \((a_+,a_-)\) 来标记，其中 \(a_+=0,\frac12,1,\frac32,\ldots\)，\(a_-=0,\frac12,1,\frac32,\ldots\)。不可约表示 \((a_+,a_-)\) 中的态可以一一列为 \(|b_+,b_-\rangle\)，其中 \(b_+=-a_+,-a_++1,\ldots,a_+-1,a_+\)，\(b_-=-a_-,-a_-+1,\ldots,a_--1,a_-\)。因此不可约表示 \((a_+,a_-)\) 的维数为 \((2a_++1)(2a_-+1)\)。</p>
+<h2 id="sec5">求能谱</h2>
+<p>眼下的问题还有一条额外的约束，源于经典力学中的一个事实。由于 \(\vec L\) 垂直于轨道平面，而 \(\vec{\mathcal L}\) 在这个平面内，所以 \(\vec L\cdot\vec{\mathcal L}=0\)。你可以验证，到了量子力学中这个关系依然成立。因此，</p>
+\[\vec A_+^2-\vec A_-^2=\vec L\cdot\vec M=0\tag{16}\]
+<p>这样一来，就只允许 \(a_+=a_-=a\) 的不可约表示了。</p>
+<p>再来看两者之和，</p>
+\[\vec A_+^2+\vec A_-^2=\frac12(\vec L^2+\vec M^2)=\frac12\left(\vec L^2-\frac m{2E}\vec{\mathcal L}^{\,2}\right)\tag{17}\]
+<p>现在还得再做一番直接却繁琐的计算，<sup>7</sup> 得到</p>
+\[\vec{\mathcal L}^{\,2}=\frac{2H}{m}(\vec L^2+\hbar^2)+\kappa^2\tag{18}\]
+<p>把它代进（17），右边就简化为 \(-\frac12(\hbar^2+\frac{m}{2E}\kappa^2)\)。再把（17）作用在不可约表示 \((a,a)\) 中的一个态上，得到 \(2\cdot a(a+1)\hbar^2=-\frac12(\hbar^2+\frac{m}{2E}\kappa^2)\)，立刻就能确定束缚态的能量为</p>
+\[E=-\frac{m\kappa^2}{2\hbar^2}\frac1{n^2}\tag{19}\]
+<p>这里我们定义了 \(n=2a+1\)。由于 \(a\) 可以是半整数或整数，\(n\) 就遍取正整数 \(n=1,2,\ldots\)。这就是氢原子光谱中著名的巴耳末系。<sup>8</sup> 简并度恰好是不可约表示 \((a,a)\) 的维数，即 \((2a+1)^2=n^2\)，与（1）吻合。</p>
+<span class="pageanchor" id="p495"></span>
+<p>你看，用这种代数方法求能谱（19），一点也不比标准教科书里的标准解法（“解那个偏微分方程就行了！”）轻松。好处是它揭示了所谓的偶然简并其实一点也不偶然。<sup>9</sup></p>
+<h2 id="sec6">附录 1　\(SO(4)\) 的对称无迹张量</h2>
+<p>从群论的角度看，另一种数简并度的办法也很有启发性。关键在于注意到，不可约表示 \((a,a)\) 对应于 \(SO(4)\) 的带有 \(h=2a\) 个指标的对称无迹张量。例如，\((\frac12,\frac12)\) 就是矢量，\(h=1\)；\((1,1)\) 的维数等于 \((2\cdot1+1)^2=9\)，是 \(h=2\) 的对称无迹张量；依此类推。注意，在子群 \(SO(3)\) 下，\((a,a)\) 分解为 \(0\oplus1\oplus\cdots\oplus(2a-1)\oplus2a\)，不含任何半整数表示。换句话说，纯用张量就能描述它，里面不含任何旋量成分。</p>
+<p>勤快又记性好的读者想必还记得习题 IV.1.13 的结果，\(SO(4)\) 的带 \(h\) 个指标的对称无迹张量有 \((h+1)^2\) 个分量。这样我们就得到了（1）给出的简并度。例如，主量子数 \(n=3\) 时，相应的 \(SO(4)\) 张量有 \(h=n-1=2\) 个指标，因而有 \(\frac12(4\cdot5)-1=9\) 个分量。另一方面，\(l=0,1,2\) 分别有 \(2l+1=1,3,5\) 个态。换句话说，\(\frac12(4\cdot5)-1=1+3+5\)。</p>
+<h2 id="sec7">附录 2　元素周期表与“偶然”简并</h2>
+<p>量子力学的先驱们意识到，这种“偶然”简并能解释元素周期表，还能大致解释表中各元素<sup>∗</sup>的化学性质。\(Z\) 个电子跑来跑去，原则上我们得求解一个相当复杂的量子力学问题。不过，早在 1928 年，哈特里就提出，我们可以把注意力集中在一个电子上，把它看成在其余 \(Z-1\) 个电子连同原子核产生的平均电场中运动。于是，在哈特里“平均场”近似下，这个电子在原子核附近感受到的势为 \(\sim-Ze^2/r\)，在远处则为 \(\sim-e^2/r\)。由于势仍有球对称性，我们仍可用主量子数 \(n\) 和角动量 \(l=0,1,2,\ldots,n-1\) 给各态分类。每给定一组 \(n\) 和 \(l\)，就有 \(2(2l+1)\) 个态。为了和高中化学<sup>10</sup> 接上头，采用光谱学记号 \(s,p,d,f,\ldots\) 很方便，它们分别对应于 \(l=0,1,2,3,\ldots\)，各有 \(2\cdot1=2,\ 2\cdot3=6,\ 2\cdot5=10,\ 2\cdot7=14,\ldots\) 个态。</p>
+<aside>∗ 这里“元素”一词的用法跟本书其他地方可不一样！</aside>
+<aside>译注：原书把 \(s\) 态的数目误印为 \(2\cdot1=1\)，此处依上下文改正。</aside>
+<p>不过，由于势与 \(1/r\) 不成正比，给定 \(n\) 时，不同 \(l\) 的态就不再具有完全相同的能量了。<sup>11</sup> 我们预计 \(l\) 越大，态的能量就越高，因为这时我们的电子在原子核附近逗留的时间越短，而那儿恰好是吸引势最深的地方。姑且称之为“大 \(l\) 效应”。这样，把各态按能量从低到高排列，开头就是</p>
+\[1s;\quad 2s,\,2p;\quad 3s,\,3p;\tag{20}\]
+<p>这三组分别给出 \(2\)、\(2+6=8\)、\(2+6=8\) 种元素。头两种当然是氢和氦。两组各 8 种元素分别是周期表的第二行和第三行，从锂到氖，从钠到氩。</p>
+<p>可现在怪事来了。由于“大 \(l\) 效应”，\(3d\) 的能量比 \(4s\) 高。\(4d\) 和 \(5s\) 的情形也一样。因此，接下来的各态是</p>
+\[4s,\,3d,\,4p;\quad 5s,\,4d,\,5p;\tag{21}\]
+<p>这两组分别给出 \(2+10+6=18\)、\(2+10+6=18\) 种元素。这就解释了为什么周期表的第四行和第五行各“多出”了十种元素（第四行包括铁、铜、锌，第五行包括铌、银），使周期表呈现出独特的“山谷”形。<sup>12</sup></p>
+<p>上过高中化学的人都知道，这种壳层结构能解释不少事情。它源于电子遵从的费米统计，也源于这些态在能量上的排列方式。一个壳层填满以后，譬如 \(4s,3d,4p\) 都填满以后，要跨上一级，进入下一组态 \(5s\)，就需要相当大的能量。于是，周期表最后一列那些壳层已满的元素就成了惰性的“贵族气体”，高贵得都不屑跟芸芸众生打交道。我们从（20）和<span class="pageanchor" id="p496"></span>（21）就能读出它们的原子序数，氦 \(Z=2\)，氖 \(Z=2+8=10\)，氩 \(Z=2+8+8=18\)，氪<sup>13</sup> \(Z=2+8+8+18=36\)，氙 \(Z=2+8+8+18+18=54\)，等等。要是没有物理学和数学，这些数字可真叫人摸不着头脑。有趣的是，\(SO(3)\) 和 \(SO(4)\) 这两个群都起着重要作用。</p>
+<p>相比之下，周期表第一列的元素“多出”了一个电子，急着想把它甩掉。这些就是碱金属，锂 \(Z=2+1=3\)，钠 \(Z=2+8+1=11\)，钾 \(Z=2+8+8+1=19\)，等等。倒数第二列的卤素却急着想抓来一个电子，好填满自己的壳层，氟 \(Z=2+8-1=9\)，氯 \(Z=2+8+8-1=17\)，溴 \(Z=2+8+8+18-1=35\)，等等。</p>
+<p>过了（21）所列的那些态，“大 \(l\) 效应”还在周期表上继续捣乱，弄出了两条让高中生头疼的“折页”。这时 \(f\) 态登场了，我们有</p>
+\[6s,\,4f,\,5d,\,6p;\quad 7s,\,5f,\,\ldots,\tag{22}\]
+<p>于是第六行和第七行各“多出”了 \(2(2\cdot3+1)=14\) 种元素，分别是稀土元素（又称镧系元素）和锕系元素。</p>
+<p>要是没有群论（再加上一点平均场动力学），化学中这些“幻数”——2、10、18、36、54 等等——就会是个彻头彻尾的谜。</p>
+<h2 id="sec8">注释</h2>
+<ol>
+<li>每本量子力学书都讲氢原子。可参见 J. J. Sakurai 和 J. Napolitano，《现代量子力学》（Modern Quantum Mechanics），第 216 页。</li>
+<li>W. Pauli，Z. Phys. 36（1926），第 336 页；V. A. Fock，Z. Phys. 98（1935），第 145 页；V. Bargman，Z. Phys. 99（1936），第 576 页。注意，我们今天所熟悉的量子力学问世才几个月，泡利就给出了群论解法。一些量子力学教科书也讨论了这个问题，例如 Baym 的《量子力学讲义》（Lectures on Quantum Mechanics）、J. J. Sakurai 和 J. Napolitano 的《现代量子力学》（Modern Quantum Mechanics），以及 S. Weinberg 的《量子力学》（Quantum Mechanics）。</li>
+<li>例如，参见 G Nut <a href="i-1.html">第 I.1 章</a>。</li>
+<li>例如，参见 G Nut 第 794 页。</li>
+<li>严格说来，我们应把 \(\vec r\) 和 \(\vec p\) 称为矢量，把 \(\vec L\) 称为轴矢量或赝矢量。在空间反演下，\(\vec L\) 的变换方式与 \(\vec r\) 和 \(\vec p\) 正好相反。</li>
+<li>我力劝读者磨炼一下意志，动手算吧！这个结果至关重要，哪怕只是粗略地看一看哈密顿量是怎么冒出来的，也很值得。大致说来，量子力学的基本对易子 \([x,p]=i\) 意味着，在随手找张纸做粗略估算时，一个 \(x\) 和一个 \(p\) 会同归于尽。那就来吧，
+\[\begin{aligned}
+[\mathcal L,\mathcal L]&\sim\left[\frac1m xpp+\kappa\frac xr,\frac1m xpp+\kappa\frac xr\right]\\
+&\sim\frac1{m^2}[xpp,xpp]+\frac1m\left[xpp,\kappa\frac xr\right]\\
+&\sim\frac1m\left(\frac1m xp^3+\kappa xp\frac1r\right)\\
+&\sim\frac{xp}m\left(\frac{p^2}m+\frac\kappa r\right)\sim LH/m.
+\end{aligned}\]
+</li>
+<li>难就难在算出这个等式里的 \(\hbar^2\) 项。其余各项只消做一套经典力学里的矢量体操就行，
+\[\begin{aligned}
+\vec{\mathcal L}^{\,2}&=\left(\frac1m\vec L\times\vec p+\kappa\frac{\vec r}r\right)^2\\
+&=\frac1{m^2}(\vec L\times\vec p)^2+\frac{2\kappa}m(\vec L\times\vec p)\cdot\frac{\vec r}r+\kappa^2\\
+&=\frac1{m^2}\vec L^2\vec p^{\,2}-\frac{2\kappa}{mr}\vec L^2+\kappa^2\\
+&=\frac{2H}m\vec L^2+\kappa^2
+\end{aligned}\tag{23}\]
+</li>
+<li>瑞典光谱学家 A. J. Ångström（1814—1874）曾公布氢发出的可见光谱中的四条谱线，波长分别为 \(6562.74,\ 4860.74,\ 4340.10,\ 4101.2\)，单位为 \(10^{-8}\) 厘米。1885 年，在一所女子学校教书的 60 岁数学家约翰·巴耳末注意到，这些实测数字除以 3645.6 后，得到的四个数很接近分数 \(9/5,\ 4/3,\ 25/21,\ 9/8\)。他猜想，它们其实就是 \(3^2/(3^2-4),\ 4^2/(4^2-4),\ 5^2/(5^2-4),\ 6^2/(6^2-4)\)。如今我们知道，氢原子从能级 \(n\) 跃迁到能级 \(m\) 时，发射的光子的能量等于一个常数乘以 \(\frac1{m^2}-\frac1{n^2}\)，而后面这个差的倒数等于 \(n^2m^2/(n^2-m^2)\)。巴耳末真走运，四条谱线对应的量子跃迁都落在同一个能级 \(m=2\) 上。</li>
+<li>令人惊叹的是，这个 \(SO(4)\) 还可以扩展为 \(SO(4,2)\)。单是 \(SO(4,2)\) 的一个不可约表示，就包含了氢原子的所有态。</li>
+<li>说句私房话，我上高中时没能选上物理，学的是化学。</li>
+<li>这里的讨论改写自 S. Weinberg，《量子力学讲义》（Lectures on Quantum Mechanics），第 125 页及以下数页。</li>
+<li>例如，参见 http://en.wikipedia.org/wiki/Periodictable。</li>
+<li>凡是迷超级英雄的小朋友，个个都知道氪星（Krypton）。</li>
+</ol>
+<div class="pager"><a href="vii-5.html">← VII.5</a><a href="./">全书目录</a><a href="vii-i2.html">VII.i2 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>VII.i1 A Hidden SO(4) Algebra in the Hydrogen Atom</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

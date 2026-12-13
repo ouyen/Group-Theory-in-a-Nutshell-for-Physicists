@@ -1,0 +1,159 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>凝聚态物理中更意外出现的马约拉纳方程 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="./">全书目录</a>　/　VII.i3</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">基塔耶夫链</a><a href="#sec2">\((1+1)\) 维时空中的马约拉纳与外尔</a><a href="#sec3">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>VII.i3</b>　 原书 501–504 页</div><h1>凝聚态物理中更意外出现的马约拉纳方程</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<span class="pageanchor" id="p501"></span>
+<p>如插曲 2 所述，人们发现狄拉克方程会在固体中自然而然地出现，这是理论物理中一桩有趣的惊喜。也许更让人意想不到的，是马约拉纳方程竟也会出现。这个课题发展得飞快，我们在这里自然只能略谈一二。</p>
+<h2 id="sec1">基塔耶夫链</h2>
+<p>考虑一组厄米算符（说得宽松些，就是实算符）\(\mu_j=\mu_j^\dagger\)，它们满足反对易关系<sup>1</sup></p>
+\[\{\mu_j,\mu_l\}=\frac12\delta_{jl}\tag{1}\]
+<p>（因子 \(\frac12\) 只是为了归一化方便。）特别地，\(\mu_j^2=\frac14\)。凝聚态物理学家把这样的算符称为马约拉纳算符。</p>
+<p>考虑一条有 \(2N\) 个格点的一维链，格点编号为 \(j=1,2,\ldots,2N\)。每个格点上都有一个马约拉纳算符 \(\mu_j\)。就我们这里的目的而言，无须追问它们从何而来。</p>
+<p>一种可能是，这些 \(\mu_j\) 其实是用另一条链上的电子产生算符 \(f_n^\dagger\) 和湮灭算符 \(f_n\) 按下式构造出来的。这条链有 \(N\) 个格点，编号为 \(n=1,2,\ldots,N\)。</p>
+\[\mu_{2n-1}=\frac12(f_n^\dagger+f_n)\qquad\text{和}\qquad\mu_{2n}=\frac1{2i}(f_n^\dagger-f_n)\tag{2}\]
+<p>换句话说，把原来那条有 \(N\) 个格点的链上每个格点都一分为二，就得到了一条有 \(2N\) 个格点的链。原来每个格点上的复算符 \(f_n\) 也拆成两个实分量 \(\mu_{2n-1}\) 和 \(\mu_{2n}\)，分别安置在新链上相应的两个格点上。利用费米子的反对易关系 \(\{f_n,f_m\}=0\) 和 \(\{f_n^\dagger,f_m\}=1\)，我们很容易验证式 (1) 成立。</p>
+<span class="pageanchor" id="p502"></span>
+\[\begin{aligned}
+\mu_{2n-1}^2&=\frac14(f_n^\dagger+f_n)^2=\frac14\qquad\text{和}\qquad\mu_{2n}^2=-\frac14(f_n^\dagger-f_n)^2=\frac14\\
+\{\mu_{2n-1},\mu_{2n}\}&=\frac1{4i}\{f_n^\dagger+f_n,f_n^\dagger-f_n\}=0
+\end{aligned}\tag{3}\]
+<aside>译注：上文第二个反对易关系的右端原书写作 \(1\)，一般应为 \(\delta_{nm}\)，当 \(n=m\) 时才等于 \(1\)。</aside>
+<p>不过你很快就会看到，后面的大部分讨论其实用不着知道得这么细。</p>
+<p>考虑哈密顿量<sup>2</sup></p>
+\[H=-iJ_2(\mu_1\mu_2+\mu_3\mu_4+\ldots)-iJ_1(\mu_2\mu_3+\mu_4\mu_5+\ldots)\tag{4}\]
+<p>（注意，\(J_1\) 和 \(J_2\) 都是实数，所以要使 \(H\) 具有厄米性，整体因子 \((-i)\) 必不可少。）也就是说，相邻格点上的马约拉纳算符之间的耦合强度在 \(J_1\) 和 \(J_2\) 之间交替变化。为方便起见，我们写成 \(J_1=\frac12(t+m)\) 和 \(J_2=\frac12(t-m)\)。于是哈密顿量可改写为</p>
+\[H=-\frac12 i\sum_{j=1}^{2N-1}\bigl(t+(-1)^j m\bigr)\mu_j\mu_{j+1}\tag{5}\]
+<p>这就是所谓的基塔耶夫链，<sup>3</sup>最初是为研究量子计算中的纠错问题而提出的。</p>
+<p>为求出能谱，我们像插曲 2 中那样，作傅里叶变换，转到动量空间，\(\mu_j=\frac1{\sqrt{2N}}\sum_k e^{ikaj}\mu(k)\)，其中 \(a\) 是格点间距。同样，周期性边界条件意味着 \(e^{ikaj}=e^{ika(2N+j)}\)，即 \(e^{ik(2N)a}=1\)。换句话说，\(k=(\frac{2\pi}{2Na})n\)，其中 \(n\) 是从 \(-N\) 到 \(N\) 的整数。这样，\(k\) 的允许范围为 \(-\frac{\pi}{a}< k\leq\frac{\pi}{a}\)，这就定义了布里渊区。和插曲 2 中一样，我们选取单位使 \(a=1\)、\(\hbar=1\)，于是动量 \(p=\hbar k=k\) 的取值介于 \(-\pi\) 和 \(\pi\) 之间。</p>
+<p>利用反对易关系，我们把哈密顿量 (5) 中的两项写成更对称的形式。</p>
+\[\begin{aligned}
+\sum_j\mu_j\mu_{j+1}&=\frac12\sum_j\mu_j(\mu_{j+1}-\mu_{j-1})\\
+\sum_j(-1)^j\mu_j\mu_{j+1}&=\frac12\sum_j e^{i\pi j}\mu_j(\mu_{j+1}+\mu_{j-1})
+\end{aligned}\tag{6}\]
+<p>代入 \(\mu_j=\frac1{\sqrt{2N}}\sum_p e^{ipj}\mu(p)\)，可见式 (6) 的第一项变成</p>
+\[\frac12\sum_j\frac1{2N}\sum_{p'}\sum_p e^{ip'j}e^{ipj}(e^{ip}-e^{-ip})\mu(p')\mu(p)=i\sum_p\sin p\,\mu(-p)\mu(p)\tag{7}\]
+<p>刚才那道热身题做完了，该来对付式 (6) 的第二项了。照刚才的步骤再走一遍，就会看到，这回有了加号，\(\sin p\) 就换成了 \(\cos p\)。更有意思的是，因子 \((-1)^j=e^{i\pi j}\) 还给系统添了一份大小为 \(\pi\) 的动量。我们得到</p>
+\[\begin{aligned}
+&\frac12\sum_j\frac1{2N}\sum_{p'}\sum_p e^{ip'j}e^{ipj}e^{i\pi j}(e^{ip}+e^{-ip})\mu(p')\mu(p)\\
+&=\sum_p\cos p\,\mu(-p-\pi)\mu(p)\\
+&=\frac12\sum_p\cos p\bigl(\mu(-p-\pi)\mu(p)-\mu(-p)\mu(p+\pi)\bigr)
+\end{aligned}\tag{8}\]
+<span class="pageanchor" id="p503"></span>
+<p>最后一步用了 \(\cos(p+\pi)=-\cos p\)，把结果写得更对称些。同理，利用 \(\sin(p+\pi)=-\sin p\)，可以把式 (7) 中的求和写成</p>
+\[\frac i2\sum_p\sin p\bigl(\mu(-p)\mu(p)-\mu(-p-\pi)\mu(p+\pi)\bigr).\]
+<p>式 (8) 中的求和把 \(\mu(-p-\pi)\) 和 \(\mu(p)\) 联系起来，这提示我们引入双分量记号 \(\psi(p)=\begin{pmatrix}\mu(p)\\\mu(p+\pi)\end{pmatrix}\)。这样就可以把哈密顿量写成 \(H=\frac12\sum_p\psi(-p)h(p)\psi(p)\)，其中的 \(2\times 2\) 矩阵哈密顿量为</p>
+\[h(p)=t\sin p\begin{pmatrix}1&0\\0&-1\end{pmatrix}+m\cos p\begin{pmatrix}0&-i\\i&0\end{pmatrix}=t\sin p\,\sigma_3+m\cos p\,\sigma_2\tag{9}\]
+<p>有趣的是，式 (4) 中的耦合交替变化，结果就等于冒出了一个双分量旋量。还要注意，泡利矩阵也自然而然地冒了出来。（哈密顿量是厄米的，它们怎么可能不冒出来呢？）</p>
+<p>注意，条件 \(\mu_j=\mu_j^\dagger\) 变成了 \(\mu(p)^\dagger=\mu(-p)\)，所以 \(\psi(p)^\dagger=\psi(-p)\)（因为 \(\mu(-p-\pi)=\mu(-p+\pi)\)）。于是 \(H\) 的厄米性就化为 \(h(p)^\dagger=h(p)\)。</p>
+<p>把 \(h(p)\) 平方，就很容易求出它的本征值 \(\pm E(p)\)。当 \(p\) 从 \(-\pi\) 变到 \(+\pi\) 时，得到两条能带，由下式给出。</p>
+\[E(p)=\pm\sqrt{t^2\sin^2 p+m^2\cos^2 p}=\pm\sqrt{m^2+(t^2-m^2)\sin^2 p}\]
+<p>设下面那条能带已经填满。那么，当 \(t^2>m^2\) 时，上面那条能带在 \(p=0\) 和 \(p=\pi\) 两处达到最低点。于是，对于动量 \(p\simeq 0\) 的粒子，略去 \(O(p^2)\) 阶的项后，支配它的有效哈密顿量就是 \(h(p)=t\sigma_3p+m\sigma_2\)。<sup>4</sup>既然 \(p\simeq 0\)，\(p\) 的尺度就不再由 \(\pi\) 决定，我们大可以把 \(t\) 吸收到 \(p\) 里去。</p>
+<p>作傅里叶变换回到位置空间，就有 \(E\psi(x)=(i\sigma_3\frac{\partial}{\partial x}+\sigma_2m)\psi(x)\)。</p>
+<p>在记号上得提醒一句。有些同学分不清分别表示厄米共轭和复共轭的两个符号 \(\dagger\) 和 \(*\)，这也难怪。在线性代数里，厄米共轭的定义是先取复共轭，再转置。可在量子力学里，厄米共轭又叫作取伴随，还多了一层含义，牵涉到希尔伯特空间里的算符。本书是写给物理学家的群论课本，并非量子场论课本，所以这个问题我们就一笔带过了。这里我们把 \(\psi(x)\) 当作双分量波函数来处理，暂且不把它视为量子场。那么，严格说来，前面讲的关系式 \(\psi(p)^\dagger=\psi(-p)\) 应该写成 \(\psi(p)^*=\psi(-p)\)，也就是说，等号两边都是列旋量。我们不作转置。</p>
+<p>这样一来，作傅里叶变换之后，位置空间的波函数就是实的，\(\psi(x)=\psi(x)^*\)。写下 \(\psi(t,x)=e^{-iEt}\psi(x)\)，把时间引进来。于是我们得到波动方程<sup>∗</sup> \(i\frac{\partial}{\partial t}\psi(t,x)=(i\sigma_3\frac{\partial}{\partial x}+\sigma_2m)\psi(t,x)\)。两边左乘 \(\sigma_2\)，终于得到</p>
+\[(i\gamma^\mu\partial_\mu-m)\psi(x)=0\tag{10}\]
+<aside>∗ 不用说，时间照例用 \(t\) 表示，别把它同晶格哈密顿量里的参数 \(t\equiv J_1+J_2\) 弄混了。</aside>
+<span class="pageanchor" id="p504"></span>
+<p>其中 \(\gamma^0=\sigma_2\)，\(\gamma^1=-i\sigma_1\)，而 \(x\) 现在表示时空坐标 \(x^\mu=(x^0,x^1)=(t,x)\)。</p>
+<h2 id="sec2">\((1+1)\) 维时空中的马约拉纳与外尔</h2>
+<p>现在我们可以把<a href="vii-5.html">第 VII.5 章</a>关于电荷共轭和马约拉纳方程的讨论直接搬过来。你已经学过，电荷共轭场定义为 \(\psi_c=C\gamma^0\psi^*\)，其中矩阵 \(C\) 满足 \(-\gamma^{\mu *}=(C\gamma^0)^{-1}\gamma^\mu(C\gamma^0)\)。（显然，在这里你可以把 \(C\gamma^0\) 看成一个整体。<sup>5</sup>）</p>
+<p>有意思的是，在这里采用的基底下（凝聚态文献中也常用这个基底），\(\gamma^0=\sigma_2\) 和 \(\gamma^1=-i\sigma_1\) 都是纯虚矩阵。上面给出的 \(C\) 的定义条件<sup>6</sup>就变成了 \(\gamma^\mu=(C\gamma^0)^{-1}\gamma^\mu(C\gamma^0)\)。因此，我们可以选取 \(C\gamma^0=I\)，使得 \(\psi_c(x)=\psi^*(x)\)。所以在凝聚态文献中，人们说“马约拉纳”，往往就是指</p>
+\[\psi_c(x)=\psi(x)=\psi^*(x)\tag{11}\]
+<p>在这里采用的基底下，我们定义 \(\gamma_5=-\gamma^0\gamma^1=\sigma_3\)。这样，外尔条件（\(\psi=\frac12(I+\gamma_5)\psi\) 或 \(\psi=\frac12(I-\gamma_5)\psi\)）就可以同马约拉纳条件和平共处了。相比之下，回想一下<a href="vii-5.html">第 VII.5 章</a>，在 \((3+1)\) 维时空里，一个旋量不可能既是外尔旋量又是马约拉纳旋量。</p>
+<h2 id="sec3">注释</h2>
+<ol>
+<li>我用字母 \(\mu\) 代表马约拉纳（Majorana）。</li>
+<li>学得深一些的读者想必已经注意到，用电子算符把这个哈密顿量写出来，除了 \(f^\dagger f\) 项之外，还有 \(f^\dagger f^\dagger\) 和 \(ff\) 项，所以它描述的是一个具有超导序的电子系统。</li>
+<li>A. Kitaev，arXiv: cond-mat/0010440v2 (2000)，Phys.-Usp. 44 (2001) 131。这里我基本上照着 Y. BenTov 的处理方法来讲，见 arXiv:1412.0154v3 (2015)。</li>
+<li>对于动量 \(p\simeq\pi+q\) 的粒子，按 \(q\) 展开即可作类似的处理。</li>
+<li>确实，有些作者把 \(\gamma^0\) 吸收进 \(C\) 里，结果它又从别处冒了出来。</li>
+<li>注意，这个条件在基底变换下并不保持不变。</li>
+</ol>
+<div class="pager"><a href="vii-i2.html">← VII.i2</a><a href="./">全书目录</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>VII.i3 The Even More Unexpected Emergence of the Majorana Equation in Condensed Matter Physics</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

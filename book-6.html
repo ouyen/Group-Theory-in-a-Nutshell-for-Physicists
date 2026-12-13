@@ -556,7 +556,7 @@ div.entry span{color:var(--muted)}
 <p>用狄拉克记法把先前证明过的那条关于厄米矩阵本征值的重要定理再证明一遍。对 \(M|\lambda\rangle=\lambda|\lambda\rangle\) 取厄米共轭，得到 \(\langle\lambda|M^\dagger=\langle\lambda|\lambda^*\)。再和 \(|\rho\rangle\) 缩并，得到 \(\langle\lambda|M^\dagger|\rho\rangle=\lambda^*\langle\lambda|\rho\rangle\)。另一方面，把 \(M|\rho\rangle=\rho|\rho\rangle\) 和 \(\langle\lambda|\) 缩并，给出 \(\langle\lambda|M|\rho\rangle=\rho\langle\lambda|\rho\rangle\)。若 \(M=M^\dagger\)，两式相减得到 \(0=(\lambda^*-\rho)\langle\lambda|\rho\rangle\)。这就意味着，取 \(\rho=\lambda\) 时（因而 \(\langle\lambda|\lambda\rangle\ne0\)），\(\lambda\) 是实数，而当 \(\lambda^*\ne\rho\) 时，\(\langle\lambda|\rho\rangle=0\)。</p>
 <p>当然，这个证明和先前的证明一模一样，不过省去了许多不必要的符号，比如 \(\psi,a,b\)，看起来清爽多了。</p>
 <p>狄拉克记法还有个好处，研究矩阵 \(M\) 时不必先选定具体的基底。设 \(|i\rangle\)，\(i=1,2,\ldots,n\) 构成一组正交归一的完备右矢，即 \(\sum_{i=1}^n|i\rangle\langle i|=I\)。我们常省掉求和号，写成 \(I=|i\rangle\langle i|\)。于是 \(M\) 在这个基底下的具体分量由 \(\langle i|M|j\rangle=M^i{}_j\) 给出。这样一来，换基底就很容易。设 \(|p\rangle\)，\(p=1,2,\ldots,n\) 构成另一组正交归一的完备右矢。</p>
-<aside>* 例如，见第 VII.3 章。</aside>
+<aside>* 例如，见<a href="vii-3.html">第 VII.3 章</a>。</aside>
 <span class="pageanchor" id="p31"></span>
 <p>于是 \(\langle p|M|q\rangle=\langle p|i\rangle\langle i|M|j\rangle\langle j|q\rangle\)。（我们只是插入了两次 \(I\)，省略了求和号。换句话说，这里的左边无非就是 \(\langle p|IMI|q\rangle\)。）这恰好是相似变换 \(M'{}^p{}_q=(S^{-1})^p{}_i M^i{}_j S^j{}_q\)，其中变换矩阵 \(S^j{}_q=\langle j|q\rangle\)。（注意，\((S^{-1})^p{}_i S^i{}_q=\langle p|i\rangle\langle i|q\rangle=\langle p|q\rangle=\delta^p{}_q\)。）狄拉克记法的好处看出来了，既省得费事在 \(M\) 上加撇号，也不用“浪费”一个字母 \(S\)。这些看起来也许是小事，不过用惯了这种记法，光是少了些杂七杂八的东西，就能让许多方程清楚多了。<a href="iv-2.html">第 IV.2 章</a>我们会用这种记法。</p>
 <p>结束这篇线性代数简短回顾时，我想说一句，达朗贝尔那番话的确很有法国味儿。尽管如此，我还是希望你同意他的话。</p>
@@ -618,8 +618,8 @@ div.entry span{color:var(--muted)}
 <li>我们暗中假定了这里讨论的矩阵的元素是实数或复数，乘法可交换。因此，对元素为四元数的矩阵，线性代数的一些标准定理并不成立。用术语说，实数或复数各自构成一个域，四元数却不构成域。</li>
 <li>加斯东·达布，《学术颂词与演说》（Éloges académiques et discours），巴黎，Hermann，1912 年，第 142 页。</li>
 <li>有些读者也许知道，继复数之后的下一个除代数是 W. R. 哈密顿发明的四元数。复数 \(a+bi\) 推广为四元数 \(a+bi+cj+dk\)，其中 \(a,b,c,d\) 是实数，并规定“四元数单位”满足 \(i^2=j^2=k^2=-1\)，以及 \(ij=-ji=k\)、\(jk=-kj=i\) 和 \(ki=-ik=j\)。注意，\((a-bi-cj-dk)(a+bi+cj+dk)=a^2+b^2+c^2+d^2\)，这让我们能做四元数除法。麻烦在于，四元数乘法不可交换（概念上须与矩阵乘法的不可交换性区别开来），因此，对元素为四元数的矩阵，我们证明过的许多定理都不成立。例如，矩阵 \(\begin{pmatrix}q_1&q_1\\q_2&q_2\end{pmatrix}\) 的行列式，按第一行作拉普拉斯展开就等于零，按第一列展开却未必为零。</li>
-<li>在粒子物理中，这里的 \(M\) 代表夸克或轻子的质量矩阵，这番讨论说明了怎样把这类质量矩阵对角化。见第 VII.4 章。</li>
-<li>中微子的马约拉纳质量矩阵就具有这种形式。见第 VII.4 章。</li>
+<li>在粒子物理中，这里的 \(M\) 代表夸克或轻子的质量矩阵，这番讨论说明了怎样把这类质量矩阵对角化。见<a href="vii-4.html">第 VII.4 章</a>。</li>
+<li>中微子的马约拉纳质量矩阵就具有这种形式。见<a href="vii-4.html">第 VII.4 章</a>。</li>
 </ol>
 <div class="pager"><a href="book-5.html">← 序</a><a href="./">全书目录</a><a href="i-1.html">I.1 →</a></div>
 <footer>原著 © 2016 Princeton University Press · <i>A Brief Review of Linear Algebra</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>

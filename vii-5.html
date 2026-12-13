@@ -1,0 +1,331 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>狄拉克旋量与马约拉纳旋量：反物质与伪实性 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="./">全书目录</a>　/　VII.5</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">反物质与伪实性</a><a href="#sec2">狄拉克基和外尔基下的电荷共轭</a><a href="#sec3">旋量的电荷共轭仍按旋量变换</a><a href="#sec4">电荷共轭与伪实性</a><a href="#sec5">左手的共轭是右手</a><a href="#sec6">马约拉纳方程与中微子</a><a href="#sec7">马约拉纳拉格朗日量</a><a href="#sec8">自旋 \(\tfrac12\) 场和粒子小结</a><a href="#sec9">附录 1　马约拉纳旋量</a><a href="#sec10">附录 2　动量空间</a><a href="#sec11">习题</a><a href="#sec12">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>VII.5</b>　 原书 482–490 页</div><h1>狄拉克旋量与马约拉纳旋量：反物质与伪实性</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<span class="pageanchor" id="p482"></span>
+<p>我们终于讲到那个令人震惊的预言了：反物质的存在。有趣的是，用群论的语言来说，反物质的存在与伪实表示的存在有关。我们在<a href="ii-4.html">第 II.4 章</a>讨论过伪实表示。</p>
+<p>这里我们采用较为传统、也更贴近历史发展脉络的讲法，使用狄拉克的四分量形式。</p>
+<p><a href="vii-3.html">第 VII.3 章</a>已经提到过马约拉纳质量项。本章借助电荷共轭场这个概念，我们可以从另一个角度（当然，本质上并无不同）探讨一个引人入胜的可能性：马约拉纳粒子或许真的存在。</p>
+<h2 id="sec1">反物质与伪实性</h2>
+<p>在二十世纪物理学的种种进展中，反物质的预言和发现无疑是最令人惊叹、也最具深远意义的成就之一。我要在这里给你看看，反物质和伪实表示这个概念的关系有多密切。</p>
+<p>要接着往下讨论，你得知道，引入电磁场有个捷径，就是把时空导数 \(\partial_\mu\) 换成所谓的协变导数 \(\partial_\mu-ieA_\mu(x)\)。这个概念在非相对论量子力学中就已经用到了。<sup>∗, 1</sup>（这里的 \(A_\mu(x)\) 表示<a href="vii-2.html">第 VII.2 章</a>提到的电磁势。）要是你从没听说过这回事，不妨跳过这一节。</p>
+<p>因此，有电磁场时，狄拉克方程就改成了</p>
+\[
+\bigl(i\gamma^\mu(\partial_\mu-ieA_\mu)-m\bigr)\psi=0\tag{1}
+\]
+<p>电子的电荷 \(e\) 量度了 \(\psi\) 与 \(A_\mu\) 相互作用的强度。</p>
+<aside>∗ 你或许见过下面这种写法。薛定谔方程 \(i\partial_t\psi=-\frac{1}{2m}\vec\nabla^2\psi\) 改为 \(i(\partial_t-ieA_t)\psi=-\frac{1}{2m}(\vec\nabla-ie\vec A)^2\psi\)，也就是说，如果定义势能 \(V\equiv-eA_t\)，就有 \(i\partial_t\psi=\bigl(-\frac{1}{2m}(\vec\nabla-ie\vec A)^2+V\bigr)\psi\)。特别是 \(\vec A=0\) 的情形，几乎每本量子力学教科书的头几章都会讲到。</aside>
+<span class="pageanchor" id="p483"></span>
+<p>我们“找出”反物质的办法，是证明给定式 (1)，就能找到一个 \(\psi_c\)，它满足同一个方程，只是电荷 \(e\) 变了号。</p>
+<p>第一步，对式 (1) 取复共轭，得 \((-i\gamma^{\mu *}(\partial_\mu+ieA_\mu)-m)\psi^*=0\)。这看上去就像是给式 (1) 来了个 \(e\to-e\)，正合我们心意，可惜 \(\gamma^\mu\) 的位置让 \((-\gamma^{\mu *})\) 占了。</p>
+<p>第二步，对克利福德代数 \(\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}\) 取复共轭，就看出四个矩阵 \((-\gamma^{\mu *})\) 也满足克利福德代数。因此，\((-\gamma^{\mu *})\) 必定就是换了一组基写出的 \(\gamma^\mu\)。换句话说，存在一个矩阵 \(C\gamma^0\)（把因子 \(\gamma^0\) 明写出来是标准记法，见下文），使得</p>
+\[
+-\gamma^{\mu *}=(C\gamma^0)^{-1}\gamma^\mu(C\gamma^0)\tag{2}
+\]
+<p>第三步，把它代入 \((-i\gamma^{\mu *}(\partial_\mu+ieA_\mu)-m)\psi^*=0\)，并定义</p>
+\[
+\psi_c\equiv C\gamma^0\psi^*\tag{3}
+\]
+<p>就得到</p>
+\[
+\bigl(i\gamma^\mu(\partial_\mu+ieA_\mu)-m\bigr)\psi_c=0\tag{4}
+\]
+<p>如果 \(\psi\) 是电子场，那么 \(\psi_c\) 所对应的粒子就与电子电荷相反，质量相同，<sup>2</sup>也就是反电子，如今称为正电子。<sup>∗</sup></p>
+<p>事后看来，多简单啊！<sup>3</sup></p>
+<h2 id="sec2">狄拉克基和外尔基下的电荷共轭</h2>
+<p>我们本可以在一般的基下继续讨论，不过，为了说得具体些，讲起来也方便些，以下就只用狄拉克基和外尔基。为了心里有个准儿，咱们把 \(\gamma\) 矩阵明明白白地写出来，摆在眼前。</p>
+\[
+\begin{aligned}
+\gamma^0&=I\otimes\tau_1=\begin{pmatrix}0&I\\I&0\end{pmatrix} &&\text{外尔基，}\\
+\text{或}\quad\gamma^0&=I\otimes\tau_3=\begin{pmatrix}I&0\\0&-I\end{pmatrix} &&\text{狄拉克基}
+\end{aligned}\tag{5}
+\]
+\[
+\gamma^i=-\sigma_i\otimes i\tau_2=\begin{pmatrix}0&-\sigma_i\\\sigma_i&0\end{pmatrix}\quad\text{外尔基和狄拉克基}\tag{6}
+\]
+<p>另外，\(\gamma_5\equiv i\gamma^0\gamma^1\gamma^2\gamma^3\) 的具体形式为</p>
+\[
+\begin{aligned}
+\gamma_5&=I\otimes\tau_3=\begin{pmatrix}I&0\\0&-I\end{pmatrix} &&\text{外尔基，}\\
+\text{或}\quad\gamma_5&=-I\otimes\tau_1=-\begin{pmatrix}0&I\\I&0\end{pmatrix} &&\text{狄拉克基}
+\end{aligned}\tag{7}
+\]
+<aside>∗ 这里从物理出发，毫无疑义地表明了 \(\psi_c\) 描述的是反电子。若是讲得更数学些，可以用外尔旋量 \(u\) 和 \(v\) 写出 \(\psi\)，再转到它们的共轭（<a href="vii-3.html">第 VII.3 章</a>称为 \(\tilde u\) 和 \(\tilde v\)）。可是，要看出它们所带的电荷分别与 \(u\) 和 \(v\) 的相反，就需要对电荷有更深入的理解（即电荷取决于场在 \(U(1)\) 规范群下如何变换，第 IX 篇会讲到）。也许值得强调一下，从概念上说，共轭场 \(\psi_c\) 并不依赖于电磁场 \(A_\mu\) 的存在。</aside>
+<span class="pageanchor" id="p484"></span>
+<p>注意，从一组基换到另一组基，只须把 \(\gamma^0\) 和 \(\gamma_5\) 对调一下，或许再添个负号。</p>
+<p>在这两组基下，\(\gamma^2\) 都是唯一的纯虚伽马矩阵。因此，定义 \(C\) 的方程 (2) 无非是说</p>
+\[
+(C\gamma^0)\gamma^\mu=-\gamma^\mu(C\gamma^0)\quad(\mu\ne2),\qquad
+(C\gamma^0)\gamma^2=\gamma^2(C\gamma^0)\tag{8}
+\]
+<p>我们得找一个矩阵 \(C\gamma^0\)，它与 \(\gamma^2\) 对易，却与另外三个 \(\gamma\) 矩阵反对易。嗨，取 \(C\gamma^0=\alpha\gamma^2\)（\(\alpha\) 为某个常数）就行了。换基矩阵 \(C\gamma^0\) 必须幺正（<a href="vii-4.html">第 VII.4 章</a>推导过），这个要求给出 \(|\alpha|^2=1\)。我们就选<sup>4</sup> \(\alpha=1\)。于是</p>
+\[
+C=\gamma^2\gamma^0\tag{9}
+\]
+<p>回头看式 (3)，我们终于得到了一个简单得出奇（也叫人称心如意）的关系</p>
+\[
+\psi_c=\gamma^2\psi^*\bigl(=\gamma^2(\psi^\dagger)^T\bigr)\tag{10}
+\]
+<p>按式 (9) 这样选，\(C=-C^*\) 是纯虚的。注意，\(\gamma^0\) 和 \(\gamma^2\) 都对称，所以 \(C^T=(\gamma^2\gamma^0)^T=\gamma^0\gamma^2=-C\)。可见 \(C\) 既反对称又纯虚，因而是厄米的，即 \(C^\dagger=C\)。由 \(C\gamma^0\) 的幺正性可推出 \(C\) 的幺正性，因为 \(I=C\gamma^0(C\gamma^0)^\dagger=C\gamma^0\gamma^0C^\dagger=CC^\dagger\)。因此 \(C^2=I\)（也可直接验证，\(C^2=\gamma^2\gamma^0\gamma^2\gamma^0=-\gamma^2\gamma^2\gamma^0\gamma^0=I\)），于是 \(C^{-1}=C\)。</p>
+<p>把这一切归纳起来就是</p>
+\[
+C=C^{-1}=-C^*=-C^T=C^\dagger\tag{11}
+\]
+<p>具体写出来，</p>
+\[
+\begin{aligned}
+C&=-\sigma_2\otimes\tau_3=\begin{pmatrix}-\sigma_2&0\\0&\sigma_2\end{pmatrix} &&\text{外尔基，}\\
+\text{或}\quad C&=\sigma_2\otimes\tau_1=\begin{pmatrix}0&\sigma_2\\\sigma_2&0\end{pmatrix} &&\text{狄拉克基}
+\end{aligned}\tag{12}
+\]
+<p>一眼就能看出 \(C\) 具有上述性质。注意，在外尔基和狄拉克基下，\(C\gamma^0=\gamma^2\) 是一样的。</p>
+<p>还有一种确定 \(C\) 的办法。先对<a href="vii-4.html">第 VII.4 章</a>导出的厄米性关系 \((\gamma^\mu)^\dagger=\gamma^0\gamma^\mu\gamma^0\) 取复共轭。由于在我们所用的基下 \(\gamma^0\) 是实的，便得到 \((\gamma^\mu)^T=\gamma^0\gamma^{\mu *}\gamma^0\)。把 \(\gamma^{\mu *}=\gamma^0(\gamma^\mu)^T\gamma^0\) 代入定义式 (2)，得到</p>
+\[
+C^{-1}\gamma^\mu C=-(\gamma^\mu)^T\tag{13}
+\]
+<p>由于 \(\gamma^0\) 和 \(\gamma^2\) 对称（前面已经指出），而 \(\gamma^1\) 和 \(\gamma^3\) 反对称，可见式 (13) 成立。（例如，\(\mu=1\) 时，\(\gamma^2\gamma^0\gamma^1\gamma^2\gamma^0=\gamma^2\gamma^0\gamma^2\gamma^0\gamma^1=\gamma^1\)，而 \(\mu=0\) 时，\(\gamma^2\gamma^0\gamma^0\gamma^2\gamma^0=-\gamma^2\gamma^0\gamma^2\gamma^0\gamma^0=-\gamma^0\)。）</p>
+<p>由于 \(\gamma^0\) 对称而 \(C\) 反对称，式 (3) 也可写成</p>
+\[
+\psi_c\equiv C\gamma^0\psi^*=(\psi^*)^T(C\gamma^0)^T=\psi^\dagger\gamma^0 C^T=-\bar\psi C\tag{14}
+\]
+<aside>译注：式 (14) 照录原书。按列旋量记法，第二个等号处应对前面的列旋量取转置，即 \(\psi_c^T=(C\gamma^0\psi^*)^T=-\bar\psi C\)。下文式 (25) 中的 \(\psi^c\) 相应地表示这一行旋量。</aside>
+<span class="pageanchor" id="p485"></span>
+<h2 id="sec3">旋量的电荷共轭仍按旋量变换</h2>
+<p>从物理上说，既然 \(\psi_c\) 描述正电子，\(\psi_c\) 就得按旋量变换。单凭反粒子也生活在时空中这一点，它就得听洛伦兹的。我们来验算一下。在洛伦兹变换下，\(\psi\to e^{-\frac i4\omega_{\mu\nu}\sigma^{\mu\nu}}\psi\)，取复共轭得 \(\psi^*\to e^{+\frac i4\omega_{\mu\nu}(\sigma^{\mu\nu})^*}\psi^*\)，于是</p>
+\[
+\begin{aligned}
+\psi_c=C\gamma^0\psi^*&\to C\gamma^0e^{+\frac i4\omega_{\mu\nu}(\sigma^{\mu\nu})^*}\psi^*\\
+&=e^{-\frac i4\omega_{\mu\nu}\sigma^{\mu\nu}}C\gamma^0\psi^*
+=e^{-\frac i4\omega_{\mu\nu}\sigma^{\mu\nu}}\psi_c
+\end{aligned}\tag{15}
+\]
+<p>正如所料。（这里第二个等号来自 \(C\) 的定义式 (2)，即 \((C\gamma^0)\gamma^{\mu *}=-\gamma^\mu(C\gamma^0)\)。由此可得 \(C\gamma^0(\sigma^{\mu\nu})^*=C\gamma^0(-i/2)[\gamma^{\mu *},\gamma^{\nu *}]=(-i/2)[\gamma^\mu,\gamma^\nu]C\gamma^0=-\sigma^{\mu\nu}C\gamma^0\)。别忘了，\(\sigma^{\mu\nu}\) 的定义里明摆着一个 \(i\)。）</p>
+<p>正如我们说过的，做电荷共轭时往往选定一组基更清楚，也更方便。不过请注意，式 (15) 的计算并没有选定任何一组基。反粒子生活在时空中，这显然是个物理陈述，怎么可能依赖于基的选择呢？</p>
+<p>也许值得再说一遍，单从运动方程 (4) 就能断定 \(\psi_c\) 必定按正确的方式变换，否则这个方程就讲不通了。</p>
+<h2 id="sec4">电荷共轭与伪实性</h2>
+<p>为了看出与伪实性的联系，我们改用二分量记法。写成 \(\psi=\binom{u}{v}\) 和 \(\psi_c=\binom{u_c}{v_c}=\gamma^2\psi^*\)，就得到 \(u_c=\sigma_2v^*\) 和 \(v_c=-\sigma_2u^*\)。换句话说，</p>
+\[
+\psi=\begin{pmatrix}u\\v\end{pmatrix},\qquad
+\psi_c=\begin{pmatrix}-\sigma_2v^*\\\sigma_2u^*\end{pmatrix}
+=i\begin{pmatrix}\tilde v\\-\tilde u\end{pmatrix}\tag{16}
+\]
+<p>这在外尔基和狄拉克基下都成立（因为这两组基下的 \(\gamma^2\) 相同）。</p>
+<aside>译注：原书式 (16) 前一句及下文验算 \((u_c)_c\) 时，两个分量的符号与式 (16) 整体相反。按式 (6)、(10) 应以式 (16) 为准。两套约定相差一个总相位，连续两次共轭的结果相同。</aside>
+<p>注意式 (16) 中<a href="vii-3.html">第 VII.3 章</a>引入的外尔旋量 \(\tilde u\) 和 \(\tilde v\)。在那里我们已经算出，\(\tilde u\) 和 \(\tilde v\) 分别像 \(v\) 和 \(u\) 那样变换，不过在这里再练习一遍对你会有好处。利用<a href="iv-5.html">第 IV.5 章</a>那个熟悉的恒等式</p>
+\[
+\sigma_2\sigma_i^*\sigma_2=\sigma_2\sigma_i^T\sigma_2=-\sigma_i,\qquad
+\text{即}\quad\sigma_2\sigma_i^*=\sigma_2\sigma_i^T=-\sigma_i\sigma_2\tag{17}
+\]
+<p>你就能证明，\(u\) 和 \(u_c\) 的变换方式相同，\(v\) 和 \(v_c\) 的变换方式也相同。当然，\(\psi\) 和 \(\psi_c\) 要按相同的方式变换，就非得如此不可。\(SU(2)\) 定义表示的伪实性在这里又一次起了关键作用。</p>
+<p>显然还有 \((u_c)_c=\sigma_2v_c^*=\sigma_2(-\sigma_2u^*)^*=u\)。同理，\((v_c)_c=v\)。当然，我们还有</p>
+\[
+(\psi_c)_c=\gamma^2(\gamma^2\psi^*)^*=\gamma^2(-\gamma^2)\psi=\psi\tag{18}
+\]
+<p>正电子的反粒子是电子，一点儿也不出所料。</p>
+<span class="pageanchor" id="p486"></span>
+<h2 id="sec5">左手的共轭是右手</h2>
+<p>左手场的电荷共轭是右手场，反过来也一样。到第 IX.2 章我们就会看到，这个事实在构造大统一理论时至关重要。往下读之前，看看你能不能证明这个重要事实。</p>
+<p>咱们一起来做。设 \(\psi\) 是左手的，即 \((1-\gamma_5)\psi=0\)。我们要证明 \((1+\gamma_5)\psi_c=0\)。对定义式 \(\gamma_5\equiv i\gamma^0\gamma^1\gamma^2\gamma^3\) 取复共轭，利用式 (2)，得 \(\gamma_5^*=-i\gamma^{0*}\gamma^{1*}\gamma^{2*}\gamma^{3*}=-i(C\gamma^0)^{-1}\gamma^0\gamma^1\gamma^2\gamma^3(C\gamma^0)=-(C\gamma^0)^{-1}\gamma_5(C\gamma^0)\)。所以</p>
+\[
+\begin{aligned}
+(1+\gamma_5)\psi_c&=(1+\gamma_5)C\gamma^0\psi^*=C\gamma^0(1-\gamma_5^*)\psi^*\\
+&=C\gamma^0\bigl[(1-\gamma_5)\psi\bigr]^*=0
+\end{aligned}\tag{19}
+\]
+<p>这正是所要证明的。再请注意，这个结果与基的选择无关。</p>
+<h2 id="sec6">马约拉纳方程与中微子</h2>
+<p>除了狄拉克方程，你还有没有可能为自旋 \(\tfrac12\) 粒子构造出另一个相对论性方程？想一想。</p>
+<p>洛伦兹群对 \(\psi\) 和 \(\psi_c\) 的变换方式相同。马约拉纳<sup>∗</sup>灵机一动，看出洛伦兹不变性所允许的，除了狄拉克方程 \(i\not\partial\psi=m\psi\)，还有马约拉纳方程</p>
+\[
+i\not\partial\psi=m\psi_c\tag{20}
+\]
+<p>前面指出过，\(\gamma^2\) 是唯一的纯虚伽马矩阵，因此 \(\gamma^2(\gamma^\mu)^*=-\gamma^\mu\gamma^2\)。对式 (20) 取复共轭，记起 \(\psi_c=\gamma^2\psi^*\)，再乘上 \(\gamma^2\)，就得到 \(\gamma^2(-i\gamma^{\mu *})\partial_\mu\psi^*=\gamma^2m(-\gamma^2\psi)\)，也就是</p>
+\[
+i\not\partial\psi_c=m\psi\tag{21}
+\]
+<p>于是 \(-\partial^2\psi=i\not\partial(i\not\partial\psi)=i\not\partial m\psi_c=m^2\psi\)。一如所料，\(m\) 果然就是与 \(\psi\) 对应的粒子的质量，称为马约拉纳质量。<sup>5</sup></p>
+<p>注意，若 \(\psi\) 是左手的，\(\psi_c\) 就是右手的，因而与狄拉克方程不同，马约拉纳方程 (20) 保持手征性。换句话说，满足 \((1-\gamma_5)\psi=0\) 和式 (20) 的左手场 \(\psi\) 描述一个有质量的二分量中微子。这套形式简直是为中微子量身定做的。</p>
+<p>现在假定我们的理论还具有另一种对称性，使作用量在下列 \(U(1)\) 变换下保持不变<sup>6</sup>：</p>
+\[
+\psi\to e^{i\omega}\psi\tag{22}
+\]
+<aside>∗ 埃托雷·马约拉纳的科学生涯光彩夺目，却又短得令人扼腕。他还只有二十几岁，就在一次乘船旅行途中于西西里岛近海失踪。尽管众说纷纭，<sup>7</sup>他的确切死因一直是个谜。前些时候，一张照片浮出水面，显示马约拉纳在二十世纪五十年代生活在委内瑞拉的一座小镇上。2015 年，罗马当局宣布此案正式了结。详情见维基百科相应词条。</aside>
+<span class="pageanchor" id="p487"></span>
+<p>其中 \(0\le\omega< 2\pi\)。一个颇为人熟知的例子是与电荷守恒相联系的对称性。另一个例子是粒子物理中与“轻子数”守恒相联系的对称性。电子和中微子各带一个单位的轻子数。</p>
+<p>由于</p>
+\[
+\psi_c\to e^{-i\omega}\psi_c\tag{23}
+\]
+<p>（别忘了电荷共轭里有复共轭！）即 \(\psi_c\) 在 \(U(1)\) 下的变换与 \(\psi\) 恰好相反（对照式 (22)），这种对称性就会禁止马约拉纳方程 (20)。反过来，如果式 (20) 成立，这种对称性就必定不成立。只要我们认为电荷守恒是绝对的，马约拉纳方程就只能适用于电中性的自旋 \(\tfrac12\) 粒子。已知的这类粒子只有一种，就是神秘的中微子。<sup>8</sup></p>
+<p>从中微子这个概念诞生之日起，人们就假定它没有质量。于是几十年来，马约拉纳方程一直只是个数学上的新奇玩意儿，跟物理没多大关系。谁也没嚷嚷着要找一种办法来描述有质量的电中性自旋 \(\tfrac12\) 粒子。可到了二十世纪九十年代末，实验确定中微子的质量虽小，却不为零。目前还不知道中微子的质量究竟是狄拉克质量还是马约拉纳质量。<sup>9</sup>如果中微子果真具有马约拉纳质量，轻子数守恒就必然遭到破坏（因为中微子带有轻子数）。</p>
+<h2 id="sec7">马约拉纳拉格朗日量</h2>
+<p>我们在<a href="vii-3.html">第 VII.3 章</a>已经构造过含马约拉纳质量项的拉格朗日量。现在改用粒子物理文献中较常见的四分量形式来写。由式 (10) 有 \(\bar\psi_c=\psi^T\gamma^2\gamma^0\)，并且 \(\bar\psi_c\psi=\psi^T\gamma^2\gamma^0\psi=\psi^TC\psi\)。取 \(v=0\)，则 \(\psi=\binom u0\)。现在转到外尔基。由式 (12) 有 \(\psi^TC\psi=u^T\sigma_2u\)。于是拉格朗日量为</p>
+\[
+\mathcal L=\bar\psi i\gamma^\mu\partial_\mu\psi-\frac12m(\psi^TC\psi+\mathrm{h.c.})\tag{24}
+\]
+<p>这里的 \(\mathrm{h.c.}\) 表示括号中明写出来的那一项的厄米共轭。</p>
+<aside>译注：按式 (12) 中 \(C\) 的左上角分块，上文等式的右端应为 \(-u^T\sigma_2u\)。</aside>
+<p>再说一次，由于 \(C\) 显然是反对称的，在量子场论中必须把 \(\psi\) 当作反对易的格拉斯曼量来处理。</p>
+<p>目前已知有三种不同的中微子，<sup>∗</sup>用三个马约拉纳场 \(\psi_a\)（\(a=1,2,3\)）来描述。于是拉格朗日量推广为 \(\mathcal L=\bar\psi_a i\gamma^\mu\partial_\mu\psi_a-\frac12(\psi_a^TM_{ab}C\psi_b+\mathrm{h.c.})\)，其中对指标 \(a\) 和 \(b\) 求和。</p>
+<aside>∗ 第 IX.1 章将进一步讨论这种神秘的三重重复现象，看看群论对此能说些什么。</aside>
+<span class="pageanchor" id="p488"></span>
+<p>根据本章的讨论，\(3\times3\) 质量矩阵 \(M\) 因而必须是复对称矩阵。它的对称性在中微子质量和振荡的理论中十分重要。<sup>∗</sup></p>
+<p>为了留待第 IX 篇使用，这里指出，利用式 (11) 和 (14)，狄拉克质量项中的双线性式可写成</p>
+\[
+-\psi^c C\psi=\bar\psi CC\psi=\bar\psi\psi\tag{25}
+\]
+<p>请把它与马约拉纳质量项中的双线性式 \(\psi^TC\psi\) 比较一下。</p>
+<h2 id="sec8">自旋 \(\tfrac12\) 场和粒子小结</h2>
+<p>过去三章里，我们研究了洛伦兹群怎样作用于自旋 \(\tfrac12\) 场。一路走来讲了不少内容，做个小结会很有帮助。这是一本讲群论的书，不是量子场论的书，所以我们常常把粒子和场的区别说得有些含混。不过还请记住，在理论家心目中，场是用来产生和湮灭粒子的数学构造，而粒子则是实验家至少原则上能观察到的物理实体。</p>
+<p>在下面的讨论中，三种基本的离散 \(Z_2\) 对称性将起重要作用。它们是宇称（或空间反射）\(P\)、电荷共轭<sup>†</sup> \(C\) 和时间反演 \(T\)。1956 年，人们发现支配中微子行为的物理作用，也就是弱相互作用，在 \(P\) 下和在 \(C\) 下都不具有不变性。不过，它在联合变换 \(CP\) 下却以极高的精度近似保持不变。事实上，人们一度相信这一对称性严格成立，直到 1964 年才观察到微小的 \(CP\) 破坏。为了叙述方便，我们就假定 \(CP\) 仍是严格的对称性。也可以求助于 \(CPT\)，这种严格的对称性在相对论性局域量子场论中被视为神圣不可侵犯。<sup>10</sup>注意，在 \(T\) 下，动量和自旋都反向，因此螺旋度不变。</p>
+<p>还有一点要提醒你，我用的是粒子物理学界通行的术语，别人或许喜欢略有不同的说法。按定义，外尔场就是没有马约拉纳质量的二分量场。</p>
+<p>下面列出几个要点。</p>
+<ol>
+<li>按定义，单独一个外尔场是无质量的。<sup>‡</sup>它有两个分量，要么是右手的，要么是左手的。</li>
+<li>让我们回到人们相信中微子没有质量的年代。实验已经确定，中微子是左手的。倘若宇称 \(P\) 是个好对称性，就意味着还存在右手无质量中微子。世界上并没有右手无质量中微子，这意味着宇称遭到了破坏。</li>
+</ol>
+<aside>∗ 我们复习线性代数时曾提到这一点。当时我们证明了，对于复对称矩阵 \(M\)，总存在幺正矩阵 \(U\)，使 \(U^TMU=D\)，其中 \(D\) 是对角元为正实数的对角矩阵。幺正变换 \(U\) 描述中微子的混合与振荡。</aside>
+<aside>† 我相信读者不会把离散对称变换 \(C\) 和矩阵 \(C\) 混为一谈。</aside>
+<aside>‡ 严格地说，没有质量的是外尔场所对应的粒子。</aside>
+<span class="pageanchor" id="p489"></span>
+<ol start="3">
+<li>说得具体些，考虑一个产生左手无质量中微子的外尔场。在 \(CP\) 操作中，\(C\) 把中微子变成反中微子，\(P\) 则把左手变成右手。因此，\(CP\) 不变性意味着，即使 \(P\) 遭到破坏，这个场经过 \(CP\) 变换后仍会产生右手无质量反中微子。注意，这里“无质量”几字其实是多余的。（中微子的操作定义<sup>∗</sup>是，它与核子发生散射时会产生一个电子，而反中微子会产生一个正电子。）</li>
+<li>获得了马约拉纳质量的外尔场称为马约拉纳场。它产生马约拉纳粒子，按定义，这种粒子具有质量。</li>
+<li>既然马约拉纳粒子有质量，我们总能转到它的静止系，用旋转群 \(SO(3)\) 分析它的自旋态。沿适当方向做洛伦兹推进，当然就能实现两种螺旋度。换个说法，粒子既然有质量，就不可能以光速运动。于是我们可以赶过它，进入一个参考系，在那里它朝反方向运动，因而螺旋度也就反了过来。</li>
+<li>把第 3 点和第 5 点合起来，我们就看出，马约拉纳粒子必定是它自己的反粒子。</li>
+<li>问马约拉纳粒子是左手的还是右手的并没有意义（因为按定义它有质量），不过，给定一个马约拉纳场 \(\psi\)，我们仍可以问，它满足的是 \((1-\gamma_5)\psi=0\)，还是 \((1+\gamma_5)\psi=0\)？</li>
+</ol>
+<h2 id="sec9">附录 1　马约拉纳旋量</h2>
+<p>顺便提一下，\(\psi=\psi_c\) 是有可能的，这时 \(\psi\) 称为马约拉纳旋量。<sup>†</sup>回看式 (16)，就知道这意味着</p>
+\[
+u=\sigma_2v^*,\qquad v=-\sigma_2u^*\tag{26}
+\]
+<p>马约拉纳旋量中包含的两个外尔旋量 \(u\) 和 \(v\) 彼此并不独立，</p>
+\[
+\psi=\begin{pmatrix}u\\-\sigma_2u^*\end{pmatrix}\tag{27}
+\]
+<p>注意，给定一个狄拉克旋量（叫它 \(\xi\) 吧），总能构造出一个马约拉纳旋量，即</p>
+\[
+\psi=\frac12(\xi+\xi_c)\tag{28}
+\]
+<p>回想一下式 (18)。</p>
+<aside>译注：式 (26)、(27) 沿用式 (16) 前那句话里的符号约定。若按式 (16) 本身来算，式 (26) 应为 \(u=-\sigma_2v^*,\ v=\sigma_2u^*\)，式 (27) 的下分量应为 \(\sigma_2u^*\)。做习题 1 时须统一约定。</aside>
+<p>回看式 (7)，我们清楚地看到，这意味着在 \((3+1)\) 维时空中，一个旋量不可能既是马约拉纳旋量又是外尔旋量。</p>
+<p>我们也很容易直接证明这一点。四分量旋量 \(\psi\) 若满足 \(\psi=\psi_c=\gamma_2\psi^*\)，就是马约拉纳旋量。若满足 \((1-\gamma_5)\psi=0\) 或 \((1+\gamma_5)\psi=0\)，就是外尔旋量。假定前一种情形成立。于是 \(0=(1-\gamma_5)\psi=(1-\gamma_5)\gamma_2\psi^*=\gamma_2(1+\gamma_5)\psi^*=\gamma_2((1+\gamma_5)\psi)^*\)，因为在狄拉克基和外尔基下 \(\gamma_5\) 都是实的。这就意味着 \((1+\gamma_5)\psi=0\)，因而 \(\psi=0\)。</p>
+<p>请注意，本书对马约拉纳场、马约拉纳粒子和马约拉纳旋量这三个概念做了仔细的区分。</p>
+<aside>∗ 可查阅任一本粒子物理教科书。稍详细的讨论见第 IX 篇。</aside>
+<aside>† 这类场在现代凝聚态理论中很有用。</aside>
+<span class="pageanchor" id="p490"></span>
+<h2 id="sec10">附录 2　动量空间</h2>
+<p>转到动量空间时，由于有复共轭，得稍微留神一下正负号。由傅里叶变换 \(\psi(x)=\int\frac{d^4p}{(2\pi)^4}e^{-ipx}\psi(p)\) 可知 \(\psi_c(x)=\int\frac{d^4p}{(2\pi)^4}e^{+ipx}\psi_c(p)=\int\frac{d^4p}{(2\pi)^4}e^{-ipx}\psi_c(-p)\)。因此有</p>
+\[
+\not p\,\psi(p)=m\psi_c(-p)\qquad\text{和}\qquad
+\not p\,\psi_c(-p)=m\psi(p)\tag{29}
+\]
+<p>由此几乎立刻就能推出 \(p^2\psi(p)=m^2\psi(p)\)（因而 \(p^2=m^2\)）。</p>
+<h2 id="sec11">习题</h2>
+<ol>
+<li>具体算出式 (28) 构造的 \(\psi\) 确实具有式 (27) 所给的形式。</li>
+<li>证明 \(u\) 和 \(u_c\) 的变换方式相同。</li>
+</ol>
+<h2 id="sec12">注释</h2>
+<ol>
+<li>其实经典力学中就已经出现了这个做法。有电磁势时，正则动量要作如下改动：\(\vec p\to\vec p-e\vec A\)。</li>
+<li>狄拉克起初认为 \(\psi_c\) 或许能描述质子，可质量上的差异成了绊脚石。</li>
+<li>我忍不住要插一句，把狄拉克方程摆在理论物理学家面前，只有一小部分 \(\varepsilon\) 的人会想到对它取共轭，而这群人里又只有极小一部分（\(\varepsilon^2\) 量级？）敢于大胆预言反物质的存在。至于数学物理学家，或许有相当一部分，比例达一的量级，能看出若 \(\gamma\) 满足克利福德代数，\(\gamma^*\) 也满足。</li>
+<li>另一种常见的选择是取 \(\alpha=i\)，好把 \(\gamma^2\) 里的那些 \(i\) 消掉，从而使 \(C\) 成为实矩阵。</li>
+<li>关于狄拉克质量和马约拉纳质量，T. P. Cheng 和 L. F. Li 书中第 412–414 页有一段格外清楚的论述。</li>
+<li>给懂得这些术语的读者说一句，这里的对称性既可以是整体对称性，也可以是规范对称性。</li>
+<li>见 F. Guerra 和 N. Robotti，“Ettore Majorana: Aspects of His Scientific and Academic Activity”（《埃托雷·马约拉纳的科学与学术活动侧记》），2008 年。</li>
+<li>例如，见《Fearful》第 34–39 页。中微子的一生牵连着许多故事，譬如它的“发现者”C. D. Ellis 是怎样学起物理来的。</li>
+<li>为了用实验弄清这一点，人们正投入巨大的精力，花的钱更是多得数不清。多数理论家倾向于马约拉纳质量。</li>
+<li>例如，见《QFT Nut》。</li>
+</ol>
+<div class="pager"><a href="vii-4.html">← VII.4</a><a href="./">全书目录</a><a href="vii-i1.html">VII.i1 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>VII.5 Dirac and Majorana Spinors: Antimatter and Pseudoreality</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

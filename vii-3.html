@@ -1,0 +1,375 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SL(2,C) 二重覆盖 SO(3,1)：群论引出外尔方程 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="./">全书目录</a>　/　VII.3</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">群论的理解与天才的猜想</a><a href="#sec2">物理学中的运动方程与时空的对称性</a><a href="#sec3">从天才的猜想到群论的理解</a><a href="#sec4">\(SO(4)\)、\(SO(3,1)\) 和 \(SL(2,C)\)</a><a href="#sec5">从代数到表示</a><a href="#sec6">限制到旋转子群</a><a href="#sec7">旋量表示</a><a href="#sec8">外尔旋量的变换</a><a href="#sec9">\(SU(2)\) 二重态表示的伪实性：用语上要留神</a><a href="#sec10">宇称迫使我们把两个外尔旋量摞成一个狄拉克旋量</a><a href="#sec11">洛伦兹群的有限维非幺正表示</a><a href="#sec12">用群论导出外尔方程</a><a href="#sec13">外尔拉格朗日量</a><a href="#sec14">右手旋量</a><a href="#sec15">另一个外尔方程</a><a href="#sec16">左手旋量</a><a href="#sec17">共轭外尔旋量</a><a href="#sec18">外尔方程卷土重来</a><a href="#sec19">马约拉纳质量项</a><a href="#sec20">附录 1　关于 \(SO(2,2)\)</a><a href="#sec21">附录 2　\(SO(2,1)\) 和 \(SL(2,R)\)</a><a href="#sec22">习题</a><a href="#sec23">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>VII.3</b>　 原书 450–467 页</div><h1>SL(2,C) 二重覆盖 SO(3,1)：群论引出外尔方程</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<span class="pageanchor" id="p450"></span>
+<h2 id="sec1">群论的理解与天才的猜想</h2>
+<p>理论物理中，最能让人一眼看出天才光芒的方程，非狄拉克方程莫属。狄拉克凭着一个独具一格的天才猜想，导出了他那描述相对论性电子的优美<sup>∗</sup>方程。从教学上讲，初次接触狄拉克方程时，这种讲法说不定是最好的。的确，许多教科书<sup>1</sup>介绍这个大名鼎鼎的方程，基本上用的就是这种办法（<a href="vii-4.html">第 VII.4 章</a>我们也会这样做）。</p>
+<p>本书希望从群论出发，更深入地理解狄拉克方程。<sup>2</sup>这里我们撇开“天才猜想”式的推导，干脆任由群论牵着鼻子走。我们会先发现外尔方程。到了<a href="vii-4.html">第 VII.4 章</a>，我们把两个二分量外尔旋量上下摞起来，组成一个四分量狄拉克旋量。狄拉克方程就自然出现了。</p>
+<p>过去半个世纪左右，理论物理的一大进展就是认识到，外尔旋量比狄拉克旋量更为基本。世界似乎就是用外尔旋量搭起来的（见第 IX 部分）。</p>
+<p>我们还会看到，正如 \(SU(2)\) 是旋转群 \(SO(3)\) 的双覆盖，\(SL(2,C)\) 也是洛伦兹群 \(SO(3,1)\) 的双覆盖。</p>
+<aside>∗ 沃尔夫冈·泡利说过，“优美是裁缝的事。”大多数理论物理学家都不赞同。看看泡利自己的工作，譬如插曲 1 里讲到的氢原子研究，就知道他这么说多半只是图个嘴上痛快。</aside>
+<h2 id="sec2">物理学中的运动方程与时空的对称性</h2>
+<p>寻求运动方程一直是物理学的中心主题之一。写下第一个运动方程所需的洞察力深得惊人，至今仍令我和大多数理论物理学家肃然起敬。要从对时间的一阶导数<sup>3</sup>一跃而至二阶导数，<span class="pageanchor" id="p451"></span>非得有牛顿这样的真正天才使出浑身解数才行。十九世纪物理学的辉煌成就，在麦克斯韦的电磁场运动方程中登峰造极。这组方程是经过一长串巧妙的实验，靠着抽搐的青蛙之类，慢慢拼凑起来的。</p>
+
+<p>可是自从发现了时空的对称群，寻找运动方程这件事，稍微夸张一点说，就成了群论的一道应用题。</p>
+<p>道理在于，一旦知道怎样描述一个静止的粒子，做一次洛伦兹推动，转到运动的参考系，我们立刻就知道了运动粒子的情形。（对于无质量粒子，只要知道它在一个参考系里的情形，洛伦兹就能告诉我们它在所有参考系里的情形。事实上，本章就要处理这种情况。）更一般地说，一旦知道某个场（譬如电场或磁场）在某个参考系里的行为，只要知道或猜得出这个场怎样变换，就能借助群论的威力，确定它在其他任一参考系里的行为。知道了库仑定律 \(\vec\nabla\cdot\vec E=\rho\)，我们就能确定整套麦克斯韦方程。<sup>∗</sup></p>
+<p>历史上事情的顺序正好相反，人们从整套麦克斯韦方程推导出了洛伦兹不变性。</p>
+<p>说实话，单凭群论无法告诉我们，电磁场、电荷密度之类的物理量属于洛伦兹群的哪个表示。但群论通常能把各种可能性列出来，邀我们从最简单的开始，试上几个。当然，猜想的后果最终还得拿来和实验比较。</p>
+<p>举个简单的例子。假设我们用某种方法，也许是通过实验，发现一个旋转不变的静态场 \(\phi(\vec x)\) 满足 \(\nabla^2\phi=m^2\phi\)。那么洛伦兹不变性立刻告诉我们<sup>†</sup>，随时间变化的场 \(\phi(t,\vec x)\) 满足所谓的克莱因–戈尔丹方程<sup>4</sup></p>
+\[\left(\frac{\partial^2}{\partial t^2}-\vec\nabla^2+m^2\right)\phi(x)=(\partial^2+m^2)\phi(x)=0\tag{1}\]
+<p>令<sup>‡</sup> \(\phi(t,\vec x)=\int d^4p\,e^{-i(Et-\vec p\cdot\vec x)}\phi(E,\vec p)\)，作傅里叶变换进入能量–动量空间（简称动量空间），便得到</p>
+\[(E^2-\vec p^{\,2}-m^2)\phi(E,\vec p)=(p^2-m^2)\phi(p)=0\tag{2}\]
+<p>克莱因–戈尔丹方程告诉我们的无非是，除非满足爱因斯坦的关系式 \(E^2=\vec p^{\,2}+m^2\)（<a href="vii-2.html">第 VII.2 章</a>提到过），否则 \(\phi(E,\vec p)\) 就为零。这里我们假定旋转标量 \(\phi\) 也是洛伦兹标量。先验地说，它完全可能属于<span class="pageanchor" id="p452"></span>更复杂的表示。譬如，\(\phi\) 可能是一个洛伦兹矢量的时间分量。</p>
+<aside>∗ 事实上，从引力势的牛顿–泊松方程 \(\nabla^2\phi=G\rho\)（\(\rho\) 为质量密度）出发，可以推导出整套爱因斯坦方程。例如见《G Nut》第 IX.5 章。</aside>
+<aside>† 同样，若给定 \(\left(\frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial z^2}\right)\phi=m^2\phi\)，旋转不变性就会要求我们添上 \(\frac{\partial^2}{\partial y^2}\)，把方程里的微分算符提升为拉普拉斯算符。</aside>
+<aside>‡ 我常用同一个符号表示场及其傅里叶变换，基本不会引起混淆。</aside>
+<p>关键当然在于，洛伦兹不变性是时空的对称性，所以凡是在时空中运动的家伙，甭管是电子还是夸克，最好都乖乖遵守洛伦兹不变性。因此我们指望洛伦兹群把狄拉克方程“送给”我们。</p>
+<h2 id="sec3">从天才的猜想到群论的理解</h2>
+<p>既然我们已经掌握了洛伦兹群，就可以按上面说的，采取以下策略来得到狄拉克方程。先在电子的静止系里写下它的波函数，在这个系里，旋转群就能把电子描述得一清二楚。<sup>∗</sup>然后做一次推动，让电子具有我们想要的任意动量。换句话说，洛伦兹群应该会把我们引向狄拉克方程。</p>
+<p>我们在<a href="iii-1.html">第 III.1 章</a>就处理过自旋为 \(\tfrac12\) 的电子，用的办法很简单，给薛定谔方程中的波函数添个指标 \(\alpha\)，即 \(i\hbar\frac{\partial}{\partial t}\psi_\alpha(\vec x,t)=-\frac{\hbar^2}{2m}\nabla^2\psi_\alpha(\vec x,t)\)，于是波函数 \(\psi_\alpha\) 就实现了旋转群的二维表示。</p>
+<p>从某种意义上说，指标 \(\alpha\) 只起标签的作用。一旦选定角动量的量子化轴，我们大可以说自己在描述两种电子，分别叫“上电子”和“下电子”。不过，正如<a href="vii-2.html">第 VII.2 章</a>的讨论所表明的，对于相对论性电子，这种非相对论的处理方法既不美观，物理上也不够用，因为推动和旋转密切相关，接连做几次推动就能产生旋转。<sup>5</sup></p>
+<p>用群论的话来说，波函数 \(\psi\) 必须实现洛伦兹群的一个不可约表示，光有旋转群的不可约表示还不够。</p>
+<p>要处理得当，当然得用电子场取代电子波函数，接着还得把电子场量子化。<sup>6</sup>从现在起，我们会把“波函数”和“场”这两个词换着用。关于标量场的讨论见<a href="iv-9.html">第 IV.9 章</a>。本书是群论教材，量子场论并非主题，因此讲狄拉克方程时，重点也就放在群论方面，量子场论方面则从略。</p>
+<aside>∗ 我们先处理自由电子。它与譬如电磁场的相互作用可以以后再加进来。事实上，这种相互作用理应当用量子场论的方法来处理。</aside>
+<h2 id="sec4">\(SO(4)\)、\(SO(3,1)\) 和 \(SL(2,C)\)</h2>
+<p>这里所需的群论知识，有些我已经谈到过。不过，哪怕要重复几句，我觉得也值得回顾并重新审视其中的要点。在<a href="iv-5.html">第 IV.5 章</a>我们学到，\(SU(2)\) 和 \(SO(3)\) 局部同构，却不整体同构。<span class="pageanchor" id="p453"></span>\(SU(2)\) 群是 \(SO(3)\) 群的双覆盖，也就是说，\(SU(2)\) 中两个不同的元素映到 \(SO(3)\) 中同一个元素上。</p>
+<p>让我们换一套略有不同的记号，回忆一下<a href="iv-7.html">第 IV.7 章</a>关于 \(SO(4)\) 的讨论。我们先写下一个 \(2\times2\) 矩阵</p>
+\[X_E=x^4 I+i\vec x\cdot\vec\sigma\tag{3}\]
+<p>并对四维矢量 \((\vec x,x^4)\) 的欧氏长度的平方施加限制</p>
+\[(x^4)^2+\vec x^{\,2}=1\tag{4}\]
+<p>这样，\(X_E\) 就定义了 \(SU(2)\) 的一个元素。（只要验证 \(X_E\) 是幺正的，并且 \(\det X_E=(x^4)^2+\vec x^{\,2}=1\) 即可。最省事的办法是利用旋转不变性，选取 \(\vec x\) 指向第三轴方向，于是 \(X_E\) 就是对角矩阵，对角元为 \(x^4\pm ix^3\)。）</p>
+<p>任取 \(SU(2)\) 的两个元素 \(U\) 和 \(V\)，考虑映射 \(X_E\to X'_E=U^\dagger X_E V\)。按构造，\(X'_E\) 也是 \(SU(2)\) 的元素，既幺正，行列式又等于 1。写成 \(X'_E=x^{\prime4}I+i\vec x'\cdot\vec\sigma\)，可见 \((x^{\prime4})^2+(\vec x')^2=(x^4)^2+\vec x^{\,2}=1\)，因而映射 \((\vec x,x^4)\to(\vec x',x^{\prime4})\) 定义了一个四维旋转，即 \(SO(4)\) 的一个元素。这就明确显示出 \(SO(4)\) 与 \(SU(2)\otimes SU(2)\) 同构。不过，如<a href="iv-5.html">第 IV.5 章</a>所解释的，由于 \((-U,-V)\) 和 \((U,V)\) 这两对元素对应于同一个 \(SO(4)\) 旋转，这个同构只在局部成立，整体上不成立。换句话说，</p>
+\[(SU(2)\otimes SU(2))/Z_2=SO(4)\tag{5}\]
+<p>若 \(U=V\)，就得到一个 \(SO(3)\) 旋转。若 \(U^\dagger=V\)，就得到推动的欧氏对应物。</p>
+<p>现在可以来看看 \(SO(3,1)\) 群了。只要把（3）中的 \(i\) 剥去，就能写下最一般的 \(2\times2\) 厄米矩阵</p>
+\[X_M=x^0I+\vec x\cdot\vec\sigma=\begin{pmatrix}x^0+x^3&x^1-ix^2\\x^1+ix^2&x^0-x^3\end{pmatrix}\tag{6}\]
+<p>直接算出</p>
+\[\det X_M=(x^0)^2-\vec x^{\,2}\tag{7}\]
+<p>（再一次选取 \(\vec x\) 指向第三轴方向，利用旋转不变性，就能一眼看出这个结果。）与（4）比较一下异同。</p>
+<p>考虑 \(SL(2,C)\) 群。顾名思义，它由所有元素为复数、行列式为 1 的 \(2\times2\) 矩阵组成。取 \(SL(2,C)\) 的一个元素 \(L\)，令 \(X_M\to X'_M=L^\dagger X_M L\)。写成 \(X'_M=x^{\prime0}I-\vec x'\cdot\vec\sigma\)，可见这定义了从四维矢量 \((x^0,\vec x)\) 到四维矢量 \((x^{\prime0},\vec x')\) 的映射。显然，\(\det X'_M=\det X_M\)，因而 \((x^{\prime0})^2-(\vec x')^2=(x^0)^2-\vec x^{\,2}\)。所以这个变换保持闵可夫斯基度规不变，实际上就是一个洛伦兹变换。这就定义了从 \(SL(2,C)\) 到 \(SO(3,1)\) 的映射。</p>
+<aside>译注：原书此处 \(X'_M\) 中的负号按式（6）应为正号，否则 \(L=I\) 时会多出一次空间反演。</aside>
+<p>由于 \(L\) 和 \(-L\) 定义了同一个变换 \(X_M\to X'_M\)，因而也定义了同一个 \(x\to x'\)，可见 \(SL(2,C)\) 是 \(SO(3,1)\) 的双覆盖。换句话说，</p>
+\[SL(2,C)/Z_2=SO(3,1)\tag{8}\]
+<span class="pageanchor" id="p454"></span>
+<p>（严格说来，\(SL(2,C)/Z_2\) 给出的是 \(SO(3,1)\) 中包含单位元的连通分支。请证明。）</p>
+<p>如果 \(L\) 还是幺正的，也就是说，它属于 \(SL(2,C)\) 的 \(SU(2)\) 子群，那么这个变换就是旋转，因为 \(L^\dagger I L=I\)，\(x^0\) 原封不动。\(SL(2,C)\) 的 \(SU(2)\) 子群是洛伦兹群 \(SO(3,1)\) 的旋转子群 \(SO(3)\) 的双覆盖，这我们早就知道了。</p>
+<p>尽管已经知道一切都行得通，我们还是来数数这个 \(SL(2,C)\) 的生成元，做个简单的检验。行列式上的两个条件（实部等于 1，虚部等于 0）把四个复矩阵元所含的八个实数减到六个，恰好对应洛伦兹群 \(SO(3,1)\) 的六个生成元。</p>
+<p>注意，旋转群 \(SO(3)\simeq SU(2)\) 是紧的，洛伦兹群 \(SO(3,1)\) 却不是。<sup>∗</sup>相比之下，\(SO(4)\) 是紧群，因而可以由一个紧群覆盖，这个紧群就是 \(SU(2)\otimes SU(2)\)。非紧群 \(SO(3,1)\) 绝不可能由紧群覆盖。它的双覆盖是非紧群 \(SL(2,C)\)。值得一提的是，利用扭量来理解时空这一令人兴奋的进展，同这里讨论的群论事实以及可以像（6）那样把洛伦兹四维矢量写成 \(2\times2\) 厄米矩阵这件事密切相关。<sup>7</sup></p>
+<p>我们从（3）中剥去一个 \(i\) 而得到（6），正是在呼应闵可夫斯基那意味深长、神秘莫测的表达式 \(3\cdot10^5\,\mathrm{km}=\sqrt{-1}\,\mathrm{sec}\)。</p>
+<aside>∗ <a href="i-1.html">第 I.1 章</a>已经提过。</aside>
+<h2 id="sec5">从代数到表示</h2>
+<p>如<a href="vii-2.html">第 VII.2 章</a>所述，关于洛伦兹代数，关键的发现是它会分裂成两块，分别由组合 \(J_{\pm i}=\tfrac12(J_i\pm iK_i)\) 定义。（还记得吧，\(J_{\pm i}\) 是厄米的。）我们得到了</p>
+\[\begin{aligned}{}[J_{+i},J_{+j}]&=i\epsilon_{ijk}J_{+k}\\{}[J_{-i},J_{-j}]&=i\epsilon_{ijk}J_{-k}\end{aligned}\tag{9}\]
+<p>而最妙的是，</p>
+\[[J_{+i},J_{-j}]=0\tag{10}\]
+<p>最后这个对易关系告诉我们，\(J_+\) 和 \(J_-\) 构成两个彼此独立的 \(SU(2)\) 代数。<sup>†</sup></p>
+<aside>† 严格说来，这是从 \(SO(4)\simeq SU(2)\otimes SU(2)\) 解析延拓过来的。</aside>
+<p>大自然再一次厚待了理论物理学家！</p>
+<p>她先教会了他们 \(SU(2)\) 的表示。现在他们连一点新数学都不用学了。要确定 \(SO(3,1)\) 的有限维不可约表示，只需把已经学过的东西拿来用就行了。</p>
+<p>我们在<a href="iv-2.html">第 IV.2 章</a>学过，\(SU(2)\) 的表示用 \(j=0,\tfrac12,1,\tfrac32,\ldots\) 标记。每个表示都可以看成由 \(2j+1\) 个对象 \(\phi_m\) 组成，其中 \(m=-j,-j+1,\ldots,j-1,j\)，它们在 \(SU(2)\) 作用下相互变换。由此立即推出，<span class="pageanchor" id="p455"></span>\(SO(3,1)\) 代数的表示用 \((j^+,j^-)\) 标记，\(j^+\) 和 \(j^-\) 各自可取 \(0,\tfrac12,1,\tfrac32,\ldots\)。每个表示由 \((2j^++1)(2j^-+1)\) 个对象 \(\phi_{m^+m^-}\) 组成，其中 \(m^+=-j^+,-j^++1,\ldots,j^+-1,j^+\)，\(m^-=-j^-,-j^-+1,\ldots,j^--1,j^-\)。生成元 \(J_+\) 作用在指标 \(m^+\) 上，而 \(J_-\) 作用在 \(m^-\) 上。</p>
+<p>于是，我们可以把 \(SO(3,1)\) 代数的不可约表示<sup>∗</sup>列出来</p>
+\[(0,0),\ (\tfrac12,0),\ (0,\tfrac12),\ (1,0),\ (0,1),\ (\tfrac12,\tfrac12),\ (\tfrac32,0),\ (0,\tfrac32),\ (\tfrac12,1),\ (1,\tfrac12),\ldots\tag{11}\]
+<p>维数分别为 \(1,2,2,3,3,4,4,4,6,6,\ldots\)。一维表示 \((0,0)\) 显然是平凡表示，由洛伦兹标量 \(\phi\) 实现，我们刚刚还推导了它的运动方程。我们猜想，四维不可约表示 \((\tfrac12,\tfrac12)\) 应该就是洛伦兹矢量，即洛伦兹群的定义表示。</p>
+<aside>∗ 先提醒一句，记号可别弄混了。当然，读者不该把这里的 \((j^+,j^-)\) 和<a href="vii-2.html">第 VII.2 章</a>用来表示带 \(m\) 个上指标和 \(n\) 个下指标的张量的记号 \((m,n)\) 混为一谈。两者完全是两码事！</aside>
+<h2 id="sec6">限制到旋转子群</h2>
+<p>早在<a href="ii-1.html">第 II.1 章</a>，我们就学到，问一问不可约表示限制到子群上时怎样分解，是很有用的。这里，旋转群 \(SO(3)\) 构成 \(SO(3,1)\) 的一个天然子群。</p>
+<p>由于旋转生成元为 \(J_i=J_{+i}+J_{-i}\)，给定洛伦兹群的一个不可约表示，要弄清它限制到 \(SO(3)\) 上时分解成什么，我们已经知道该怎么办了。如果把 \(J_{+i}\) 和 \(J_{-i}\) 看作两个粒子的角动量算符，两个粒子分别叫作 \(+\) 和 \(-\)，那么手头的问题恰好就是角动量相加，这在<a href="iv-3.html">第 IV.3 章</a>就解决了。</p>
+<p>要确定 \((j^+,j^-)\) 如何分解，只要像<a href="iv-3.html">第 IV.3 章</a>那样算一算 \(j^+\otimes j^-\) 即可。于是，不费吹灰之力，我们就推得把 \(SO(3,1)\) 限制到 \(SO(3)\) 上时，有</p>
+\[(j^+,j^-)\to(j^++j^-)\oplus(j^++j^--1)\oplus(j^++j^--2)\oplus\cdots\oplus|j^+-j^-|\tag{12}\]
+<p>特别地，\((\tfrac12,\tfrac12)\to1\oplus0\)。换句话说，在旋转下，这个四维表示分解<sup>†</sup>为一个三维矢量加一个一维标量。<sup>‡</sup>这更让我们相信，\((\tfrac12,\tfrac12)\) 实现了洛伦兹代数的定义表示。分解出来的那个一维标量就是洛伦兹四维矢量的时间分量。</p>
+<aside>† 有两套常用记号并行，可别给弄糊涂了！比如 \((\tfrac12,\tfrac12)\to1\oplus0\) 也写作 \(4\to3\oplus1\)。</aside>
+<aside>‡ 注意，另外两个四维表示 \((\tfrac32,0)\) 和 \((0,\tfrac32)\) 在旋转下所含的成分不对头，因而出局。譬如 \((\tfrac32,0)\to\tfrac32\)，也就是 \(4\to4\)。</aside>
+<span class="pageanchor" id="p456"></span>
+<p>那么表示 \((\tfrac12,0)\) 呢？我们有 \((\tfrac12,0)\to\tfrac12\)。正如我们大概已经猜到的，洛伦兹代数的这个二维不可约表示分解后就是旋转代数的二维旋量。还能是什么呢？同样，\((0,\tfrac12)\to\tfrac12\)。</p>
+<p>现在来研究这两个旋量表示。</p>
+<h2 id="sec7">旋量表示</h2>
+<p>把表示 \((\tfrac12,0)\) 看仔细些。把那两个对象写作 \(u_\alpha\)，其中 \(\alpha=1,2\)。那么，记号 \((\tfrac12,0)\) 究竟是什么意思？</p>
+<p>意思就是，作用在 \(u\) 上时，\(J_{+i}=\tfrac12(J_i+iK_i)\) 由 \(\tfrac12\sigma_i\) 表示，而 \(J_{-i}=\tfrac12(J_i-iK_i)\) 由 0 表示。相加、相减便得到</p>
+\[J_i=\tfrac12\sigma_i\tag{13}\]
+<p>以及</p>
+\[iK_i=\tfrac12\sigma_i\tag{14}\]
+<p>在这里，等号的意思是“由……表示”。（按惯例，我们对三维量 \(J_i\)、\(K_i\) 和 \(\sigma_i\) 不区分上下指标。）</p>
+<p>重复以上步骤，你会发现，在我们记作 \(v\) 的表示 \((0,\tfrac12)\) 上，有</p>
+\[J_i=\tfrac12\sigma_i\tag{15}\]
+<p>以及</p>
+\[iK_i=-\tfrac12\sigma_i\tag{16}\]
+<p>为了不弄错正负号，这里得说几句记号上的事。把三个泡利矩阵 \(\sigma_1,\sigma_2,\sigma_3\) 看成在非相对论物理中就已引入、从此固定不变的矩阵。原则上我们总是把 \(\sigma_i\) 写成下指标，偶尔若写作 \(\sigma^i\)，我们就规定 \(\sigma^i=\sigma_i\)。例如，\(\sigma_3\)，还有 \(\sigma^3=\sigma_3\)，永远都是 \(\begin{pmatrix}1&0\\0&-1\end{pmatrix}\)。符号 \(\vec\sigma\) 表示 \(\vec\sigma=(\sigma_1,\sigma_2,\sigma_3)\)。</p>
+<p>（13）、（14）这一组方程与（15）、（16）那一组方程之间只差一个正负号，可这个差别至关重要！</p>
+<p>二分量旋量<sup>8</sup> \(u\) 和 \(v\) 称为外尔旋量<sup>∗</sup>，各自都给出了一个完全合格的洛伦兹群表示。不出所料，在旋转 \(e^{i\vec\theta\cdot\vec J}\) 下，<span class="pageanchor" id="p457"></span>二者的变换方式完全相同，都是按泡利旋量变换，即 \(u\to e^{i\vec\theta\cdot\vec\sigma/2}u\)，\(v\to e^{i\vec\theta\cdot\vec\sigma/2}v\)。可是在推动 \(e^{i\vec\varphi\cdot\vec K}\) 下，两者的变换正好相反，即 \(u\to e^{\vec\varphi\cdot\vec\sigma/2}u\)，\(v\to e^{-\vec\varphi\cdot\vec\sigma/2}v\)。最后这点将是下文的关键。</p>
+<aside>∗ 为了区分这两种外尔旋量，范德瓦尔登发明了一套记号，粒子物理学家私下里叫它“带点和不带点”记号。一种外尔旋量的指标上面写一个点，另一种则不写。由于超对称物理和超弦理论都用到了这套记号，它已变得相当重要。顺便一提，据说狄拉克曾说，真希望这套带点和不带点的记号是他发明的。详见《QFT Nut》第 541 页。</aside>
+<h2 id="sec8">外尔旋量的变换</h2>
+<p>先考虑实现洛伦兹群表示 \((\tfrac12,0)\) 的外尔旋量 \(u\)。根据（13）和（14），在旋转 \(e^{i\vec\theta\cdot\vec J}\) 下，旋量的变换为</p>
+\[u\to e^{i\vec\theta\cdot\vec\sigma/2}u\tag{17}\]
+<p>而在推动 \(e^{i\vec\varphi\cdot\vec K}\) 下，其变换为</p>
+\[u\to e^{\vec\varphi\cdot\vec\sigma/2}u\tag{18}\]
+<p>写得更紧凑些，</p>
+\[u\to e^{i(\vec\theta-i\vec\varphi)\cdot\vec\sigma/2}u=e^{i\vec\xi\cdot\vec\sigma/2}u\tag{19}\]
+<p>变换起来就像在 \(SU(2)\) 中一样，只是角度 \(\vec\theta\) 延拓成了复角 \(\vec\xi=\vec\theta-i\vec\varphi\)。</p>
+<p>\(e^{i\vec\theta\cdot\vec\sigma/2}\) 是特殊幺正矩阵，可 \(2\times2\) 矩阵 \(e^{\vec\varphi\cdot\vec\sigma/2}\) 丢了 \(i\)，就只剩下“特殊”，不再幺正了。（顺带说一句，如前所述，你对旋转已了如指掌，要验证这里和下文的论断，尽可以不失一般性地取 \(\vec\varphi\) 沿第三轴方向。这时 \(e^{\vec\varphi\cdot\vec\sigma/2}\) 是对角矩阵，对角元为 \(e^{\varphi/2}\) 和 \(e^{-\varphi/2}\)。可见矩阵虽然不幺正<sup>∗</sup>，行列式却显然等于 1。）</p>
+<p>到了这一步，看到 \(e^{i\vec\xi\cdot\vec\sigma/2}\) 以 \(SL(2,C)\) 元素的身份冒出来，你大概一点也不惊讶了。</p>
+<p>顺便指出，这一讨论还表明洛伦兹群与 \(SO(3,C)\) 局部同构。\(SO(3,C)\) 称为 \(SO(3)\) 的复化，把旋转群元素 \(e^{i\vec\theta\cdot\vec J}\) 中的三个角从 \(\vec\theta\) 提升为 \(\vec\theta-i\vec\varphi\) 就得到了它。本书中我一直有意避开复化这个话题。</p>
+<p>取厄米共轭可知，在旋转和推动下，共轭旋量分别按 \(u^\dagger\to u^\dagger e^{-i\vec\theta\cdot\vec\sigma/2}\) 和 \(u^\dagger\to u^\dagger e^{\vec\varphi\cdot\vec\sigma/2}\) 变换。留神正负号！</p>
+<p>注意，厄米的是 \(i\vec K\)，而非 \(\vec K\)，所以表示推动 \(e^{i\vec\varphi\cdot\vec K}\) 的矩阵肯定不幺正。</p>
+<p>对实现洛伦兹群表示 \((0,\tfrac12)\) 的外尔旋量 \(v\)，你很容易把上述讨论重做一遍。现在得到</p>
+\[v\to e^{i(\vec\theta+i\vec\varphi)\cdot\vec\sigma/2}v=e^{i\vec\xi^{\,*}\cdot\vec\sigma/2}v\tag{20}\]
+<p>与（19）比较一下异同。</p>
+<aside>∗ <a href="ii-1.html">第 II.1 章</a>已有暗示，非紧群的有限维表示不一定幺正。</aside>
+<span class="pageanchor" id="p458"></span>
+<h2 id="sec9">\(SU(2)\) 二重态表示的伪实性：用语上要留神</h2>
+<p>现在，<a href="iv-5.html">第 IV.5 章</a>讨论过的 \(SU(2)\) 定义表示的伪实性大有用处了。回忆一下，</p>
+\[\sigma_2\sigma_i^*\sigma_2=-\sigma_i\tag{21}\]
+<p>定义 \(\tilde u\equiv i\sigma_2u^*\)。对（19）取复共轭，得到</p>
+\[\begin{aligned}\tilde u&\to i\sigma_2 e^{-i(\vec\theta+i\vec\varphi)\cdot\vec\sigma^*/2}u^*=i\sigma_2 e^{-i(\vec\theta+i\vec\varphi)\cdot\vec\sigma^*/2}\sigma_2\sigma_2 u^*\\&=e^{i(\vec\theta+i\vec\varphi)\cdot\vec\sigma/2}i\sigma_2 u^*=e^{i(\vec\theta+i\vec\varphi)\cdot\vec\sigma/2}\tilde u\end{aligned}\tag{22}\]
+<p>参照（20）可见，\(\tilde u\) 的变换方式和 \(v\) 一模一样，也就是说，\(\tilde u\) 实现了表示 \((0,\tfrac12)\)。</p>
+<p>注意，若写成 \(u=\binom{u_1}{u_2}\)，则 \(\tilde u=\binom{u_2^*}{-u_1^*}\)，无非是把 \(u\) 的两个分量取复共轭，互换一下，再添个负号。</p>
+<p>现在要提醒大家留神一下用语。对 \(u\) 和 \(\tilde u\) 算不算彼此独立，人们看法不一。至少就本书的目的而言，我把 \(\tilde u\) 看作由 \(u\) 导出的量，不把它当作独立的对象。下文我会说这样的话，“考虑一个只有一个外尔旋量的世界，这个旋量按 \((\tfrac12,0)\) 变换。”有些在其他方面都很出色的理论物理学家会说，这不可能，这个外尔旋量身边总有一个按 \((0,\tfrac12)\) 变换的外尔旋量相伴。</p>
+<p>物理上有意义的是自由度的数目。这一点谁都只能同意，有两个复自由度，也就是两个复场 \(u_1\) 和 \(u_2\)。</p>
+<p>同样，对按 \((0,\tfrac12)\) 变换的外尔旋量 \(v\)，你可以把讨论重做一遍。旋量 \(\tilde v\equiv i\sigma_2v^*\) 按 \((\tfrac12,0)\) 变换。</p>
+<h2 id="sec10">宇称迫使我们把两个外尔旋量摞成一个狄拉克旋量</h2>
+<p>本章开头我提到，电子用四分量狄拉克旋量描述。那为什么不用一个外尔旋量描述电子呢？</p>
+<p>原因就在宇称。如<a href="vii-2.html">第 VII.2 章</a>所述，在宇称变换<sup>9</sup>下，\(\vec x\to-\vec x\)，\(\vec p\to-\vec p\)，因而 \(\vec J\to\vec J\)，\(\vec K\to-\vec K\)。于是 \(\vec J_+\leftrightarrow\vec J_-\)。换句话说，宇称变换使两个表示<sup>∗</sup>互换，\((\tfrac12,0)\leftrightarrow(0,\tfrac12)\)。</p>
+<p>要描述电子，我们必须同时用上 \((\tfrac12,0)\) 和 \((0,\tfrac12)\) 这两个二维不可约表示，组成四维可约表示 \((\tfrac12,0)\oplus(0,\tfrac12)\)，也就是物理学家所说的狄拉克旋量。正如本章开头提到的，这就提示我们把两个二分量外尔旋量 \(u\) 和 \(v\) 上下摞起来，组成一个四分量狄拉克旋量。（联系上一节关于用语的那番话，<span class="pageanchor" id="p459"></span>有些作者会坚持说，我们摞起来的有四个外尔旋量，\(u,v,\tilde u,\tilde v\)。）<a href="vii-4.html">第 VII.4 章</a>我们就来做这件事。</p>
+<aside>∗ 一般地说，宇称变换使表示 \((j^+,j^-)\leftrightarrow(j^-,j^+)\)。这又给了我们一条理由，说明应该把自身就是自己宇称伙伴的 \((\tfrac12,\tfrac12)\) 认作四维矢量，像 \((\tfrac32,0)\) 就不合适。</aside>
+<h2 id="sec11">洛伦兹群的有限维非幺正表示</h2>
+<p>值得回忆一下我们早在<a href="ii-1.html">第 II.1 章</a>就证明过的定理，有限群的表示必可取为幺正表示，推而广之，紧群也一样。我们当时指出，非紧群，特别是洛伦兹群，其有限维表示却未必幺正。特别地，相应的生成元未必由厄米矩阵表示。这里就有现成的实例。</p>
+<p>生成元 \(J_{+i}\) 和 \(J_{-i}\) 是（各自独立的）\(SU(2)\) 代数的生成元，必然由厄米矩阵表示。由此可知，生成元 \(J_i=J_{+i}+J_{-i}\) 由厄米矩阵表示，理当如此，因为它们生成的是紧的旋转群。相比之下，生成元 \(K_i=(J_{+i}-J_{-i})/i\) 必然由反厄米矩阵表示。查看（13）、（14）、（15）和（16），果然如此。</p>
+<p>的确，回头看看<a href="vii-2.html">第 VII.2 章</a>就会发现，在定义表示，即 \((\tfrac12,\tfrac12)\) 中，\(J_i\) 由厄米矩阵表示，\(K_i\) 则由反厄米矩阵表示。<sup>∗</sup>从数学上说，最好把 \(SO(3,1)\) 看作<sup>10</sup> \(SO(4)\) 的解析延拓，令第四个坐标 \(x^4\to-ix^0=-it\)。</p>
+<p>习题中会进一步探讨洛伦兹代数表示的某些方面。</p>
+<aside>∗ 前面说过，我们遵循物理学家的通常做法，对李代数中出现的抽象数学对象和表示它们的矩阵，使用同一套记号。</aside>
+<h2 id="sec12">用群论导出外尔方程</h2>
+<p>眼下先把外尔旋量 \(u\) 和 \(v\) 分开来看。在一个只有一个外尔旋量（譬如 \(u\)）的世界里，这个旋量按 \((\tfrac12,0)\) 变换，它满足的方程称为外尔方程。<sup>†</sup></p>
+<p>历史上，由于外尔方程不遵守宇称守恒，人们舍弃了它，选用了狄拉克方程。但 1956 年李政道和杨振宁提出宇称不守恒的可能性之后，外尔方程又起死回生，用来描述中微子了。历史转了个颇具讽刺意味的弯。<sup>‡</sup>如今我们已经知道，粒子物理在基本层次上并不遵守宇称守恒，所有自旋 \(\tfrac12\) 的场，无论夸克还是轻子，在通过希格斯机制获得质量之前，都由外尔方程描述。</p>
+<aside>† 同样，旋量 \((0,\tfrac12)\) 也满足一个外尔方程，详见下文。</aside>
+<aside>‡ 甚至有个研究生告诉我，现在已经“没人”去理会狄拉克方程了，不过他夸张了点。</aside>
+<p>现在你该知道了，旋转下 \(u^\dagger u\) 不变，而 \(u^\dagger\vec\sigma u\) 按三维矢量变换。可是在推动下，\(u^\dagger u\) 就会发生变化。具体说来，</p>
+\[u^\dagger u\to u^\dagger e^{\vec\varphi\cdot\vec\sigma/2}e^{\vec\varphi\cdot\vec\sigma/2}u=u^\dagger e^{\vec\varphi\cdot\vec\sigma}u\simeq u^\dagger(I+\vec\varphi\cdot\vec\sigma)u=u^\dagger u+\vec\varphi\cdot u^\dagger\vec\sigma u\tag{23}\]
+<span class="pageanchor" id="p460"></span>
+<p>这里 \(\varphi\) 是无穷小量。这表明，四个量 \(\omega^\mu\equiv(u^\dagger u,u^\dagger\vec\sigma u)\) 按四维矢量变换。</p>
+<p>具体算一算时，最方便的是用无穷小推动，并指定推动沿 \(z\) 方向（当然，这不失一般性）。我们有 \(u\to(I+\varphi\frac{\sigma_z}{2})u\)，把它写作 \(\delta u=\frac{\sigma_z}{2}u\)。为了让式子清爽些，我干脆把无穷小量 \(\varphi\) 吸收到 \(\delta u\) 的定义中去了。取厄米共轭得到 \(\delta u^\dagger=u^\dagger\frac{\sigma_z}{2}\)。首先有（看仔细，\(\tfrac12\) 是怎么消失的）</p>
+\[\delta(u^\dagger u)=(\delta u^\dagger)u+u^\dagger\delta u=u^\dagger\sigma_z u\tag{24}\]
+<p>当然，这只是把（23）换个写法。接下来，</p>
+\[\delta(u^\dagger\sigma_i u)=(\delta u^\dagger)\sigma_i u+u^\dagger\sigma_i\delta u=u^\dagger\tfrac12\{\sigma_i,\sigma_z\}u\tag{25}\]
+<p>当 \(i=z\) 时，结果等于 \(u^\dagger u\)，当 \(i=x,y\) 时，等于 0。换句话说，沿 \(z\) 方向的推动使 \(u^\dagger u\) 和 \(u^\dagger\sigma_z u\) 彼此混合，而 \(u^\dagger\sigma_x u\) 和 \(u^\dagger\sigma_y u\) 不受影响。</p>
+<p>所言不虚，\(\omega^\mu\equiv(u^\dagger u,u^\dagger\vec\sigma u)\) 果然按带上指标的四维矢量变换。现在群论盛情邀请我们引入第四个泡利矩阵，定义为 \(\sigma^0\equiv I\)，其中 \(I\) 是 \(2\times2\) 单位矩阵。这样就能写成<sup>11</sup></p>
+\[\sigma^\mu=(I,\vec\sigma)=(I,\sigma_1,\sigma_2,\sigma_3)\tag{26}\]
+<p>（注意，前面说过，\(\sigma^i=\sigma_i\) 是硬性规定的。）</p>
+<p>停一下，回想一下我们的约定。沿 \(z\) 方向推动时，用上面同样的简写法，坐标 \(x^\mu=(t,x,y,z)\) 的变换是 \(\delta t=z,\delta z=t,\delta x=0,\delta y=0\)。这里我们有 \(\delta\omega^0=\omega^z,\delta\omega^z=\omega^0,\delta\omega^x=0,\delta\omega^y=0\)。果然，\(\omega^\mu\) 的变换和时空坐标 \(x^\mu\) 完全一样。记住下面这一点，马上要用到。由此可知 \(\partial_\mu\equiv\frac{\partial}{\partial x^\mu}\) 按带下指标的四维矢量变换（见习题 1）。特别地，\(\partial_\mu\omega^\mu\) 是洛伦兹标量。</p>
+<p>从群论来看，我们这里所做的事很容易理解。由于 \(u\sim(\tfrac12,0)\)，所以 \(u^\dagger\sim(0,\tfrac12)\)（因为取共轭时 \(J_+\leftrightarrow J_-\)）。可见 \(u^\dagger u\) 按 \((\tfrac12,0)\otimes(0,\tfrac12)=(\tfrac12,\tfrac12)\) 的一个分量变换，而这个表示恰恰就是洛伦兹四维矢量。</p>
+<p>这里的 \(u(x)=u(t,\vec x)\) 当然是时空坐标 \(x^\mu\) 的函数，我们随时可以对它作傅里叶变换，进入动量空间，\(u(p)=\int d^4x\,e^{-ipx}u(x)\)。今后，除非另有说明，我们将采用相对论记号 \(x=(t,\vec x),p=(E,\vec p)\) 等等。另外，为使记号简洁，位置空间与动量空间的 \(u\) 我们都写成同一个样子。</p>
+<h2 id="sec13">外尔拉格朗日量</h2>
+<p><a href="iii-3.html">第 III.3 章</a>我让你初步了解了什么是拉格朗日量，到了<a href="iv-9.html">第 IV.9 章</a>又让你对量子场论有了个朦胧的概念。（要是你用起拉格朗日量来还不大自在，可以跳到下面的运动方程去。）亲爱的读者，眼下我对你的全部要求就是知道两件事。（i）如果拉格朗日量在某种对称变换下不变，那么它所描述的物理就具有这种对称性。<span class="pageanchor" id="p461"></span>（ii）对动力学变量作拉格朗日量的变分，令结果等于 0，就得到该变量的运动方程。</p>
+<p>所以，我们的首要任务是用 \(u\) 和 \(u^\dagger\) 构造一个在洛伦兹变换下不变的拉格朗日量密度 \(\mathcal L\)。既然已经有了四维矢量 \(\omega^\mu\)，第一个念头自然是试试 \(\mathcal L=\partial_\mu\omega^\mu\)。可这是个全散度，影响不了运动方程。<sup>∗</sup></p>
+<aside>∗ 回忆<a href="iv-9.html">第 IV.9 章</a>。换句话说，这个本来想用作作用量的 \(S\equiv\int d^4x\,\mathcal L=\int d^4x\,\partial_\mu\omega^\mu\) 一经分部积分，就化成了时空无穷远处的表面项。</aside>
+<p>解决办法是把 \(\omega^\mu\) 拆开，把 \(\partial_\mu\) 夹在 \(u^\dagger\) 和 \(u\) 之间，也就是构造</p>
+\[\mathcal L=iu^\dagger\sigma^\mu\partial_\mu u\tag{27}\]
+<p>这里的要点是，我们只关心 \(\mathcal L\) 怎样变换。把 \(\partial_\mu\) 放在哪儿都不影响 \(u^\dagger\) 和 \(u\) 的变换。</p>
+<p>关于 \(\mathcal L\) 的两点技术性说明，留到本节末尾再说。我们要马上看看其中的物理。对 \(u^\dagger\) 变分，得到外尔运动方程</p>
+\[\sigma^\mu\partial_\mu u=0\tag{28}\]
+<p>令</p>
+\[u(t,\vec x)=e^{-ip\cdot x}u(p)=e^{-i(Et-\vec p\cdot\vec x)}u(E,\vec p),\]
+<p>作傅里叶变换，就在动量空间得到</p>
+\[\sigma^\mu p_\mu u=0\tag{29}\]
+<p>有些读者对优美紧凑的相对论记号还不大有把握。为此，我们把（27）中的拉格朗日量展开，写成</p>
+\[\mathcal L=iu^\dagger\left(\frac{\partial}{\partial t}+\vec\sigma\cdot\vec\nabla\right)u\tag{30}\]
+<p>它显然在旋转下不变，按构造，在推动下也不变（这一点请你核实）。对（30）中的 \(u^\dagger\) 变分，再作傅里叶变换，就得到了外尔方程（28）和（29）那副相对论味道淡些的模样</p>
+\[\left(\frac{\partial}{\partial t}+\vec\sigma\cdot\vec\nabla\right)u=0\tag{31}\]
+<p>和</p>
+\[(E-\vec\sigma\cdot\vec p)u=0\tag{32}\]
+<p>用 \((E+\vec\sigma\cdot\vec p)\) 从左边作用在这个方程上，便得到 \(E^2=\vec p^{\,2}\)。外尔方程描述的粒子没有质量，能量<sup>12</sup>为 \(E=|\vec p|\)。</p>
+<p>如果你跳过了构造拉格朗日量的步骤，可以把（32）（或（31））看作对运动方程的一个合理猜测（譬如从量纲上看就讲得通），直接验证它满足洛伦兹不变性。现在就做习题 4。</p>
+<aside>译注：原书此处指习题 4，直接要求验证外尔方程洛伦兹协变性的是习题 5。</aside>
+<span class="pageanchor" id="p462"></span>
+<p>说好的两点技术性说明来了。首先，（30）里导数只作用在 \(u\) 上，不作用在 \(u^\dagger\) 上，二者看似不对称，其实只是表象。对作用量 \(S\equiv\int d^4x\,\mathcal L\) 作分部积分<sup>13</sup>，便可等价地写成 \(\mathcal L=-i\bigl((\frac{\partial}{\partial t}+\vec\sigma\cdot\vec\nabla)u^\dagger\bigr)u\)。其次，从这个形式也能看出，要使作用量为厄米的，那个因子 \(i\) 必不可少。<sup>14</sup></p>
+<p>注意，（32）中的组合 \((E-\vec\sigma\cdot\vec p)\) 确实对应于（29）中的 \(\sigma^\mu p_\mu=p_0I+p_i\sigma^i=p^0I-p^i\sigma_i=E-\vec\sigma\cdot\vec p\)。这就引出了一个问题，上面用过的组合 \((E+\vec\sigma\cdot\vec p)\) 用相对论记号该怎么写呢？我看这问题自己就把自己回答了。显然，仿照（26），我们应该定义</p>
+\[\bar\sigma^\mu=(I,-\vec\sigma)=(I,-\sigma_1,-\sigma_2,-\sigma_3)\tag{33}\]
+<p>这样就得到了想要的组合 \(\bar\sigma^\mu p_\mu=(E+\vec\sigma\cdot\vec p)\)。哈！不过是把几个符号反过来罢了。有趣的是，你马上就会看到，就算这里我们不去找 \(\bar\sigma^\mu\) 这个组合，它也会自己找上门来。</p>
+<p>可别让这些技术细节遮住了这里的中心思想。群论唯一地确定了外尔拉格朗日量 \(\mathcal L\)，因而也就确定了物理（下一节我们还会深入探讨）。</p>
+<h2 id="sec14">右手旋量</h2>
+<p><a href="iv-3.html">第 IV.3 章</a>我们（按标准讲法）讨论角动量时，选取 \(z\) 轴作为“量子化轴”，用 \(J_z\) 的本征值标记各个态。对于无质量粒子，很自然会选它的运动方向作为自旋角动量的“量子化轴”。于是把粒子的螺旋度定义为 \(h\equiv\vec\sigma\cdot\hat p\) 的本征值，其中 \(\hat p\equiv\vec p/|\vec p|\) 是指向粒子运动方向的单位矢量。由于 \(E=|\vec p|\)，可见外尔方程（32）告诉我们，粒子的螺旋度等于 \(+1\)。</p>
+<p>我们说，旋量 \(u\) 是右手的。</p>
+<p>在<a href="vii-2.html">第 VII.2 章</a>我们已经提过，在空间反射下，\(\vec p\to-\vec p\)，\(\vec J\to\vec J\)。于是螺旋度变号。读者不妨画一个螺旋度确定的粒子，然后分别放一面垂直于粒子运动方向和一面平行于该方向的镜子，画出镜像，就会看到，反射总使螺旋度变号。见图 1。外尔粒子显然违反宇称守恒，历史上人们早就注意到了这一点。</p>
+<figure><a href="assets/c51-13-741-860.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c51-13-741-860.png" alt="原书第 462 页图表或公式" width="740" style="aspect-ratio:612.0/94.248"></a></figure>
+<p>图 1　虚线表示镜面。</p>
+<span class="pageanchor" id="p463"></span>
+<p>其实，取 \(\vec p=(0,0,p)\)，其中 \(p>0\)，几乎不费事就能看出外尔方程（32）的物理内容。方程告诉我们，\(\begin{pmatrix}E-p&0\\0&E+p\end{pmatrix}\binom{u_1}{u_2}=0\)。由于 \(E\) 和 \(p\) 都是正的，必有 \(u_2=0\)。要有非平凡解 \(u\ne0\)，必须要求 \(E=p\)。</p>
+<p>外尔方程可以解释为一个投影。定义投影算符<sup>∗</sup> \(P\equiv\tfrac12(1-\vec\sigma\cdot\hat p)=\tfrac12(1-h)\)，那么外尔方程说的就是</p>
+\[Pu=0\tag{34}\]
+<p>它把二分量旋量 \(u\) 中 \(h=-1\) 的分量置为 0。</p>
+<aside>∗ 按定义，投影算符满足 \(P^2=P\)。如果 \(P\) 把我们投影到一个子空间里，那么再投影一次也不会有任何变化。按照投影的定义，用 \(P\) 作用在正交补空间中的旋量上，结果为 0。</aside>
+<h2 id="sec15">另一个外尔方程</h2>
+<p>前面的讨论从表示 \((\tfrac12,0)\) 出发。我们也完全可以设想一个世界，里面有一个实现表示 \((0,\tfrac12)\) 的二分量旋量 \(v\)。根据（15）和（16），在旋转下，\(v\) 和 \(u\) 的变换方式相同，可在推动下，\(v\) 的变换比 \(u\) 差一个负号。沿用前面的种种约定，在推动下，\(\delta v=-\frac{\sigma_z}{2}v\)，而 \(\delta u=\frac{\sigma_z}{2}u\)。</p>
+<p>请你亲自验证，这样一来，现在按带上指标的四维矢量变换的是 \(\rho^\mu\equiv(v^\dagger v,-v^\dagger\vec\sigma v)\)，那个负号至关重要。把 \(\rho^\mu\) 写作 \(v^\dagger\bar\sigma^\mu v\)。瞧，果如所料，（33）里定义的矩阵 \(\bar\sigma^\mu=(I,-\vec\sigma)\) 自己找上门来了。</p>
+<p>到这会儿，要写出 \(v\) 的不变拉格朗日量，你已经不比任何人差了。它就是</p>
+\[\mathcal L=iv^\dagger\bar\sigma^\mu\partial_\mu v\tag{35}\]
+<p>对 \(v^\dagger\) 变分，得到另一个外尔运动方程</p>
+\[\bar\sigma^\mu\partial_\mu v=0\tag{36}\]
+<p>在动量空间中则为</p>
+\[\bar\sigma^\mu p_\mu v=0\tag{37}\]
+<p>再次展开，写成相对论味道淡些的形式，得到</p>
+\[\mathcal L=iv^\dagger\left(\frac{\partial}{\partial t}-\vec\sigma\cdot\vec\nabla\right)v\tag{38}\]
+<p>相应的运动方程为</p>
+\[\left(\frac{\partial}{\partial t}-\vec\sigma\cdot\vec\nabla\right)v=0\tag{39}\]
+<p>和</p>
+\[(E+\vec\sigma\cdot\vec p)v=0\tag{40}\]
+<span class="pageanchor" id="p464"></span>
+<h2 id="sec16">左手旋量</h2>
+<p>把外尔旋量 \(v\) 的这些方程与外尔旋量 \(u\) 的相应方程比较一下，注意那几个关键的符号变化。和前面一样，用 \((E-\vec\sigma\cdot\vec p)\) 从左边作用在（40）上，又可断定（40）所描述的外尔粒子也没有质量。它也违反宇称守恒。的确，若定义投影算符 \(Q\equiv\tfrac12(1+\vec\sigma\cdot\hat p)=\tfrac12(1+h)\)，便有 \(Qv=0\)，即 \(h=-1\)。外尔方程把二分量旋量 \(v\) 中 \(h=+1\) 的分量置为 0。我们说旋量 \(v\) 是左手的。</p>
+<h2 id="sec17">共轭外尔旋量</h2>
+<p>对（29）中的外尔方程 \(\sigma^\mu p_\mu u=0\) 取复共轭，再左乘 \(\sigma_2\)，得到 \(\sigma_2(\sigma^{\mu *}p_\mu)u^*=0\)。注意</p>
+\[\sigma_2\sigma^{\mu *}\sigma_2=\bar\sigma^\mu\tag{41}\]
+<p>于是得到</p>
+\[\bar\sigma^\mu p_\mu\tilde u=0\tag{42}\]
+<p>旋量 \(\tilde u\equiv i\sigma_2u^*\) 不仅按 \(v\) 的方式变换，还满足和 \(v\) 同一个外尔方程，完全在你意料之中。</p>
+<p>同样，正如你也会料到的，\(\tilde v\) 和 \(u\) 满足同一个外尔方程。</p>
+<h2 id="sec18">外尔方程卷土重来</h2>
+<p>我已经提到过，当初人们为了狄拉克方程而舍弃的外尔方程，在 1956 年发现宇称不守恒之后，声势浩大地卷土重来了。人们认识到，中微子是左手的，没有质量。<sup>∗</sup></p>
+<aside>∗ 后来又发现中微子有极小却不为零的质量，故事就更引人入胜了。</aside>
+<p>由于外尔方程描述的粒子没有质量，静止系也就无从谈起，洛伦兹不变性把一个运动系和另一个运动系联系起来。算一算群论对此有何话说，很有启发。不失一般性，设粒子沿 \(z\) 方向运动，取某个参考四动量 \(p_*=E_*(1,0,0,\pm1)\)。\(SO(3)\) 中保持 \(p_*\) 不变的子群是 \(SO(2)\)，称为小群。<sup>15</sup>如<a href="vii-2.html">第 VII.2 章</a>所讨论的，我们必须指明 \(J_z\) 是 \(+\tfrac12\) 还是 \(-\tfrac12\)。由于 \(J_z\) 由 \(\frac{\sigma_z}{2}\) 表示，这两种情形下，外尔旋量 \(u\) 分别正比于 \(\binom10\) 或 \(\binom01\)。</p>
+<span class="pageanchor" id="p465"></span>
+<h2 id="sec19">马约拉纳质量项</h2>
+<p>在一个只有 \(u\) 的世界里，除了（27）给出的 \(u\) 的拉格朗日量，还能往里加别的不变项吗？先想一想再往下读。</p>
+<p>嗯，说了这么多伪实性，你也许已经写下了 \(u^T\sigma_2u\)（潦草一点就写成 \(u\sigma_2u\)）。来检验一下。把 \(u\to e^{i\vec\zeta\cdot\vec\sigma}u\)（\(\vec\zeta\) 代表三个复角）转置，得到 \(u^T\to u^Te^{i\vec\zeta\cdot\vec\sigma^T}\)。但由于 \(\vec\sigma^T\sigma_2=-\sigma_2\vec\sigma\)（泡利矩阵是厄米的，所以这与（21）等价），我们有 \(u^T\sigma_2u\to u^Te^{i\vec\zeta\cdot\vec\sigma^T}\sigma_2e^{i\vec\zeta\cdot\vec\sigma}u=u^T\sigma_2u\)。可见这一项确实不变。</p>
+<p>不过现在你也许要反驳了，既然 \(\sigma_2\) 是 \(2\times2\) 反对称矩阵，\(u^T\sigma_2u\) 这个量岂不恒等于零？假如 \(u\) 的两个分量 \(u_1\) 和 \(u_2\) 是普通复数，的确会是这样。可是这里有个微妙之处，远远超出了本书的范围。在量子场论里，要让 \(u\) 描述自旋为 \(\tfrac12\) 的粒子，就得把 \(u_1\) 和 \(u_2\) 当作反对易的格拉斯曼数<sup>16</sup>来量子化，因而 \(u_1u_2=-u_2u_1\)。</p>
+<p>那么，就给拉格朗日量添上 \(mu^T\sigma_2u\)，其中 \(m\) 是某个常数。为了让拉格朗日量成为厄米的（这是量子场论的要求），再添上 \(mu^T\sigma_2u\) 的厄米共轭。由于 \((u^T\sigma_2u)^\dagger=u^\dagger\sigma_2u^*=(u^*)^T\sigma_2u^*\)，我们可以把拉格朗日量扩充为</p>
+\[\mathcal L=iu^\dagger\left(\frac{\partial}{\partial t}+\vec\sigma\cdot\vec\nabla\right)u-\frac12(mu^T\sigma_2u+m^*u^\dagger\sigma_2u^*)\tag{43}\]
+<p>对 \(u^\dagger\) 变分，得到</p>
+\[i\left(\frac{\partial}{\partial t}+\vec\sigma\cdot\vec\nabla\right)u=m^*\sigma_2u^*\tag{44}\]
+<p>与（31）比较一下异同。</p>
+<p>注意，这里根本没有 \(v\)！再使一次电荷共轭的老把戏，得到 \(-i(\frac{\partial}{\partial t}+\vec\sigma^*\cdot\vec\nabla)u^*=-m\sigma_2u\)，再左乘 \(\sigma_2\)，就有 \((\frac{\partial}{\partial t}-\vec\sigma\cdot\vec\nabla)\sigma_2u^*=-imu\)。用 \((\frac{\partial}{\partial t}-\vec\sigma\cdot\vec\nabla)\) 从左边作用在（44）上，终于得到 \(\partial^2u=(\frac{\partial^2}{\partial t^2}-\vec\nabla^2)u=-|m|^2u\)。（在拉格朗日量中作重定义 \(u\to e^{i\alpha}u\)，只要选好 \(\alpha\)，就能让 \(m\) 变成实数。）</p>
+<p>外尔粒子有质量了，它获得的 \(m\) 称为马约拉纳质量。等到<a href="vii-5.html">第 VII.5 章</a>讨论马约拉纳方程时，我们还会回来细讲这件事。</p>
+<p>几乎用不着说，前面给出的 \(v\) 的拉格朗日量中，同样也能添上一个马约拉纳质量项。</p>
+<h2 id="sec20">附录 1　关于 \(SO(2,2)\)</h2>
+<p>本章前面已经讲了 \(SO(4)\) 和 \(SO(3,1)\)，我索性再免费奉送一个群 \(SO(2,2)\)。把泡利矩阵 \(\sigma^2\)（这家伙有点爱惹事，至少也算个异类）身上的 \(i\) 剥掉，定义（仅限本段）\(\sigma^2\equiv\begin{pmatrix}0&-1\\1&0\end{pmatrix}\)。任意实 \(2\times2\) 矩阵 \(X_H\) 都可以分解为</p>
+\[X_H=x^4I+\vec x\cdot\vec\sigma\tag{45}\]
+<span class="pageanchor" id="p466"></span>
+<p>与（3）和（6）比较一下异同。现在有</p>
+\[\det X_H=(x^4)^2+(x^2)^2-(x^3)^2-(x^1)^2\tag{46}\]
+<p>作用在 \((x^1,x^2,x^3,x^4)\) 上、保持这个二次型不变的所有（行列式为 1 的）线性变换的集合，定义了 \(SO(2,2)\) 群（见<a href="vii-2.html">第 VII.2 章</a>）。</p>
+<p>引入乘法群 \(SL(2,R)\)，它由所有行列式为 1 的 \(2\times2\) 实矩阵组成。任取这个群的两个元素 \(L_l\) 和 \(L_r\)，考虑变换 \(X_H\to X'_H=L_lX_HL_r\)。显然，\(\det X'_H=\det X_H\)。这就明确显示出 \(SO(2,2)\) 群与 \(SL(2,R)\otimes SL(2,R)\) 局部同构。</p>
+<p>如果一个世界的度规由 \(ds^2=(dx^4)^2+(dx^2)^2-(dx^3)^2-(dx^1)^2\) 描述，那它就有两个时间坐标 \(x^4\) 和 \(x^2\)。虽然我们不知道该怎么理解一个有两个“时间”的世界，可量子场论中的散射振幅是各种运动学变量的解析函数，因而理论物理学家可以在形式上利用 \(SO(2,2)\) 群来研究<sup>17</sup>振幅，而且在当今的研究中，他们确实就是这么做的。</p>
+<h2 id="sec21">附录 2　\(SO(2,1)\) 和 \(SL(2,R)\)</h2>
+<p>通过研究（6）给出的最一般的 \(2\times2\) 厄米矩阵 \(X_M=x^0I+\vec x\cdot\vec\sigma\)，我们已经证明 \(SO(3,1)\) 与 \(SL(2,C)\) 局部同构。现在令 \(x^2=0\)，于是 \(X_M\) 就变成了最一般的 \(2\times2\) 实对称矩阵</p>
+\[X_R=x^0I+\vec x\cdot\vec\sigma=\begin{pmatrix}x^0+x^3&x^1\\x^1&x^0-x^3\end{pmatrix}\tag{47}\]
+<p>直接算出 \(\det X_R=(x^0)^2-(x^1)^2-(x^3)^2\)。</p>
+<p>现在考虑由所有行列式为 1 的 \(2\times2\) 实矩阵组成的群 \(SL(2,R)\)。<sup>18</sup>取 \(SL(2,R)\) 的元素 \(L\)，令 \(X_R\to X'_R=L^TX_RL\)，这显然还是实对称矩阵。仿照（47）用 \((x^{\prime0},x^{\prime1},x^{\prime3})\) 写出 \(X'_R\)。显然，\(\det X'_M=\det X_M\)，因而 \((x^{\prime0})^2-(x^{\prime1})^2-(x^{\prime3})^2=(x^0)^2-(x^1)^2-(x^3)^2\)。所以变换 \((x^0,x^1,x^3)\to(x^{\prime0},x^{\prime1},x^{\prime3})\) 保持 \((2+1)\) 维时空中的闵可夫斯基度规不变。这里的构造就这样定义了从 \(SL(2,R)\) 到 \(SO(2,1)\) 的映射。由于 \(L\) 和 \(-L\) 定义了同一个映射，这又是个双覆盖。</p>
+<aside>译注：本段行列式等式中的下标 \(M\) 沿用原书，此处即指令 \(x^2=0\) 后的 \(R\)。</aside>
+<p>来道挑战题，证明 \(SL(2,H)\) 和 \(SO(5,1)\) 局部同构。</p>
+<h2 id="sec22">习题</h2>
+<ol>
+<li>直接验证 \(\partial_\mu\) 按带下指标的四维矢量变换。</li>
+<li>把 \(h\) 个四维矢量相乘，就生成了洛伦兹代数的张量表示。说明具体做法。</li>
+<li>证明不可约表示 \((\tfrac12 h,\tfrac12 h)\) 对应于 \(SO(3,1)\) 的无迹对称张量表示。数一数分量的个数。提示：回想你在<a href="iv-1.html">第 IV.1 章</a>做过的一道习题。顺便一提，插曲 1 里这个结果还会换个面目出现。</li>
+<li>分解 \((\tfrac12,0)\otimes(\tfrac12,\tfrac12)\)。</li>
+<li>验证（32）中的外尔方程 \((E-\vec\sigma\cdot\vec p)u=0\) 在洛伦兹群下是协变的。</li>
+</ol>
+<h2 id="sec23">注释</h2>
+<ol>
+<li>例如见《QFT Nut》<a href="ii-3.html">第 II.3 章</a>。</li>
+<li>更深入地理解狄拉克旋量，既能给我们带来某种满足感，也是研究超对称所不可或缺的。超对称是超弦理论的基本概念之一。</li>
+<span class="pageanchor" id="p467"></span>
+<li>俗话说的街头路人，至今还相信是一阶导数。</li>
+<li>最先由薛定谔发现。例如见《QFT Nut》第 21 页。</li>
+<li>这一事实是托马斯进动的根源。</li>
+<li>请参阅任何一本有口皆碑的量子场论教科书。</li>
+<li>关于这个前沿课题的浅显介绍，见《G Nut》第 X.6 章。</li>
+<li>我们用 \(u\) 和 \(v\) 这两个字母，有一丁点儿可能让某些学过量子场论的读者犯糊涂。许多量子场论教科书把四分量狄拉克方程的解写作 \(\psi(x)=u(p)e^{-ip\cdot x}\) 和 \(\psi(x)=v(p)e^{+ip\cdot x}\)。不过混淆的可能性确实很小，因为这里 \(u\) 和 \(v\) 表示二分量旋量，最初引入时是时空坐标 \(x=(t,\vec x)\) 的函数。请看马上就要推导的外尔方程。狄拉克方程的解中，\(u(p)\) 和 \(v(p)\) 则有四个分量，是四动量的函数。</li>
+<li>关于粒子物理中宇称及其他分立对称性的教学性讨论，见李政道，<i>Particle Physics and Introduction to Field Theory</i>（《粒子物理与场论引论》），Harwood，1981 年。</li>
+<li>这称为外尔的幺正技巧。量子场论里经常这样做，例如见《QFT Nut》第 538–539 页。</li>
+<li>例如见《QFT Nut》第 99 页。</li>
+<li>关于诗意的比喻，有一段评论见《QFT Nut》第 113 页。能量是正量。</li>
+<li>同时丢掉时空无穷远处的一个表面项。</li>
+<li>例如见《QFT Nut》。</li>
+<li>进一步讨论见《QFT Nut》第 186–187 页。</li>
+<li>关于格拉斯曼数，例如见《QFT Nut》第 II.5 章。另外，\(u_1u_1=-u_1u_1=0\)，\(u_2\) 也一样，不过这与此处无关，因为 \(\sigma_2\) 的对角元都为零。</li>
+<li>例如见《QFT Nut》第 N.3 章。</li>
+<li>根据<a href="iv-8.html">第 IV.8 章</a>，这个群与 \(Sp(2,R)\) 同构。</li>
+</ol>
+<div class="pager"><a href="vii-2.html">← VII.2</a><a href="./">全书目录</a><a href="vii-4.html">VII.4 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>VII.3 SL(2,C) Double Covers SO(3,1): Group Theory Leads Us to the Weyl Equation</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

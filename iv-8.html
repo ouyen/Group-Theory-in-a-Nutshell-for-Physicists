@@ -102,7 +102,7 @@ div.entry span{color:var(--muted)}
 <p>第一个局部同构很容易证实。一般的 \(\mathrm{SU}(2)\) 群元 \(U=e^{i\vec\theta\cdot\vec\sigma}\)（其中 \(\sigma_1,\sigma_2,\sigma_3\) 是三个泡利矩阵）所对应的生成元的确满足式（6）。第二个局部同构的猜想要到<a href="vi-5.html">第 VI.5 章</a>才会得到证实。另见本章附录 2。</p>
 <p>我们也来谈谈式（4）这个奇特的条件在物理学里是怎么冒出来的。例如，在量子场论中，我们可以考虑由两个 \(n\) 分量场 \(\chi\) 和 \(\xi\) 组成的一个 \(2n\) 分量场<sup>†</sup> \(\Psi=\binom{\chi}{\xi}\)。那么只要 \(U^T J U=J\)，\(\Psi^T J\Psi=\chi^T\xi-\xi^T\chi\) 在幺正变换 \(\Psi\to U\Psi\) 下就保持不变。</p>
 <aside>∗ 为了简便，这里没有采用<a href="iv-5.html">第 IV.5 章</a>讲过的更确切的写法 \(\mathrm U(2n)=(\mathrm{SU}(2n)/Z_{2n})\otimes\mathrm U(1)\)。</aside>
-<aside>† 我们将在第 VII.5 章讨论马约拉纳场。</aside>
+<aside>† 我们将在<a href="vii-5.html">第 VII.5 章</a>讨论马约拉纳场。</aside>
 <span class="pageanchor" id="p280"></span>
 <h2 id="sec3">辛代数</h2>
 <p>用上线性代数回顾中介绍的直积记号很方便。这样就有 \(J=I\otimes i\sigma_2\)（\(I\) 为 \(n\times n\) 单位矩阵）。考虑下面这组 \(2n\times 2n\) 的无迹厄米矩阵</p>
@@ -155,7 +155,7 @@ P(z)&amp;\equiv\det(R-zI)=z^{2n}\det(z^{-1}R-I)=z^{2n}\det R\det(z^{-1}-R^{-1})\
 <p>回头看式（7），可见当 \(n=1\) 时，\(P\) 是个实数，\(W\) 是个复数，所以 \(H=\begin{pmatrix}p&amp;c-id\\c+id&amp;-p\end{pmatrix}\)，这正是 \(c\sigma_1+d\sigma_2+p\sigma_3\)，生成的确实是 \(\mathrm{SU}(2)\)。</p>
 <p>取 \(n=2\)，式（8）中的矩阵就给出了 \(\mathrm{Sp}(4)\) 代数的 10 个生成元</p>
 \[\tau_2\otimes I,\qquad (I,\tau_1,\tau_3)_i\otimes\sigma_i,\quad i=1,2,3\tag{18}\]
-<p>我们用 \(I\) 表示 \(2\times2\) 单位矩阵，用 \((I,\tau_1,\tau_3)_i\) 表示 \(I,\tau_1,\tau_3\) 的任意线性组合（下标 \(i\) 表示 \(i\) 的取值不同，线性组合也随之而变）。数一数就能轻松核对，\(1+3\cdot3=10\)。显然，\(\mathrm{Sp}(4)\) 是 \(\mathrm{SU}(4)\) 的子群，后者由 \(4^2-1=15\) 个 \(4\times4\) 无迹厄米矩阵生成。在第 VII.1 章，我们将证明 \(\mathrm{SU}(4)\simeq\mathrm{SO}(6)\)，其中 \(\mathrm{SO}(6)\) 的定义矢量表示 \(\mathbf6\) 对应于 \(\mathrm{SU}(4)\) 的二阶反对称张量 \(A^{ab}\)，\(a,b=1,2,3,4\)（维数为 \(6=4\cdot3/2\)）。在 \(\mathrm{SU}(4)\) 的元素 \(U\) 作用下，有<sup>7</sup> \(A^{ab}\to A^{cd}U^{ca}U^{db}=(U^T AU)^{ab}\)。回头看式（4），我们便可断定，在 \(\mathrm{Sp}(4)\) 的作用下，\(\mathrm{SO}(6)\) 的 \(\mathbf6\) 中有一个分量保持不变。因此，\(\mathrm{Sp}(4)\) 与 \(\mathrm{SO}(5)\) 局部同构。</p>
+<p>我们用 \(I\) 表示 \(2\times2\) 单位矩阵，用 \((I,\tau_1,\tau_3)_i\) 表示 \(I,\tau_1,\tau_3\) 的任意线性组合（下标 \(i\) 表示 \(i\) 的取值不同，线性组合也随之而变）。数一数就能轻松核对，\(1+3\cdot3=10\)。显然，\(\mathrm{Sp}(4)\) 是 \(\mathrm{SU}(4)\) 的子群，后者由 \(4^2-1=15\) 个 \(4\times4\) 无迹厄米矩阵生成。在<a href="vii-1.html">第 VII.1 章</a>，我们将证明 \(\mathrm{SU}(4)\simeq\mathrm{SO}(6)\)，其中 \(\mathrm{SO}(6)\) 的定义矢量表示 \(\mathbf6\) 对应于 \(\mathrm{SU}(4)\) 的二阶反对称张量 \(A^{ab}\)，\(a,b=1,2,3,4\)（维数为 \(6=4\cdot3/2\)）。在 \(\mathrm{SU}(4)\) 的元素 \(U\) 作用下，有<sup>7</sup> \(A^{ab}\to A^{cd}U^{ca}U^{db}=(U^T AU)^{ab}\)。回头看式（4），我们便可断定，在 \(\mathrm{Sp}(4)\) 的作用下，\(\mathrm{SO}(6)\) 的 \(\mathbf6\) 中有一个分量保持不变。因此，\(\mathrm{Sp}(4)\) 与 \(\mathrm{SO}(5)\) 局部同构。</p>
 <h2 id="sec6">习题</h2>
 <ol>
 <li>证明满足式（2）的矩阵构成一个群。</li>

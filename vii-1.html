@@ -1,0 +1,467 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>正交代数的旋量表示 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="./">全书目录</a>　/　VII.1</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">旋量表示</a><a href="#sec2">克利福德代数</a><a href="#sec3">表示 \(SO(2n)\) 的生成元</a><a href="#sec4">旋量与双重覆盖</a><a href="#sec5">左手和右手旋量</a><a href="#sec6">二进制编码</a><a href="#sec7">几个具体例子：\(SO(2)\) 和 \(SO(4)\)</a><a href="#sec8">复共轭：各个 \(SO(2n)\) 并非生而平等</a><a href="#sec9">共轭旋量</a><a href="#sec10">\(SO(4k)\)、\(SO(4k+2)\)、\(SO(8m)\)、\(SO(8m+4)\)：复的、实的，还是伪实的？</a><a href="#sec11">旋量表示相乘</a><a href="#sec12">奇数维空间中的旋转群：往下走还是往上走</a><a href="#sec13">旋转群里的旋转群</a><a href="#sec14">把幺正群嵌入正交群</a><a href="#sec15">旋量的分解</a><a href="#sec16">\(SO(6)\) 和 \(SO(8)\)</a><a href="#sec17">局部同构还有好玩的</a><a href="#sec18">附录 1：\(SO(2)\)</a><a href="#sec19">附录 2：\(SO(3)\)</a><a href="#sec20">附录 3：用费米子描述 \(SO(2n)\) 的旋量</a><a href="#sec21">习题</a><a href="#sec22">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>VII.1</b>　 原书 405–427 页</div><h1>正交代数的旋量表示</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<span class="pageanchor" id="p405"></span>
+<h2 id="sec1">旋量表示</h2>
+<p>正交代数 \(SO(N)\) 有张量表示，这几乎是不言而喻的，至少事后看来如此。更令人惊讶得多的是，竟然还有旋量表示。我们已经尝过一点甜头了。我们见过，代数 \(SO(3)\) 同构于 \(SU(2)\)，因而有一个二维旋量表示，而代数 \(SO(4)\) 同构于 \(SU(2)\otimes SU(2)\)，因而竟有两个二维旋量表示。</p>
+<p>本章我们将证明以下各点。*</p>
+<ol><li>代数 \(SO(2n)\) 有两个 \(2^{n-1}\) 维的旋量不可约表示。</li><li>对 \(SO(4k+2)\)，旋量表示是复的。</li><li>对 \(SO(8m)\)，旋量表示是实的。</li><li>对 \(SO(8m+4)\)，旋量表示是伪实的。</li></ol>
+<p>你不觉得第 2、3、4 点所呈现的规律相当古怪吗？</p>
+<p>接着，我们将说明奇数维欧几里得空间中的旋量与偶数维空间中的旋量有什么关系。</p>
+<p>我们讨论的重点在于 \(SO(N)\) 的李代数，至于群本身就不多谈了。<sup>1</sup></p>
+<aside>* 无须我多说，\(n,k,m\) 都表示正整数。</aside>
+<h2 id="sec2">克利福德代数</h2>
+<p>先来个断言。我们声称，对任意整数 \(n\)，都能找到 \(2n\) 个厄米矩阵 \(\gamma_i\)，\(i=1,2,\ldots,2n\)，满足</p>
+\[\{\gamma_i,\gamma_j\}=2\delta_{ij}I\tag{1}\]
+<span class="pageanchor" id="p406"></span>
+<p>这就是所谓的克利福德<sup>2</sup>代数。照本书惯例，花括号表示反对易子 \(\{\gamma_i,\gamma_j\}\equiv\gamma_i\gamma_j+\gamma_j\gamma_i\)，\(I\) 是单位矩阵。</p>
+<p>换句话说，要证明我们的断言，就得拿出 \(2n\) 个厄米矩阵 \(\gamma_i\)，它们彼此反对易（\(i\ne j\) 时 \(\gamma_i\gamma_j=-\gamma_j\gamma_i\)），且平方都等于单位矩阵（\(\gamma_i^2=I\)）。我们把这些 \(\gamma_i\) 称为 \(SO(2n)\) 的 \(\gamma\) 矩阵。</p>
+<p>来用归纳法吧。</p>
+<p>\(n=1\) 时易如反掌，取 \(\gamma_1=\tau_1\)，\(\gamma_2=\tau_2\)。（这里 \(\tau_{1,2,3}\) 表示三个泡利矩阵。）请验证这满足（1）。</p>
+<p>接着迈一小步，进到 \(n=2\)。任务是再造出两个矩阵 \(\gamma_3\) 和 \(\gamma_4\)，使（1）成立。稍加思索就知道，非得把 \(\gamma\) 矩阵扩大不可。用线性代数复习中讲过的直积记号（<a href="iv-8.html">第 IV.8 章</a>也用过），我们写下四个 \(4\times4\) 矩阵</p>
+\[\gamma_1=\tau_1\otimes\tau_3,\quad\gamma_2=\tau_2\otimes\tau_3,\quad\gamma_3=I\otimes\tau_1,\quad\gamma_4=I\otimes\tau_2\tag{2}\]
+<p>请验证它们确实管用。例如 \(\{\gamma_1,\gamma_4\}=(\tau_1\otimes\tau_3)(I\otimes\tau_2)+(I\otimes\tau_2)(\tau_1\otimes\tau_3)=\tau_1\otimes\{\tau_3,\tau_2\}=0\)。</p>
+<p>现在来做一般的归纳！假定已有 \(SO(2n)\) 的 \(2n\) 个 \(\gamma\) 矩阵，记为 \(\gamma_j^{(n)}\)。于是如下构造 \(SO(2n+2)\) 的 \(2n+2\) 个 \(\gamma\) 矩阵</p>
+\[\gamma_j^{(n+1)}=\gamma_j^{(n)}\otimes\tau_3=\begin{pmatrix}\gamma_j^{(n)}&0\\0&-\gamma_j^{(n)}\end{pmatrix},\quad j=1,2,\ldots,2n\tag{3}\]
+\[\gamma_{2n+1}^{(n+1)}=I\otimes\tau_1=\begin{pmatrix}0&I\\I&0\end{pmatrix}\tag{4}\]
+\[\gamma_{2n+2}^{(n+1)}=I\otimes\tau_2=\begin{pmatrix}0&-iI\\iI&0\end{pmatrix}\tag{5}\]
+<p>括号里的上标用来标明说的是哪一套 \(\gamma\) 矩阵。</p>
+<p>每当 \(n\) 增加 1，我们就添两个 \(\gamma\) 矩阵，并把所有 \(\gamma\) 矩阵的阶数加倍。因此 \(\gamma^{(n)}\) 共有 \(2n\) 个，每个都是 \(2^n\times2^n\) 矩阵。*</p>
+<p>回到（3）、（4）、（5），很容易验证，只要 \(\gamma^{(n)}\) 满足克利福德代数，\(\gamma^{(n+1)}\) 也就满足。例如 \(\{\gamma_j^{(n+1)},\gamma_{2n+1}^{(n+1)}\}=(\gamma_j^{(n)}\otimes\tau_3)(1\otimes\tau_1)+(1\otimes\tau_1)(\gamma_j^{(n)}\otimes\tau_3)=\gamma_j^{(n)}\otimes\{\tau_3,\tau_1\}=0\)。其余的请务必亲手验证。</p>
+<p>用直积记号可以把 \(SO(2n)\) 的 \(\gamma\) 矩阵写得更紧凑些。对 \(k=1,\ldots,n\)，有</p>
+\[\gamma_{2k-1}=1\otimes1\otimes\cdots\otimes1\otimes\tau_1\otimes\tau_3\otimes\tau_3\otimes\cdots\otimes\tau_3\tag{6}\]
+<aside>* 从此处起，和本书其他地方一样，我要稍稍滥用记号，用 1 表示大小合适的单位矩阵 \(I\)，这里 \(I\) 和 \(\gamma^{(n)}\) 一样大。这样就不用写（5）里 \(iI\) 之类难看的东西了。符号 0 也同样处理。</aside>
+<span class="pageanchor" id="p407"></span>
+<p>以及</p>
+\[\gamma_{2k}=1\otimes1\otimes\cdots\otimes1\otimes\tau_2\otimes\tau_3\otimes\tau_3\otimes\cdots\otimes\tau_3\tag{7}\]
+<p>其中 1 出现 \(k-1\) 次，\(\tau_3\) 出现 \(n-k\) 次。在这番讨论中，什么时候你觉得糊涂了，当然就该拿 \(SO(4)\)、\(SO(6)\) 等等具体算一算。</p>
+<h2 id="sec3">表示 \(SO(2n)\) 的生成元</h2>
+<p>可是，克利福德代数（1）的这个解，或者说这个表示，跟旋转群 \(SO(2n)\) 有什么相干？</p>
+<p>定义 \(2n(2n-1)/2=n(2n-1)\) 个厄米矩阵</p>
+\[\sigma_{ij}\equiv-\frac i2[\gamma_i,\gamma_j]=\begin{cases}-i\gamma_i\gamma_j&i\ne j\\0&i=j\end{cases}\]
+<p>先注意，若 \(k\) 既不等于 \(i\) 也不等于 \(j\)，则 \(\gamma_k\) 显然与 \(\sigma_{ij}\) 对易（因为把 \(\gamma_k\) 移过 \(\sigma_{ij}\) 中的每个 \(\gamma\) 都要变一次号）。但若 \(k\) 等于 \(i\) 或 \(j\)，就可用 \(\gamma_k^2=1\) 消去 \(\sigma_{ij}\) 中的一个 \(\gamma\)。换句话说，</p>
+\[[\sigma_{ij},\gamma_k]=-i[\gamma_i\gamma_j,\gamma_k]=2i(\delta_{ik}\gamma_j-\delta_{jk}\gamma_i)\tag{8}\]
+<p>具体说来，\([\sigma_{12},\gamma_1]=2i\gamma_2\)，\([\sigma_{12},\gamma_2]=-2i\gamma_1\)，而 \(k>2\) 时 \([\sigma_{12},\gamma_k]=0\)。</p>
+<aside>译注：第二个对易子右边原作 \(-2i\gamma_2\)，据（8）改。</aside>
+<p>有了这个结果，\(\sigma\) 彼此的对易关系就容易算出来了。例如</p>
+\[[\sigma_{12},\sigma_{23}]=(-i)^2[\gamma_1\gamma_2,\gamma_2\gamma_3]=-\gamma_1\gamma_2\gamma_2\gamma_3+\gamma_2\gamma_3\gamma_1\gamma_2=2\gamma_3\gamma_1=2i\sigma_{31}\tag{9}\]
+<p>粗略地说，\(\sigma_{12}\) 和 \(\sigma_{23}\) 里的两个 \(\gamma_2\) 互相抵消，留下 \(\sigma_{31}\)。另一方面，\([\sigma_{12},\sigma_{34}]=0\)，因为 \(\sigma_{12}\) 里的 \(\gamma_1\) 和 \(\gamma_2\) 一路畅通无阻地越过了 \(\sigma_{34}\) 里的 \(\gamma_3\) 和 \(\gamma_4\)。</p>
+<p>于是，\(\frac12\sigma_{ij}\) 满足的对易关系跟<a href="i-3.html">第 I.3 章</a>讨论过的 \(SO(2n)\) 生成元 \(J^{ij}\) 满足的完全一样。这些 \(\frac12\sigma_{ij}\) 定义了李代数 \(SO(2n)\) 的一个 \(2^n\) 维表示。注意为什么非得带上因子 \(\frac12\)。</p>
+<p>我们于是期望，取 \(\frac12\sigma_{ij}\) 的指数就能表示群 \(SO(2n)\)。下一节会看到，这话在多大程度上成立。</p>
+<p>为以后使用，具体写出</p>
+\[\gamma_1=\tau_1\otimes\tau_3\otimes\tau_3\otimes\cdots\otimes\tau_3\tag{10}\]
+<p>和</p>
+\[\gamma_2=\tau_2\otimes\tau_3\otimes\tau_3\otimes\cdots\otimes\tau_3\tag{11}\]
+<p>于是</p>
+\[\sigma_{12}=\tau_3\otimes1\otimes1\otimes\cdots\otimes1\tag{12}\]
+<p>可见 \(\sigma_{12}\) 就是一个对角矩阵，对角元为 \(\pm1\)。</p>
+<span class="pageanchor" id="p408"></span>
+<p>由（3）、（4）、（5）得</p>
+\[\begin{aligned}\sigma_{ij}^{(n+1)}&=-i\gamma_i^{(n+1)}\gamma_j^{(n+1)}=\sigma_{ij}^{(n)}\otimes1\\\sigma_{i,2n+1}^{(n+1)}&=\gamma_i^{(n)}\otimes\tau_2\\\sigma_{i,2n+2}^{(n+1)}&=-\gamma_i^{(n)}\otimes\tau_1\\\sigma_{2n+1,2n+2}^{(n+1)}&=1\otimes\tau_3\end{aligned}\tag{13}\]
+<h2 id="sec4">旋量与双重覆盖</h2>
+<p>作为 \(2^n\times2^n\) 矩阵，\(\sigma\) 作用在有 \(2^n\) 个分量的对象 \(\psi\) 上，我们就叫它旋量 \(\psi\)。考虑幺正变换</p>
+\[\psi\to e^{\frac i4\omega_{ij}\sigma_{ij}}\psi\tag{14}\]
+<p>其中 \(\omega_{ij}=-\omega_{ji}\) 是一组实数。（注意，为了后面方便，插进了一个 \(\frac14\)。）由于 \(\sigma_{ij}\) 是厄米的，\(\psi^\dagger\to\psi^\dagger e^{-\frac i4\omega_{ij}\sigma_{ij}}\)。当 \(\omega_{ij}\) 为无穷小时，有</p>
+\[\psi^\dagger\gamma_k\psi\to\psi^\dagger e^{-\frac i4\omega_{ij}\sigma_{ij}}\gamma_k e^{\frac i4\omega_{ij}\sigma_{ij}}\psi\simeq\psi^\dagger\gamma_k\psi-\frac i4\omega_{ij}\psi^\dagger[\sigma_{ij},\gamma_k]\psi\tag{15}\]
+<p>利用（8），我们看到这一组量 \(v_k\equiv\psi^\dagger\gamma_k\psi\)，\(k=1,\ldots,2n\)，按 \(2n\) 维空间中的矢量*变换：</p>
+\[v_k\to v_k-\frac12(\omega_{kj}v_j-\omega_{ik}v_i)=v_k-\omega_{kj}v_j\tag{16}\]
+<p>为了把 \(\omega_{ij}\) 与旋转角联系起来，具体取除 \(\omega_{12}=-\omega_{21}\) 外所有的 \(\omega\) 都为 0。于是（16）给出 \(v_1\to v_1-\omega_{12}v_2\)，\(v_2\to v_2+\omega_{12}v_1\)，而 \(k>2\) 的 \(v_k\) 原封不动。因此这对应于在 12 平面内转过角度 \(\phi=\omega_{12}\) 的无穷小旋转。</p>
+<p>在 12 平面内作转角为 \(\phi\) 的有限旋转时，旋量 \(\psi\to e^{\frac i2\omega_{12}\sigma_{12}}\psi=e^{\pm i\frac\phi2}\psi\)。（最后一个等号用到了（12），\(\psi\) 的一半分量乘上相因子 \(e^{i\frac\phi2}\)，另一半乘上 \(e^{-i\frac\phi2}\)。）因此，转过整整一圈 \(2\pi\) 时，</p>
+\[\psi\to-\psi\tag{17}\]
+<p>凭我们对 \(SO(3)\) 自旋 \(\frac12\) 表示的经验，想来也在意料之中，旋量 \(\psi\) 给出了李代数 \(SO(2n)\) 的一个表示，却没给出群 \(SO(2n)\) 的表示。它给出的是群 \(SO(2n)\) 的双重覆盖的一个表示。</p>
+<p>这番讨论也表明，（13）中的矩阵 \(\sigma_{ij}^{(n+1)}\)、\(\sigma_{i,2n+1}^{(n+1)}\)、\(\sigma_{i,2n+2}^{(n+1)}\) 和 \(\sigma_{2n+1,2n+2}^{(n+1)}\) 分别生成 \((i,j)\)、\((i,2n+1)\)、\((i,2n+2)\) 和 \((2n+1,2n+2)\) 平面内的旋转。</p>
+<aside>* 正如<a href="iv-5.html">第 IV.5 章</a>谈到泡利矩阵时所说，人们常常说得不大严格，说这些 \(\gamma\) 按矢量变换。</aside>
+<aside>译注：按（8）和（15）直接计算，（16）中修正项应取正号。原书在这里采用了相反的转角方向，结论（17）不受影响。</aside>
+<span class="pageanchor" id="p409"></span>
+<p>严格说来，\(SO(N)\) 的双重覆盖该叫 \(\operatorname{Spin}(N)\)，不过物理学家通常懒得严加区分这两个群。当然，在李代数层面上（我们通常关注的是这一层面，较少关心相应的群），两者是一样的。我们已经见过* \(\operatorname{Spin}(3)\simeq SU(2)\)，\(\operatorname{Spin}(4)\simeq SU(2)\otimes SU(2)\)。</p>
+<aside>* 顺便一提，\(\operatorname{Spin}(5)\simeq Sp(4)\)，\(\operatorname{Spin}(6)\simeq SU(4)\)。（译注：后者原书误作 \(\operatorname{Spin}(3)\)。）</aside>
+<h2 id="sec5">左手和右手旋量</h2>
+<p>这个 \(2^n\) 维旋量表示可约还是不可约？</p>
+<p>定义厄米矩阵†</p>
+\[\gamma_F=(-i)^n\gamma_1\gamma_2\cdots\gamma_{2n}\tag{18}\]
+<p>它跟所有伽马矩阵反对易：</p>
+\[\gamma_F\gamma_i=-\gamma_i\gamma_F,\quad\forall i\tag{19}\]
+<p>要看出这一点，注意把 \(\gamma_i\) 穿过（18）里那一串 \(\gamma\) 时，按（1），每跳过一个 \(\gamma\)，就蹦出一个负号，唯独跳过它自己时（姑且这么说）例外，所以总符号是 \((-1)^{2n-1}=-1\)。</p>
+<p>请利用（1）具体算一下，证明 \(\gamma_F\) 的平方等于单位矩阵 \(I\)。于是 \(P_\pm\equiv\frac12(I\pm\gamma_F)\) 是投影算符，意思是</p>
+\[P_+^2=P_+,\quad P_-^2=P_-,\quad P_++P_-=I\tag{20}\]
+<p>因此我们可以把旋量分解为左手旋量 \(\psi_L\equiv\frac12(1-\gamma_F)\psi\) 和右手旋量 \(\psi_R\equiv\frac12(1+\gamma_F)\psi\)，满足 \(\gamma_F\psi_L=-\psi_L\)、\(\gamma_F\psi_R=\psi_R\)，且 \(\psi=\psi_L+\psi_R\)。</p>
+<p>由（19）知 \(\gamma_F\) 与 \(\sigma_{ij}\) 对易。因此将 \(P_\pm\) 作用在变换 \(\psi\to e^{\frac i4\omega_{ij}\sigma_{ij}}\psi\) 上，得到 \(P_\pm\psi\to P_\pm e^{\frac i4\omega_{ij}\sigma_{ij}}\psi=e^{\frac i4\omega_{ij}\sigma_{ij}}P_\pm\psi=e^{\frac i4\omega_{ij}\sigma_{ij}}P_\pm(P_\pm\psi)\)。由此推出</p>
+\[\begin{aligned}\psi_L&\to(e^{\frac i4\omega_{ij}\sigma_{ij}}P_-)\psi_L=e^{\frac i4\omega_{ij}\sigma_{ij}}\psi_L\\\psi_R&\to(e^{\frac i4\omega_{ij}\sigma_{ij}}P_+)\psi_R=e^{\frac i4\omega_{ij}\sigma_{ij}}\psi_R\end{aligned}\tag{21}\]
+<p>换句话说，\(\psi_L\) 和 \(\psi_R\) 各自独立变换‡，变换方式都跟 \(\psi\) 一样。</p>
+<p>投影成左、右手旋量，分量数就减半。我们得到一个重要结论，\(SO(2n)\) 的不可约旋量表示的维数是 \(2^n/2=2^{n-1}\)，而非 \(2^n\)。表示矩阵由 \((e^{\frac i4\omega_{ij}\sigma_{ij}}P_\pm)\) 给出。</p>
+<p>我们常把这两个旋量表示叫作 \(S^+\) 和 \(S^-\)，或按维数叫作 \(2^{n-1}_+\) 和 \(2^{n-1}_-\)。例如，对大统一理论关系重大的群 \(SO(10)\)（见第 IX.3 章），就有 \(\mathbf{16}_+\) 和 \(\mathbf{16}_-\)。</p>
+<p>还有一点值得注意，在我们所用的基底中 \(\gamma_F\) 是实的，具体地说，</p>
+\[\gamma_F=\tau_3\otimes\tau_3\otimes\cdots\otimes\tau_3\tag{22}\]
+<aside>† 请利用伽马矩阵的厄米性和（1）验证。</aside>
+<aside>‡ \(\gamma_F\)、\(\psi_L\)、\(\psi_R\) 这些古怪记号源自粒子物理中对洛伦兹群的处理，<a href="vii-3.html">第 VII.3 章</a>就会见到。</aside>
+<span class="pageanchor" id="p410"></span>
+<p>其中 \(\tau_3\) 出现 \(n\) 次。（这可以从迭代关系 \(\gamma_F^{(n+1)}=\gamma_F^{(n)}\otimes\tau_3\) 看出，这关系又来自 \(\gamma_F\) 的定义和（3）、（4）、（5）。）注意，有了这个具体形式，关键性质（19）就一目了然了。</p>
+<h2 id="sec6">二进制编码</h2>
+<p>有了（6）、（7）给出的 \(\gamma\) 矩阵的直积形式，从而也有了 \(\sigma_{ij}\) 的直积形式，我们可把旋量表示的态写成（用线性代数复习中介绍过的狄拉克左矢、右矢记号）</p>
+\[|\varepsilon_1\varepsilon_2\ldots\varepsilon_n\rangle\tag{23}\]
+<p>其中每个 \(\varepsilon\) 都取值 \(\pm1\)。由（22）看出</p>
+\[\gamma_F|\varepsilon_1\varepsilon_2\ldots\varepsilon_n\rangle=\left(\prod_{j=1}^n\varepsilon_j\right)|\varepsilon_1\varepsilon_2\ldots\varepsilon_n\rangle\tag{24}\]
+<p>右手旋量 \(S^+\) 由满足 \(\prod_{j=1}^n\varepsilon_j=+1\) 的态 \(|\varepsilon_1\varepsilon_2\ldots\varepsilon_n\rangle\) 组成，左手旋量 \(S^-\) 则由满足 \(\prod_{j=1}^n\varepsilon_j=-1\) 的态组成。旋量表示的维数果然是 \(2^{n-1}\)。</p>
+<h2 id="sec7">几个具体例子：\(SO(2)\) 和 \(SO(4)\)</h2>
+<p>想要具体看个究竟，二进制记号就大有用处了。试试最简单的例子 \(SO(2)\)。有 \(\gamma_1=\tau_1\)、\(\gamma_2=\tau_2\)，所以 \(\sigma_{12}=\tau_3\)。当 \(n=1\) 时，两个不可约旋量表示 \(S^+\) 和 \(S^-\) 都是 \(2^{n-1}=2^0=1\) 维的。由于 \(\gamma_F=\tau_3\)，它们分别对应于 \(|+\rangle\) 和 \(|-\rangle\)，\(SO(2)\) 旋转分别用相因子 \(e^{i\phi}\) 和 \(e^{-i\phi}\) 表示。旋量表示 \(S^+\) 和 \(S^-\) 显然是复的。读者当然会认出，这就是早在<a href="i-3.html">第 I.3 章</a>讨论过的 \(SO(2)\) 与 \(U(1)\) 的同构。</p>
+<p>接下来，算一算 \(n=2\) 的情形 \(SO(4)\) 也颇有启发。（2）中给过 \(\gamma\) 矩阵，为方便起见，再列一遍：</p>
+\[\gamma_1=\tau_1\otimes\tau_3,\quad\gamma_2=\tau_2\otimes\tau_3,\quad\gamma_3=1\otimes\tau_1,\quad\gamma_4=1\otimes\tau_2\tag{25}\]
+<p>于是，直接计算或用（13）都得到</p>
+\[\begin{aligned}\sigma_{12}&=\tau_3\otimes1,\\\sigma_{31}&=-\tau_1\otimes\tau_2,\quad\sigma_{23}=\tau_2\otimes\tau_2,\\\sigma_{14}&=-\tau_1\otimes\tau_1,\quad\sigma_{24}=-\tau_2\otimes\tau_1,\\\sigma_{34}&=1\otimes\tau_3\end{aligned}\tag{26}\]
+<p>你很容易验证 \(SO(4)\) 应有的对易关系。（例如 \([\sigma_{12},\sigma_{34}]=0\)，而 \([\sigma_{12},\sigma_{23}]=[\tau_3,\tau_2]\otimes\tau_2=2i\sigma_{31}\)。）还有 \(\gamma_F=\tau_3\otimes\tau_3\)。</p>
+<p>虽说对易关系已经证实这些 \(\sigma\) 表示 \(SO(4)\) 的李代数，用二进制编码来验证一番也颇有教益。动手吧，算完再往下读！</p>
+<span class="pageanchor" id="p411"></span>
+<p>按（22），旋量 \(S^+\) 由 \(|++\rangle\) 和 \(|--\rangle\) 组成，而旋量 \(S^-\) 由 \(|+-\rangle\) 和 \(|-+\rangle\) 组成。</p>
+<p>将各个 \(\sigma\) 作用在 \(|++\rangle\) 和 \(|--\rangle\) 上，得到</p>
+<figure><a href="assets/c49-7-180-291.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c49-7-180-291.png" alt="原书第 411 页图表或公式" width="740" style="aspect-ratio:612.0/87.912"></a></figure>
+<p>因此在 \(|++\rangle\) 和 \(|--\rangle\) 张成的二维空间里，有 \(\sigma_{12}\sim\tau_3\)、\(\sigma_{23}\sim-\tau_1\)、\(\sigma_{31}\sim-\tau_2\)，以及 \(\sigma_{14}\sim-\tau_1\)、\(\sigma_{24}\sim-\tau_2\)、\(\sigma_{34}\sim\tau_3\)。</p>
+<p>类似地，你可以算出 \(|+-\rangle\) 和 \(|-+\rangle\) 张成的二维空间里的 \(\sigma\) 矩阵。</p>
+<p>如第 II.3、IV.7 章所讨论的，\(SO(4)\) 与 \(SU(2)\otimes SU(2)\) 局部同构。一看就知道，\(\frac12(\sigma_{12}+\sigma_{34})\)、\(\frac12(\sigma_{23}+\sigma_{14})\) 和 \(\frac12(\sigma_{31}+\sigma_{24})\) 作用在 \(|++\rangle\) 和 \(|--\rangle\) 上，表示* \(SU(2)\)，而 \((\sigma_{12}-\sigma_{34})\) 和它的几位表亲作用在 \(|++\rangle\) 和 \(|--\rangle\) 上都给出 0。</p>
+<p>反过来，你可以（也应该）验证，\(\frac12(\sigma_{12}-\sigma_{34})\) 和它的表亲们作用在 \(|+-\rangle\) 和 \(|-+\rangle\) 上，表示另一个 \(SU(2)\)，而 \((\sigma_{12}+\sigma_{34})\) 和它的表亲们作用在 \(|+-\rangle\) 和 \(|-+\rangle\) 上都给出 0。此外，这两个 \(SU(2)\) 彼此对易。数学又一次奏效了，难道你还指望别的结果？</p>
+<p>总之，可将 \(SO(4)\) 的旋量表示写成</p>
+\[\begin{aligned}S^+&\sim\{|++\rangle,\ |--\rangle\}\\S^-&\sim\{|+-\rangle,\ |-+\rangle\}\end{aligned}\tag{28}\]
+<aside>译注：第二行原书误作 \(S^+\)。</aside>
+<p>旋量 \(S^+\) 在一个 \(SU(2)\) 下按二重态变换，在另一个 \(SU(2)\) 下按单态变换。换言之，它对应于 \(SU(2)\otimes SU(2)\) 的不可约表示 \((\mathbf2,\mathbf1)\)。相反，\(S^-\) 对应于 \((\mathbf1,\mathbf2)\)。具体地，在一个 \(SU(2)\) 下，</p>
+\[S^+\to\mathbf2,\qquad S^-\to\mathbf1+\mathbf1\tag{29}\]
+<p>在另一个 \(SU(2)\) 下则恰好相反。</p>
+<p>还可以具体写出用 \(P_\pm\) 投影的 \(4\times4\) 矩阵。由（22），\(\gamma_F=\tau_3\otimes\tau_3=\begin{pmatrix}1&0&0&0\\0&-1&0&0\\0&0&-1&0\\0&0&0&1\end{pmatrix}\)。于是，例如，</p>
+<figure><a href="assets/c49-7-742-831.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c49-7-742-831.png" alt="原书第 411 页图表或公式" width="740" style="aspect-ratio:612.0/70.488"></a></figure>
+<aside>* 本可以把这个 \(SU(2)\) 叫作 \(SU(2)_+\)，另一个 \(SU(2)\) 叫作 \(SU(2)_-\)。冒着引起混淆的风险，预告一下，<a href="vii-3.html">第 VII.3 章</a>中我们会看到，换一个场合，把 \(SU(2)\otimes SU(2)\) 写成 \(SU(2)_L\otimes SU(2)_R\) 很有道理。</aside>
+<span class="pageanchor" id="p412"></span>
+<p>（倒数第二个等号表示就实际作用而言相等。）这与上面所写的一致，即作用在 \(S^+\) 上时，\(\sigma_{12}\sim\tau_3\)。类似地，</p>
+<figure><a href="assets/c49-8-162-248.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c49-8-162-248.png" alt="原书第 412 页图表或公式" width="740" style="aspect-ratio:612.0/68.112"></a></figure>
+<p>其实，使用直积记号的好处就在于不必像这里这样写出 \(4\times4\) 矩阵。</p>
+<h2 id="sec8">复共轭：各个 \(SO(2n)\) 并非生而平等</h2>
+<p>旋量表示是实的、伪实的，还是复的？</p>
+<p>拿<a href="ii-4.html">第 II.4 章</a>提出的一个问题作引子吧。设有两个旋量 \(\psi\) 和 \(\zeta\)，满足 \(\psi\to D(g)\psi\) 和 \(\zeta\to D(g)\zeta\)，其中 \(D(g)=e^{\frac i4\omega_{ij}\sigma_{ij}}\)（\(g\) 是 \(SO(2n)\) 的元素）。我们问，是否存在一个矩阵 \(C\)，使 \(\zeta^TC\psi\) 不变？</p>
+<p>由于 \(\zeta^TC\psi\to\zeta^Te^{\frac i4\omega\sigma^T}Ce^{\frac i4\omega\sigma}\psi\simeq\zeta^TC\psi+\frac i4\omega\zeta^T(\sigma^TC+C\sigma)\psi\)，可见要使 \(\zeta^TC\psi\) 不变，只需 \(C\) 满足</p>
+\[\sigma_{ij}^TC=-C\sigma_{ij}\tag{32}\]
+<p>换句话说，</p>
+\[C^{-1}\sigma_{ij}^TC=-\sigma_{ij}=C^{-1}\sigma_{ij}^*C\tag{33}\]
+<p>其中第二个等号来自 \(\sigma_{ij}\) 的厄米性。为以后方便，也写下</p>
+\[e^{\frac i4\omega\sigma^T}C=Ce^{-\frac i4\omega\sigma}\tag{34}\]
+<p>（把指数函数展开，每将 \(C\) 移过一个 \(\sigma^T\)，就带出一个负号。）</p>
+<p>注意（32）并不能唯一确定 \(C\)。例如，给定一个满足（32）的 \(C\)，\(\gamma_F C\) 也满足。（对一些学生来说，这种“多变性”让 \(C\) 更令人困惑了，好像每本教科书给的 \(C\) 都不一样。）</p>
+<p>总之，我们以要求 \(\zeta^TC\psi\) 不变来定义 \(C\)。</p>
+<p>要看这办法怎么用，具体看看（26）列出的 \(SO(4)\) 的 \(\sigma\) 矩阵吧。以下最好记住，当 \(a=1,2,3\) 时，\(\tau_2\tau_a^T\tau_2=-\tau_a\)。注意 \(\sigma_{13}\) 和 \(\sigma_{24}\) 反对称，其余的都对称。可见 \(C\) 取 \(i\tau_2\otimes\tau_1\) 或 \(\tau_1\otimes i\tau_2\) 都行*（但 \(\tau_1\otimes\tau_1\) 或 \(i\tau_2\otimes i\tau_2\) 就不行）。这两种选择由相似变换 \(U=e^{\frac i2(\frac\pi4)\tau_3}\) 联系起来（按（IV.5.13））。我们选择</p>
+\[C=i\tau_2\otimes\tau_1\tag{35}\]
+<aside>* 因为 \(\gamma_F=\tau_3\otimes\tau_3\)，这恰好就是刚才说的 \(C\) 和 \(\gamma_F C\) 的问题。</aside>
+<span class="pageanchor" id="p413"></span>
+<p>（注意，我们利用（32）允许给 \(C\) 乘上常数的自由，用 \(i\tau_2=\begin{pmatrix}0&1\\-1&0\end{pmatrix}\) 代替了 \(\tau_2\)。）</p>
+<p>既然有了 \(SO(4)\) 的 \(C\)，现在就用归纳法*确定 \(SO(2n)\) 的 \(C\)。假设已有 \(SO(2n)\) 的 \(C\)，称它为 \(C_n\)。我们想从（35）给出的 \(C_2\) 出发，逐步构造 \(C_{n+1}\)。（13）提示我们试试 \(C_{n+1}=C_n\otimes\kappa\)。</p>
+<p>先看（13）里的 \(\sigma_{2n+1,2n+2}^{(n+1)}=1\otimes\tau_3\)，可见 \(\kappa\) 可选 \(\tau_1\) 或 \(i\tau_2\)。接着处理 \(\sigma_{i,2n+1}^{(n+1)}\) 和 \(\sigma_{i,2n+2}^{(n+1)}\)。为阅读方便，再写一遍，\(\sigma_{i,2n+1}^{(n+1)}=\gamma_i^{(n)}\otimes\tau_2\)，\(\sigma_{i,2n+2}^{(n+1)}=-\gamma_i^{(n)}\otimes\tau_1\)。施加（33）来确定 \(\kappa\)：</p>
+<figure><a href="assets/c49-9-280-330.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c49-9-280-330.png" alt="原书第 413 页图表或公式" width="740" style="aspect-ratio:612.0/39.6"></a></figure>
+<aside>译注：（36）首行中间一项的 \(\tau_2\) 应取转置，即 \(\tau_2^T=-\tau_2\)。</aside>
+<p>（这里第二个等号就是条件（33）。）若交替选取 \(\kappa\) 为 \(i\tau_2\) 或 \(\tau_1\)，并且</p>
+\[C_n^{-1}\gamma_i^{(n)T}C_n=(-1)^n\gamma_i^{(n)}\tag{37}\]
+<p>就能满足这个条件。注意，与（32）对 \(C\) 的基本要求不同，这个条件显含 \(n\)。</p>
+<p>合起来就有</p>
+\[C_{n+1}=\begin{pmatrix}0&C_n\\ (-1)^{n+1}C_n&0\end{pmatrix}=\begin{cases}C_n\otimes\tau_1&n\text{ 为奇数}\\C_n\otimes i\tau_2&n\text{ 为偶数}\end{cases}\tag{38}\]
+<p>最后还要验证一下（易如反掌），这个选法对 \(\sigma_{ij}^{(n+1)}=\sigma_{ij}^{(n)}\otimes1\) 也管用。特别地，它和先前（35）的选择 \(C_2=i\tau_2\otimes\tau_1\) 一致。</p>
+<p>根据（38），可以把 \(C_n\) 写成 \(n\) 个 \(\tau\) 矩阵的直积，其中 \(i\tau_2\) 和 \(\tau_1\) 交替出现：</p>
+\[C_n=i\tau_2\otimes\tau_1\otimes i\tau_2\otimes\tau_1\otimes i\tau_2\otimes\tau_1\cdots\tag{39}\]
+<p>顺便说一句，（38）和（39）给出 \(C_1=i\tau_2\)，这也管用，因为 \(\sigma_{12}\)（\(SO(2)\) 孤零零的一个生成元）就是 \(\tau_3\)。</p>
+<p>由此和（22）立刻看出</p>
+\[C_n^{-1}\gamma_F C_n=(-1)^n\gamma_F\tag{40}\]
+<p>这种我们不得不接受的对 \(n\) 的奇特依赖，会使正交代数呈现出一些有趣的行为。</p>
+<p>由（39）可以判定 \(C_n\) 是对称还是反对称。穷人只管看头几个 \(C_n\)：</p>
+<figure><a href="assets/c49-9-782-844.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c49-9-782-844.png" alt="原书第 413 页图表或公式" width="740" style="aspect-ratio:612.0/49.104"></a></figure>
+<aside>* 我强烈建议你亲手推算。要是只被动地读下去，乐趣可就全错过了。</aside>
+<span class="pageanchor" id="p414"></span>
+<p>于是，\(n=2,5,6,9\) 时 \(C_n^T=-C_n\)，而 \(n=3,4,7,8\) 时 \(C_n^T=+C_n\)。看出规律来了吗？</p>
+<p>富人办事更有条理，他用 \(C_n^T=(-1)^{a_n}C_n\) 定义整数 \(a_n\)，代入（38）得到递推关系 \((-1)^{a_{n+1}}=(-1)^{a_n+n+1}\)。解出这个关系（比如用高斯求和公式），他得到一个样子颇古怪的结果</p>
+\[C_n^T=(-1)^{\frac12 n(n+1)}C_n\tag{42}\]
+<p>顺带指出，（6）和（7）意味着 \(\gamma_i^T=(-1)^{i+1}\gamma_i\)，而（37）给出 \(\gamma_i^{(n)T}C_n=(-1)^n C_n\gamma_i^{(n)}\)。于是</p>
+\[\gamma_i^{(n)}C_n=(-1)^{n+i+1}C_n\gamma_i^{(n)}\tag{43}\]
+<p>特别是对 \(SO(10)\)，\(n=5\)，\(i\) 为偶数时 \(\gamma_i\) 与 \(C\) 对易，\(i\) 为奇数时与 \(C\) 反对易。</p>
+<p>注意到 \(\gamma_i^T=(-1)^{i+1}\gamma_i\)（即 \(i\) 为奇数时 \(\gamma_i\) 对称，\(i\) 为偶数时反对称），就有了确定 \(C\) 的另一种方法。</p>
+<p>回到定义条件（32），\(\sigma_{ij}^TC=-C\sigma_{ij}\)。注意 \(C\) 的确定还差一个总常数因子。回忆 \(i\ne j\) 时 \(\sigma_{ij}=-i\gamma_i\gamma_j\)（当然，\(i=j\) 时为 0）。若整数 \(i,j\) 中有且仅有一个是偶数，那么 \((\gamma_i\gamma_j)^T=\gamma_j^T\gamma_i^T=-\gamma_j\gamma_i=\gamma_i\gamma_j\)。我们要求 \(\gamma_i\gamma_jC=-C\gamma_i\gamma_j\)。另一方面，若 \(i,j\) 都不是偶数，或都是偶数，那么 \((\gamma_i\gamma_j)^T=-\gamma_i\gamma_j\)。我们要求 \(\gamma_i\gamma_jC=C\gamma_i\gamma_j\)。</p>
+<p>我们声称，令 \(C\) 等于所有“偶号伽马矩阵”的乘积就满足这两个条件。换句话说，\(n=1\) 时 \(C=\gamma_2\)，\(n=2\) 时 \(C=\gamma_2\gamma_4\)，\(n=3\) 时 \(C=\gamma_2\gamma_4\gamma_6\)，以此类推。你最好挑几个情形验证一下。例如，拿 \(n=3\) 核对，\(C=\gamma_2\gamma_4\gamma_6=(\tau_2\otimes\tau_3\otimes\tau_3)(1\otimes\tau_2\otimes\tau_3)(1\otimes1\otimes\tau_2)=-i\tau_2\otimes\tau_1\otimes\tau_2\)，和（41）一致。注意，刚才说过，\(C\) 总还可以乘一个常数。</p>
+<p>用这种形式的 \(C\)，你很容易验证（37）、（40）和（42）。例如，因 \(\gamma_F\) 与每个 \(\gamma\) 矩阵反对易，\(\gamma_F\) 穿过 \(C\) 就得跳过 \(n\) 个 \(\gamma\) 矩阵，于是产生因子 \((-1)^n\)，与（40）一致。同样，取 \(C=\gamma_2\gamma_4\cdots\gamma_{2n}\)，有 \(C^T=\gamma_{2n}^T\cdots\gamma_4^T\gamma_2^T=(-1)^n\gamma_{2n}\cdots\gamma_4\gamma_2=(-1)^n(-1)^{n-1}\gamma_2\gamma_{2n}\cdots\gamma_4\)。剩下的留给你来做，把 \(\gamma\) 矩阵排回正确顺序，核对所得符号是否与（42）一致。</p>
+<h2 id="sec9">共轭旋量</h2>
+<p>现在已经确定了 \(C_n\)，也知道它如何奇特地依赖于 \(n\)（见（38）和（42）），可以回头问先前的问题了。旋量表示是复的、实的，还是伪实的？</p>
+<p>要紧的是，这问题要针对不可约的 \(2^{n-1}\) 维表示来问，别去问可约的 \(2^n\) 维表示。已知 \(\psi\to e^{\frac i4\omega_{ij}\sigma_{ij}}P_\pm\psi\)，则其复共轭 \(\psi^*\to e^{-\frac i4\omega_{ij}\sigma_{ij}^*}P_\pm^*\psi^*\)。若存在矩阵 \(C\) 使</p>
+\[C^{-1}e^{-\frac i4\omega_{ij}\sigma_{ij}^*}P_\pm^*=e^{\frac i4\omega_{ij}\sigma_{ij}}P_\pm C^{-1}\tag{44}\]
+<span class="pageanchor" id="p415"></span>
+<p>那么共轭旋量</p>
+\[\psi_c\equiv C^{-1}\psi^*\to C^{-1}e^{-\frac i4\omega_{ij}\sigma_{ij}^*}P_\pm^*\psi^*=e^{\frac i4\omega_{ij}\sigma_{ij}}P_\pm C^{-1}\psi^*\tag{45}\]
+<p>就会像 \(\psi\) 一样变换。条件（44）算出来是</p>
+\[C^{-1}\sigma_{ij}^*\tfrac12(I\pm\gamma_F)^*C=-\sigma_{ij}\tfrac12(I\pm\gamma_F)\tag{46}\]
+<p>对我们找到的共轭矩阵 \(C\)，由（33）和（40）有</p>
+\[C^{-1}\sigma_{ij}^*\tfrac12(1\pm\gamma_F)^*C=C^{-1}\sigma_{ij}^T\tfrac12(1\pm\gamma_F)C=-\sigma_{ij}\tfrac12(1\pm(-1)^n\gamma_F)\tag{47}\]
+<p>右边的因子 \(\frac12(1\pm(-1)^n\gamma_F)\) 在 \(n\) 为偶数时等于 \(P_\pm\)，在 \(n\) 为奇数时等于 \(P_\mp\)。</p>
+<p>于是，\(n\) 为偶数时，\(S^+\) 和 \(S^-\) 各自与自己的复共轭等价。对 \(SO(4k)\)，特别是 \(SO(4)\)，不可约旋量表示不是复的。</p>
+<p>反过来，\(n\) 为奇数时，复共轭使 \(S^+\) 和 \(S^-\) 互换。换句话说，\(S^+\) 和 \(S^-\) 互为共轭。对 \(SO(4k+2)\)，特别是 \(SO(10)\)，不可约旋量表示是复的。</p>
+<h2 id="sec10">\(SO(4k)\)、\(SO(4k+2)\)、\(SO(8m)\)、\(SO(8m+4)\)：复的、实的，还是伪实的？</h2>
+<p>其实，连（38）的具体形式也用不着。只需知道 \(C\) 是 \(\tau_1\) 和 \(\tau_2\) 交替排成一串的直积，因此 \(C\) 作用在 \(|\varepsilon_1\varepsilon_2\ldots\varepsilon_n\rangle\) 上，会把所有 \(\varepsilon\) 的符号翻转。于是 \(n\) 为奇数时 \(C\) 改变 \(\prod_{j=1}^n\varepsilon_j\) 的符号，\(n\) 为偶数时则不改变。换言之，\(n\) 为奇数时 \(C\) 把一种旋量变成另一种，\(n\) 为偶数时就不会。</p>
+<p>当 \(n\) 为偶数时，既然 \(S^+\) 和 \(S^-\) 各自与自己的复共轭等价，因而不是复的，接下来就要问它们是实的还是伪实的。根据<a href="ii-4.html">第 II.4 章</a>介绍的维格纳的著名分析，这对应于 \(C\) 是对称的还是反对称的。</p>
+<p>但（42）早就给出了答案。\(n=2k\) 时有 \(C^T=(-1)^{k(2k+1)}C=(-1)^kC\)。于是 \(k=2m\) 时，\(C^T=+C\)。对 \(SO(8m)\)，特别是 \(SO(8)\)，旋量 \(S^+\) 和 \(S^-\) 是实的。反过来，\(k=2m+1\) 时，\(C^T=-C\)。对 \(SO(8m+4)\)，特别是 \(SO(4)\)，旋量 \(S^+\) 和 \(S^-\) 是伪实的。</p>
+<p>正交代数的旋量不可约表示的复实性汇总如下表：</p>
+<table><tr><td>\(SO(4k+2)\)</td><td>复</td></tr><tr><td>\(SO(8m)\)</td><td>实</td></tr><tr><td>\(SO(8m+4)\)</td><td>伪实</td></tr></table>
+<span class="pageanchor" id="p416"></span>
+<h2 id="sec11">旋量表示相乘</h2>
+<p>早在<a href="iv-1.html">第 IV.1 章</a>，我们就学过如何把 \(SO(N)\) 的张量表示相乘。现在要把旋量表示相乘。</p>
+<p>为讲清楚起见，先集中讨论 \(n=5\) 的 \(SO(10)\)。有十个 \(\gamma_i\) 矩阵，每个都是 \(32\times32\) 的（注意 \(32=2^5\)）。来用个物理学家的土办法，把旋量 \(\mathbf{16}_+\) 写成 \(\psi_\alpha\)，把 \(\mathbf{16}_-\) 写成 \(\xi_\beta\)，旋量指标 \(\alpha,\beta=1,2,\ldots,32\)。（当然，\(P_\pm\) 把一半旋量分量投影掉了。）</p>
+<p>那么，\(\mathbf{16}_+\otimes\mathbf{16}_+\) 是什么？我们想要个形如 \(\psi_\beta(\ldots)\psi_\alpha\) 的东西，用 \((\ldots)\) 所代表的矩阵把旋量指标 \(\alpha\) 和 \(\beta\) 拴在一起。瞧，\(\gamma\) 矩阵 \(\gamma_{i\alpha\beta}\) 带着两个旋量指标（还带一个矢量指标 \(i\)），正合所需。其实，\(\gamma\) 矩阵的任何乘积都行。那就试试 \(\psi_\alpha(\gamma_i\gamma_j\gamma_k)_{\alpha\beta}\psi_\beta=\psi^T(\gamma_i\gamma_j\gamma_k)\psi\) 这样的东西。</p>
+<p>我们想知道这些东西在 \(SO(10)\) 下如何变换。由（21）读出 \(\psi_R\to e^{\frac i4\omega_{ij}\sigma_{ij}}P_+\psi_R\)，因此 \(\psi_R^T(\gamma_i\gamma_j\gamma_k)\psi_R\to\psi^TP_+e^{\frac i4\omega\sigma^T}(\gamma_i\gamma_j\gamma_k)e^{\frac i4\omega\sigma}P_+\psi\)。注意 \(P_+\) 对称。</p>
+<p>要使 \(e^{\frac i4\omega\sigma^T}\) 和 \(e^{\frac i4\omega\sigma}\) 相消，就得请共轭矩阵 \(C\) 帮忙，再显一次在（34）里的身手。于是非插进一个 \(C\) 不可，写成 \(\psi_R^TC\gamma_i\gamma_j\gamma_k\psi_R\to\psi^TP_+C\{e^{-\frac i4\omega\sigma}(\gamma_i\gamma_j\gamma_k)e^{\frac i4\omega\sigma}\}P_+\psi\)。而（15）的结果让我们能算出花括号里的量，由此得知，\(T_{ijk}=\psi^TC\gamma_i\gamma_j\gamma_k\psi\) 按带三个指标 \(i,j,k\) 的 \(SO(10)\) 张量变换。</p>
+<aside>译注：上式右边的 \(C\) 原书置于花括号之后，依（34）、（48）移至括号之前。</aside>
+<p>到这里还跟得上吗？接下来，多亏当初引出这一切的克利福德代数（1），我们可以把这个张量分成全反对称部分和其余部分。例如写成 \(\gamma_i\gamma_j=\frac12\{\gamma_i,\gamma_j\}+\frac12[\gamma_i,\gamma_j]=\delta_{ij}I+i\sigma_{ij}\)。克罗内克 δ 给出只有一个指标的张量 \(T_k\)，可以另行处理。于是用归纳法，实际上可以把张量 \(T_{ijk}\) 视为全反对称的。（注意，这番话对任意一对指标都适用，并不限于 \(ij\) 这样的相邻指标，因为只要愿意，利用（1）就能把 \(\gamma_k\) 挪到 \(\gamma_i\) 旁边。）</p>
+<p>由此推出，乘积 \(\mathbf{16}_+\otimes\mathbf{16}_+\) 按若干反对称张量之和变换。</p>
+<p>好。现在推广到 \(SO(2n)\)。乘积 \(S^+\otimes S^+\) 等于若干形如 \(\psi^TC\Gamma_\kappa\psi\) 的量之和，这里用 \(\Gamma_\kappa\) 示意 \(\kappa\) 个 \(\gamma\) 矩阵的反对称乘积（例如 \(\kappa=3\) 时的 \(\gamma_i\gamma_j\gamma_k\)）。</p>
+<p>慢着，以下变换中的 \(P_+\) 我们还没理会呢：</p>
+\[\psi_R^TC\Gamma_\kappa\psi_R\to\psi^TP_+Ce^{-\frac i4\omega\sigma}\Gamma_\kappa e^{\frac i4\omega\sigma}P_+\psi\tag{48}\]
+<p>计划是让左边的 \(P_+\) 越过中间所有的东西，也就是 \(C\) 和种种 \(\gamma\) 矩阵，去和右边的 \(P_+\) 会合。我们会看到，有时得到一个大大的零，有时却不会。</p>
+<p>记得（40）告诉我们 \(\gamma_F C=(-1)^n C\gamma_F\)。因此得把 \(n\) 为奇数和偶数分开处理。</p>
+<p>\(n\) 为奇数时，\(P_+C=CP_-\)。因为 \(\gamma_F\) 与各 \(\gamma\) 矩阵反对易，若 \(\kappa\) 为偶数，这个 \(P_-\) 会一头撞上（48）里的 \(P_+\)，两者同归于尽。但若 \(\kappa\) 为奇数，<span class="pageanchor" id="p417"></span>等 \(P_-\) 走到 \(P_+\) 跟前时，自己也变成了 \(P_+\)，而 \(P_+^2=P_+\)。归纳如下：</p>
+\[\begin{aligned}n\text{ 为奇数时，}\quad \psi^TP_+C\Gamma_\kappa P_+\psi&=\psi^TC\Gamma_\kappa P_+P_+\psi=\psi^TC\Gamma_\kappa P_+\psi&&(\kappa\text{ 奇})\\\psi^TP_+C\Gamma_\kappa P_+\psi&=\psi^TC\Gamma_\kappa P_-P_+\psi=0&&(\kappa\text{ 偶})\end{aligned}\tag{49}\]
+<p>特别是对 \(SO(10)\)，\(n=5\)，故 \(\kappa\) 必须为奇数，于是得到</p>
+\[\mathbf{16}_+\otimes\mathbf{16}_+=[1]\oplus[3]\oplus[5]=\mathbf{10}\oplus\mathbf{120}\oplus\mathbf{126}\tag{50}\]
+<p>照例查一下有没有谁掉队，\(16\cdot16=256=10+120+126\)。算维数时，你还记得不可约表示 \([5]\) 是自对偶的吗？这就是 \(\frac12(\frac{10\cdot9\cdot8\cdot7\cdot6}{5\cdot4\cdot3\cdot2\cdot1})=126\) 中因子 \(\frac12\) 的由来。</p>
+<p>\(n\) 为偶数时，\(P_+C=CP_+\)，情形倒过来。若 \(\kappa\) 为奇数，得到零，若 \(\kappa\) 为偶数，\(P_+\) 到达另一个 \(P_+\) 跟前时仍是 \(P_+\)。所以只要把（49）中“奇”和“偶”两个字对调就行。</p>
+<p>好极了。现在算出了乘积 \(S^+\otimes S^+\)。乘积 \(S^+\otimes S^-\) 呢？</p>
+<p>简单。（48）里的 \(P_+\) 和 \(P_+\) 现在成了 \(P_+\) 和 \(P_-\)。把结论（49）反过来就是了。在乘积 \(S^+\otimes S^-\) 中，\(n\) 为奇数时，\(\kappa\) 必须为偶数，而 \(n\) 为偶数时，\(\kappa\) 必须为奇数。换句话说，</p>
+\[\begin{aligned}n\text{ 为奇数时，}\quad\psi^TP_+C\Gamma_\kappa P_-\psi&=\psi^TC\Gamma_\kappa P_+P_-\psi=0&&(\kappa\text{ 奇})\\\psi^TP_+C\Gamma_\kappa P_-\psi&=\psi^TC\Gamma_\kappa P_-P_-\psi=\psi^TC\Gamma_\kappa P_-\psi&&(\kappa\text{ 偶})\end{aligned}\tag{51}\]
+<p>\(n\) 为偶数时，\(P_+C=CP_+\)，情形倒过来。</p>
+<p>特别是对 \(SO(10)\)，\(n=5\)，所以 \(\kappa\) 必须为偶数：</p>
+\[\mathbf{16}_+\otimes\mathbf{16}_-=[0]\oplus[2]\oplus[4]=\mathbf1\oplus\mathbf{45}\oplus\mathbf{210}\tag{52}\]
+<p>与（50）相反，这回活下来的是 \(\kappa\) 为偶数的 \(\Gamma_\kappa\)。注意 \(\mathbf{45}\) 是伴随表示。</p>
+<p>把这里的结果汇总一下：</p>
+<table><tr><th>\(S^+\otimes S^+,\,S^-\otimes S^-\)</th><th>\(n\)</th><th>\(\kappa\)</th></tr><tr><td></td><td>奇</td><td>奇</td></tr><tr><td></td><td>偶</td><td>偶</td></tr></table>
+<p>以及</p>
+<table><tr><th>\(S^+\otimes S^-\)</th><th>\(n\)</th><th>\(\kappa\)</th></tr><tr><td></td><td>奇</td><td>偶</td></tr><tr><td></td><td>偶</td><td>奇</td></tr></table>
+<p>再算几个例子颇有启发。对 \(SO(4)\)，\(n=2\) 为偶数，所以</p>
+\[\begin{aligned}\mathbf2_+\otimes\mathbf2_+&=[0]\oplus[2]=\mathbf1\oplus\mathbf3\\\mathbf2_+\otimes\mathbf2_-&=[1]=\mathbf4\end{aligned}\tag{53}\]
+<span class="pageanchor" id="p418"></span>
+<p>然而我们知道 \(SO(4)\) 局部同构于 \(SU(2)\otimes SU(2)\)，且 \(\mathbf2_+=(\mathbf2,\mathbf1)\)、\(\mathbf2_-=(\mathbf1,\mathbf2)\)。上面的乘法对应于 \((\mathbf2,\mathbf1)\otimes(\mathbf2,\mathbf1)=(\mathbf1,\mathbf1)\oplus(\mathbf3,\mathbf1)\) 和 \((\mathbf2,\mathbf1)\otimes(\mathbf1,\mathbf2)=(\mathbf2,\mathbf2)\)，印证了我们所知的 \(SU(2)\) 不可约表示乘法。我们再一次得知，四维表示 \((\mathbf2,\mathbf2)\) 描述 \(SO(4)\) 的四维矢量。</p>
+<p>\(SO(6)\) 和 \(SO(8)\) 的旋量乘法留到本章末尾再算。</p>
+<h2 id="sec12">奇数维空间中的旋转群：往下走还是往上走</h2>
+<p>\(SO(2n)\) 这一套固然好，可 \(SO(2n-1)\) 呢？恕我偏心，我就是忍不住偏爱 \(SO(3)\)。</p>
+<p>有两条路通向 \(SO(2n-1)\)。可以从 \(SO(2n)\) 往下走，也可以从 \(SO(2n-2)\) 往上走。特别是要到 \(SO(3)\)，既可以从 \(SO(4)\) 下来，也可以从 \(SO(2)\) 上去。</p>
+<p>假设已有 \(SO(2n)\) 的 \(\gamma\) 矩阵，也就是满足克利福德代数（1）的 \(2n\) 个 \(2^n\times2^n\) 矩阵 \(\gamma_i\)，\(i=1,2,\ldots,2n\)。怎么找出 \(SO(2n-1)\) 的 \(2n-1\) 个 \(\gamma\) 矩阵？</p>
+<p>把 \(\gamma_{2n}\) 扔掉就行。</p>
+<p>我们还有 \(2^n\times2^n\) 矩阵 \(\sigma_{ij}\)，\(i=1,2,\ldots,2n-1\)，它们表示 \(SO(2n-1)\) 的李代数，从而构成一个旋量表示。</p>
+<p>可是（18）定义的 \(\gamma_F\) 怎么办？少了 \(\gamma_{2n}\)，看起来就没有 \(\gamma_F\) 了。且慢，完全可以用为 \(SO(2n)\) 构造的那个叫作 \(\gamma_F\) 的矩阵。说到底，它就是个与 \(SO(2n-1)\) 的所有 \(\gamma\) 矩阵即 \(\gamma_i\)（\(i=1,2,\ldots,2n-1\)）反对易的 \(2^n\times2^n\) 矩阵。所以这个旋量表示仍一分为二，每一块都是 \(2^{n-1}\) 维的。这说明 \(SO(2n-1)\) 的 \(\sigma_{ij}\) 实际上是 \(2^{n-1}\times2^{n-1}\) 矩阵。附录 2 会具体演示这在 \(SO(3)\) 中是怎么回事。特别地，对 \(SO(3)\)，\(n=2\)，\(2^{n-1}=2\)，\(\sigma_{ij}\) 就是从<a href="iv-5.html">第 IV.5 章</a>起我们便熟悉的 \(2\times2\) 泡利矩阵。</p>
+<p>如刚才所说，也可以给 \(SO(2n)\) 添一个 \(\gamma\) 矩阵，到达 \(SO(2n+1)\)。以 \(SO(3)\) 为例，\(SO(2)\) 的克利福德代数有两个 \(\gamma\) 矩阵，\(\gamma_1=\tau_1\) 和 \(\gamma_2=\tau_2\)。只消添上 \(\gamma_3=\tau_3\)。这三个矩阵就构成 \(SO(3)\) 的克利福德代数。附录 2 会证明这与从 \(SO(4)\) 出发得到的结果等价。</p>
+<p>一般说来，所添的那一个 \(\gamma\) 矩阵只需与 \(SO(2n)\) 已有的 \(\gamma\) 矩阵反对易，并且平方等于单位矩阵，所以选择的自由相当大。回看（6）、（7），有 \(\gamma_{2n-1}=1\otimes1\otimes\cdots\otimes1\otimes\tau_1\)，\(\gamma_{2n}=1\otimes1\otimes\cdots\otimes1\otimes\tau_2\)。因此，只消添上</p>
+\[\gamma_{2n+1}=1\otimes1\otimes\cdots\otimes1\otimes\tau_3\tag{54}\]
+<span class="pageanchor" id="p419"></span>
+<p>也可以添上（22）给出的在 \(SO(2n)\) 中名叫 \(\gamma_F\) 的矩阵，即添上</p>
+\[\gamma_{2n+1}=\tau_3\otimes\tau_3\otimes\cdots\otimes\tau_3\tag{55}\]
+<aside>译注：按（6）、（7），\(n>1\) 时（54）与前 \(2n-2\) 个矩阵对易，不能满足上述要求。（55）适用于一般的 \(n\)。</aside>
+<p>电荷共轭矩阵 \(C\) 又如何？仍然可以往下走或往上走。</p>
+<p>考虑从 \(SO(2n)\) 下到 \(SO(2n-1)\)。对 \(C\) 的要求是 \(\sigma_{ij}^TC=-C\sigma_{ij}\)，而下来时还扔掉了一些 \(\sigma\)，当然更可以沿用 \(SO(2n)\) 的 \(C\)。但仍要记住，\(\gamma_F\) 把 \(C\) 的阶数减半，使它成为 \(2^{n-1}\times2^{n-1}\) 矩阵。例如 \(SO(4)\) 的 \(C\) 是 \(4\times4\) 的，\(SO(3)\) 的却是 \(2\times2\) 的。</p>
+<p>要说明往上走时的情况，也许专看物理上最重要的例子更清楚。前面说过，从 \(SO(2)\) 上到 \(SO(3)\)，是在 \(\gamma_1=\tau_1\)、\(\gamma_2=\tau_2\) 之外添上 \(\gamma_3=\tau_3\)。于是 \(C=\tau_2\)。事实上，回想当初引入 \(C\) 的动机就看出，若 \(\psi\) 和 \(\chi\) 是两个 \(SO(3)\) 旋量，则 \(\psi^TC\chi=\psi^T\tau_2\chi\) 在 \(SO(3)\) 下显然不变。由于 \(C\) 反对称，\(SO(3)\) 的旋量是伪实的，这我们老早就知道了。</p>
+<h2 id="sec13">旋转群里的旋转群</h2>
+<p>\(SO(2n+2m)\) 的一个自然子群是 \(SO(2n)\otimes SO(2m)\)。只需在二进制编码记号 \(|\varepsilon_1\varepsilon_2\ldots\varepsilon_{n+m}\rangle\) 中插一个分号，写成 \(|\varepsilon_1\varepsilon_2\ldots\varepsilon_n;\varepsilon_{n+1}\ldots\varepsilon_{n+m}\rangle\)，就能读出旋量的分解。</p>
+<p>由于 \(\gamma_F\) 的本征值由各个 \(\varepsilon\) 的乘积给出，立刻得到</p>
+\[\begin{aligned}2_+^{n+m-1}&\to(2_+^{n-1},2_+^{m-1})\oplus(2_-^{n-1},2_-^{m-1})\\2_-^{n+m-1}&\to(2_+^{n-1},2_-^{m-1})\oplus(2_-^{n-1},2_+^{m-1})\end{aligned}\tag{56}\]
+<p>例如，把 \(SO(10)\) 限制到 \(SO(4)\otimes SO(6)\) 时，旋量 \(\mathbf{16}_+\) 分裂为 \((\mathbf2_+,\mathbf4_+)\oplus(\mathbf2_-,\mathbf4_-)\)。</p>
+<h2 id="sec14">把幺正群嵌入正交群</h2>
+<p>幺正群 \(U(n)\) 可以很自然地嵌入正交群 \(SO(2n)\)。事实上，我这就让你看看，这个嵌入和 \(z=x+iy\) 一样简单。</p>
+<p>考虑 \(2n\) 维实矢量 \(x=(x_1,\ldots,x_n,y_1,\ldots,y_n)\) 和 \(x'=(x'_1,\ldots,x'_n,y'_1,\ldots,y'_n)\)。按定义，\(SO(2n)\) 由作用在这两个实矢量上并保持其标量积 \(x'x=\sum_{j=1}^n(x'_jx_j+y'_jy_j)\) 不变的线性变换<sup>3</sup>组成。</p>
+<p>现在由这两个实矢量构造两个 \(n\) 维复矢量 \(z=(x_1+iy_1,\ldots,x_n+iy_n)\) 和 \(z'=(x'_1+iy'_1,\ldots,x'_n+iy'_n)\)。群 \(U(n)\) 由作用在两个 \(n\) 维复矢量 \(z\) 和 \(z'\) 上并保持其<span class="pageanchor" id="p420"></span>标量积 \((z')^*z=\sum_{j=1}^n(x'_j+iy'_j)^*(x_j+iy_j)=\sum_{j=1}^n(x'_jx_j+y'_jy_j)+i\sum_{j=1}^n(x'_jy_j-y'_jx_j)\) 不变的变换组成。</p>
+<p>换言之，\(SO(2n)\) 保持 \(\sum_{j=1}^n(x'_jx_j+y'_jy_j)\) 不变，而 \(U(n)\) 由 \(SO(2n)\) 中一部分变换组成，它们不但保持 \(\sum_{j=1}^n(x'_jx_j+y'_jy_j)\) 不变，还保持 \(\sum_{j=1}^n(x'_jy_j-y'_jx_j)\) 不变。</p>
+<p>特别地，\(U(n)\) 中的 \(U(1)\) 无非是把 \(z\) 乘上相位 \(e^{i\xi}\)，把 \(z^*\) 乘上相反的相位 \(e^{-i\xi}\)。结果，对 \(j=1,2,\ldots,n\)，\(x_j\) 和 \(y_j\) 彼此旋转混合，\(x_j\to\cos\xi\,x_j+\sin\xi\,y_j\)，\(y_j\to-\sin\xi\,x_j+\cos\xi\,y_j\)。这当然是坐标为 \((x_1,\ldots,x_n,y_1,\ldots,y_n)\) 的 \(2n\) 维空间里的一个旋转。刚描述的旋转对每个 \(j\) 都保持 \((x'_jx_j+y'_jy_j)\) 和 \((x'_jy_j-y'_jx_j)\) 不变，那自然也保持 \(\sum_{j=1}^n(x'_jx_j+y'_jy_j)\)（以及 \(\sum_{j=1}^n(x'_jy_j-y'_jx_j)\)）不变。</p>
+<aside>译注：按所写的实坐标变换，\(z\) 所乘相位为 \(e^{-i\xi}\)，与上文的转角约定相反。</aside>
+<p>明白了 \(U(n)\) 到 \(SO(2n)\) 的自然嵌入，就可以看出 \(SO(2n)\) 的定义表示即矢量表示（简称 \(\mathbf{2n}\)）限制到<sup>4</sup> \(SU(n)\) 时，分解为 \(SU(n)\) 的两个定义表示 \(\mathbf n\) 和 \(\mathbf n^*\)，即</p>
+\[\mathbf{2n}\to\mathbf n\oplus\mathbf n^*\tag{57}\]
+<p>换言之，\((x_1,\ldots,x_n,y_1,\ldots,y_n)\) 可以写成 \((x_1+iy_1,\ldots,x_n+iy_n)\) 和 \((x_1-iy_1,\ldots,x_n-iy_n)\)。</p>
+<p>有了分解律（57），现在可以弄清 \(SO(2n)\) 的其他表示限制到其自然子群 \(SU(n)\) 时怎样分解。\(SO(2n)\) 的张量表示好办，因为都是从矢量表示构造出来的。例如，\(SO(2n)\) 的伴随表示维数为 \(2n(2n-1)/2=n(2n-1)\)，按双指标反对称张量 \(\mathbf{2n}\otimes_A\mathbf{2n}\) 变换，所以根据（57）分解为</p>
+\[\mathbf{2n}\otimes_A\mathbf{2n}\to(\mathbf n\oplus\mathbf n^*)\otimes_A(\mathbf n\oplus\mathbf n^*)\tag{58}\]
+<p>右边的反对称积 \(\otimes_A\) 当然要在 \(SU(n)\) 中计算。例如，\(\mathbf n\otimes_A\mathbf n\) 就是 \(SU(n)\) 的 \(\mathbf{n(n-1)/2}\) 表示。这样看出</p>
+\[SO(2n)\text{ 的伴随表示}=\mathbf{n(2n-1)}\to\mathbf{(n^2-1)}\oplus\mathbf1\oplus\mathbf{n(n-1)/2}\oplus(\mathbf{n(n-1)/2})^*\tag{59}\]
+<p>在右边的直和里，我们认出了 \(SU(n)\) 的伴随表示和单态。核对一下，右边各 \(SU(n)\) 表示的维数加起来是 \((n^2-1)+1+2(n(n-1)/2)=n(2n-1)\)。特别地，对 \(SO(10)\to SU(5)\)，有</p>
+\[\mathbf{45}\to\mathbf{24}\oplus\mathbf1\oplus\mathbf{10}\oplus\mathbf{10}^*\tag{60}\]
+<p>当然，\(24+1+10+10=45\)。</p>
+<span class="pageanchor" id="p421"></span>
+<h2 id="sec15">旋量的分解</h2>
+<p>既然知道了 \(SO(2n)\) 的生成元怎样分解，我们就想弄清 \(SO(2n)\) 的旋量限制到 \(SU(n)\) 时怎样分解。我们将凭直觉来做，给出一个启发式论证，大多数物理学家会满意，数学家肯定不会。附录 3 给出了更精确（也就是更形式化）的处理。</p>
+<p>为了书写方便，我只做 \(SO(10)\to SU(5)\)，你自己去确信这番讨论可以推广。问题是旋量 \(\mathbf{16}\) 怎样散开。单凭凑数字，再知道 \(SU(5)\) 较小的几个表示的维数（即 1、5、10 和 15），就看得出可能性只有那么几种，有些还相当不大可能（例如 \(\mathbf{16}\) 散成 16 个 \(\mathbf1\)）。</p>
+<p>想象 \(SO(10)\) 的旋量 \(\mathbf{16}\) 分裂为一堆 \(SU(5)\) 的表示。按定义，\(SO(10)\) 的 45 个生成元把 \(\mathbf{16}\) 的各个分量彼此变来变去。因此这 \(\mathbf{45}\) 把所有这些 \(SU(5)\) 表示搅在一起。来问问 \(\mathbf{45}\) 的各个部分（即（60）给出的 \(\mathbf{24}\oplus\mathbf1\oplus\mathbf{10}\oplus\mathbf{10}^*\)）都对这些表示干了些什么。</p>
+<p>那 24 个生成元当然把 \(SU(5)\) 的每个表示都变到自身，因为它们就是 \(SU(5)\) 的 24 个生成元，而生成元这辈子干的就是这件事。\(SU(5)\) 的单态 \(\mathbf1\) 连一个 \(SU(5)\) 指标也没有，只能把这些表示各乘上一个实数。（换句话说，相应的群元素把各个表示分别乘上一个相因子，它生成 \(U(5)\) 的 \(U(1)\) 子群。）给自己出道难题，算算这些实数是多少。我们会在第 IX.2 和 IX.3 章算出它们。</p>
+<p>又名 \([2]\) 的 \(\mathbf{10}\) 对这些表示做什么呢？假设 \(S\) 分裂出来的那堆表示里有 \(SU(5)\) 的单态 \([0]=\mathbf1\)。\(\mathbf{10}=[2]\) 作用在 \([0]\) 上给出 \([2]=\mathbf{10}\)。（几乎明摆着用不着说，带两个指标的反对称张量和不带指标的张量一结合，还是带两个指标的反对称张量。）</p>
+<p>那么 \(\mathbf{10}=[2]\) 作用在 \([2]\) 上呢？结果当然包含 \([4]\)，它等价于 \([1]^*=\mathbf5^*\)。可你瞧，\(\mathbf1\oplus\mathbf{10}\oplus\mathbf5^*\) 已经凑足了 16。全员到齐，不可能再有了。于是我们断定</p>
+\[\mathbf{16}_+\to[0]\oplus[2]\oplus[4]=\mathbf1\oplus\mathbf{10}\oplus\mathbf5^*\tag{61}\]
+<p>前面学过，\(SO(10)\) 有两个互为共轭的旋量 \(\mathbf{16}_+\) 和 \(\mathbf{16}_-\)。你也许已经注意到，我在（61）里偷偷塞进了一个 \(+\) 号。共轭旋量 \(\mathbf{16}_-\) 分裂成（61）中各表示的共轭：</p>
+\[\mathbf{16}_-\to[1]\oplus[3]\oplus[5]=\mathbf5\oplus\mathbf{10}^*\oplus\mathbf1^*\tag{62}\]
+<p>注意在 \(SU(5)\) 中，\([0]\)、\([2]\)、\([4]\) 分别是 \([5]\)、\([3]\)、\([1]\) 的共轭。</p>
+<p>对任意 \(n\)，现在就能写出 \(SO(2n)\) 的旋量限制到 \(SU(n)\) 时如何分解，不过先看几个具体例子更有启发。</p>
+<span class="pageanchor" id="p422"></span>
+<p>对 \(SO(8)\to SU(4)\)，</p>
+\[\begin{aligned}\mathbf8_+&\to[0]\oplus[2]\oplus[4]=\mathbf1\oplus\mathbf6\oplus\mathbf1\\\mathbf8_-&\to[1]\oplus[3]=\mathbf4\oplus\mathbf4^*\end{aligned}\tag{63}\]
+<p>这个例子印证了先前的结论，\(SO(8m)\) 的旋量是实的。注意，由于有四指标反对称符号，在 \(SU(4)\) 中 \(\mathbf6\sim\mathbf6^*\)。</p>
+<p>对 \(SO(12)\to SU(6)\)，</p>
+\[\begin{aligned}\mathbf{32}_+&\to[0]\oplus[2]\oplus[4]\oplus[6]=\mathbf1\oplus\mathbf{15}\oplus\mathbf{15}^*\oplus\mathbf1\\\mathbf{32}_-&\to[1]\oplus[3]\oplus[5]=\mathbf6\oplus\mathbf{20}\oplus\mathbf6^*\end{aligned}\tag{64}\]
+<p>注意 \(SO(8m+4)\) 的伪实旋量分解成了 \(SU(4m+2)\) 的一个实可约表示。</p>
+<aside>译注：原书此处称“实”并不严谨。例如（64）中的 \(\mathbf{20}\) 是伪实的，只出现一次，故第二行的直和虽自共轭，却没有实结构。</aside>
+<p>为了好玩，再做一个 \(SO(4k+2)\) 的例子。对 \(SO(6)\to SU(3)\)，</p>
+\[\begin{aligned}\mathbf4_+&\to[0]\oplus[2]=\mathbf1\oplus\mathbf3^*\\\mathbf4_-&\to[1]\oplus[3]=\mathbf3\oplus\mathbf1\end{aligned}\tag{65}\]
+<p>果然，这里的 \(+\) 和 \(-\) 旋量是复的，且互为共轭。</p>
+<p>一般而言，\(n\) 为奇数时有</p>
+\[\begin{aligned}S^+&\to[0]\oplus[2]\oplus\cdots\oplus[n-1]\\S^-&\to[1]\oplus[3]\oplus\cdots\oplus[n]\end{aligned}\]
+<p>而 \(n\) 为偶数时有</p>
+\[\begin{aligned}S^+&\to[0]\oplus[2]\oplus\cdots\oplus[n]\\S^-&\to[1]\oplus[3]\oplus\cdots\oplus[n-1]\end{aligned}\]
+<h2 id="sec16">\(SO(6)\) 和 \(SO(8)\)</h2>
+<p>群 \(SO(6)\) 有 \(6(6-1)/2=15\) 个生成元。注意群 \(SU(4)\) 也有 \(4^2-1=15\) 个生成元。事实上，\(SO(6)\) 和 \(SU(4)\) 局部同构，我们在<a href="vi-5.html">第 VI.5 章</a>研究它们的邓肯图时已经见过。要具体看出这个同构，只需注意 \(SO(6)\) 的旋量 \(S^\pm\) 是 \(2^{\frac62-1}=4\) 维的，作用于它们的 \(SO(6)\) 生成元（即 \(\sigma_{ij}P_\pm\)）由无迹厄米 \(4\times4\) 矩阵表示。因此，这两个旋量不可约表示对应于 \(SU(4)\) 的四维定义表示 \(\mathbf4\) 及其共轭 \(\mathbf4^*\)。</p>
+<p>把 \(SO(6)\) 和 \(SU(4)\) 的一些低维表示对上号，颇有意思。先试一试再往下读！刚才指出，\(SO(6)\) 的旋量就是 \(SU(4)\) 的基本表示或称定义表示。\(SO(6)\) 的矢量* \(V^i\) 就是 \(SU(4)\) 的反对称张量† \(A^{[\alpha\beta]}\)（维数 \(6=\frac12(4\cdot3)\)），伴随表示 \(J^{ij}\) 就是伴随表示 \(T^\alpha_\beta\)（维数 \(15=\frac12(6\cdot5)=4^2-1\)），对称无迹张量 \(S^{ij}\) 就是反对称无迹张量 \(A^{[\alpha\beta]}_\gamma\)（维数 \(20=\frac12(6\cdot7)-1=4\cdot6-4\)），等等。<span class="pageanchor" id="p423"></span>各个维数在 \(SO(6)\) 和 \(SU(4)\) 中的算式不同，数值却完全相同。</p>
+<aside>* 这里的记号应当一望即明。</aside>
+<aside>† 记得我们在<a href="iv-8.html">第 IV.8 章</a>的一个附录里已经用过这个对应。</aside>
+<p><a href="iv-1.html">第 IV.1 章</a>讨论过 \(SO(2n)\) 的自对偶和反自对偶 \(n\) 指标张量。对 \(SO(6)\)，三指标自对偶张量 \(D_+^{ijk}\) 的维数为 \(10=\frac12(\frac{6\cdot5\cdot4}{3\cdot2})\)。它在 \(SU(4)\) 中能对应什么呢？</p>
+<p>\(SU(4)\) 的对称张量 \(S^{\alpha\beta}\) 维数确为 \(10=\frac12(4\cdot5)\)，对应于 \(SO(6)\) 的自对偶三指标张量。</p>
+<p>\(SO(6)\) 的反自对偶三指标张量显然对应于 \(SU(4)\) 的共轭对称张量 \(S_{\alpha\beta}\)：</p>
+\[\begin{array}{c|c|c}SO(6)&SU(4)&\text{维数}\\\hline V^i&A^{[\alpha\beta]}&6=6=\tfrac12(4\cdot3)\\J^{ij}&T^\alpha_\beta&15=\tfrac12(6\cdot5)=4^2-1\\S^{ij}&A^{[\alpha\beta]}_\gamma&20=\tfrac12(6\cdot7)-1=4\cdot6-4\\D_+^{ijk}&S^{\alpha\beta}&10=\tfrac12(\tfrac{6\cdot5\cdot4}{3\cdot2})=\tfrac12(4\cdot5)\end{array}\tag{66}\]
+<aside>译注：原书第三行只在维数上相符。\(S^{ij}\) 对应于 \(SU(4)\) 中 \(\mathbf6\) 的对称无迹平方 \(\mathbf{20}'\)，与 \(A^{[\alpha\beta]}_\gamma\) 所给的表示不同。</aside>
+<p>数学就是管用，本书已经说过好多回了。</p>
+<p>第 VI.6 章曾注意到，\(SO(8)\) 的邓肯图呈现出引人注目的三重对称性，有时称为三重性。现在明白它意味着什么了，\(SO(8)\) 的两个不可约旋量表示 \(\mathbf8_+\) 和 \(\mathbf8_-\) 恰好与定义矢量表示 \(\mathbf8_v\) 维数相同。再照前面的表查一下，旋量也是实的。因此，\(SO(8)\) 的李代数存在一个自同构，把 \(\mathbf8_+\)、\(\mathbf8_-\) 和 \(\mathbf8_v\) 循环地映到彼此。</p>
+<p>下面的观察更能突出这一点。一般而言，群 \(G\) 的子群 \(H\) 可以用不止一种方式嵌入 \(G\)。例如，规定矢量 \(\mathbf8_v\) 分解成 \(\mathbf6\oplus\mathbf1\oplus\mathbf1\)，就给出了 \(SO(8)\) 的子群 \(SO(6)\) 嵌入 \(SO(8)\) 的一种方式。物理学家会说这定义了自然嵌入。的确，这就是（56）指定的嵌入。在限制 \(SO(8)\to SO(6)\otimes SO(2)\to SO(6)\) 下，两个旋量分解为 \(\mathbf8_+\to(\mathbf4_+,\mathbf1_+)\oplus(\mathbf4_-,\mathbf1_-)\to\mathbf4_+\oplus\mathbf4_-\) 和 \(\mathbf8_-\to(\mathbf4_+,\mathbf1_-)\oplus(\mathbf4_-,\mathbf1_+)\to\mathbf4_+\oplus\mathbf4_-\)。但这显然和（63）指定的嵌入很不一样。在限制 \(SO(8)\to SU(4)\simeq SO(6)\) 下，有 \(\mathbf8_+\to\mathbf1\oplus\mathbf6\oplus\mathbf1\) 和 \(\mathbf8_-\to\mathbf4\oplus\mathbf4^*\)，按（57）还有 \(\mathbf8_v\to\mathbf4\oplus\mathbf4^*\)。显然，\(SO(8)\) 的这两个 \(SO(6)\) 子群不同，却由三重性自同构联系在一起。</p>
+<p>本章前面答应过大家，要算一算 \(SO(6)\) 和 \(SO(8)\) 的旋量乘法，现在就来兑现。</p>
+<p>鉴于上面讨论的 \(SO(6)\) 与 \(SU(4)\) 的局部同构，\(SO(6)\) 的情形很有意思。由于 \(n=3\) 为奇数，先前的分析给出</p>
+\[\begin{aligned}\mathbf4_+\otimes\mathbf4_+&=[1]\oplus[3]=\mathbf6\oplus\mathbf{10}\\\mathbf4_+\otimes\mathbf4_-&=[0]\oplus[2]=\mathbf1\oplus\mathbf{15}\end{aligned}\tag{67}\]
+<p>看看表（66），再想想上面说过的，旋量就是 \(SU(4)\) 的基本表示 \(\mathbf4\) 和 \(\mathbf4^*\)，这些乘法结果<span class="pageanchor" id="p424"></span>在 \(SU(4)\) 内部也很容易理解。于是，\(\mathbf4\otimes\mathbf4=\mathbf6\oplus\mathbf{10}\) 就是熟悉的把双指标张量分成反对称部分和对称部分，而 \(\mathbf4\otimes\mathbf4^*=\mathbf1\oplus\mathbf{15}\) 对应于把迹分离出来，得到伴随表示。</p>
+<p>对 \(SO(8)\)，\(n=4\) 为偶数，所以仍由先前的分析得</p>
+\[\begin{aligned}\mathbf8_+\otimes\mathbf8_+&=[0]\oplus[2]\oplus[4]=\mathbf1\oplus\mathbf{28}\oplus\mathbf{35}\\\mathbf8_+\otimes\mathbf8_-&=[1]\oplus[3]=\mathbf8_v\oplus\mathbf{56}\end{aligned}\tag{68}\]
+<p>我们特意标出，\(\mathbf8_+\) 和 \(\mathbf8_-\) 的乘积中出现的 \(\mathbf8\) 是矢量 \(\mathbf8_v\)。当然，\(8^2=64=1+28+35=8+56\)。</p>
+<h2 id="sec17">局部同构还有好玩的</h2>
+<p>局部同构 \(SU(4)\simeq SO(6)\) 让我们又有了一种证明局部同构 \(Sp(4)\simeq SO(5)\) 的办法。此前我们已经证明过它，例如看邓肯图就行。</p>
+<p>考虑 \(SU(4)\) 的反对称张量 \(A^{[\alpha\beta]}\)，它给出 \(4\cdot3/2=6\) 维不可约表示。用一个简单的 \(4\times4\) 幺正矩阵 \(U\) 表示 \(SU(4)\) 的元素。于是 \(A^{[\alpha\beta]}\) 按如下方式变换*：\(A^{[\alpha\beta]}\to A^{[\gamma\delta]}U^{\gamma\alpha}U^{\delta\beta}=(U^T)^{\alpha\gamma}A^{[\gamma\delta]}U^{\delta\beta}\)。</p>
+<p>现在看出，定义辛代数 \(USp(4)\) 的辛条件（IV.8.4）\(U^TJU=J\)，说的无非是要求 \(SU(4)\) 的变换保持 \(A^{[\alpha\beta]}\) 的某个特定分量不变。由于 \(SU(4)\simeq SO(6)\)，而 \(A^{[\alpha\beta]}\) 对应于 \(SO(6)\) 的矢量表示 \(\mathbf6\)，我们断定 \(USp(4)\)（物理学家更常称为 \(Sp(4)\)）同构于 \(SO(6)\) 中保持矢量 \(\mathbf6\) 的一个分量不变的子代数，即 \(SO(5)\)。如先前所许诺的，这就又一次证明了 \(Sp(4)\simeq SO(5)\) 局部成立。</p>
+<aside>* 把 \(U\) 放在右边是为了跟<a href="iv-8.html">第 IV.8 章</a>接上。</aside>
+<h2 id="sec18">附录 1：\(SO(2)\)</h2>
+<p>糊涂兄开口了：“我注意到你在（38）里是从 \(SO(4)\) 开始归纳的，怎么没从 \(SO(2)\) 开始？”</p>
+<p>对，糊涂兄眼光真锐利！群论中常有这样的事，小一些的群有时最让人糊涂。对 \(SO(2)\)，\(\gamma_1=\tau_1\)、\(\gamma_2=\tau_2\)、\(\sigma_{12}=\tau_3\)，因此 \(C=\tau_1\) 和 \(C=i\tau_2\) 都能解（33）。看来我们还有得选。但这就该让人警觉了，因为<a href="ii-4.html">第 II.4 章</a>的讨论表明，一个不可约表示究竟是实的还是伪实的，可由不得人选。回头看看那番讨论就会发现，要应用舒尔引理，关键在于所讨论的表示必须不可约。要害在于，在不可约表示上，表示 \(SO(2)\) 生成元的并非 \(\sigma_{12}\)，而是 \(\sigma_{12}P_\pm=\tau_3\frac12(1\pm\tau_3)=\frac12(\tau_3\pm1)\)。因此 \(SO(2)\) 的不可约表示既非实也非伪实，而是复的，即在 \(S^+\) 和 \(S^-\) 中群元素分别由 \(e^{i\phi}\) 和 \(e^{-i\phi}\) 表示。</p>
+<p>再具体一点，因为 \(\gamma_F=-i\gamma_1\gamma_2=\tau_3\)，两个旋量就是 \(\psi_+=\begin{pmatrix}1\\0\end{pmatrix}\) 和 \(\psi_-=\begin{pmatrix}0\\1\end{pmatrix}\)。\(SO(2)\) 的群元素 \(e^{i\phi\tau_3}\) 作用在 \(\psi_+\) 和 \(\psi_-\) 上，实际就分别相当于 \(e^{i\phi}\) 和 \(e^{-i\phi}\)。</p>
+<p>这和正文中的一张表一致。对 \(SO(4k+2)\)，旋量表示是复的，特别是 \(k=0\) 时也是如此。</p>
+<p>再看看（49）和（51）的乘法规则在 \(SO(2)\) 中如何运作。由于 \(n=1\) 是奇数，有 \(\mathbf1_+\otimes\mathbf1_+=[1]\)，\(\mathbf1_+\otimes\mathbf1_-=[0]\)。乍看之下，因为 \([1]\) 是 \(SO(2)\) 的矢量，第一个结果似乎令人费解。</p>
+<span class="pageanchor" id="p425"></span>
+<p>解开疑惑的关键是，别忘了 \(1=\frac12\cdot2\)，而不可约表示是自对偶或反自对偶的。的确，\(\psi_+C\tau_1\psi_+\) 和 \(\psi_+C\tau_2\psi_+\) 彼此成正比。</p>
+<h2 id="sec19">附录 2：\(SO(3)\)</h2>
+<p>看看本章的旋量形式体系怎样用在我们心爱的 \(SO(3)\) 上，颇有教益。前面说过，可以从 \(SO(4)\) 下到 \(SO(3)\)。</p>
+<p>对 \(SO(4)\)，\(n=2\)，\(2^{n-1}=2\)，于是有二维旋量，也就是双分量旋量，正是泡利（和其他人）发现的那些。具体地，从（2）中去掉 \(\gamma_4\)，保留（26）里的 \(\sigma_{12}=\tau_3\otimes1\)、\(\sigma_{23}=\tau_2\otimes\tau_2\) 和 \(\sigma_{31}=-\tau_1\otimes\tau_2\)。我们仍有 \(\gamma_F=\tau_3\otimes\tau_3\)，所以三个旋转生成元由下式表示：</p>
+\[\begin{aligned}\tfrac12\sigma_{12}(1\pm\gamma_F)&=\tfrac12(\tau_3\otimes1\pm1\otimes\tau_3),\\\tfrac12\sigma_{23}(1\pm\gamma_F)&=\tfrac12(\tau_2\otimes\tau_2\mp\tau_1\otimes\tau_1),\\\tfrac12\sigma_{31}(1\pm\gamma_F)&=-\tfrac12(\tau_1\otimes\tau_2\pm\tau_2\otimes\tau_1)\end{aligned}\tag{69}\]
+<p>写出 \(4\times4\) 矩阵就看得更清楚了。例如，\(\sigma_{12}=\tau_3\otimes1=\begin{pmatrix}1&0&0&0\\0&-1&0&0\\0&0&1&0\\0&0&0&-1\end{pmatrix}\)。因为 \(P_+=\frac12(I+\tau_3\otimes\tau_3)=\begin{pmatrix}1&0&0&0\\0&0&0&0\\0&0&0&0\\0&0&0&1\end{pmatrix}\)，要算 \(\sigma_{12}P_+\)，只消划掉第二、三行和第二、三列，就实际得到一个 \(2\times2\) 矩阵，一看就是泡利矩阵之一，\(\sigma_{12}P_+\mathrel{\text{“=”}}\tau_3\)。类似地，\(\sigma_{23}=\tau_2\otimes\tau_2=-\begin{pmatrix}0&0&0&1\\0&0&-1&0\\0&-1&0&0\\1&0&0&0\end{pmatrix}\)，所以 \(\sigma_{23}P_+\mathrel{\text{“=”}}-\tau_1\)。留给你验证 \(\sigma_{31}P_+\mathrel{\text{“=”}}-\tau_2\)。于是</p>
+\[\sigma_{12}P_+\sim\tau_3,\quad\sigma_{23}P_+\sim-\tau_1,\quad\sigma_{31}P_+\sim-\tau_2\tag{70}\]
+<p>（\(\sim\) 表示“由……表示”。）说真的，除了三个泡利矩阵，代数 \(SO(3)\) 的三个生成元还能用什么表示呢？</p>
+<p>相对地，要算 \(\sigma_{ij}P_-\)，只消划掉 \(\sigma_{ij}\) 的第一、四行和第一、四列，因为 \(P_-=\begin{pmatrix}0&0&0&0\\0&1&0&0\\0&0&1&0\\0&0&0&0\end{pmatrix}\)。既然独立的无迹厄米 \(2\times2\) 矩阵只有三个，我们知道 \(\sigma_{ij}P_-\) 也得是泡利矩阵，至多差几个符号。很快算得 \(\sigma_{12}P_-\mathrel{\text{“=”}}-\tau_3\)，\(\sigma_{23}P_-\mathrel{\text{“=”}}\tau_1\)，\(\sigma_{31}P_-\mathrel{\text{“=”}}-\tau_2\)。</p>
+<aside>译注：末句后两式中投影算符原书误作 \(P_+\)。</aside>
+<p>两个表示事实上等价（不出所料），由幺正变换 \(U=i\tau_2\) 联系起来。</p>
+<h2 id="sec20">附录 3：用费米子描述 \(SO(2n)\) 的旋量</h2>
+<p>这里引进一套用费米子描述 \(SO(2n)\) 旋量表示的形式体系。我假定读者听说过泡利不相容原理，即称为费米子的那类粒子，在同一个量子态里至多只能放一个。所有费米子中，电子大概最有名了。如果这些对你完全陌生，就跳过这个附录吧。这里不过是把正文中凭直觉做过的事用更正式的方式再做一遍。</p>
+<aside>译注：原书此处误作“至多两个”，据下文和泡利不相容原理改。</aside>
+<p>于是，在二进制编码中，我们可以把 \(|+\rangle\) 解释为含有一个费米子的态，把 \(|-\rangle\) 解释为没有费米子的态。现在用早在<a href="iv-2.html">第 IV.2 章</a>附录 1 介绍过的产生和湮灭算符就方便了。不过，为向恩里科·费米致敬，我们把 \(a\) 和 \(a^\dagger\) 改写成 \(f\) 和 \(f^\dagger\)。</p>
+<p>为配合产生和湮灭的说法，你也许想稍微改改记号（并非必需）。把没有费米子的态从 \(|-\rangle\) 改记为真空态 \(|0\rangle\)，把有<span class="pageanchor" id="p426"></span>一个费米子的态从 \(|+\rangle\) 改记为 \(|1\rangle\equiv f^\dagger|0\rangle\)。泡利条件说，含两个或更多费米子的态不存在，这就可以写成 \(f^\dagger f^\dagger|0\rangle=0\)，或者写成算符等式 \(f^\dagger f^\dagger=0\)。结果，正确的量子化条件涉及的是反对易关系，而非对易关系（见<a href="iv-2.html">第 IV.2 章</a>）：</p>
+\[\{f,f^\dagger\}=ff^\dagger+f^\dagger f=1\tag{71}\]
+<p>为方便起见，把对应关系列在这里：</p>
+\[|0\rangle\leftrightarrow|-\rangle,\qquad|1\rangle\equiv f^\dagger|0\rangle\leftrightarrow|+\rangle\tag{72}\]
+<p>算符 \(N\equiv f^\dagger f\) 数的是费米子的个数。的确，利用（71），有</p>
+\[\begin{aligned}N|0\rangle&=f^\dagger f|0\rangle=0\\N|1\rangle&=f^\dagger f|1\rangle=f^\dagger ff^\dagger|0\rangle=f^\dagger\{f,f^\dagger\}|0\rangle=f^\dagger|0\rangle=|1\rangle\end{aligned}\tag{73}\]
+<p>把泡利矩阵看成作用在态 \(|\pm\rangle\) 上的算符，就可以写成</p>
+\[\tau_1=f+f^\dagger,\qquad\tau_2=i(f-f^\dagger),\qquad\tau_3=2N-1=(-1)^{N+1}\tag{74}\]
+<p>（从这里起，我们马虎一点，把 \(\leftrightarrow\) 和 \(=\) 混用了。）例如，\(\tau_1|-\rangle=(f+f^\dagger)|0\rangle=f^\dagger|0\rangle=|1\rangle=|+\rangle\)。注意（74）最后一个等号成立是因为 \(N\) 只能取 0 或 1。</p>
+<p>要用二进制编码记号中的态 \(|\varepsilon_1\varepsilon_2\ldots\varepsilon_n\rangle\) 讨论 \(SO(2n)\) 的旋量，就得推广到 \(n\) 组费米子产生和湮灭算符 \(f_i,f_i^\dagger\)，\(i=1,\ldots,n\)，满足</p>
+\[\{f_i,f_j^\dagger\}=\delta_{ij},\qquad\{f_i,f_j\}=0\tag{75}\]
+<p>第 \(i\) 种费米子的粒子数算符为 \(N_i=f_i^\dagger f_i\)。（例如，\(SO(2n)\) 的旋量态 \(|+-++-\rangle\) 就写成 \(f_1^\dagger f_3^\dagger f_4^\dagger|0\rangle\)，这里 \(|0\rangle\) 是更一板一眼的 \(|0,0,0,0,0\rangle\) 的简写。换句话说，我们把 \(|+-++-\rangle\) 描述为含有第 1 种费米子一个、第 3 种费米子一个和第 4 种费米子一个的态。）</p>
+<p>旋量 \(S^\pm\) 靠所含费米子数是偶数还是奇数来区分。更正式地说，这由（22）和（74）推出：</p>
+\[\gamma_F=\tau_3\otimes\tau_3\otimes\cdots\otimes\tau_3=\prod_i(-1)^{(N_i+1)}=(-1)^{(N+n)}\tag{76}\]
+<p>用这套语言算出 \(SO(2n)\) 的生成元很有启发。由（74）和正文所学可知，生成元由以下形式*的所有可能的双线性算符给出，\(f_if_j\)、\(f_i^\dagger f_j^\dagger\) 和 \(f_i^\dagger f_j\)，其中 \(i,j=1,\ldots,n\)。由于反对易关系（75），这些算符的数目分别为 \(n(n-1)/2\)、\(n(n-1)/2\) 和 \(n^2\)，合计 \(2n^2-n\)，恰好等于 \(SO(2n)\) 的生成元数 \(2n(2n-1)/2\)。</p>
+<p>于是子群 \(U(n)\) 的生成元就是保持费米子数守恒的算符，即 \(f_i^\dagger f_j\)。对角 \(U(1)\) 的生成元就是总费米子数 \(\sum_{i=1}^n f_i^\dagger f_i\)。给定一个有 \(2^{n-1}\) 个态的不可约旋量表示，其中费米子数相同的那些态构成一个 \(SU(n)\) 表示。\(SO(2n)\) 中不属于 \(U(n)\) 的生成元（即 \(f_if_j\) 和 \(f_i^\dagger f_j^\dagger\)）则一次产生或湮灭两个费米子。这与正文对旋量如何分解的讨论完全吻合。</p>
+<p>我们也很容易跟<a href="iv-4.html">第 IV.4 章</a>的张量形式体系接上。用 \((\lambda_a)_{ij}\)，\(a=1,\ldots,n^2-1\)，\(i,j=1,\ldots,n\)，表示生成 \(SU(n)\) 的 \(n^2-1\) 个厄米无迹 \(n\times n\) 矩阵（用粒子物理学家的话说，就是广义盖尔曼矩阵）。于是可以把 \(SU(n)\) 的 \(n^2-1\) 个生成元写成 \(T_a=(\lambda_a)_{ij}f_i^\dagger f^j\)，这里为了与<a href="iv-4.html">第 IV.4 章</a>的记号一致，把 \(f\) 的指标升了上去。（当然，默认对 \(i\) 和 \(j\) 求和。）</p>
+<aside>* 注意，由于（75），无须再把 \(f_jf_i^\dagger=\delta_{ij}-f_i^\dagger f_j\) 算进去。</aside>
+<span class="pageanchor" id="p427"></span>
+<h2 id="sec21">习题</h2>
+<ol><li>为什么 \(C=\tau_1\otimes\tau_1\otimes\tau_1\otimes\cdots\otimes\tau_1\) 不管用？</li></ol>
+<h2 id="sec22">注释</h2>
+<ol><li>本章依据 F. Wilczek 和 A. Zee 的论文，载于 <i>Phys. Rev. D</i> 25（1982），第 553 页。有关物理文献的详细出处请查阅该文。</li>
+<li>W. K. 克利福德把黎曼的著作译成英文后，提出了一种以弯曲空间为基础的引力理论，比爱因斯坦的引力理论早了约 40 年，尽管预见到的只是大致轮廓。</li>
+<li>照例我们知道，真有人坚持要考虑反射，也有办法处理。</li>
+<li>回想先前说过的话，严格说来，\(U(n)=(SU(n)/Z_n)\otimes U(1)\)，而非 \(U(n)=SU(n)\otimes U(1)\)。</li></ol>
+<aside>译注：注 4 按原书照录。严格的群同构应为 \(U(n)\simeq(SU(n)\otimes U(1))/Z_n\)，其中 \(Z_n\) 由 \((\zeta I,\zeta^{-1})\)、\(\zeta^n=1\) 组成。</aside>
+<div class="pager"><a href="vi-5.html">← VI.5</a><a href="./">全书目录</a><a href="vii-2.html">VII.2 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>VII.1 Spinor Representations of Orthogonal Algebras</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

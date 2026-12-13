@@ -1,0 +1,335 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从外尔方程到狄拉克方程 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="./">全书目录</a>　/　VII.4</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">两个外尔等于一个狄拉克</a><a href="#sec2">质量成为可能</a><a href="#sec3">狄拉克方程冒出来了</a><a href="#sec4">克利福德代数与伽马矩阵</a><a href="#sec5">各人有各人的基</a><a href="#sec6">狄拉克方程的另一种推导：自由度太多</a><a href="#sec7">乔装改扮的狄拉克方程</a><a href="#sec8">对投影作推动，变到任意参考系</a><a href="#sec9">从狄拉克回到外尔</a><a href="#sec10">狄拉克的天才猜想</a><a href="#sec11">狄拉克旋量的洛伦兹变换</a><a href="#sec12">洛伦兹群的生成元与伴随表示</a><a href="#sec13">狄拉克拉格朗日量</a><a href="#sec14">狄拉克双线性型</a><a href="#sec15">附录 1　狄拉克哈密顿量</a><a href="#sec16">附录 2　慢电子和快电子</a><a href="#sec17">附录 3　狄拉克拉格朗日量的另一种表述</a><a href="#sec18">习题</a><a href="#sec19">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>VII.4</b>　 原书 468–481 页</div><h1>从外尔方程到狄拉克方程</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<span class="pageanchor" id="p468"></span>
+<h2 id="sec1">两个外尔等于一个狄拉克</h2>
+<p>这一章，除了狄拉克本人的原始推导，我还要给你讲两种推导狄拉克方程的“现代”方法。</p>
+<p>我们已经明白，要描述电子，就需要四维可约表示 \((\tfrac12,0)\oplus(0,\tfrac12)\)，物理学家称之为狄拉克旋量。换句话说，右手外尔旋量 \(u\) 和左手外尔旋量 \(v\)，我们两个都得要。</p>
+<p>那么，设想有这么一个世界，里面有两个二分量外尔旋量，分别按 \((\tfrac12,0)\) 和 \((0,\tfrac12)\) 变换。把式（VII.3.27）中 \(u\) 的拉格朗日量与式（VII.3.35）中 \(v\) 的拉格朗日量相加，得到 \(L=iu^\dagger\sigma^\mu\partial_\mu u+iv^\dagger\bar\sigma^\mu\partial_\mu v\)。在这个拉格朗日量支配下，两个外尔旋量 \(u\) 和 \(v\) 各过各的，互不相干。</p>
+<h2 id="sec2">质量成为可能</h2>
+<p>可是现在出现了一种新的可能。回想一下，在旋转和推动下，\(u\to e^{(i\vec\theta+\vec\phi)\cdot\vec\sigma/2}u\)，而 \(v\to e^{(i\vec\theta-\vec\phi)\cdot\vec\sigma/2}v\)。换言之，在推动下，\(u\) 和 \(v\) 的变换正好相反。这意味着，一旦手里同时有了 \(u\) 和 \(v\)，我们就能构造出不变项 \(u^\dagger v\) 和 \(v^\dagger u\)（验证它们确实不变！），把它们放进拉格朗日量。厄米性要求我们按 \(m(u^\dagger v+v^\dagger u)\) 的组合把它们加进去，其中实参数 \(m\) 的物理意义马上就会揭晓。于是群论引导我们写下</p>
+\[L=iu^\dagger\sigma^\mu\partial_\mu u+iv^\dagger\bar\sigma^\mu\partial_\mu v-m(u^\dagger v+v^\dagger u)\tag{1}\]
+<p>现在对 \(u^\dagger\) 作变分，从 \(L\) 得到的式子就由（VII.3.28）变成了 \(i\sigma^\mu\partial_\mu u=mv\)，所以在动量空间里有</p>
+\[\sigma^\mu p_\mu u=(E-\vec\sigma\cdot\vec p)u=mv\tag{2}\]
+<span class="pageanchor" id="p469"></span>
+<p>同样，对 \(v^\dagger\) 作变分，得到 \(i\bar\sigma^\mu\partial_\mu v=mu\)，所以</p>
+\[\bar\sigma^\mu p_\mu v=(E+\vec\sigma\cdot\vec p)v=mu\tag{3}\]
+<aside>译注：式（3）前原书漏了因子 \(i\)，此处补出。</aside>
+<p>用 \((E+\vec\sigma\cdot\vec p)\) 从左边作用在（2）上，再用（3），就得到 \((E^2-\vec p^{\,2})u=m^2u\)。换言之，要使 \(u\) 不为零，必须有</p>
+\[E^2=\vec p^{\,2}+m^2\tag{4}\]
+<p>群论所允许的那一项 \(m(u^\dagger v+v^\dagger u)\) 赋予了粒子质量 \(m\)。而且，在宇称变换下 \(u\leftrightarrow v\)，所以物理规律现在也遵守宇称对称性了。</p>
+<p>这个粒子有 \(h=\pm1\) 两种螺旋度态，有质量，又遵守宇称对称性。它完全可以就是电子嘛！我们可以把两个外尔旋量 \(u\) 和 \(v\) 分别看作电子的右手分量和左手分量。</p>
+<p>要给自旋 \(\tfrac12\) 的狄拉克粒子的质量下个略显高深的定义，可以说，质量就是把它的左手和右手连起来的那个量。</p>
+<p>从物理上看，如果一个自旋 \(\tfrac12\) 的粒子有质量，我们就可以跑到它的静止系里去，在那里，旋转不变性要求它有两个自旋态。再作推动就知道，有质量的自旋 \(\tfrac12\) 粒子，比如电子，必须同时具有两种螺旋度态。</p>
+<h2 id="sec3">狄拉克方程冒出来了</h2>
+<p>（2）和（3）这两个方程简直在求我们把两个<sup>1</sup>二分量外尔旋量上下摞起来，组成一个四分量狄拉克旋量<sup>2</sup> \(\psi=\binom{u}{v}\)（在位置空间和动量空间里都一样）。于是</p>
+\[\begin{pmatrix}\bar\sigma^\mu p_\mu v(p)\\\sigma^\mu p_\mu u(p)\end{pmatrix}=\begin{pmatrix}0&\bar\sigma^\mu p_\mu\\\sigma^\mu p_\mu&0\end{pmatrix}\begin{pmatrix}u(p)\\v(p)\end{pmatrix}\tag{5}\]
+<p>照这架势，我们自然会定义四个 \(4\times4\) 矩阵</p>
+\[\gamma^\mu\equiv\begin{pmatrix}0&\bar\sigma^\mu\\\sigma^\mu&0\end{pmatrix}\tag{6}\]
+<p>这样，（5）的左边就能写成 \(\gamma^\mu p_\mu\psi(p)\)。</p>
+<p>（6）中的矩阵叫作伽马矩阵。沿着群论这条路走来，我们没去找伽马矩阵，伽马矩阵倒自己找上门来了。</p>
+<p>现在可以把（2）和（3）合写成</p>
+\[(\gamma^\mu p_\mu-m)\psi(p)=\begin{pmatrix}\bar\sigma^\mu p_\mu v(p)-mu(p)\\\sigma^\mu p_\mu u(p)-mv(p)\end{pmatrix}=0\tag{7}\]
+<p>到了位置空间，这就是大名鼎鼎的狄拉克方程</p>
+\[(i\gamma^\mu\partial_\mu-m)\psi(x)=0\tag{8}\]
+<p>我们没去找狄拉克方程，狄拉克方程倒自己找上门来了！</p>
+<span class="pageanchor" id="p470"></span>
+<h2 id="sec4">克利福德代数与伽马矩阵</h2>
+<p>你也许认出来了，这里不请自来的伽马矩阵 \(\gamma^\mu\)，正是<a href="vii-1.html">第 VII.1 章</a>里讨论过的 \(SO(4)\) 乃至更一般的 \(SO(2n)\) 的伽马矩阵经解析延拓而来的。这下你明白我为什么这样安排章节了吧。的确，本章讨论的种种旋量，都是把 \(SO(2n)\) 的各种旋量取特例并作延拓得来的。</p>
+<p>从<a href="vii-1.html">第 VII.1 章</a>的讨论来看，我们预计这里的 \(\gamma^\mu\) 会满足经适当延拓的、由反对易关系定义的克利福德代数，果然如此。</p>
+<p>来算算看。</p>
+\[\gamma^\mu\gamma^\nu=\begin{pmatrix}0&\bar\sigma^\mu\\\sigma^\mu&0\end{pmatrix}\begin{pmatrix}0&\bar\sigma^\nu\\\sigma^\nu&0\end{pmatrix}=\begin{pmatrix}\bar\sigma^\mu\sigma^\nu&0\\0&\sigma^\mu\bar\sigma^\nu\end{pmatrix}\tag{9}\]
+<p>记得 \(\sigma^\mu=(I,\sigma_1,\sigma_2,\sigma_3)\)，\(\bar\sigma^\mu=(I,-\sigma_1,-\sigma_2,-\sigma_3)\)。我们要给上式加上 \(\gamma^\nu\gamma^\mu\)，求出 \(\{\gamma^\mu,\gamma^\nu\}\)。先逐项计算 \(\bar\sigma^\mu\sigma^\nu+\bar\sigma^\nu\sigma^\mu\)（注意，这可不是反对易子）。当 \(\mu=\nu=0\) 时，得 \(2I\)；当 \(\mu=0,\nu=i\) 时，得 \(I\sigma^i+(-\sigma^i)I=0\)；当 \(\mu=i,\nu=j\) 时，得 \((-\sigma^i)\sigma^j+(-\sigma^j)\sigma^i=-2\delta^{ij}I\)。因此</p>
+\[\bar\sigma^\mu\sigma^\nu+\bar\sigma^\nu\sigma^\mu=2\eta^{\mu\nu}I\tag{10}\]
+<p>其中 \(\eta^{\mu\nu}=\operatorname{diag}(1,-1,-1,-1)\)，就是<a href="vii-2.html">第 VII.2 章</a>里引入的闵可夫斯基度规。同样，你可以验证</p>
+\[\sigma^\mu\bar\sigma^\nu+\sigma^\nu\bar\sigma^\mu=2\eta^{\mu\nu}I\tag{11}\]
+<p>于是，正如所料，</p>
+\[\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}\tag{12}\]
+<p>回想一下，克利福德代数（12）无非是说，每个 \(\gamma^\mu\) 的平方<sup>∗</sup>要么是 \(I\)，要么是 \(-I\)，而不同的 \(\gamma^\mu\) 彼此反对易。</p>
+<p>由此可得，对任意两个四维矢量 \(p\) 和 \(q\)，有</p>
+\[(p_\mu\gamma^\mu)(q_\nu\gamma^\nu)=\tfrac12\{\gamma^\mu,\gamma^\nu\}p_\mu q_\nu=\eta^{\mu\nu}p_\mu q_\nu=p\cdot q=p^0q^0-\vec p\cdot\vec q\tag{13}\]
+<p>为方便起见，引入如今已成标准的费曼斜线记号。<sup>3</sup>对任意四维矢量 \(a_\mu\)，定义</p>
+\[\not a\equiv\gamma^\mu a_\mu=a_0\gamma^0+a_i\gamma^i=a^0\gamma^0-a^i\gamma^i=a^0\gamma^0-\vec a\cdot\vec\gamma\tag{14}\]
+<p>那么（13）说的就是 \(\not p\not q=p\cdot q\)，特别地，\(\not p\not p=p\cdot p=p^2\)。狄拉克方程（8）可以写成</p>
+\[(i\not\partial-m)\psi=0\tag{15}\]
+<p>在动量空间里则写成 \((\not p-m)\psi=0\)。</p>
+<aside>∗ 注意，本书常把单位矩阵 \(I\) 略去不写，例如（7）、（8）和（12）中就是如此。</aside>
+<aside>译注：式（13）及后文照录原书。一般而言，左端应取对称组合 \(\tfrac12(\not p\not q+\not q\not p)\) 才等于 \(p\cdot q\)。下文用到的 \(q=p\) 的特例成立。</aside>
+<span class="pageanchor" id="p471"></span>
+<p>用 \((\not p+m)\) 作用在狄拉克方程上，再利用（13），得到 \((\not p+m)(\not p-m)\psi=(\not p\not p-m^2)\psi=(p^2-m^2)\psi=0\)。也就是说，除非 \(p^2=E^2-\vec p^{\,2}=m^2\)，否则 \(\psi(p)\) 为零。这恰恰是我们在（4）中得出的结论。我们不过是把先前的信息打包得更紧凑了些。</p>
+<p>做计算时，用<a href="vii-1.html">第 VII.1 章</a>学过的直积记号<sup>4</sup>来写（6）中的 \(\gamma^\mu\)，效率更高。</p>
+\[\gamma^0=\begin{pmatrix}0&I\\I&0\end{pmatrix}=I\otimes\tau_1,\qquad\gamma^i=\begin{pmatrix}0&-\sigma_i\\\sigma_i&0\end{pmatrix}=-\sigma_i\otimes i\tau_2\tag{16}\]
+<p>我们马上就会看到，基可以自由变换。这里用的基叫外尔基。</p>
+<h2 id="sec5">各人有各人的基</h2>
+<p>我们用伽马矩阵 \(\gamma^\mu\)，别人当然尽可以用 \(\tilde\gamma^\mu=W\gamma^\mu W^{-1}\)，其中 \(W\) 是任意可逆的 \(4\times4\) 矩阵。显然，\(\tilde\gamma^\mu\) 也满足克利福德代数。（验证一下。）如果 \(\psi\) 满足狄拉克方程 \((i\not\partial-m)\psi=0\)，那么 \(\tilde\psi=W\psi\) 满足 \((i\tilde\gamma^\mu\partial_\mu-m)\tilde\psi=(iW\not\partial W^{-1}-m)W\psi=W(i\not\partial-m)\psi=0\)。</p>
+<p>选择 \(\gamma\) 矩阵的这种自由，对应于简单的换基。从 \(\psi\) 变到 \(\tilde\psi\)，我们把 \(\psi\) 的四个分量重新混合了一番。</p>
+<p>对等式 \(\tilde\gamma^\mu=W\gamma^\mu W^{-1}\) 取厄米共轭，再利用 \(\gamma^0\) 是厄米的而 \(\gamma^i\) 是反厄米的这一事实（见附录 1），我们推得 \(W^{-1}=W^\dagger\)，也就是说，\(W\) 必须是幺正的。</p>
+<aside>译注：这里假定新矩阵也满足相同的厄米性条件，并略去了 \(W\) 的整体归一化因子。严格说来，此时 \(W^\dagger W\) 正比于单位矩阵。</aside>
+<h2 id="sec6">狄拉克方程的另一种推导：自由度太多</h2>
+<p>深刻的真理，理当多给它几种推导，以示敬意。我们刚才绕道外尔方程，推得了狄拉克方程。现在假定我们不走这条弯路，直接按宇称的要求，从表示 \((\tfrac12,0)\oplus(0,\tfrac12)\) 入手。</p>
+<p>宇称迫使我们采用四分量旋量 \(\psi\)，可是我们确知，自旋 \(\tfrac12\) 粒子只有两个物理自由度。这可怎么办？我们手里的自由度太多了。</p>
+<p>显然，我们得把 \(\psi\) 的两个分量置零，但做这件事时还得遵守洛伦兹不变性。</p>
+<p>让我们来到静止系。电子在这里的动量为 \(p_r\equiv(m,\vec0)\)，其中 \(m\) 是电子质量。我们要用投影从 \(\psi(p_r)\) 的四个分量里去掉两个，也就是令 \(P\psi(p_r)=0\)，其中 \(P\) 是满足 \(P^2=P\) 的 \(4\times4\) 矩阵。</p>
+<p>宇称提示我们应该同等对待 \(u\) 和 \(v\)，因为在宇称变换下 \(u\leftrightarrow v\)。既然我们已知后事如何，就在静止系里令 \(u=v\) 吧。换句话说，我们选取<sup>5</sup>投影算符 \(P=\tfrac12\begin{pmatrix}I&-I\\-I&I\end{pmatrix}\)，这样 \(P\psi(p_r)=0\) 就相当于 \(u-v=0\)。</p>
+<span class="pageanchor" id="p472"></span>
+<p>接着，写成 \(P=\tfrac12(I-\gamma^0)\)。此时的 \(\gamma^0\) 不过是用来表示某个 \(4\times4\) 矩阵的一个特别古怪的符号。<sup>∗</sup>（别忘了，我们正在重新从头推导狄拉克方程，压根儿没听说过什么伽马矩阵，它们还等着我们去发现呢，哈哈。）由上面的形式可知</p>
+\[\gamma^0=\begin{pmatrix}0&I\\I&0\end{pmatrix}\tag{17}\]
+<p>其中 \(I\) 是 \(2\times2\) 单位矩阵。<sup>6</sup></p>
+<p>把自由度投影到只剩两个的条件 \(P\psi(p_r)=0\) 写成</p>
+\[(\gamma^0-I)\psi(p_r)=0\tag{18}\]
+<h2 id="sec7">乔装改扮的狄拉克方程</h2>
+<p>我们已经推导出了狄拉克方程，只不过它伪装得太严实了！</p>
+<p>静止系中的波函数 \(\psi(p_r)\) 满足（18）。我们的推导建立在对洛伦兹群旋量表示的逐步研究上，所以我们知道怎样得到任意 \(p\) 下 \(\psi(p)\) 满足的方程。只管照<a href="vii-3.html">第 VII.3 章</a>所讲的办法，作一次推动就行了。</p>
+<p>不失一般性，沿 \(z\) 方向作推动。推动“角”为 \(\phi\) 时，电子获得能量 \(E=m\cosh\phi\) 和三维动量 \(p=m\sinh\phi\)，其中 \(m\)（当然）是电子质量。记下这个关系，下面要用到它，\(me^{\phi\sigma_3}=m(\cosh\phi+\sigma_3\sinh\phi)=E+\sigma_3p\)。</p>
+<p>群论告诉我们，要得到运动粒子的波函数 \(\psi(p)\)，只需用 \(e^{i\phi K}\) 作用在 \(\psi(p_r)\) 上（\(K\) 是 \(K_z\) 的简写）。于是，为方便起见，先把（18）乘以 \(m\)，再用 \(e^{i\phi K}\) 作用上去，得到</p>
+\[e^{i\phi K}m(\gamma^0-I)\psi(p_r)=m(e^{i\phi K}\gamma^0e^{-i\phi K}-I)\psi(p)=0\tag{19}\]
+<p>可是从<a href="vii-3.html">第 VII.3 章</a>已知 \(e^{i\phi K}=\begin{pmatrix}e^{\frac12\phi\sigma_3}&0\\0&e^{-\frac12\phi\sigma_3}\end{pmatrix}\)，所以</p>
+\[\begin{aligned}
+me^{i\phi K}\gamma^0e^{-i\phi K}&=m\begin{pmatrix}e^{\frac12\phi\sigma_3}&0\\0&e^{-\frac12\phi\sigma_3}\end{pmatrix}\begin{pmatrix}0&I\\I&0\end{pmatrix}\begin{pmatrix}e^{-\frac12\phi\sigma_3}&0\\0&e^{\frac12\phi\sigma_3}\end{pmatrix}\\
+&=m\begin{pmatrix}0&e^{\phi\sigma_3}\\e^{-\phi\sigma_3}&0\end{pmatrix}=\begin{pmatrix}0&E+\sigma_3p\\E-\sigma_3p&0\end{pmatrix}
+\end{aligned}\tag{20}\]
+<aside>译注：式（20）第一行右端原书漏印了因子 \(m\)，这里已补上。</aside>
+<p>注意，因子 \(\tfrac12\) 都消失了。于是（19）变成</p>
+\[\begin{pmatrix}-m&E+\vec\sigma\cdot\vec p\\E-\vec\sigma\cdot\vec p&-m\end{pmatrix}\begin{pmatrix}u\\v\end{pmatrix}=0\tag{21}\]
+<aside>∗ 我们是有意这样选择 \(P\) 的，好让这里的 \(\gamma^0\) 和（6）中的 \(\gamma^0\) 一致。</aside>
+<span class="pageanchor" id="p473"></span>
+<p>对照（17）可见，（21）中的矩阵可以写成 \(\gamma^0p^0-\gamma^ip^i-m\)，只要我们定义</p>
+\[\gamma^i=\begin{pmatrix}0&-\sigma_i\\\sigma_i&0\end{pmatrix}\tag{22}\]
+<p>这样，（21）就可以写成 \((\gamma^\mu p_\mu-m)\psi(p)=0\)。在位置空间里，我们就有了狄拉克方程 \((i\gamma^\mu\partial_\mu-m)\psi(x)=0\)。</p>
+<h2 id="sec8">对投影作推动，变到任意参考系</h2>
+<p>我们认出，（21）所含的两个耦合方程 \((E-\vec\sigma\cdot\vec p)u=mv\) 和 \((E+\vec\sigma\cdot\vec p)v=mu\)，正是先前得到的两个耦合方程（2）和（3）。可以说，这两条推导之路终于会合了。</p>
+<p>这里的推导体现了从群论角度看狄拉克方程的一种深刻见解。它“只不过”是把一个投影推动到了任意参考系里。</p>
+<p>这个例子体现了贯穿现代物理学的对称性和群论的威力。只要知道电子场在旋转群下如何变换（即知道它的自旋为 \(\tfrac12\)），就能知道它在洛伦兹群下如何变换。对称性万岁！</p>
+<p>有了群论，我们用不着像狄拉克那样聪明，其实连他才智的一丁点儿都用不着，就能找到狄拉克方程。只要我们庄严地吟诵一声 \((\tfrac12,0)\oplus(0,\tfrac12)\)，群论就会牵着我们的鼻子，一直把我们领到应许之地。</p>
+<h2 id="sec9">从狄拉克回到外尔</h2>
+<p>假设给了我们可约表示 \((\tfrac12,0)\oplus(0,\tfrac12)\)。怎样从中提取出两个不可约表示 \((\tfrac12,0)\) 和 \((0,\tfrac12)\) 呢？换言之，我们要把狄拉克旋量所含的两个外尔旋量分离出来。</p>
+<p>定义<sup>∗</sup> \(\gamma_5\equiv i\gamma^0\gamma^1\gamma^2\gamma^3\)。这个伽马矩阵的乘积如此重要，竟然有自己的名字！（这个奇特的名字源于某种老式记号，当时时间坐标叫 \(x^4\)，相应地就有个 \(\gamma^4\)。）在这里用的外尔基下，</p>
+\[\gamma_5\equiv i\gamma^0\gamma^1\gamma^2\gamma^3=i(I\otimes\tau_1)(\sigma^1\sigma^2\sigma^3\otimes(-i)^3\tau_2)=I\otimes\tau_3=\begin{pmatrix}I&0\\0&-I\end{pmatrix}\tag{23}\]
+<p>是对角矩阵。请验证 \(\gamma_5\) 与 \(\gamma^\mu\) 反对易。</p>
+<p>由于 \((\gamma_5)^2=1\)，我们可以构造两个投影算符 \(P_L\equiv\tfrac12(1-\gamma_5)\) 和 \(P_R\equiv\tfrac12(1+\gamma_5)\)，满足 \(P_L^2=P_L\)、\(P_R^2=P_R\) 以及 \(P_LP_R=0\)。注意，在<a href="vii-1.html">第 VII.1 章</a>里我们已经引入了
+<span class="pageanchor" id="p474"></span>
+\(\gamma_5\) 和这两个投影的类似物。<sup>∗</sup>这并不奇怪，因为 \(SO(N)\) 旋量的许多性质都可以作解析延拓。</p>
+<aside>∗ 顺带一提，我们不区分 \(\gamma_5\) 和 \(\gamma^5\)。</aside>
+<aside>∗ 有些读者也许早就猜到，<a href="vii-1.html">第 VII.1 章</a>里的 \(\gamma_F\) 其实是 \(\gamma_{\mathrm{Five}}\) 的缩写。</aside>
+<p>现在，刚提出的问题已经解决了。给定四分量旋量 \(\psi\)，两个组合 \(\psi_L=\tfrac12(1-\gamma_5)\psi\) 和 \(\psi_R=\tfrac12(1+\gamma_5)\psi\) 恰好对应于 \(\psi\) 中的两个外尔旋量。注意，\(\psi=\psi_L+\psi_R\)（那当然）。按（23）的约定，\(\psi_R=u\)，\(\psi_L=v\)。</p>
+<p>我们很容易就能重新得到<a href="vii-3.html">第 VII.3 章</a>里学到的有关外尔方程的结果。用 \(P_R\) 从左边作用在狄拉克方程 \((\not p-m)\psi=0\) 上，注意到 \(\gamma_5\) 和 \(\gamma^\mu\) 反对易（你刚证明过），得到</p>
+\[\not p\psi_L=m\psi_R\tag{24}\]
+<p>要是用 \(P_L\) 作用，就会得到 \(\not p\psi_R=m\psi_L\)。我们又一次看到，质量 \(m\) 把左手和右手连了起来。</p>
+<p>现在设想一个粒子（说具体点，就拿中微子来说吧），它只用一个外尔场就能描述，不像电子要用两个外尔场。也就是说，这个粒子有 \(\psi_L\)，却没有 \(\psi_R\)。换言之，\(\psi_R=0\)。这时 \(\psi_L\) 满足优美的外尔方程，现在我们把它写成四分量形式，</p>
+\[\not p\psi_L=0\tag{25}\]
+<p>把外尔方程从左边乘以 \(\not p\)，得到 \(\not p\not p=p^2=0\)。所以，外尔方程所描述的粒子不仅违反宇称对称性，还必须没有质量。</p>
+<p>有位物理学家告诉我，他当学生时曾被一件小事搞糊涂了。他看到用狄拉克记号写出来的外尔旋量 \(\psi_L=\tfrac12(1-\gamma_5)\psi\)，明明是个有四个分量的东西，人们却管它叫二分量旋量。我相信读者很清楚，从四分量狄拉克旋量中用投影去掉两个分量，就只剩下一个二分量旋量了。本书先把外尔旋量作为二分量旋量介绍给大家，再把两个外尔旋量摞起来组成狄拉克旋量，最后从四分量狄拉克旋量里提取出左手和右手旋量。我希望这样就能避开那位物理学家所谓的“记号上的小磕绊”。</p>
+<h2 id="sec10">狄拉克的天才猜想</h2>
+<p>既然已经走过了一遍用群论推导狄拉克方程的路，我们不妨讲讲狄拉克当初是怎么<sup>7</sup>找到“他的<sup>8</sup>方程”的。他从克莱因–戈尔丹方程 \((\partial^2+m^2)\psi=0\) 出发（其实这个方程在薛定谔方程之前就为人所知，因为它不过是爱因斯坦关系式 \(p^2=m^2\) 在位置空间中的表述）。出于某些如今已无关紧要的错误考虑，狄拉克想找一个只含一阶时空导数<sup>9</sup>的方程，取代克莱因–戈尔丹方程中的二阶导数，于是写下了 \((c^\mu\partial_\mu-b)\psi=0\)。请注意，在群论推导中，狄拉克方程含一阶而非二阶时空导数这一点，是我们别无选择的结果。</p>
+<span class="pageanchor" id="p475"></span>
+<p>如果 \(c^\mu\) 是四个数，那么 \(c\) 就定义了一个四维矢量，从而挑出了一个特殊方向，这立刻就意味着洛伦兹不变性遭到了破坏。才气稍逊的物理学家走到这一步，说不定当场就放弃了。狄拉克可没有。他从左边给这个方程乘上 \((c^\mu\partial_\mu+b)\)，得到 \((\tfrac12\{c^\mu,c^\nu\}\partial_\mu\partial_\nu-b^2)\psi=0\)。接着他注意到，只要 \(\{c^\mu,c^\nu\}=-2\eta^{\mu\nu}\)，且 \(b=m\)，得到的就是克莱因–戈尔丹方程。</p>
+<p>狄拉克意识到，要满足所需的反对易关系，\(c^\mu\) 就不能是数，得是矩阵。经过反复试验，他发现能派上用场的矩阵最小也得是 \(4\times4\) 的。因此，\(\psi\) 必须有四个分量。写成 \(c^\mu=i\gamma^\mu\)，其中 \(\gamma^\mu\) 是满足代数关系 \(\{\gamma^\mu,\gamma^\nu\}=2\eta^{\mu\nu}\) 的四个 \(4\times4\) 矩阵。</p>
+<h2 id="sec11">狄拉克旋量的洛伦兹变换</h2>
+<p>这番如晴天霹雳般的推导，恰好引出下面的问题。既然当 \(c^\mu\) 是四个数时，方程 \((c^\mu\partial_\mu-m)\psi=0\) 显然没有洛伦兹不变性，那么狄拉克方程 \((i\gamma^\mu\partial_\mu-m)\psi=0\) 怎么可能有洛伦兹不变性呢？我们马上就会见识到矩阵的魔力。</p>
+<p>相比之下，用群论推导狄拉克方程，它的洛伦兹不变性便毫无疑问。其实，只要我们嘴里嘟囔一句“\((\tfrac12,0)\oplus(0,\tfrac12)\)”，四分量狄拉克旋量 \(\psi\) 怎么变换就完全定下来了。构造本身就保证了洛伦兹不变性。结案。</p>
+<p>不过，我们（还有那位可怜的老兄）还是想沿着狄拉克最初的思路，看看洛伦兹不变性究竟是怎么实现的。把问题说得正式一点。在洛伦兹变换 \(x^\mu\to x'^\mu=L^\mu{}_\nu x^\nu\) 下，\(\psi_\alpha\) 的四个分量怎样变换，狄拉克方程又会随之发生什么变化？</p>
+<p>咱们得请糊涂兄别把洛伦兹指标 \(\mu=0,1,2,3\) 同旋量指标（或称狄拉克指标）\(\alpha=1,2,3,4\) 弄混了。他说，虽说两个指标都取四个不同的值，他可没糊涂。</p>
+<p>好，令 \(\psi(x)\to\psi'(x')\equiv S(L)\psi(x)\)，来试着确定这个 \(4\times4\) 矩阵 \(S(L)\)。</p>
+<p>快速回顾一下<a href="vii-2.html">第 VII.2 章</a>学到的东西。照李的办法，在单位元附近写下 \(L=e^{\frac i2\omega_{\mu\nu}J^{\mu\nu}}\simeq(I+\tfrac i2\omega_{\mu\nu}J^{\mu\nu})\)，其中六个（\(=4\cdot3/2\)）\(4\times4\) 矩阵 \(J^{\mu\nu}=-J^{\nu\mu}\) 生成三个旋转和三个推动。（这里要对指标 \(\mu\) 和 \(\nu\) 求和。）六个参数 \(\omega_{\mu\nu}=-\omega_{\nu\mu}\) 对应三个旋转角 \(\vec\theta\) 和三个推动角 \(\vec\phi\)。</p>
+<p>在这个无穷小变换下，令 \(S(L)\simeq(I-\tfrac i4\omega_{\mu\nu}\sigma^{\mu\nu})\)，其中六个 \(4\times4\) 矩阵 \(\sigma^{\mu\nu}\) 有待确定。换言之，问题是生成元 \(J^{\mu\nu}\) 在旋量表示中如何表示。这能有多难？毕竟，线性无关的 \(4\times4\) 矩阵只有 16 个。其中六个我们已经认识了，即各个 \(\gamma^\mu\)、单位矩阵 \(I\) 和 \(\gamma_5=i\gamma^0\gamma^1\gamma^2\gamma^3\)。把它们看成 \(k\) 个 \(\gamma\) 矩阵的乘积，分别对应 \(k=1,0,4\)。<sup>10</sup></p>
+<p>那么，两个或三个 \(\gamma\) 矩阵的乘积呢？三个 \(\gamma\) 矩阵的乘积其实就是 \(\gamma^\mu\gamma^5\) 这类东西。（例如 \(i\gamma^1\gamma^2\gamma^3=\gamma^0(i\gamma^0\gamma^1\gamma^2\gamma^3)=\gamma^0\gamma_5\)。）接下来，
+<span class="pageanchor" id="p476"></span>
+利用克利福德代数（12），两个 \(\gamma\) 矩阵的乘积可化为 \(\gamma^\mu\gamma^\nu=\tfrac12\{\gamma^\mu,\gamma^\nu\}+\tfrac12[\gamma^\mu,\gamma^\nu]=\eta^{\mu\nu}-i\sigma^{\mu\nu}\)，这里定义了</p>
+\[\sigma^{\mu\nu}\equiv\tfrac i2[\gamma^\mu,\gamma^\nu]\tag{26}\]
+<p>这样的 \(\sigma^{\mu\nu}\) 矩阵有 \(4\cdot3/2=6\) 个。</p>
+<p>数数看，16 个都齐了。<sup>∗</sup>这组 \((1+4+6+4+1)=16\) 个矩阵 \(\{1,\gamma^\mu,\sigma^{\mu\nu},\gamma^\mu\gamma_5,\gamma_5\}\) 构成全体 \(4\times4\) 矩阵所成空间的一组完备基。也就是说，任意 \(4\times4\) 矩阵都能写成这 16 个矩阵的线性组合。</p>
+<p>用群论的话来说，前面的问题就是，在 \((\tfrac12,0)\oplus(0,\tfrac12)\) 上，生成元 \(J^{\mu\nu}\) 怎么表示？根据刚才的讨论，再加上 \(\sigma^{\mu\nu}\) 恰有六个，我们猜想，除去一个总的数值因子，\(\sigma^{\mu\nu}\) 准是作用在旋量上的洛伦兹群六个生成元 \(J^{\mu\nu}\) 的表示。说实在的，我早就知道答案，连 \(S(L)\simeq(I-\tfrac i4\omega_{\mu\nu}\sigma^{\mu\nu})\) 都写出来了。</p>
+<p>要证实我们的猜想并确定那个数值因子，最简单的办法是算算旋转 \(e^{\frac i2\omega_{ij}J^{ij}}\) 对狄拉克旋量有什么作用。照（6）那样选 \(\gamma^\mu=\begin{pmatrix}0&\bar\sigma^\mu\\\sigma^\mu&0\end{pmatrix}\)，即采用外尔基。（提醒你一下，\(\sigma^\mu=(I,\vec\sigma)\)，而 \(\bar\sigma^\mu=(I,-\vec\sigma)\)。）那么，由（9）得到 \(\sigma^{\mu\nu}=\tfrac i2\begin{pmatrix}\bar\sigma^\mu\sigma^\nu-\bar\sigma^\nu\sigma^\mu&0\\0&\sigma^\mu\bar\sigma^\nu-\sigma^\nu\bar\sigma^\mu\end{pmatrix}\)，即</p>
+\[\sigma^{0i}=i\begin{pmatrix}\sigma_i&0\\0&-\sigma_i\end{pmatrix},\qquad\sigma^{ij}=\varepsilon^{ijk}\begin{pmatrix}\sigma_k&0\\0&\sigma_k\end{pmatrix}\tag{27}\]
+<p>可见 \(\sigma^{ij}\) 就是把泡利矩阵摞了两份。因此，对绕 \(z\) 轴的旋转，有 \(e^{-\frac i2\omega_{ij}\frac12\sigma^{ij}}=e^{-i\omega_{12}\frac{\sigma_3}2}\)，其中 \(\omega_{12}\) 是旋转角。这正是自旋 \(\tfrac12\) 粒子的变换方式。</p>
+<p>我们算出来了，作用于 \(\psi\) 的洛伦兹变换 \(L\) 由 \(S(L)=e^{-\frac i4\omega_{\mu\nu}\sigma^{\mu\nu}}\) 表示。</p>
+<p>有一件事值得验证一下。如果 \(\psi(x)\) 满足狄拉克方程 \((i\gamma^\mu\partial_\mu-m)\psi=0\)，那么 \(\psi'(x')\equiv S(L)\psi(x)\) 就在带撇的参考系里满足狄拉克方程 \((i\gamma^\mu\partial'_\mu-m)\psi'(x')=0\)，其中 \(\partial'_\mu\equiv\frac{\partial}{\partial x'^\mu}\)。要证明这一点，注意<sup>†</sup> \([\sigma^{\mu\nu},\gamma^\lambda]=2i(\gamma^\mu\eta^{\nu\lambda}-\gamma^\nu\eta^{\mu\lambda})\)，因而当 \(\omega\) 为无穷小时，\(S\gamma^\lambda S^{-1}=\gamma^\lambda-\tfrac i4\omega_{\mu\nu}[\sigma^{\mu\nu},\gamma^\lambda]=\gamma^\lambda-\omega^\lambda{}_\mu\gamma^\mu\)。遵照李的教导，把无穷小变换复合起来，构成有限洛伦兹变换，就有 \(S\gamma^\lambda S^{-1}=L^\lambda{}_\mu\gamma^\mu\)。数学当然是管用的。</p>
+<aside>∗ 如果读者担心那些 \(i\) 因子，不妨对 \(SO(4)\) 也这样数一遍。托欧几里得的福，那里的矩阵全都是厄米的。</aside>
+<aside>† 其实，眼光敏锐的读者应该已经看出来了，<a href="vii-1.html">第 VII.1 章</a>里我们已经做过这番计算的欧几里得版本。</aside>
+<h2 id="sec12">洛伦兹群的生成元与伴随表示</h2>
+<p>一切都串起来了。既然我们已经理解了狄拉克方程所用的表示 \((\tfrac12,0)\oplus(0,\tfrac12)\)，不妨再问问不可约表示清单上的那一对三维表示
+<span class="pageanchor" id="p477"></span>
+\((1,0)\) 和 \((0,1)\)。我们马上明白，宇称把这两个表示相互映射，合在一起就得到洛伦兹群的一个六维可约表示 \((1,0)\oplus(0,1)\)。这会是什么表示呢？</p>
+<p>或者，我也可以换个问题问你。我们知道，每个李群都有一个由李代数生成元给出的伴随表示。好，洛伦兹群 \(SO(3,1)\) 有六个生成元 \(\vec J\) 和 \(i\vec K\)。它们怎样变换呢？</p>
+<p>你答对了。没错，\((1,0)\oplus(0,1)\) 就是伴随表示。\((1,0)\oplus(0,1)\) 的可约性，反映出 \(J_i,K_i\) 这一组生成元可以拆分成 \(J_{+,i}\) 和 \(J_{-,i}\) 两组，分别对应于 \((1,0)\) 和 \((0,1)\)。</p>
+<p>回顾<a href="vii-3.html">第 VII.3 章</a>的讨论可知，作用在四分量旋量 \(\psi\) 上的旋转生成元是</p>
+\[\vec J=\begin{pmatrix}\tfrac12\vec\sigma&0\\0&\tfrac12\vec\sigma\end{pmatrix}\tag{28}\]
+<p>推动生成元是</p>
+\[i\vec K=\begin{pmatrix}\tfrac12\vec\sigma&0\\0&-\tfrac12\vec\sigma\end{pmatrix}\tag{29}\]
+<p>和上一章一样，等号的意思是“由……表示”。再注意一下那个至关重要的负号。顺便说一句，现在我们几乎一眼就能看出对易关系（VII.2.23）到（VII.2.25），即 \([J,J]\sim J\)、\([J,K]\sim K\)、\([K,K]\sim-J\)（这里是在狄拉克旋量上实现的）。</p>
+<h2 id="sec13">狄拉克拉格朗日量</h2>
+<p>回到（1）中的拉格朗日量 \(L=iu^\dagger(\frac{\partial}{\partial t}+\vec\sigma\cdot\vec\nabla)u+iv^\dagger(\frac{\partial}{\partial t}-\vec\sigma\cdot\vec\nabla)v-m(u^\dagger v+v^\dagger u)\)。现在用狄拉克旋量 \(\psi\) 来写它。</p>
+<p>由（17）可得 \((u^\dagger v+v^\dagger u)=\psi^\dagger\gamma^0\psi\)。我们可以把它写成 \(\bar\psi\psi\)，只要定义</p>
+\[\bar\psi\equiv\psi^\dagger\gamma^0\tag{30}\]
+<p>于是，两个时间导数项合起来成为 \(u^\dagger\frac{\partial}{\partial t}u+v^\dagger\frac{\partial}{\partial t}v=\psi^\dagger\frac{\partial}{\partial t}\psi=\bar\psi\gamma^0\frac{\partial}{\partial t}\psi=\bar\psi\gamma^0\partial_0\psi\)。两个空间导数项合起来成为 \(\bar\psi\gamma^i\partial_i\psi\)，这就留给你验证了。写下 \(\not\partial=\gamma^\mu\partial_\mu\)，就得到四分量形式的狄拉克拉格朗日量</p>
+\[L=\bar\psi(i\not\partial-m)\psi\tag{31}\]
+<p>在非相对论量子力学里，你写惯了 \(\psi^\dagger\psi\)。到了相对论物理里，你就得习惯写 \(\bar\psi\psi\)。证明 \(\bar\psi\psi\) 按洛伦兹标量变换，而 \(\psi^\dagger\psi\) 却不然。提示：证明 \((\sigma^{\mu\nu})^\dagger=\gamma^0\sigma^{\mu\nu}\gamma^0\)，从而 \(S(L)^\dagger=\gamma^0e^{\frac i4\omega_{\mu\nu}\sigma^{\mu\nu}}\gamma^0\)。（顺便说一句，这也清楚地表明 \(S\) 并非幺正矩阵。这我们早就知道了，因为 \(\sigma_{0i}\) 不是厄米的。）</p>
+<span class="pageanchor" id="p478"></span>
+<h2 id="sec14">狄拉克双线性型</h2>
+<p>用 \(\Gamma\) 统称那 16 个线性无关的 \(4\times4\) 矩阵<sup>11</sup> \(\{I,\gamma^\mu,\sigma^{\mu\nu},\gamma^\mu\gamma_5,\gamma_5\}\)。称作狄拉克双线性型的 16 个量 \(\bar\psi\Gamma\psi\)，在粒子物理学的发展中起过极其重要的作用。<sup>12</sup>在习题中，你将算出它们在洛伦兹变换和空间反射下怎样变换。其实，记号本身就已暗示了它们的变换方式。从关于狄拉克拉格朗日量（31）的讨论可知，\(\bar\psi\psi\)（\(=\bar\psi I\psi\)）一定按洛伦兹标量变换，因为它出现在质量项中。同样，\(\bar\psi\gamma^\mu\psi\) 一定按四维矢量变换，因为它与 \(\partial_\mu\) 缩并后就以“动能”项 \(\bar\psi\not\partial\psi\) 的形式出现。</p>
+<p>那么，听说 \(\bar\psi\sigma^{\mu\nu}\psi\) 按反对称张量变换，你也就不会感到意外了。从习题 4 和 7，你将得知 \(\bar\psi\gamma^\mu\gamma_5\psi\) 和 \(\bar\psi\gamma_5\psi\) 分别按轴矢量和赝标量变换，也就是说，它们在空间反射下有额外的奇宇称因子。</p>
+<p>各种狄拉克双线性型，看上去该怎么变换，就怎么变换。它们携带的洛伦兹指标已经把这一点告诉了我们。</p>
+<p>从群论来看，16 个狄拉克双线性型的存在对应着如下克莱布施–戈尔丹分解</p>
+\[\begin{aligned}
+&\left((\tfrac12,0)\oplus(0,\tfrac12)\right)\otimes\left((\tfrac12,0)\oplus(0,\tfrac12)\right)\\
+&=(\tfrac12\otimes\tfrac12,0\otimes0)\oplus(\tfrac12\otimes0,0\otimes\tfrac12)\\
+&\quad\oplus(0\otimes\tfrac12,\tfrac12\otimes0)\oplus(0\otimes0,\tfrac12\otimes\tfrac12)\\
+&=(0\oplus1,0)\oplus(\tfrac12,\tfrac12)\oplus(\tfrac12,\tfrac12)\oplus(0,0\oplus1)\\
+&=(0,0)\oplus(\tfrac12,\tfrac12)\oplus(1,0)\oplus(0,1)\oplus(\tfrac12,\tfrac12)\oplus(0,0)
+\end{aligned}\tag{32}\]
+<p>照例数一数，确保没把谁落下。\(4\cdot4=16=1+4+6+4+1\)。左边的两个 4 其实是 \(2+2\)，右边的两个 4 却当真是 4。（明白了吗？）那个 6 是 \(3+3\)。</p>
+<p>花一份钱，得三份货！这里我们走过了推导狄拉克方程的两条不同道路，外加狄拉克本人的原始推导。要记住的就是一句话，群论万岁。</p>
+<h2 id="sec15">附录 1　狄拉克哈密顿量</h2>
+<p>把狄拉克方程（8）中除时间导数项以外的各项全都移到右边，再乘以 \(\gamma^0\)，就能把它写成<a href="iii-1.html">第 III.1 章</a>给出的哈密顿形式 \(i\frac{\partial\psi}{\partial t}=H\psi\)，即</p>
+\[i\partial_0\psi=(-i\gamma^0\gamma^i\partial_i+\gamma^0m)\psi\tag{33}\]
+<p>事实上，狄拉克最初就是这样写<sup>13</sup>他的方程的。于是我们认出，狄拉克哈密顿量就是 \(H=-i\gamma^0\gamma^i\partial_i+\gamma^0m\)。</p>
+<span class="pageanchor" id="p479"></span>
+<p>哈密顿量必须是厄米的，这就要求 \((\gamma^0)^\dagger=\gamma^0\)，且 \((\gamma^0\gamma^i)^\dagger=\gamma^0\gamma^i\)。由于 \(\gamma^0\) 和 \(\gamma^i\) 反对易，后一个关系给出 \((\gamma^i)^\dagger=-\gamma^i\)。由此我们推得，\(\gamma^0\) 是厄米的，而 \(\gamma^i\) 是反厄米的。把这两点合写为 \((\gamma^\mu)^\dagger=\gamma^0\gamma^\mu\gamma^0\) 很方便。看一眼（16）就能直接验证，外尔基下的 \(\gamma\) 矩阵确实满足这些厄米性要求，理当如此。</p>
+<h2 id="sec16">附录 2　慢电子和快电子</h2>
+<p>我们已经知道，在相似变换的范围内，可以自由选取 \(\gamma\) 矩阵。哪种选择最方便，要由物理问题决定。比如，假设我们要研究一个缓慢运动的电子，原子物理中就会遇到这种情况。<sup>∗</sup></p>
+<p>在导出（7）和（18）的讨论中，我们按（6）选取了 \(\gamma^0=I\otimes\tau_1\)。现在我们改选</p>
+\[\gamma^0=\begin{pmatrix}I&0\\0&-I\end{pmatrix}=I\otimes\tau_3\tag{34}\]
+<p>来代替（17）。各个 \(\gamma^i\) 则仍和（22）一样，\(\gamma^i=\begin{pmatrix}0&-\sigma^i\\\sigma^i&0\end{pmatrix}\)。这叫作狄拉克基。请验证克利福德代数（12）仍然成立。</p>
+<p>我们特意让狄拉克基下的 \(\gamma^0\) 成为对角矩阵，所以静止系中的投影条件 \((\gamma^0-I)\psi=0\) 一下就能解出。将四分量旋量写成 \(\psi=\binom uv\)。代入（34），得到 \(v(p_r)=0\)，也就是说，对静止的电子，\(v\) 为零。</p>
+<p>因此，我们预计对缓慢运动的电子，\(v(p)\) 会远小于 \(u(p)\)。这就提示我们利用 \(v\ll u\) 来发展一套近似方法。</p>
+<p>在狄拉克基下，狄拉克方程具体写出来是</p>
+\[(\not p-m)\psi=\begin{pmatrix}E-m&-\vec\sigma\cdot\vec p\\\vec\sigma\cdot\vec p&-E-m\end{pmatrix}\begin{pmatrix}u\\v\end{pmatrix}=0\tag{35}\]
+<p>（请与外尔基下的狄拉克方程（21）比较。）这个方程给出</p>
+\[v=\frac{\vec\sigma\cdot\vec p}{E+m}u\simeq\frac{\vec\sigma\cdot\vec p}{2m}u\tag{36}\]
+<p>因为在非相对论极限下，\(E=m+K\) 中的动能 \(K\) 远小于静能 \(m\)。有了 \(v\) 的这个表达式，我们就能计算各种物理量的最低阶相对论修正。<sup>14</sup></p>
+<aside>译注：式（35）、（36）照录原书。按（22）的 \(\gamma^i\) 约定，式（35）的两个非对角块及（36）右边均须反号。若取与（22）相反的 \(\gamma^i\)，则（35）、（36）如上。</aside>
+<p>注意，从外尔基换到狄拉克基时，\(\gamma^0\) 和 \(\gamma_5\) 对调了位置（至多差一个符号）。如前所述，物理问题决定了用哪组基。处理慢速运动的自旋 \(\tfrac12\) 粒子时，我们喜欢让 \(\gamma^0\) 对角化；处理快速运动的自旋 \(\tfrac12\) 粒子时，我们则喜欢让 \(\gamma_5\) 对角化。</p>
+<aside>∗ 关于类氢原子的相对论处理，见 J. J. Sakurai 和 J. Napolitano，《现代量子力学》（Modern Quantum Mechanics），第 506 页。</aside>
+<h2 id="sec17">附录 3　狄拉克拉格朗日量的另一种表述</h2>
+<p>从（1）中的拉格朗日量出发，写下 \(v=i\sigma_2w^*\)。如<a href="vii-3.html">第 VII.3 章</a>所述，这意味着外尔旋量 \(w\) 按 \((\tfrac12,0)\) 变换。取厄米共轭，得到 \(v^\dagger=w^T(-i\sigma_2)\)。于是</p>
+\[\begin{aligned}
+v^\dagger\bar\sigma^\mu\partial_\mu v&=w^T\sigma_2\bar\sigma^\mu\sigma_2\partial_\mu w^*\ “=”\ -(\partial_\mu w^T)\sigma_2\bar\sigma^\mu\sigma_2w^*\\
+&=(-)^2w^\dagger(\sigma_2\bar\sigma^\mu\sigma_2)^T\partial_\mu w=w^\dagger\sigma^\mu\partial_\mu w
+\end{aligned}\tag{37}\]
+<span class="pageanchor" id="p480"></span>
+<p>这里的等号之所以在实际计算中成立，是因为在作用量中要对拉格朗日量作时空积分，因而我们可以作分部积分（略去可能出现的表面项）。第三个等号处多出的负号，是因为如<a href="vii-3.html">第 VII.3 章</a>所说，应把旋量 \(w\) 看作格拉斯曼数。最后，第四个等号来自</p>
+\[(\sigma_2\bar\sigma^\mu\sigma_2)^T=\sigma_2\bar\sigma^{\mu T}\sigma_2=\sigma_2(I,-\sigma_1,\sigma_2,-\sigma_3)\sigma_2=\sigma^\mu\tag{38}\]
+<p>有了两个按 \((\tfrac12,0)\) 变换的外尔旋量，我们自然会写下 \(W_A\)，其中 \(A=1,2\)，令 \(W_1=u\)，\(W_2=w\)。于是洛伦兹不变性所允许的拉格朗日量为</p>
+\[L=iW^\dagger\sigma^\mu\partial_\mu W-\tfrac12(m_{AB}W_A^T i\sigma_2 W_B+\mathrm{h.c.})\tag{39}\]
+<p>其中 h.c. 表示厄米共轭。没有质量项时，拉格朗日量具有作用在指标 \(A\) 上的 \(U(2)\) 对称性。这一对称性可能破缺到 \(U(1)\)，具体取决于 \(m_{AB}\) 的形式。</p>
+<h2 id="sec18">习题</h2>
+<ol>
+<li>在<a href="vii-2.html">第 VII.2 章</a>，你算过电场 \(\vec E\) 和磁场 \(\vec B\) 的六个分量在洛伦兹群下如何变换。实际上，电磁场按 \((1,0)\oplus(0,1)\) 变换。证明这一次又是宇称迫使我们采用可约表示。</li>
+<li>证明我们无须列出 \(k\ge5\) 个 \(\gamma\) 矩阵的乘积。</li>
+<li>找出把外尔基变为狄拉克基的 \(W\)，并验证它是幺正的。</li>
+<li>算出狄拉克双线性型在洛伦兹群下怎样变换。</li>
+<li>证明上题中的双线性型都是厄米的。</li>
+<li>考虑空间反射，即宇称变换 \(x^\mu\to x'^\mu=(x^0,-\vec x)\)。证明 \(\psi'(x')\equiv\gamma^0\psi(x)\) 在空间反射后的世界中满足狄拉克方程。</li>
+<li>在洛伦兹变换下，\(\bar\psi(x)\gamma^5\psi(x)\) 与 \(\bar\psi(x)\psi(x)\) 的变换方式相同。证明在空间反射下，两者的变换方式恰好相反。换句话说，\(\bar\psi(x)\gamma^5\psi(x)\) 按赝标量变换。</li>
+<li>用 \(v\) 和 \(w\) 表示 \(v^\dagger u\)。</li>
+<li>证明当 \(m_{AB}=m\delta_{AB}\) 时，（39）中的拉格朗日量具有 \(SO(2)\simeq U(1)\) 对称性。用 \(\psi_\pm=(W_1+iW_2)/\sqrt2\) 改写这个拉格朗日量。</li>
+</ol>
+<aside>译注：第 5、8、9 题均照录原书。第 5 题中，按正文约定，\(\bar\psi\gamma_5\psi\) 是反厄米的，乘以 \(i\) 才是厄米的。第 8 题的“\(v\) 和 \(w\)”疑应为“\(u\) 和 \(w\)”。第 9 题的定义疑应为 \(\psi_\pm=(W_1\pm iW_2)/\sqrt2\)。</aside>
+<h2 id="sec19">注释</h2>
+<ol>
+<li>鉴于<a href="vii-3.html">第 VII.3 章</a>关于术语的那句提醒，有些作者会说我们需要四个外尔旋量。</li>
+<li>那么很显然，\(u\) 和 \(v\) 表示二分量旋量。别把它们与求解狄拉克方程时出现的四分量旋量 \(u\) 和 \(v\) 混为一谈。</li>
+<li>关于费曼斜线记号有个故事，见 QFT Nut，第 105 页。</li>
+<li>我们对<a href="vii-1.html">第 VII.1 章</a>的记号略作改动，用 \(\sigma\) 表示两组泡利矩阵中的一组，以强调这里涉及自旋。</li>
+<li>正如刚才解释过的，选择不同的 \(P\)，对应于给 \(\gamma\) 矩阵选择不同的基。</li>
+<span class="pageanchor" id="p481"></span>
+<li>另一种做法是要求 \(P\) 为投影算符，这意味着 \((I-\gamma^0)^2=2(I-\gamma^0)\)，因而 \((\gamma^0)^2=I\)。矩阵 \(\gamma^0\) 的平方是单位矩阵，它的本征值只能是 \(\pm1\)。</li>
+<li>据一个不知真假的故事说，狄拉克正盯着炉火出神，脑子里就冒出了这个方程。</li>
+<li>另一个多半也是杜撰的传说是，年轻的费曼向狄拉克自我介绍后，狄拉克沉默了好久，才轻声说道：“我有一个方程，你有吗？”</li>
+<li>这多少有点像一个晕头转向的初学者在考试中，本该写拉普拉斯方程，却写下了 \((\frac{\partial}{\partial x}+\frac{\partial}{\partial y}+\frac{\partial}{\partial z})\phi=0\)。教授可不会觉得好笑。</li>
+<li>我故意把 \(\gamma^5\) 的上标改成下标，写作 \(\gamma_5\)，就是为了表明这无关紧要，给爱默生撑撑腰，顺便气气那些神学家。</li>
+<li>\(SO(4)\) 中相应的 16 个矩阵生成一个 \(SU(4)\) 代数。</li>
+<li>尤其是在弱相互作用理论中，任何一本粒子物理学的书对此都有详述。</li>
+<li>他用的是如今略显陈旧的记号 \(\alpha_i=\gamma^0\gamma^i\) 和 \(\beta=\gamma^0\)。字母 \(\gamma\) 就是这么进入现代形式的狄拉克方程的。</li>
+<li>例如，见 J. J. Sakurai，《不变性原理与基本粒子》（Invariance Principles and Elementary Particles），普林斯顿大学出版社，第 27 页。</li>
+</ol>
+<aside>译注：注 11 照录原文。严格说来，去掉单位矩阵后，余下的 15 个无迹矩阵才对应于 \(SU(4)\) 的生成元。</aside>
+<div class="pager"><a href="vii-3.html">← VII.3</a><a href="./">全书目录</a><a href="vii-5.html">VII.5 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>VII.4 From the Weyl Equation to the Dirac Equation</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>
