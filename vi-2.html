@@ -1,0 +1,330 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>正交、幺正与辛代数的根和权 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="./">全书目录</a>　/　VI.2</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">从 \(SU(2)\) 和 \(SU(3)\) 说起</a><a href="#sec2">秩与两两对易的生成元的最大数目</a><a href="#sec3">回顾 \(SU(3)\)</a><a href="#sec4">正根和单根</a><a href="#sec5">向正交群进军，老朋友正方形登场了</a><a href="#sec6">\(SO(5)\) 与根的一个新特点</a><a href="#sec7">\(SO(6)\)</a><a href="#sec8">\(SO(2l)\) 与 \(SO(2l+1)\) 的比较</a><a href="#sec9">\(SU(N)\) 的根</a><a href="#sec10">从线段到等边三角形，再到四面体，依此类推</a><a href="#sec11">\(Sp(2l)\)</a><a href="#sec12">四大家族的根</a><a href="#sec13">附录　谢瓦莱基</a><a href="#sec14">习题</a><a href="#sec15">注</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>VI.2</b>　 原书 350–363 页</div><h1>正交、幺正与辛代数的根和权</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<span class="pageanchor" id="p350"></span>
+<h2 id="sec1">从 \(SU(2)\) 和 \(SU(3)\) 说起</h2>
+<p>我们对 \(SU(2)\) 和 \(SU(3)\) 代数的研究，已经为求解更一般的李代数铺平了道路。的确，趁我们对 \(SU(3)\) 还记忆犹新，要算出 \(SU(N)\) 的根矢量几乎是举手之劳。早在<a href="vi-1.html">第 VI.1 章</a>，那位穷人就发现 \(SU(N)\) 的根图有一定的规律。本章我们采用更系统的方法，着眼于李代数的一般分类。</p>
+<p>先来快速回顾一下 \(SU(2)\) 和 \(SU(3)\)。</p>
+<p>对 \(SU(2)\)，我们找出对角矩阵 \(\sigma_3\)，基本表示（又称定义表示）的态就用 \(\tfrac12\sigma_3\) 的本征值来标记。</p>
+<p>对 \(SU(3)\)，有两个对角矩阵 \(\lambda_3\) 和 \(\lambda_8\)，所以定义表示的态要用两个数来标记，即 \(\tfrac12\lambda_3\) 和 \(\tfrac12\lambda_8\) 的本征值。这样，表征各态的权就由两个数组成，因而可以看作二维空间里的矢量。</p>
+<p>几乎都不值得再啰唆一遍了，读这一章（乃至几乎任何一章）都别光是被动地看。要跟着我们一步步往下算，必要时还要把相应的图画出来。</p>
+<h2 id="sec2">秩与两两对易的生成元的最大数目</h2>
+<p>矩阵 \(\lambda_3\) 和 \(\lambda_8\) 构成生成元<sup>∗</sup>的一个两两对易的极大子集。其余六个生成元中没有一个能同时与 \(\lambda_3\) 和 \(\lambda_8\) 对易。<a href="v-3.html">第 V.3 章</a>已经提过，两两对易的生成元的最大数目称为代数的秩，物理学里常记作 \(r\)，数学里常记作 \(l\)。为了和<a href="vi-4.html">第 VI.4 章</a>偏重数学的讨论接轨，这里用 \(l\)。</p>
+<aside>∗ 我们物理学家照例把生成元和表示生成元的矩阵混为一谈。</aside>
+<span class="pageanchor" id="p351"></span>
+<p>所以，给定一个李代数，第一步就是找出一组数目最多的两两对易的生成元，把它们同时对角化。物理学家的做法荒唐得很，每碰到一个代数，就给这 \(l\) 个矩阵另造一套记号，再冠以泡利、盖尔曼之类物理学超级大腕的尊姓大名。这里我们宁可用数学家的记号<sup>∗</sup> \(H^i\)（\(i=1,\ldots,l\)）。<sup>†</sup></p>
+<p>于是，不可约表示中的每个态都由 \(l\) 个数来表征，即各个 \(H^i\) 的本征值。这样，权以及连接各权的根矢量都可以看作 \(l\) 维空间里的矢量。</p>
+<p>要确定一个代数的根矢量，办法当然不止一种。我喜欢的办法，也是本章采用的办法，是在给定各个 \(H^i\) 之后，先写出某个“容易”的表示（譬如定义表示）的权，再找出连接各权的矢量（也就是把这个表示中的一个态变成另一个态的矢量）。（例如，对 \(SU(3)\)，以各权为顶点的等边三角形的三条边确定了六个根矢量，\(6=3\cdot2\)，因为根矢量的负矢量也是根矢量。）</p>
+<h2 id="sec3">回顾 \(SU(3)\)</h2>
+<p>来回顾一下这套方法怎样用在 \(SU(3)\) 上。我们有<sup>‡</sup></p>
+\[\begin{aligned}H^1&=\operatorname{diag}(1,-1,0)/\sqrt2\\H^2&=\operatorname{diag}(1,1,-2)/\sqrt6\end{aligned}\tag{1}\]
+<p>（照例，\(\operatorname{diag}(1,-1,0)\) 表示一个 \(3\times3\) 的对角矩阵，对角元为 \(1,-1,0\)。）选取归一化条件<sup>§</sup> \(\operatorname{tr}H^iH^j=\delta^{ij}\)，于是 \(H^1\) 和 \(H^2\) 分别对应于 \(\lambda_3/\sqrt2\) 和 \(\lambda_8/\sqrt2\)。</p>
+<p>基本表示或称定义表示中三个不同态的权位于二维空间，因而都是有两个分量的矢量。只消竖着看式（1），就能直接读出这三个矢量。换句话说，<sup>‖</sup></p>
+\[\begin{aligned}w^1&=\left(1,\frac1{\sqrt3}\right)/\sqrt2\\w^2&=\left(-1,\frac1{\sqrt3}\right)/\sqrt2\\w^3&=\left(0,-\frac2{\sqrt3}\right)/\sqrt2\end{aligned}\tag{2}\]
+<aside>∗ 这也与第 VI.4、VI.5 章将用的记号一致。</aside>
+<aside>† 术语老兄告诉我们，各个 \(H^i\) 组成的代数叫作嘉当子代数。</aside>
+<aside>‡ 关于归一化这件烦人却又无足轻重的小事，既然各个 \(H^i\) 对易，怎样归一化大致可以随意。眼下讨论起来怎么方便就怎么选，所以各章的归一化可能不同。但愿在座的没有教条主义者。</aside>
+<aside>§ 本章稍后会列一张幺正群、正交群和辛群的根表。采用这种归一化，表中所列 \(SU(N)\) 的根就不会带着 \(\sqrt2\) 这个因子。</aside>
+<aside>‖ 按理说，\(w\) 应该竖着写，不过为了排版方便（恕我冒犯出版商），我们把它横着写。</aside>
+<span class="pageanchor" id="p352"></span>
+<p>这与我们在<a href="v-2.html">第 V.2 章</a>得到的结果一致。正如那里所解释的，\(w^1,w^2,w^3\) 分别对应上夸克、下夸克和奇夸克。于是六个根就是</p>
+\[\begin{aligned}\alpha^1&=w^1-w^2=\sqrt2(1,0)\\\alpha^2&=w^2-w^3=(-1,\sqrt3)/\sqrt2\\\alpha^3&=w^1-w^3=(1,\sqrt3)/\sqrt2\end{aligned}\tag{3}\]
+<p>（分别对应于 \(\sqrt2 I_+,\sqrt2 U_+,\sqrt2 V_+\)），以及它们的负矢量（即 \(\alpha^4=w^2-w^1\)，等等）。不用我说，权和根的编号都是任意的。注意，权矢量和根矢量上面都没有加箭头。大家心里要明白，它们都是二分量矢量。</p>
+<p>再来核对一下，权矢量的长度平方为 \((w^1)^2=(w^2)^2=(w^3)^2=\tfrac23\)。换句话说，三个权矢量 \(w^1,w^2,w^3\) 的端点到原点等距，这就印证了我们已知的事实，基本表示 \(\mathbf3\) 中的三个态组成一个等边三角形。</p>
+<h2 id="sec4">正根和单根</h2>
+<p>回想<a href="v-2.html">第 V.2 章</a>讲过的正根、负根和单根的概念。把各个 \(H^i\) 按某种任意选定的次序排好。按这个次序读取根矢量的各个分量。</p>
+<p>对于正根矢量，读到的第一个非零分量是正的。这里我们让 \(H^2\) 优先于 \(H^1\)，于是就把 \(m< n\) 时的根<sup>∗</sup> \(w^m-w^n\) 定义为正根。又是物理学家和数学家各有各的约定！这里的选择与第 VI.3、VI.4 章即将展开的偏重数学的讨论一致，可惜和<a href="v-2.html">第 V.2 章</a>采用的物理学家的约定不同。（再说一遍，愿主惩罚那些教条主义者！）粗略地说，这里把大致朝北的根叫作正根，那里则把大致朝东的根叫作正根。</p>
+<p>接着，回想一下，单根就是不能写成两个正根各乘正系数后相加的正根。于是这里的两个单根就是 \(w^1-w^2\) 和 \(w^2-w^3\)，即 \(\sqrt2 I_+\) 和 \(\sqrt2 U_+\)。（显然，由于 \(w^1-w^3=(w^1-w^2)+(w^2-w^3)\)，它就不是单根。）</p>
+<p>正根和单根的概念一点儿也不深奥。挑个你喜欢的方向。大致指向那个方向的根就叫正根，其中处在“两翼最外侧”的就是单根。</p>
+<h2 id="sec5">向正交群进军，老朋友正方形登场了</h2>
+<p>到这一步，我们可以顺势算出 \(SU(N)\) 的根了，不过从教学上说，先算 \(SO(N)\) 的根更容易讲清楚，或许也更合心意，
+<span class="pageanchor" id="p353"></span>
+因为这样就能换换口味。你不妨先挑战一下自己，算出来再往下读。你很快就会发现，\(N\) 为奇数和偶数的情形得分开处理。</p>
+<aside>∗ 还要注意，\(H^i\) 的指标 \(i\) 和 \(w^m\) 的指标 \(m\) 取值范围不同。</aside>
+<figure><a href="assets/c44-4-120-330.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c44-4-120-330.png" alt="原书第 353 页图表或公式" width="740" style="aspect-ratio:612.0/166.32"></a></figure>
+<p>图 1</p>
+<p>既然 \(SO(3)\simeq SU(2)\) 对你来说已经差不多是小菜一碟了，我们就从下一个稍微有点意思的情形 \(SO(4)\) 开始。在 \(6=4\cdot3/2\) 个生成元<sup>∗</sup>中，\(J_{12}\) 和 \(J_{34}\) 构成一个两两对易的极大子集。它俩各自在不同空间里忙自己的事（一个在 1-2 平面，另一个在 3-4 平面）。把它们同时对角化，分别称为 \(H^1\) 和 \(H^2\)，</p>
+\[\begin{aligned}H^1&=\operatorname{diag}(1,-1,0,0)\\H^2&=\operatorname{diag}(0,0,1,-1)\end{aligned}\tag{4}\]
+<p>这意味着我们用的不是<sup>†</sup>物理学家偏爱的笛卡儿基（即 \(x^1,x^2,x^3,x^4\)），而是圆基或称极坐标基 \((x^1\pm ix^2,x^3\pm ix^4)\)。</p>
+<p>拿它和式（1）比较一下异同。显然，对正交群，我们用 \(\operatorname{tr}H^iH^j=2\delta^{ij}\) 归一化。还要注意，这里没有 \(\sqrt3\) 之类烦人的因子。</p>
+<p>\(SO(4)\) 的秩为 \(l=2\)，所以权和根都在二维空间里。按照前面概述的方法，我们又可以竖着看式（4），立即读出定义表示的四个权，</p>
+\[\begin{aligned}w^1&=(1,0)\\w^2&=(-1,0)\\w^3&=(0,1)\\w^4&=(0,-1)\end{aligned}\tag{5}\]
+<p>\(w^m\)（\(m=1,\ldots,4\)）确定的四个点组成一个正方形（相对于 \(H^1,H^2\) 确定的坐标轴倾斜了 \(45^\circ\)）。见过等边三角形之后，又见到另一位老朋友正方形出场，真叫人高兴。见图 1a。</p>
+<aside>∗ 这里用的是<a href="i-3.html">第 I.3 章</a>的记号。</aside>
+<aside>† 在笛卡儿基下，\(H^1\) 和 \(H^2\) 可就不是对角矩阵了。</aside>
+<span class="pageanchor" id="p354"></span>
+<p>根矢量连接各权，因而有</p>
+\[\begin{aligned}\alpha^1&\equiv w^1-w^4=(1,1)\\\alpha^2&\equiv w^1-w^3=(1,-1)\\\alpha^3&\equiv w^4-w^1=(-1,-1)\\\alpha^4&\equiv w^3-w^1=(-1,1)\end{aligned}\tag{6}\]
+<p>见图 1b。（注意，没有一个根能把权 \(w^1\) 变成 \(w^2\)，因为旋转不能把 \(x^1\pm ix^2\) 这两个量互相变换。对 \(x^3\pm ix^4\) 也一样。）这些根也组成一个正方形，不过这回各边都和坐标轴平行。</p>
+<p>权和根之间这 \(45^\circ\) 的“错位”，正是<a href="iv-7.html">第 IV.7 章</a>讨论过的局部同构 \(SO(4)\simeq SU(2)\otimes SU(2)\) 的由来。回想一下，我们曾经定义了生成元 \((J_i\pm K_i)\)（用的是那里的记号），发现这两组生成元彼此解耦。有意思的是，这里我们连一个对易子都没算<sup>∗</sup>，就得到了同样的结果！（之所以说 \(SO(4)\) 的代数分裂成两块，是因为 \(\alpha^1+\alpha^2=(2,0)\) 不是根，因而相应的对易子为零，这在<a href="v-2.html">第 V.2 章</a>已经解释过。）当然，我们完全可以选 \(H^1\pm H^2\) 作为我们的一对 \(H\)，这样权图和根图就都转过了 \(45^\circ\)。</p>
+<p>这个例子再一次清楚地表明，没必要把所有的根都写下来，一半的根就是另一半的负矢量。我们选 \(\alpha^1,\alpha^2\) 作正根。把笛卡儿基矢量记为 \(e^1=(1,0)\) 和 \(e^2=(0,1)\)。那么四个根矢量可以写成</p>
+\[\pm e^1\pm e^2\quad\text{（正负号各自独立）}\tag{7}\]
+<p>两个正根矢量可以写成</p>
+\[e^1\pm e^2\tag{8}\]
+<p>两个都是单根。</p>
+<p>现在我们差不多可以直接跳到 \(SO(2l)\) 了，不过先对付一下 \(SO(5)\) 颇有启发。</p>
+<h2 id="sec6">\(SO(5)\) 与根的一个新特点</h2>
+<p>还是请你先试着算出 \(SO(5)\) 的权和根，再往下读。</p>
+<p>首先，两两对易的生成元的极大子集，对角化后现在为</p>
+\[\begin{aligned}H^1&=\operatorname{diag}(1,-1,0,0,0)\\H^2&=\operatorname{diag}(0,0,1,-1,0)\end{aligned}\tag{9}\]
+<p>我们依然只有两个 \(H^i\)，不过现在都是 \(5\times5\) 矩阵。\(SO(5)\) 没有别的生成元能同时与 \(H^1,H^2\) 对易。尽管 \(SO(5)\) 的代数显然
+<span class="pageanchor" id="p355"></span>
+包含 \(SO(4)\) 的代数作为子代数，二者的秩却相同，都是 \(l=2\)。\(SO(5)\) 的权和根依旧在二维空间里。两个人可以同级，哪怕一个块头比另一个大。</p>
+<aside>∗ 我们用到的已知条件只有式（4）。</aside>
+<figure><a href="assets/c44-6-120-330.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c44-6-120-330.png" alt="原书第 355 页图表或公式" width="740" style="aspect-ratio:612.0/166.32"></a></figure>
+<p>图 2</p>
+<p>再竖着看式（9），就能读出定义表示 \(\mathbf5\) 的权。除了式（5）所列各权，还多出一个权 \(w^5=(0,0)\)（来自 \((H^1)_{55}\) 和 \((H^2)_{55}\)）。现在的权图是个中心带一点的正方形。见图 2a。</p>
+<p>第三，由于 \(w^5\) 的出现，除了式（6）所列各根，又多出四个根矢量，把权 \(w^1,w^2,w^3,w^4\) 与 \(w^5\) 连接起来，它们是</p>
+\[\begin{aligned}\alpha^5&\equiv w^1-w^5=(1,0)\\\alpha^6&\equiv w^3-w^5=(0,1)\\\alpha^7&\equiv w^2-w^5=(-1,0)\\\alpha^8&\equiv w^4-w^5=(0,-1)\end{aligned}\tag{10}\]
+<p>见图 2b。根组成一个正方形，不过这回还包括了各边的中点。</p>
+<p>前面说过，把哪一半根称为正根，我们有一定的选择自由。对 \(SO(4)\)，我们选了 \(\alpha^1,\alpha^2\)。现在对 \(SO(5)\)，除了这两个根，我们还把 \(\alpha^5,\alpha^6\) 也算进去。代数 \(SO(4)\) 有两个正根，\(SO(5)\) 有四个正根。</p>
+<p>这下出现了一个从前没遇到过的新特点！八个根中，\(\alpha^1,\alpha^2,\alpha^3,\alpha^4\) 这四个长度为 \(\sqrt2\)，另外四个 \(\alpha^5,\alpha^6,\alpha^7,\alpha^8\) 较短，长度为 1。前者称为长根，后者称为短根。<sup>∗</sup></p>
+<p>值得强调的是，某个具体的根有多长，取决于我们怎样把各个 \(H^i\) 归一化，所以没有多大意义。可是给定两个根，它们的长度之比却是代数的内在性质。</p>
+<p>沿用前面的记号，\(SO(5)\) 的八个根矢量为</p>
+\[\pm e^1\pm e^2\ \text{（正负号各自独立）},\quad\pm e^1,\quad\pm e^2\tag{11}\]
+<aside>∗ 这样的术语我喜欢，既形象又切中要害。</aside>
+<span class="pageanchor" id="p356"></span>
+<p>请和式（7）比较。四个正根矢量为（这里采用一种特定而自然的选法）</p>
+\[e^1\pm e^2,\quad e^1,\quad e^2\tag{12}\]
+<p>在往下读之前，看看你能不能找到单根。它们是</p>
+\[e^1-e^2,\quad e^2\tag{13}\]
+<p>另外两个正根 \(e^1=(e^1-e^2)+e^2\) 和 \(e^1+e^2=(e^1-e^2)+2e^2\) 都不是单根，因为它们都能写成 \(e^1-e^2\) 和 \(e^2\) 的正系数线性组合。</p>
+<h2 id="sec7">\(SO(6)\)</h2>
+<p>同样，从教学上说，先算算 \(SO(6)\) 再跳到 \(SO(2l)\) 和 \(SO(2l+1)\) 有好处，因为这里又会冒出一个新特点。两两对易的生成元的极大子集由以下矩阵组成，</p>
+\[\begin{aligned}H^1&=\operatorname{diag}(1,-1,0,0,0,0)\\H^2&=\operatorname{diag}(0,0,1,-1,0,0)\\H^3&=\operatorname{diag}(0,0,0,0,1,-1)\end{aligned}\tag{14}\]
+<p>再一次，竖着看式（14）就能读出定义表示的权，</p>
+\[\begin{aligned}w^1&=(1,0,0)\\w^2&=(-1,0,0)\\w^3&=(0,1,0)\\w^4&=(0,-1,0)\\w^5&=(0,0,1)\\w^6&=(0,0,-1)\end{aligned}\tag{15}\]
+<p>这些权在三维空间里。</p>
+<p>于是根为</p>
+\[\pm e^1\pm e^2,\quad\pm e^2\pm e^3,\quad\pm e^1\pm e^3\quad\text{（正负号各自独立）}\tag{16}\]
+<p>一共有 \(4\cdot3=12\) 个，加上三个 \(H\)，恰如所料，共有 \(15=6\cdot5/2\) 个生成元。我们选以下各根作正根，</p>
+\[e^1\pm e^2,\quad e^2\pm e^3,\quad e^1\pm e^3\tag{17}\]
+<p>单根为</p>
+\[e^1-e^2,\quad e^2-e^3,\quad e^2+e^3\tag{18}\]
+<p>要看出这些是单根，请证明这里没列出的那些都不是单根。</p>
+<p>新特点就在正负号的奇特搭配上，\(e^2\pm e^3\) 两个都是单根。</p>
+<span class="pageanchor" id="p357"></span>
+<h2 id="sec8">\(SO(2l)\) 与 \(SO(2l+1)\) 的比较</h2>
+<p>到现在，你应该看出一般情形下该怎么办了。对 \(SO(2l)\)（\(l\ge2\)），矩阵</p>
+\[\begin{aligned}H^1&=\operatorname{diag}(1,-1,0,0,\ldots,0,0)\\H^2&=\operatorname{diag}(0,0,1,-1,0,0,\ldots,0,0)\\&\ \vdots\\H^l&=\operatorname{diag}(0,0,\ldots,0,0,1,-1)\end{aligned}\tag{19}\]
+<p>构成两两对易的生成元的极大子集，由此读出定义表示的 \(2l\) 个权，</p>
+\[\begin{aligned}w^1&=(1,0,\ldots,0)\\w^2&=(-1,0,\ldots,0)\\w^3&=(0,1,0,\ldots,0)\\&\ \vdots\\w^{2l-1}&=(0,\ldots,0,1)\\w^{2l}&=(0,\ldots,0,-1)\end{aligned}\tag{20}\]
+<p>权 \(w^m\) 在 \(l\) 维空间里。</p>
+<p>用 \(l\) 个单位矢量 \(e^i\)（\(i=1,\ldots,l\)），可以把这 \(2l\) 个权更简洁地写成 \(\pm e^i\)。于是和式（7）一样，根为</p>
+\[\pm e^i\pm e^j\quad\text{（正负号各自独立）}\quad(i< j)\tag{21}\]
+<p>赶快核对一下，共有 \(4l(l-1)/2\) 个根，加上 \(l\) 个 \(H^i\)，得到 \(2l(l-1)+l=2l(2l-1)/2\)，正如所料。</p>
+<p>选 \(e^i\pm e^j\) 作正根。于是单根为（回想 \(SO(6)\) 的例子）</p>
+\[e^{i-1}-e^i,\quad e^{l-1}+e^l\tag{22}\]
+<p>（要知道 \(e^0\) 并不存在，所以实际上 \(i=2,\ldots,l\)）。</p>
+<p>对 \(SO(2l+1)\)，各个 \(H^i\) 现在是 \((2l+1)\times(2l+1)\) 矩阵，只消给式（19）中各矩阵的对角线上再添一个 0 就行。一切都和从 \(SO(4)\) 过渡到 \(SO(5)\) 时讨论的一样。除了式（20）中的权，还多了一个权 \(w^{2l+1}=(0,0,\ldots,0)\)，因而又多出一些根 \(\pm e^i\)，把这个额外的权变成式（20）中的各权。</p>
+<p>于是 \(SO(2l+1)\) 的根为</p>
+\[\pm e^i\pm e^j\ \text{（正负号各自独立）}\ (i< j),\quad\pm e^i\tag{23}\]
+<p>多出的 \(2l\) 个根使根的总数增至 \(l(2l-1)+2l=2l^2+l=(2l+1)(2l)/2\)，正如所料。</p>
+<aside>译注：原文这里算的是生成元总数，其中包括 \(l\) 个 \(H^i\)。根的总数为 \(2l(l-1)+2l=2l^2\)。</aside>
+<span class="pageanchor" id="p358"></span>
+<p>我们选 \(e^i\pm e^j\) 和 \(e^i\) 作正根。于是单根为（回想 \(SO(6)\) 的例子）</p>
+\[e^{i-1}-e^i,\quad e^l\tag{24}\]
+<p>（同样，实际上 \(i=2,\ldots,l\)）。</p>
+<p>为方便读者，本章末尾附有一张表。</p>
+<h2 id="sec9">\(SU(N)\) 的根</h2>
+<p>现在回到 \(SU(N)\)。我们只需要把式（1）推广一下，虽说繁琐，却很直截了当。还是考虑定义表示 \(\mathbf N\)。显然，有 \(l=N-1\) 个两两对易因而可以同时对角化的 \(N\times N\) 无迹矩阵（\(N=2\) 时是 \(\sigma_3\)，\(N=3\) 时是 \(\lambda_3,\lambda_8\)）。它们是</p>
+\[\begin{aligned}
+H^1&=\operatorname{diag}(1,-1,0,\ldots,0)/\sqrt2\\
+H^2&=\operatorname{diag}(1,1,-2,0,\ldots,0)/\sqrt6\\
+&\ \vdots\\
+H^i&=\operatorname{diag}(\underbrace{1,1,1,1,\ldots,1}_{i},-i,0,\ldots,0)/\sqrt{i(i+1)}\\
+&\ \vdots\\
+H^{l-1}&=\operatorname{diag}(1,1,1,1,\ldots,1,1,1,-(l-1),0)/\sqrt{(l-1)l}\\
+H^l&=\operatorname{diag}(1,1,1,1,\ldots,1,-l)/\sqrt{l(l+1)}
+\end{aligned}\tag{25}\]
+<p>把 \(H^i\) 的对角元看作一个矢量，这个矢量就有 \(N=l+1\) 个分量。这样的矢量共有 \(l\) 个。具体地说，撇开总的归一化因子 \(1/\sqrt{i(i+1)}\)，矢量 \(H^i\) 开头是接连 \(i\) 个 1，跟着一个 \((-i)\)，后面再跟着 \((l+1-i-1)=(l-i)\) 个 0。和前面 \(SU(3)\) 的情形一样，我们用 \(\operatorname{tr}H^iH^j=\delta^{ij}\) 归一化，\(\operatorname{tr}(H^i)^2=(i+i^2)/(i(i+1))=1\)。</p>
+<p>基本表示或称定义表示中 \(N=l+1\) 个不同态的权位于 \(l\) 维空间，因而都是有 \(l\) 个分量的矢量。还是只消竖着看式（25）就能直接读出来，</p>
+\[\begin{aligned}
+w^1&=\sqrt2\left(\tfrac12,\tfrac1{2\sqrt3},\ldots,\tfrac1{\sqrt{2m(m+1)}},\ldots,\tfrac1{\sqrt{2l(l+1)}}\right)\\
+w^2&=\sqrt2\left(-\tfrac12,\tfrac1{2\sqrt3},\ldots,\tfrac1{\sqrt{2m(m+1)}},\ldots,\tfrac1{\sqrt{2l(l+1)}}\right)\\
+w^3&=\sqrt2\left(0,-\tfrac1{\sqrt3},\ldots,\tfrac1{\sqrt{2m(m+1)}},\ldots,\tfrac1{\sqrt{2l(l+1)}}\right)\\
+&\ \vdots\\
+w^{m+1}&=\sqrt2\left(0,0,\ldots,0,\tfrac{-m}{\sqrt{2m(m+1)}},\tfrac1{\sqrt{2(m+1)(m+2)}},\ldots,\tfrac1{\sqrt{2l(l+1)}}\right)\\
+&\ \vdots\\
+w^{l+1}&=\sqrt2\left(0,0,0,0,0,\ldots,0,0,\tfrac{-l}{\sqrt{2l(l+1)}}\right)
+\end{aligned}\tag{26}\]
+<p>\(w^j\) 的第 \(i\) 个分量就是 \((H^i)_{jj}\)。</p>
+<span class="pageanchor" id="p359"></span>
+<p>看起来也许挺复杂，其实我们不过是照抄式（25），连脑筋都不必真动一下。要是有哪怕一点儿糊涂，就退回到 \(N=2\) 和 3 的情形好了。</p>
+<p>根矢量把我们从一个态带到另一个态，所以它们就是权与权之差，即 \(w^m-w^n\)，\(m,n=1,\ldots,N=l+1\)。因此共有 \(N(N-1)\) 个根。加上 \(l=N-1\) 个 \(H^i\)，总共有 \(N(N-1)+(N-1)=(N+1)(N-1)=N^2-1\) 个生成元，的确如此。</p>
+<p>由于 \(SU(N)\) 的 \(N(N-1)/2\) 个正根在 \((N-1)\) 维空间中，它们可以写成 \(N-1\) 个单根的线性组合。在眼下的讨论中，没必要列出这 \(N(N-1)/2\) 个正根，即 \(m< n\) 时的 \(w^m-w^n\)。只需列出 \(N-1\) 个单根 \(w^m-w^{m+1}\)（\(m=1,2,\ldots,N-1\)）就够了。</p>
+<h2 id="sec10">从线段到等边三角形，再到四面体，依此类推</h2>
+<p>从教学上说，我想与其去理式（26）那一团乱麻，你只要把 \(SU(4)\) 的情形算一遍，就能完全明白一般情形了。那就动手吧！</p>
+<p>现在有 \(3=4-1\) 个两两对易的矩阵，</p>
+\[\begin{aligned}H^1&=\operatorname{diag}(1,-1,0,0)/\sqrt2\\H^2&=\operatorname{diag}(1,1,-2,0)/\sqrt6\\H^3&=\operatorname{diag}(1,1,1,-3)/(2\sqrt3)\end{aligned}\tag{27}\]
+<p>还是竖着看式（27），写下</p>
+\[\begin{aligned}
+w^1&=\frac1{\sqrt2}\left(1,\frac1{\sqrt3},\frac1{\sqrt6}\right)\\
+w^2&=\frac1{\sqrt2}\left(-1,\frac1{\sqrt3},\frac1{\sqrt6}\right)\\
+w^3&=\frac1{\sqrt2}\left(0,-\frac2{\sqrt3},\frac1{\sqrt6}\right)\\
+w^4&=\frac1{\sqrt2}\left(0,0,-\sqrt{\frac32}\right)
+\end{aligned}\tag{28}\]
+<p>注意，\(w^1,w^2,w^3\) 的头两个分量和式（2）中的一模一样。换句话说，三个权矢量 \(w^1,w^2,w^3\) 组成一个等边三角形。正是第四个权矢量把我们带进了三维空间，秩为 3 的代数 \(SU(4)\) 就住在这里。</p>
+<p>你肯定有胆量猜一猜，这四个权矢量的端点恰好是一个四面体的顶点。果然，\((w^1)^2=(w^2)^2=(w^3)^2=(w^4)^2=\tfrac34\)。四个权矢量的端点到原点等距，你的直觉管用了。</p>
+<p>我们看到，从 \(SU(2)\) 一路到 \(SU(4)\) 再往上走，依次描绘出线段、等边三角形、四面体，等等。根也有
+<span class="pageanchor" id="p360"></span>
+很迷人的几何解释。例如，对 \(SU(3)\)，根对应等边三角形的三条边；对 \(SU(4)\)，根对应四面体的六条棱。</p>
+<figure><a href="assets/c44-11-120-257.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c44-11-120-257.png" alt="原书第 360 页图表或公式" width="740" style="aspect-ratio:612.0/108.504"></a></figure>
+<p>图 3　四面体的四个顶点组成 \(SU(4)\) 定义表示的权图。六条棱对应 \(12=6\cdot2\) 个根。四面体所处的空间是三维的，反映出秩为 3。因此生成元的数目为 \(12+3=4^2-1=15\)。</p>
+<p>对 \(SU(4)\)，\(l=3\)，三个单根（先写下来再往下读！）是</p>
+\[\begin{aligned}
+\alpha^1&\equiv w^1-w^2=\sqrt2(1,0,0)\\
+\alpha^2&\equiv w^2-w^3=(-1,\sqrt3,0)/\sqrt2\\
+\alpha^3&\equiv w^3-w^4=(0,-\sqrt2,2)/\sqrt3
+\end{aligned}\tag{29}\]
+<p>请验证 \((\alpha^1)^2=(\alpha^2)^2=(\alpha^3)^2=2\)，\(\alpha^1\cdot\alpha^2=-1\)，\(\alpha^2\cdot\alpha^3=-1\)。果真是一个四面体。</p>
+<p>和 \(\alpha^1\cdot\alpha^2\)、\(\alpha^2\cdot\alpha^3\) 不同，\(\alpha^1\cdot\alpha^3\) 为零，所以 \(\alpha^1\) 和 \(\alpha^3\) 这两个根正交。</p>
+<p>你的几何直觉怎么样？能在脑子里把这个结果想象出来吗？对，一点不错，把四面体的顶点标为 \(w^1,w^2,w^3,w^4\)，那么 \(\alpha^1\) 和 \(\alpha^3\) 描述的就是没有公共顶点的两条棱。见图 3。</p>
+<p>把这个讨论推广一下，我们发现 \(SU(l+1)\) 的单根满足</p>
+\[(\alpha^i)^2=2,\ i=1,\ldots,l\quad\text{和}\quad\alpha^i\cdot\alpha^{i+1}=-1,\ i=1,\ldots,l-1\tag{30}\]
+<p>再升高一维，\(SU(l+1)\) 的单根就能写得更漂亮。用 \(e^i\)（\(i=1,\ldots,l+1\)）表示 \((l+1)\) 维空间中的单位矢量。那么 \((e^i-e^{i+1})^2=1+1=2\)，而对于不同的 \(i,j\)，当 \(j=i\pm1\) 时，\((e^i-e^{i+1})\cdot(e^j-e^{j+1})=-1\)，其余情形为 0。于是 \(SU(l+1)\) 的 \(l\) 个单根就是</p>
+\[\alpha^i=e^i-e^{i+1},\quad i=1,\ldots,l\tag{31}\]
+<p>注意，单根都在垂直于矢量 \(\sum_j e^j\) 的 \(l\) 维超平面上。</p>
+<span class="pageanchor" id="p361"></span>
+<h2 id="sec11">\(Sp(2l)\)</h2>
+<p>到这一步，我们可以轻轻松松地过一遍 \(Sp(2l)\) 的代数了。<a href="iv-7.html">第 IV.7 章</a>讨论过，生成它的是下面这组厄米无迹矩阵，</p>
+\[iA\otimes I,\quad S_1\otimes\sigma_1,\quad S_2\otimes\sigma_2,\quad S_3\otimes\sigma_3\tag{32}\]
+<p>回想一下，\(I\) 表示 \(2\times2\) 单位矩阵，\(A\) 是任意一个 \(l\times l\) 实反对称矩阵，\(S_1,S_2,S_3\) 是任意三个 \(l\times l\) 实对称矩阵。各个 \(H^i\) 简直是有人拿盘子给我们端上来的，连对角化都做好了！具体地说，对 \(i=1,2,\ldots,l\)，有</p>
+\[H^i=u^i\otimes\sigma_3=\left(\begin{array}{c|c}u^i&0\\\hline 0&-u^i\end{array}\right)\tag{33}\]
+<p>这里 \(u^i\) 表示一个 \(l\times l\) 对角矩阵，只有第 \(i\) 行第 \(i\) 列的元素为 1，其余全为零。请验证这些的确是我们要找的 \(H\)。</p>
+<p>例如，对 \(Sp(4)\)，</p>
+\[\begin{aligned}H^1&=\operatorname{diag}(1,0,-1,0)\\H^2&=\operatorname{diag}(0,1,0,-1)\end{aligned}\tag{34}\]
+<p>所以</p>
+\[\begin{aligned}w^1&=(1,0)\\w^2&=(0,1)\\w^3&=(-1,0)\\w^4&=(0,-1)\end{aligned}\tag{35}\]
+<p>\(w^m\)（\(m=1,\ldots,4\)）确定的四个点组成一个正方形，和 \(SO(4)\) 中出现的一模一样。的确，用单位基矢量表示各权，就有 \(w^1=-w^3=e^1\) 和 \(w^2=-w^4=e^2\)。</p>
+<p>八个根矢量把四个权中的每一个都与其余各权连接起来（注意 \(SO(4)\) 和更大的群 \(Sp(4)\) 之间的关键区别，前者有 \(4\cdot3/2=6\) 个生成元，后者有 \(1+3+3+3=10\) 个生成元）。根是 \(\pm e^i\pm e^j\) 和 \(\pm2e^i\)。</p>
+<p>照例，只须写下四个正根，我们选</p>
+\[\begin{aligned}\alpha^1&\equiv w^1-w^3=(2,0)=2e^1\\\alpha^2&\equiv w^1-w^4=(1,1)=e^1+e^2\\\alpha^3&\equiv w^2-w^4=(0,2)=2e^2\\\alpha^4&\equiv w^1-w^2=(1,-1)=e^1-e^2\end{aligned}\tag{36}\]
+<p>见图 4。</p>
+<p>可这除了转过 \(45^\circ\) 之外，和 \(SO(5)\) 的根图一模一样！见图 2。<a href="iv-7.html">第 IV.7 章</a>里我们就猜想有个局部同构 \(Sp(4)\simeq SO(5)\)，现在已经证明了。</p>
+<span class="pageanchor" id="p362"></span>
+<figure><a href="assets/c44-13-119-301.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c44-13-119-301.png" alt="原书第 362 页图表或公式" width="740" style="aspect-ratio:612.0/144.144"></a></figure>
+<p>图 4</p>
+<p>糊涂兄说：“这怎么可能？群 \(Sp(4)\) 的定义表示是四维的，群 \(SO(5)\) 的定义表示可是五维的呀！”</p>
+<p>没关系，糊涂兄。想想看，群 \(SU(2)\) 的定义表示是二维的，群 \(SO(3)\) 的定义表示是三维的，两个代数照样同构。两个根图只差一个旋转。谁也没规定两个代数的权图非得一样。</p>
+<p>对 \(Sp(2l)\)，根是 \(\pm e^i\pm e^j\) 和 \(\pm2e^i\)，其中 \(i,j=1,\ldots,l\)。正根为</p>
+\[e^i\pm e^j,\quad i< j,\quad\text{以及}\quad 2e^i\tag{37}\]
+<p>单根为（请验证！）</p>
+\[e^{i-1}-e^i,\quad i=2,\ldots,l,\quad\text{以及}\quad 2e^l\tag{38}\]
+<p>来数一数。有 \(l-1+1=l\) 个单根，\(2l(l-1)/2+l=l^2\) 个正根，总共 \(2l^2\) 个根。再加上 \(l\) 个 \(H\)，合计有 \(2l^2+l=l(2l+1)\) 个生成元，和<a href="iv-7.html">第 IV.7 章</a>的结果完全吻合。</p>
+<h2 id="sec12">四大家族的根</h2>
+<p>下表汇总了我们研究过的四大家族。</p>
+<table>
+<tr><th></th><th>生成元数目</th><th>根</th><th>单根</th></tr>
+<tr><td>\(SU(l)\)</td><td>\(l^2-1\)</td><td>\(e^i-e^j\)</td><td>\(e^i-e^{i+1}\)</td></tr>
+<tr><td>\(SO(2l+1)\)</td><td>\(l(2l+1)\)</td><td>\(\pm e^i\pm e^j,\ \pm e^i\)</td><td>\(e^{i-1}-e^i,\ e^l\)</td></tr>
+<tr><td>\(Sp(2l)\)</td><td>\(l(2l+1)\)</td><td>\(\pm e^i\pm e^j,\ \pm2e^i\)</td><td>\(e^{i-1}-e^i,\ 2e^l\)</td></tr>
+<tr><td>\(SO(2l)\)</td><td>\(l(2l-1)\)</td><td>\(\pm e^i\pm e^j\)</td><td>\(e^{i-1}-e^i,\ e^{l-1}+e^l\)</td></tr>
+</table>
+<span class="pageanchor" id="p363"></span>
+<p>指标 \(i,j\) 从 1 取到 \(l\)，各个 \(e\) 表示 \(l\) 维单位矢量。注意，要使这句话对表中各项都成立，表里就得填入秩为 \(l-1\) 的代数 \(A_{l-1}=SU(l)\)，而不能填 \(SU(l+1)\)。（记忆窍门：\(SU(2)\) 的秩是 1。）</p>
+<h2 id="sec13">附录　谢瓦莱基</h2>
+<p>你一定已经注意到了，与正交代数和辛代数不同，幺正代数的 \(H^i\)、根矢量和权里塞满了 \(\sqrt3\) 之类讨厌的因子（见式（25））。部分原因是出于历史上的考虑（电荷、超荷、同位旋等等），物理学家在处理 \(SU(3)\) 时希望让 \(T_3\) 和 \(T_8\) 保持正交。我们有办法把式（25）里那些讨厌的平方根去掉，不过得付出代价。\(\operatorname{tr}H^iH^j\) 不再与 \(\delta^{ij}\) 成正比了，可数学家哪会在乎这个呢？</p>
+<p>事实上，数学家偏爱所谓的谢瓦莱基。<sup>1</sup>讲解这组基，最好拿 \(SU(3)\) 举例。我们把盖尔曼矩阵 \(\lambda_3,\lambda_8\) 换成</p>
+\[h^1=\begin{pmatrix}1&0&0\\0&-1&0\\0&0&0\end{pmatrix}\quad\text{和}\quad h^2=\begin{pmatrix}0&0&0\\0&1&0\\0&0&-1\end{pmatrix}\tag{39}\]
+<p>定义升矩阵<sup>∗</sup></p>
+\[e^1=\begin{pmatrix}0&1&0\\0&0&0\\0&0&0\end{pmatrix}\quad\text{和}\quad e^2=\begin{pmatrix}0&0&0\\0&0&1\\0&0&0\end{pmatrix}\tag{40}\]
+<p>显然，\(h^1,e^1\) 和降矩阵 \((e^1)^T\) 组成一个 \(SU(2)\) 代数，形式正是我们从第 IV.4、IV.5 章起就熟悉的标准形式，有 \([h^1,e^1]=2e^1\)，等等，等等。类似地，\(h^2,e^2\) 和 \((e^2)^T\) 组成另一个 \(SU(2)\) 代数。另一个升矩阵由 \(e^3\equiv[e^1,e^2]\) 给出。八个矩阵 \(h^1,h^2,e^1,(e^1)^T,e^2,(e^2)^T,e^3,(e^3)^T\) 生成 \(SU(3)\)。</p>
+<p>瞧，烦人的平方根全没了，可现在 \(\operatorname{tr}h^1h^2\ne0\) 了。<a href="vi-4.html">第 VI.4 章</a>我们还会再谈一点谢瓦莱基。</p>
+<aside>∗ 这个记号选得不好，偏偏又是标准记号。这些 \(e\) 都是矩阵，显然不可与根矢量混淆。</aside>
+<h2 id="sec14">习题</h2>
+<ol>
+<li>证明对 \(SO(6)\)，正根 \(e^1-e^3,e^1+e^3,e^1+e^2\) 都不是单根。</li>
+<li>验证对 \(Sp(6)\)，单根为 \(e^1-e^2,e^2-e^3,2e^3\)。</li>
+</ol>
+<h2 id="sec15">注</h2>
+<ol><li>谢瓦莱的工作当然还有更深层的理由作支撑，不过本书就不深入讨论了。</li></ol>
+<div class="pager"><a href="vi-1.html">← VI.1</a><a href="./">全书目录</a><a href="vi-3.html">VI.3 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>VI.2 Roots and Weights for Orthogonal, Unitary, and Symplectic Algebras</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

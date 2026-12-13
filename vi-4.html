@@ -1,0 +1,215 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>李代数的基灵–嘉当分类 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="./">全书目录</a>　/　VI.4</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">长度和夹角所受的限制</a><a href="#sec2">夹角只有四种可能</a><a href="#sec3">外尔反射</a><a href="#sec4">一条链中至多有四个根</a><a href="#sec5">所有可能的秩为 2 的李代数</a><a href="#sec6">方言</a><a href="#sec7">正根、单根以及关于根的几个定理</a><a href="#sec8">两个单根的夹角必须是钝角（或直角）</a><a href="#sec9">习题</a><a href="#sec10">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>VI.4</b>　 原书 376–383 页</div><h1>李代数的基灵–嘉当分类</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<span class="pageanchor" id="p376"></span>
+<h2 id="sec1">长度和夹角所受的限制</h2>
+<p>在<a href="vi-3.html">第 VI.3 章</a>里，我们知道，沿 \(\alpha\) 方向的 \(\beta\) 链，两端是 \(\vec\beta+p\vec\alpha\) 和 \(\vec\beta-q\vec\alpha\)（因而含有 \(p+q+1\) 个根），它受到如下限制。<sup>∗</sup></p>
+\[2\frac{(\vec\alpha,\vec\beta)}{(\vec\alpha,\vec\alpha)}=q-p\equiv n\tag{1}\]
+<p>说来真了不起，数学家从这条限制出发，施展一连串巧妙的手法，竟推导出关于李代数的那么多优美结果，还把李代数彻底分了类。</p>
+<p>注意，由（1）可知，沿 \(\beta\) 方向、两端为 \(\vec\alpha+p'\vec\beta\) 和 \(\vec\alpha-q'\vec\beta\) 的 \(\alpha\) 链也受到类似的限制，</p>
+\[2\frac{(\vec\alpha,\vec\beta)}{(\vec\beta,\vec\beta)}=q'-p'\equiv m\tag{2}\]
+<p>将（1）与（2）相乘，就得到任意两个根的夹角所满足的关系，</p>
+\[\cos^2\theta_{\alpha\beta}=\frac{(\vec\alpha,\vec\beta)^2}{(\vec\alpha,\vec\alpha)(\vec\beta,\vec\beta)}=\frac{mn}{4}\tag{3}\]
+<p>因此，整数 \(m\) 和 \(n\) 受到</p>
+\[mn\leq 4\tag{4}\]
+<p>的限制，只有寥寥几种可能。</p>
+<p>将（2）除以（1），可见 \(\rho_{\alpha\beta}\equiv\frac{(\vec\alpha,\vec\alpha)}{(\vec\beta,\vec\beta)}\)（即这两个不同的根的长度平方之比）必须是有理数，</p>
+\[\rho_{\alpha\beta}\equiv\frac{(\vec\alpha,\vec\alpha)}{(\vec\beta,\vec\beta)}=\frac{m}{n}\tag{5}\]
+<aside>∗ 按我们的记号习惯，根上面的矢量箭头常常会省掉，不过也不总是省掉。</aside>
+<span class="pageanchor" id="p377"></span>
+<p>正如<a href="vi-3.html">第 VI.3 章</a>里已经提过、本章还会详细说明的，凭这些限制，我们就能给所有可能的李代数分类。</p>
+<h2 id="sec2">夹角只有四种可能</h2>
+<p>注意，（3）意味着 \(m\) 和 \(n\) 必须同为正或同为负。<sup>∗</sup> 它还告诉我们，两个不同的根 \(\vec\alpha\) 和 \(\vec\beta\) 的夹角只能满足</p>
+\[\cos^2\theta_{\alpha\beta}=\frac{(\vec\alpha,\vec\beta)^2}{(\vec\alpha,\vec\alpha)(\vec\beta,\vec\beta)}=\frac{mn}{4}=0,\frac14,\frac12,\frac34\ \text{或}\ 1\tag{6}\]
+<p>请记住，如果 \(\alpha\) 是根，\(-\alpha\) 也是根。把 \(\alpha\) 反过来，\(m\) 和 \(n\) 就都变号，所以可以让 \(m\) 和 \(n\) 都为正。此外，如果两个根 \(\alpha\) 和 \(\beta\) 不等长，我们总可以把较长的那个叫作 \(\alpha\)，因而不失一般性，可以规定 \(m\geq n\)。于是可以取</p>
+\[\cos\theta_{\alpha\beta}=\frac{(\vec\alpha,\vec\beta)}{\sqrt{(\vec\alpha,\vec\alpha)(\vec\beta,\vec\beta)}}\geq 0\tag{7}\]
+<p>从而 \(0^\circ\leq\theta_{\alpha\beta}\leq90^\circ\)。（换句话说，必要时把 \(\alpha\) 反过来，我们总可以取 \(\alpha\) 和 \(\beta\) 的夹角为锐角。）（6）允许的五种情形对应于</p>
+\[\theta_{\alpha\beta}=90^\circ,60^\circ,45^\circ,30^\circ\ \text{或}\ 0^\circ\tag{8}\]
+<p>\(0^\circ\) 这种情形不行，因为这就意味着 \(\vec\alpha=\vec\beta\)，而我们一开始选的就是两个不同的根。于是只剩四种情形要考虑。</p>
+<p>\(90^\circ\) 这种情形得特别留神，因为按（7）有 \((\vec\alpha,\vec\beta)=0\)。刚才我把（2）除以（1）得到（5）时，你就该举起红旗示警了！我说不定拿 \(0\) 除以了 \(0\)，这可是打小就有人告诫我们千万别干的事。果然，如果 \((\vec\alpha,\vec\beta)=0\)，那么（1）和（2）就告诉我们 \(m=n=0\)，因而（5）中定义的量 \(\rho_{\alpha\beta}\) 就无法由此确定。</p>
+<p>现在把这四种情形列出来。</p>
+<p>情形 1　\(\theta_{\alpha\beta}=90^\circ\)，于是 \((\vec\alpha,\vec\beta)=0\)，\(\rho_{\alpha\beta}\) 不定。</p>
+<p>情形 2　\(\theta_{\alpha\beta}=60^\circ\)，于是 \(\rho_{\alpha\beta}=1\)，根 \(\vec\alpha\) 和 \(\vec\beta\) 等长。</p>
+<p>情形 3　\(\theta_{\alpha\beta}=45^\circ\)，于是 \(\rho_{\alpha\beta}=2\)，一个根的长度是另一个的 \(\sqrt2\) 倍。</p>
+<p>情形 4　\(\theta_{\alpha\beta}=30^\circ\)，于是 \(\rho_{\alpha\beta}=3\)，一个根的长度是另一个的 \(\sqrt3\) 倍。</p>
+<p>下表给出情形<sup>†</sup> 2、3、4 中各个量允许的取值。</p>
+<table><tr><th>\(m\)</th><th>\(n\)</th><th>\(\frac{(\vec\alpha,\vec\alpha)}{(\vec\beta,\vec\beta)}\)</th><th>\(\cos^2\theta_{\alpha\beta}\)</th><th>\(\theta_{\alpha\beta}\)</th></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>\(\frac14\)</td><td>\(60^\circ\)</td></tr>
+<tr><td>2</td><td>1</td><td>2</td><td>\(\frac12\)</td><td>\(45^\circ\)</td></tr>
+<tr><td>3</td><td>1</td><td>3</td><td>\(\frac34\)</td><td>\(30^\circ\)</td></tr></table>
+<aside>∗ 由（5）也能看出这一点。</aside>
+<aside>† 若 \(m=n=2\)，则 \(\cos^2\theta_{\alpha\beta}=1\)，从而 \(\theta_{\alpha\beta}=0\)。</aside>
+<span class="pageanchor" id="p378"></span>
+<figure><a href="assets/c46-3-119-277.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c46-3-119-277.png" alt="原书第 378 页图表或公式" width="740" style="aspect-ratio:612.0/125.136"></a></figure>
+<p>图 1</p>
+<h2 id="sec3">外尔反射</h2>
+<p>给定两个根 \(\vec\alpha\) 和 \(\vec\beta\)，定义</p>
+\[\vec\beta'\equiv\vec\beta-2\frac{(\vec\alpha,\vec\beta)}{(\vec\alpha,\vec\alpha)}\vec\alpha=\vec\beta+(p-q)\vec\alpha\tag{9}\]
+<p>这里用到了（1）。沿 \(\alpha\) 方向的 \(\beta\) 链始于 \(\vec\beta+p\vec\alpha\)，终于 \(\vec\beta-q\vec\alpha\)，又因 \(p\geq p-q\geq-q\)，所以根 \(\vec\beta'\) 属于这条链。把 \(\vec\alpha\) 和 \(\vec\beta\) 的长度分别记作 \(|\alpha|\) 和 \(|\beta|\)，就有</p>
+\[\vec\beta'=\vec\beta-2\cos\theta_{\alpha\beta}\,|\beta|\hat\alpha\tag{10}\]
+<p>其中 \(\hat\alpha\equiv\vec\alpha/|\alpha|\) 是沿 \(\vec\alpha\) 方向的单位矢量。</p>
+<p>\(\vec\beta'\) 称为 \(\vec\beta\) 的外尔反射，其几何意义见图 1。把垂直于 \(\vec\alpha\) 的超平面想成一面镜子，那么 \(\vec\beta'\) 就是 \(\vec\beta\) 在镜子里的像。这样，从两个根出发，反复做外尔反射，很容易就能生成一大堆别的根。例如，在 \(SU(3)\) 中，从 \(\vec I_+\) 和 \(\vec V_+\) 出发，全部六个根就都生成了。</p>
+<h2 id="sec4">一条链中至多有四个根</h2>
+<p>构造根图时，还有一件事很管用，那就是看出链显然不可能要多长就有多长。我们甚至能说得更具体些，一条链里至多有四个根。<sup>1</sup></p>
+<p>为了证明这一点，假设一条链里至少有五个根。把居中的根叫作 \(\vec\beta\)，就总可以把这五个根重新标作 \(\vec\beta-2\vec\alpha\)、\(\vec\beta-\vec\alpha\)、\(\vec\beta\)、\(\vec\beta+\vec\alpha\) 和 \(\vec\beta+2\vec\alpha\)。</p>
+<p>现在考虑沿 \(\beta\) 方向的 \(\beta+2\alpha\) 链。这条链里只有一个根，因为 \((\vec\beta+2\vec\alpha)-\vec\beta=2\vec\alpha\) 和 \((\vec\beta+2\vec\alpha)+\vec\beta=2(\vec\beta+\vec\alpha)\) 都不是根。<sup>∗</sup></p>
+<aside>∗ 这里用到了<a href="vi-3.html">第 VI.3 章</a>提过的那个“平凡”的推论，即若 \(\vec\alpha\) 是根，\(2\vec\alpha\) 就不是根。</aside>
+<span class="pageanchor" id="p379"></span>
+<p>可是，沿 \(\beta\) 方向的 \(\beta+2\alpha\) 链若只含一个根，按（1）就有 \((\vec\beta+2\vec\alpha,\vec\beta)=0\)。再对沿 \(\beta\) 方向的 \(\beta-2\alpha\) 链重复这番论证，得到 \((\vec\beta-2\vec\alpha,\vec\beta)=0\)。两式相加，得 \((\vec\beta,\vec\beta)=0\)，矛盾。<sup>2</sup></p>
+<p>所以，一条链里至多有四个根。用前面的记号来说，就是 \(p+q+1\leq4\)。</p>
+<p>特别地，沿 \(-\beta\) 方向的 \(\beta\) 链含有三个根，形如 \(\vec\beta,\vec0,-\vec\beta\)，这里我们也把 \(\vec0\) 算作一个根（零根）。严格说来，\(\vec0\) 代表各个 \(H^i\) 的线性组合，不该叫作根。尽管如此，“零根”（zero root 或 null root）这个说法还是相当常用。</p>
+<p>拿如今已经很熟悉的 \(SU(3)\) 就能说明这一切。譬如，前面提过，沿 \(U_-\) 方向的 \(V_+\) 链里只有两个根。其实，在 \(SU(3)\) 中，最长的链也只有三个根，形如 \(\vec\beta,\vec0,-\vec\beta\)。</p>
+<h2 id="sec5">所有可能的秩为 2 的李代数</h2>
+<p>凭着上面这些观察，基灵和嘉当<sup>3</sup>竟然把所有可能的李代数都分了类。这真是一项了不起的成就。</p>
+<p>我们从秩为 1 和秩为 2 的情形入手。秩为 1 的李代数，我们知道一个，就是 \(SU(2)\simeq SO(3)\)，其实它正是我们碰到的头一个李代数。用本章的结果很容易证明，它是独一无二的。秩为 1 时，根矢量 \(\beta\) 是一维的，因而就是一个数，唯一可能的链就是 \(\beta,0,-\beta\)。</p>
+<p>现在可以拿刚才那张表来找出所有可能的秩为 2 的李代数了。只消把可能的夹角挨个儿考察一遍。两个根的夹角一经指定，它们的相对长度就由表格给定了。根图可以画在平面上，想象起来很容易。其实，除了一种以外，其余的我们都见过了。</p>
+<ol>
+<li><p>\(\theta_{\alpha\beta}=90^\circ\)。根图见图 2a。由于 \([E_\alpha,E_\beta]=0\)，我们有两个互相独立的 \(SU(2)\)。（可以把根归一化到同样长。）一眼就能认出这是 \(SU(2)\otimes SU(2)\simeq SO(4)\) 的代数，有 \(4+2=6\) 个生成元（四个根矢量，再加上秩为 2 所给出的两个 \(H\)）。的确，在图 VI.2.1b 里我们就见过它。</p></li>
+<li><p>\(\theta_{\alpha\beta}=60^\circ\)。根 \(\vec\alpha\) 和 \(\vec\beta\) 等长，做外尔反射便得到其余所有的根，排成一个六边形。（当然，若 \(\vec\alpha\) 是根，\(-\vec\alpha\) 也是根。）请看图 2b，认出来了吧，这就是图 V.3.1。这是粒子物理学家心爱的 \(SU(3)\)，有 \(6+2=8\) 个生成元。</p></li>
+<li><p>\(\theta_{\alpha\beta}=45^\circ\)。先画出第一个根<sup>∗</sup> \(\vec\beta=(1,0)\)，再画第二个根 \(\vec\alpha=(1,1)\)，长度是头一个的 \(\sqrt2\) 倍。做外尔反射，再乘以 \((-1)\)，生成其余各根。得到的根图见图 2c，呈菱形，也就是斜放的正方形，所对应的代数有 \(8+2=10\) 个生成元。注意 \(10=5\cdot4/2\)。据此便认出这个代数是 \(SO(5)\)，<span class="pageanchor" id="p380"></span>它的根图在图 VI.2.2b 里已经见过。还有个快捷而不太严谨的认法，想想看，要是把位于 \((\pm1,\pm1)\)（两个符号独立选取）的四个长根拿掉，剩下的就是 \(SO(4)\) 了。</p></li>
+</ol>
+<aside>∗ 注意，要用那张表，就得遵守 \(\vec\alpha\) 比 \(\vec\beta\) 长的约定。</aside>
+<figure><a href="assets/c46-5-119-393.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c46-5-119-393.png" alt="原书第 380 页图表或公式" width="740" style="aspect-ratio:612.0/217.008"></a></figure>
+<p>图 2</p>
+<ol start="4">
+<li><p>\(\theta_{\alpha\beta}=45^\circ\)。仍像刚才那样，先画出第一个根 \(\vec\alpha=(1,0)\)，不过这回让第二个根 \(\vec\beta=\frac12(1,1)\) 的长度只有头一个的 \(1/\sqrt2\)。照旧做外尔反射并乘以 \((-1)\)，生成其余各根。由此得到图 2d 的根图（在图 VI.2.4 中见过），对应的代数有 \(8+2=10=5\cdot4/2\) 个生成元。我们得到的是辛代数 \(Sp(4)\)。</p>
+<p>可你瞧，这张图就是把 \(SO(5)\) 的根图转过 \(45^\circ\) 嘛。于是，我们发现了局部同构 \(Sp(4)\simeq SO(5)\)。</p></li>
+<li><p>\(\theta_{\alpha\beta}=30^\circ\)。画出第一个根 \(\vec\beta=(1,0)\)，让第二个根的长度是它的 \(\sqrt3\) 倍，于是 \(\vec\alpha=\sqrt3(\cos30^\circ,\sin30^\circ)=\frac12(3,\sqrt3)\)。这回做外尔反射并乘以 \((-1)\)，就得到图 2e 所示的“大卫之星”形根图。这也许是最有趣的一种情形了，它给出一个我们从没见过的秩为 2 的代数。这个代数有 \(12+2=14\) 个生成元，叫作例外代数 \(G_2\)。</p></li>
+</ol>
+<h2 id="sec6">方言</h2>
+<p>我们还要接着给所有可能的李代数分类，不过得先提一提记号上一个令人尴尬的分歧。物理学家和数学家虽说用的是同一种逻辑推演的语言，可惜讲的却是不同的方言。数学家把李代数命名为 \(A,B,C,D,E,F,G\)。（多有想象力啊！）\(A,B,C,D\) 这四个系列，在物理学家那里就是幺正群、正交群和辛群的代数。两种方言对译如下。</p>
+<span class="pageanchor" id="p381"></span>
+<table>
+<tr><td>\(A_l\)</td><td>\(SU(l+1)\)</td></tr>
+<tr><td>\(B_l\)</td><td>\(SO(2l+1)\)</td></tr>
+<tr><td>\(C_l\)</td><td>\(Sp(2l)\)</td></tr>
+<tr><td>\(D_l\)</td><td>\(SO(2l)\)</td></tr>
+</table>
+<p>注意，奇数维空间里的旋转和偶数维空间里的旋转在数学上是有区别的。</p>
+<p>\(E_6,E_7,E_8,F_4\)（下一章会提到）以及 \(G_2\)（我们已经见过）这些代数叫作例外代数，它们不属于任何无穷家族。</p>
+<p>数学家的记号有一点更高明，整数 \(l\) 就是秩。譬如，</p>
+\[SU(3)=A_2,\qquad SO(4)=D_2,\qquad SO(5)=B_2\tag{11}\]
+<p>三者的秩全一样，都是 2。</p>
+<h2 id="sec7">正根、单根以及关于根的几个定理</h2>
+<p>到了这一步，你很容易再证明几个关于根的定理<sup>4</sup>，它们对构造根图大有帮助。</p>
+<p>先从一条经验观察谈起。图 2 的每幅根图里，根的长度都只有两种。譬如，\(C_2\) 里有长度为 1 的根，也有长度为 \(\sqrt2\) 的根（单位选得合适的话）。于是，有了五个（还是只有四个？）“实验”数据点撑腰，一条“物理学家的定理”便呼之欲出了。一幅根图中，根的长度至多有两种。</p>
+<p>这个定理留给你做习题，去证明（或推翻）它。其实它是对的。<a href="vi-2.html">第 VI.2 章</a>里我已经提过，较长的根叫长根，较短的叫短根。</p>
+<p>接下来，我提醒你回忆一下正根和单根的概念。我们讨论 \(SU(3)\) 时就很自然地碰到过这两个概念，这里还要拿 \(SU(3)\) 当典型例子。</p>
+<p>把各个 \(H\) 按某种次序排成 \(H^1,H^2,\ldots,H^r\)，并相应地建立坐标系。（譬如，对 \(SU(3)\)，可以选第一根坐标轴对应于 \(\lambda^3\)，第二根对应于 \(\lambda^8\)。）于是就可以定义正根了。如果根矢量的第一个非零分量为正，就称这个根为正根。（譬如，对 \(SU(3)\)，分别对应于 \(V_+,I_+,U_-\) 的根 \((\frac12,\frac{\sqrt3}{2})\)、\((1,0)\) 和 \((\frac12,-\frac{\sqrt3}{2})\) 都是正根，而对应于 \(U_+\) 的 \((-\frac12,\frac{\sqrt3}{2})\) 就不是。）</p>
+<p>根的正负取决于我们怎样选坐标。\(SU(3)\) 的六个根里，那三个“大致朝东”的根之所以算作正根，是因为我们给了 \(\lambda^3\) 优先权。<sup>∗</sup></p>
+<aside>∗ 还要注意，正根的这个定义和物理学家历史上选定哪些算符冠以加号、称为“升”算符的做法并不一致。他们选的是 \(I_+,V_+,U_+\)。</aside>
+<span class="pageanchor" id="p382"></span>
+<p>接下来，我们想把正根并不全都线性无关这个事实表述得有条理些。（譬如，对 \(SU(3)\)，三个正根住在二维空间里。）如果正根的某个子集满足以下条件，就把其中的根叫作单根。条件是，把其余正根写成单根的线性组合时，所有系数都为正。（在 \(SU(3)\) 这个例子里，\(V_+\) 和 \(U_-\) 是单根，\(I_+\) 却不是，因为 \(V_++U_-=I_+\)。）粗略地说，单根在根图里“划定”了一个享有特权的扇区，有点像我们初学平面解析几何时碰到的右上象限。虽说正根和单根这两个概念在<a href="v-3.html">第 V.3 章</a>就已介绍过，这里还是值得重提一下，好强调它们适用于所有李代数。</p>
+<p>秩为 \(l\) 的代数有 \(l\) 个单根，可以拿来当根矢量所在空间的基矢量。再拿 \(SU(3)\) 来说，单根 \(V_+\) 和 \(U_-\) 提供了一组与根图的六角对称性相合的基，从这个意义上说，比物理学家由于历史原因沿用的那组基更自然。当然，代价是基矢量彼此不正交。</p>
+<p>若 \(\vec\alpha\) 和 \(\vec\beta\) 是两个单根，那么 \(\vec\alpha-\vec\beta\) 就不可能是根。<sup>∗</sup>（譬如，在 \(SU(3)\) 中，\(V_+-U_-=(0,\sqrt3)\) 就不是根。）先自己证明这个定理，再往下读。（证明出奇地容易！）</p>
+<p>糊涂兄开口了：“难得这一回我没犯糊涂。我只想提一句，有些书把这事说得挺糊涂，什么‘若 \(\vec\alpha\) 和 \(\vec\beta\) 是两个单根，则 \(\vec\alpha-\vec\beta\) 为 0’，又或者说‘\(\vec\alpha-\vec\beta\) 是个 0 根’。”</p>
+<p>我们同意，这确实叫人糊涂。“0 根”这个词照理应该指那些 \(H^i\)。莫非这些作者想说的是一个空的、什么也没有的根，意思是这个根压根儿就不存在？</p>
+<p>证明如下。假设 \(\vec\alpha-\vec\beta\) 是根。不失一般性，<sup>†</sup> 设它是正根。那么一个正根就能写成 \(\vec\alpha-\vec\beta\)，这与 \(\vec\alpha\) 和 \(\vec\beta\) 都是单根的假设矛盾。</p>
+<h2 id="sec8">两个单根的夹角必须是钝角（或直角）</h2>
+<p>凭直觉，既然单根把所有正根都围在里面，我们就会觉得单根之间的夹角该比较大。对 \(SU(3)\) 来说，根 \(V_+\) 和 \(U_-\) 的夹角是 \(120^\circ\)。这一直觉上的预期引出下面的定理。</p>
+<p>若 \(\vec\alpha\) 和 \(\vec\beta\) 是两个单根，它们的夹角就只能是 \(90^\circ\)、\(120^\circ\)、\(135^\circ\) 或 \(150^\circ\)。</p>
+<p>证明如下。回到（1）。我们刚刚证明了 \(\vec\beta-\vec\alpha\) 不是根，所以（1）中 \(q=0\)，从而 \(2\frac{(\vec\alpha,\vec\beta)}{(\vec\alpha,\vec\alpha)}=-p\leq0\)，这意味着 \(\theta_{\alpha\beta}\geq90^\circ\)。</p>
+<p>糊涂兄嘟囔道：“可咱们先前不是证明了两个根的夹角 \(\theta_{\alpha\beta}\) 只能是 \(90^\circ\)、\(60^\circ\)、\(45^\circ\) 或 \(30^\circ\) 吗？”</p>
+<aside>∗ 注意，若只说给定两个根 \(\vec\alpha\) 和 \(\vec\beta\)，那么 \(\vec\alpha-\vec\beta\) 可能是根，也可能不是。</aside>
+<aside>† 否则就把 \(\vec\alpha\) 和 \(\vec\beta\) 互换一下。</aside>
+<span class="pageanchor" id="p383"></span>
+<p>可是，糊涂兄，那说的是任意两个根 \(\vec\alpha\) 和 \(\vec\beta\) 之间的夹角，必要时我们干脆把 \(-\vec\alpha\) 叫作 \(\vec\alpha\)，这样就能把 \(\theta_{\alpha\beta}\) 选得小于或等于 \(90^\circ\)。这里说的可是两个单根。要是 \(\vec\alpha\) 是单根，\(-\vec\alpha\) 肯定就不是单根（它连正根都算不上）。</p>
+<p>同样，由于 \(\vec\alpha-\vec\beta\) 不是根，（2）中就有 \(q'=0\)，于是 \(2\frac{(\vec\alpha,\vec\beta)}{(\vec\beta,\vec\beta)}=-p'\leq0\)。所以（3）依然成立，即 \(\cos^2\theta_{\alpha\beta}=\frac{(\vec\alpha,\vec\beta)^2}{(\vec\alpha,\vec\alpha)(\vec\beta,\vec\beta)}=\frac{pp'}4\)。再用上 \(\theta_{\alpha\beta}\geq90^\circ\) 这一点，定理就得证了。</p>
+<h2 id="sec9">习题</h2>
+<ol><li>证明一幅根图中根的长度至多有两种。</li></ol>
+<h2 id="sec10">注释</h2>
+<ol>
+<li>糊涂兄说：“讲盖尔曼的 \(SU(3)\) 时提到的那四个 \(N^*\) 共振态，不就是一条链里有四个根的活生生的物理例子吗？”错了，糊涂兄，那是权图，可不是根图！</li>
+<li>又是糊涂兄。他声称有个更简单的证明。若 \(\vec\beta+2\vec\alpha\) 是根，减去 \(\vec\beta\) 就得到 \(2\vec\alpha\)，可我们知道，只要 \(\vec\alpha\) 是根，\(2\vec\alpha\) 就不是根。错就错在 \([E_{\beta+2\alpha},E_\beta^\dagger]\) 可能等于零。要是糊涂兄的证明成立，他可就证明了一条链里顶多有三个根，连四个都不行了。</li>
+<li>写到这儿，我忽然想到，既然我认识陈省身，那我和嘉当这样的历史人物之间也就只有两度人脉之隔。现在，亲爱的读者，既然你跟我已经这么熟了，你跟嘉当之间也就只隔三度啦！</li>
+<li>有些读者也许已经注意到，我一直把咱们那位朋友术语老兄挡在门外。他就爱没完没了地讲单代数、半单代数诸如此类的东西，事情的实质反倒不谈。随他去吧。（其实，早在<a href="i-2.html">第 I.2 章</a>他就给咱们定义过半单群了。）也许你想把这些名堂弄清楚，悉听尊便。用迪克·费曼的话说，鸟叫什么名字无关紧要，只有默里·盖尔曼才在乎。想象有一天你交了这么大的好运，觉得自己就快摸到世界的终极理论了。你会停下来，操心自己用的李代数到底是不是单代数吗？</li>
+</ol>
+<div class="pager"><a href="vi-3.html">← VI.3</a><a href="./">全书目录</a><a href="vi-5.html">VI.5 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>VI.4 The Killing-Cartan Classification of Lie Algebras</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

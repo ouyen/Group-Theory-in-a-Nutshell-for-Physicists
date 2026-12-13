@@ -1,0 +1,301 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一般李代数 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="./">全书目录</a>　/　VI.3</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">李代数只有四大家族，外加几个例外代数</a><a href="#sec2">一个一般的李代数</a><a href="#sec3">伴随表示</a><a href="#sec4">嘉当–基灵度量</a><a href="#sec5">结构常数的对称性</a><a href="#sec6">嘉当子代数</a><a href="#sec7">从笛卡儿基到圆基</a><a href="#sec8">换一套好些的记号</a><a href="#sec9">根登场了</a><a href="#sec10">关于秩和生成元个数的一条定理</a><a href="#sec11">用根造根</a><a href="#sec12">各个 \(H^i\) 张成的空间与根之间的标量积</a><a href="#sec13">嘉当基下的李代数</a><a href="#sec14">总不能没完没了地爬下去</a><a href="#sec15">雅可比恒等式给出递推关系</a><a href="#sec16">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>VI.3</b>　 原书 364–375 页</div><h1>一般李代数</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<span class="pageanchor" id="p364"></span>
+<h2 id="sec1">李代数只有四大家族，外加几个例外代数</h2>
+<p>我在这里的目的是给李代数的嘉当分类作个初等介绍。紧李群中的 \(SO(N)\) 和 \(SU(N)\) 两大家族，以及相应的李代数，我们已经见识过了。乍一想，你也许觉得李代数的种类可以无穷无尽。<sup>∗</sup>说来奇妙，嘉当<sup>†</sup>证明了李代数只有四大<sup>‡</sup>家族，外加几个不属于这四大家族的代数，称为例外代数。</p>
+<p>怎么会有这么奇妙的结果？要寻根究底，得回到<a href="v-3.html">第 V.3 章</a>对 \(SU(3)\) 的根的讨论。在那里我们看到，经过适当归一化，根的长度都相等，彼此间的夹角也只有两种可能。因此，\(SU(3)\) 的根构成了一个固定不变的几何图案。接着在<a href="vi-1.html">第 VI.1 章</a>，我们的老朋友穷人发现，李代数的结构很可能只允许某些图案。我们将看到，这番启发式的思考果然给我们指对了方向。</p>
+<p>穷人显然摸到了点门道，\(SU(N)\) 这一族李代数的根矢量所构成的几何图案彼此有关联。本章余下的篇幅将让我们看到，他的直觉的确没错。我们的策略是先推导出根矢量的长度和夹角所受的限制，再据此推断可能有哪些李代数。</p>
+<h2 id="sec2">一个一般的李代数</h2>
+<p>考虑一个有 \(n\) 个生成元的一般李代数，定义为</p>
+\[[X^a,X^b]=if^{ab}{}_cX^c\tag{1}\]
+<aside>∗ 这里只讨论紧李群的代数。</aside>
+<aside>† 这里的历史交代得确实太简略了。许多学者都作过贡献，其中有 H. 外尔、B. L. 范德瓦尔登、G. 拉卡、E. B. 邓肯等人。</aside>
+<aside>‡ 而且 \(SO(N)\) 要算作两大家族。回想一下，<a href="iv-2.html">第 IV.2 章</a>讲过 \(SO(2n)\) 和 \(SO(2n+1)\) 有何不同。</aside>
+<span class="pageanchor" id="p365"></span>
+<p>其中 \(a=1,\ldots,n\)。（例如，对 \(SU(3)\)，\(n=3^2-1=8\)。）这里对指标 \(c\) 求和。</p>
+<p>注意，式 (1) 中的 \(f^{ab}{}_c\) 有两个上标和一个下标。这两类指标的区别稍后就会解释。眼下我们先坚持一条，凡是把两个指标取成相同并对其求和，就必须一个是上标，另一个是下标。</p>
+<p>由定义，结构常数 \(f^{ab}{}_c=-f^{ba}{}_c\) 对两个上标反对称。由 \(X^a\) 的厄米性可知 \(f^{ab}{}_c\) 是实数。</p>
+<p>到了这一步，数学家会把 \(X^a\) 当作抽象的对象继续往下走。可咱们搞物理的，脑子里总想抓住点具体的东西，尽可以把 \(X^a\) 想成定义表示中的矩阵，比如泡利矩阵或盖尔曼矩阵。</p>
+<h2 id="sec3">伴随表示</h2>
+<p>把式 (1) 代入雅可比恒等式</p>
+\[[[X^a,X^b],X^c]+[[X^b,X^c],X^a]+[[X^c,X^a],X^b]=0\tag{2}\]
+<p>得到</p>
+\[f^{ab}{}_df^{dc}{}_g+f^{bc}{}_df^{da}{}_g+f^{ca}{}_df^{db}{}_g=0\tag{3}\]
+<p>定义</p>
+\[(T^a)^b{}_d\equiv-if^{ab}{}_d\tag{4}\]
+<p>换句话说，\(T^a\) 是用 \(a\) 标记的矩阵，行标和列标分别为 \(b\) 和 \(d\)。现在把式 (3) 改写为</p>
+\[i^2(-1)(T^a)^b{}_d(T^c)^d{}_g+i^2(-1)^2(T^c)^b{}_d(T^a)^d{}_g+if^{ca}{}_d(T^d)^b{}_g=0\tag{5}\]
+<p>这里用到了 \(f\) 的反对称性，并且把将式 (3) 写成这个形式所需的 \((-1)\) 因子都标了出来。（例如，我们把式 (3) 第一项中的 \(f^{dc}{}_g\) 写成了 \(-f^{cd}{}_g\)。）</p>
+<p>认出第一项是 \(+(T^aT^c)^b{}_g\)，第二项是 \(-(T^cT^a)^b{}_g\)，就看出式 (5) 说的是</p>
+\[[T^a,T^c]=if^{ac}{}_dT^d\tag{6}\]
+<p>例如，从前面对 \(SU(2)\) 和 \(SU(3)\) 以及 \(SO(N)\) 和 \(SU(N)\) 的讨论中，我们早就熟悉了这一点。在伴随表示<sup>1</sup>中，抽象对象 \(X^a\) 就由结构常数构造出的矩阵 \(T^a\) 来表示。</p>
+<h2 id="sec4">嘉当–基灵度量</h2>
+<p>定义嘉当–基灵度量</p>
+\[g^{ab}\equiv\operatorname{Tr}T^aT^b=-f^{ac}{}_df^{bd}{}_c\tag{7}\]
+<span class="pageanchor" id="p366"></span>
+<p>身为物理学家，我们毫不客气，马上把讨论范围限定在 \(g^{ab}\) 可逆的李代数上。逆矩阵用下标写作 \(g_{bc}\)，满足</p>
+\[g^{ab}g_{bc}=\delta^a_c\tag{8}\]
+<p>到目前为止，本书中除了讨论 \(SU(N)\) 时（那里复共轭把上标和下标区分开来），指标写在上面还是下面都没有区别。事实上，为了说明这一点，我们常常故意马虎，比如泡利矩阵一会儿写成 \(\sigma^a\)，一会儿写成 \(\sigma_a\)。可现在上下就有讲究了！</p>
+<p>为方便一部分读者，我在章末注释中极简略地介绍了一下度量的概念。<sup>2</sup></p>
+<p>在这里，我们只需知道实对称的 \(g_{ab}\)（及其逆 \(g^{ab}\)）在当前问题中提供了一个自然的度量。我们用度量无非是为了升降指标和取标量积。的确，从式 (7) 可见，这里的度量就是一个实对称矩阵，一经给定就固定了，连个能让 \(g_{ab}\) 依赖的 \(x\) 都没有。</p>
+<p>有了度量，一个重要的后果就是，缩并指标并求和时，只能把一个上标和一个下标缩并。注意，本章中我们一直在一丝不苟地遵守这条规矩。</p>
+<p>其实，既然 \(g^{ab}\) 显然是实对称的，我们就可以通过相似变换把它化成 \(\delta^{ab}\)，这样，所讨论的空间就是咱们天天打交道的老朋友，平直的欧几里得空间。（具体说来，令 \(T'{}^a=S^a{}_bT^b\)，就可以把 \(g^{ab}\) 对角化，再把各个 \(T'{}^a\) 按比例缩放，就能让所有对角元都相等。）其实物理学家心里一点儿也不纠结，嘴上也不说，不知不觉就这么做了，比如给 \(SU(2)\) 的泡利矩阵和 \(SU(3)\) 的盖尔曼矩阵作归一化时就是如此。选了 \(g^{ab}=\delta^{ab}\)，他们就可以在上下标上马虎一点了。</p>
+<p>我们之所以费这许多口舌，一来是因为数学家喜欢保持一般性，二来是因为有时选取使 \(g^{ab}\ne\delta^{ab}\) 的某种基<sup>3</sup>来办某些事反倒方便。下文除非另行说明，我们都保持一般性。</p>
+<h2 id="sec5">结构常数的对称性</h2>
+<p>从构造就知道，结构常数 \(f^{ab}{}_c\) 对 \(ab\) 反对称。现在要问交换 \(b\) 和 \(c\) 时它是否也反对称，连这个问题本身都没有意义，因为这两个指标压根儿就不是一类东西。得先把指标 \(c\) 升上去，才能让它和 \(b\) 平起平坐。</p>
+<p>于是，我们来定义指标全在上面的结构常数</p>
+\[\begin{aligned}
+f^{abc}&\equiv f^{ab}{}_dg^{dc}=-f^{ab}{}_df^{de}{}_gf^{cg}{}_e\\
+&=(f^{be}{}_df^{da}{}_g+f^{ea}{}_df^{db}{}_g)f^{cg}{}_e\\
+&=i^3\operatorname{tr}(T^b(-T^a)T^c+(-T^a)(-T^b)T^c)\\
+&=-i\operatorname{tr}(T^aT^bT^c-T^bT^aT^c)
+\end{aligned}\tag{9}\]
+<p>第三个等号用到了式 (3)（把 \(c\) 换成 \(e\)）。最后的表达式表明 \(f^{abc}=-f^{acb}\)，因此 \(f^{abc}\) 完全反对称。</p>
+<span class="pageanchor" id="p367"></span>
+<p>这就验证了我们对 \(SU(2)\) 和 \(SU(3)\) 已经知道的结果。对 \(SU(2)\)，结构常数就是反对称符号 \(\varepsilon^{abc}\)。</p>
+<h2 id="sec6">嘉当子代数</h2>
+<p>从 \(n\) 个 \(X^a\) 中找出由彼此对易的生成元 \(H^i\)，\(i=1,2,\ldots,l\)，组成的极大子集，使得</p>
+\[[H^i,H^j]=0,\qquad i,j=1,\ldots,l\tag{10}\]
+<p>这个重要的数 \(l\) 称为秩。换句话说，对任意 \(c\)，都有 \(f^{ij}{}_c=0\)。（对 \(SU(2)\)，\(l=1\)，\(H\) 对应于 \(\sigma^3\)。对 \(SU(3)\)，\(l=2\)，\(H^1\) 和 \(H^2\) 分别对应于 \(\lambda^3\) 和 \(\lambda^8\)。）正如<a href="vi-2.html">第 VI.2 章</a>已经提到的，由各个 \(H^i\) 生成的交换代数称为嘉当子代数。</p>
+<p>由于各个 \(H^i\) 彼此对易，可以把它们同时对角化。（例如，盖尔曼矩阵 \(\lambda^3\) 和 \(\lambda^8\) 就选成了对角矩阵。）</p>
+<p>把余下的 \(n-l\) 个生成元叫作 \(E\)。这些 \(E\) 得带上指标才好彼此区分，不过眼下我们故意说得含糊一点。（在 \(SU(2)\) 中，这些 \(E\) 叫作 \(J_\pm\)，在 \(SU(3)\) 中则叫作 \(I_\pm\)、\(U_\pm\) 和 \(V_\pm\)。）在使各个 \(H^i\) 都成为对角矩阵的基下，可以把各个 \(E\) 选成对角元全为零的矩阵。<sup>∗</sup>这样就能选得对所有 \(E\) 都有 \(\operatorname{tr}H^iE=0\)。（从 \(SU(2)\) 和 \(SU(3)\) 的例子中可以清楚地看出这一点。）</p>
+<h2 id="sec7">从笛卡儿基到圆基</h2>
+<p>本章前面讲过，在伴随表示中，由结构常数构造出的矩阵 \(T^a\) 表示对象 \(X^a\)。现在专看那些表示生成元 \(H^i\) 的矩阵 \(T^i\)。根据定义，它们彼此对易，因此根据复习线性代数时给出的一条定理，这 \(l\) 个矩阵可以同时对角化。把 \(T^i\) 的对角元记为 \(-\beta^i(a)\)。这里 \(a,b=1,\ldots,n\)，而 \(i=1,\ldots,l\)。于是这 \(l\) 个矩阵为</p>
+\[(T^i)^a{}_b=-\begin{pmatrix}\beta^i(1)&0&0&0\\0&\beta^i(2)&0&0\\0&0&\ddots&0\\0&0&0&\beta^i(n)\end{pmatrix}=-\beta^i(a)\delta^a_b\tag{11}\]
+<p>其实，等式 \((T^i)^a{}_b=-\beta^i(a)\delta^a_b\) 不过是用一种笨拙的方式说，\(T^i\) 的对角元由 \(\beta^i(a)\) 给出。</p>
+<aside>∗ 任给一个 \(E\)，都可写成 \(N+D\)，其中 \(N\) 的对角元全为零，\(D\) 是对角矩阵。可是 \(D\) 又可以写成各个 \(H^i\) 和单位矩阵 \(I\) 的线性组合，而 \(I\) 只消作为平凡的 \(U(1)\) 部分从李代数中分离出去就行了。只要从 \(E\) 中减去 \(D\)，便定义了一个新的 \(E\)。</aside>
+<span class="pageanchor" id="p368"></span>
+<p>\(\beta^i(a)\) 这些量当然依赖于 \(a\)（或者等价地，由于有 \(\delta^a_b\)，也可以说依赖于 \(b\)）。<sup>∗</sup>式 (11) 中的 \(\beta^i(a)\delta^a_b\) 并不暗含对 \(a\) 求和。注意，由 \(T^i\) 的厄米性可知 \(\beta^i(a)\) 都是实数。</p>
+<p>要看清楚这是怎么回事，还是回到 \(SU(2)\) 或 \(SO(3)\) 吧。这里只有一个 \(H^i\)，就是绕第三轴旋转的生成元 \(J_z\)。所以把指标 \(i\) 去掉。在笛卡儿基 \(\left(\begin{smallmatrix}x_1\\x_2\\x_3\end{smallmatrix}\right)\) 下，\(J_z\) 表示为</p>
+\[-i\begin{pmatrix}0&1&0\\-1&0&0\\0&0&0\end{pmatrix}=\begin{pmatrix}0&-i&0\\i&0&0\\0&0&0\end{pmatrix}.\tag{12}\]
+<p>我们认得出，左上角那一块就是第二个泡利矩阵。从笛卡儿基换到圆基（或称极基），就能把这个矩阵对角化成 \(\left(\begin{smallmatrix}1&0&0\\0&-1&0\\0&0&0\end{smallmatrix}\right)\)。相应地，正如<a href="iv-2.html">第 IV.2 章</a>所讲，生成元也应该从 \(\left(\begin{smallmatrix}J^1\\J^2\\J^3\end{smallmatrix}\right)\) 换成</p>
+\[\begin{pmatrix}J_+\\J_-\\J^3\end{pmatrix}\equiv\begin{pmatrix}J^1+iJ^2\\J^1-iJ^2\\J^3\end{pmatrix}\tag{13}\]
+<p>（在一般讨论中我们区分上下标，举例子时就不分了。这里写 \(J^3\) 还是 \(J_3\) 无关紧要。）你该看出来了，尽管记号眼生，我们复习的全是再熟悉不过的东西。</p>
+<p>我们想对一般李代数照此办理，找出相当于 \(J_\pm\) 的东西。（要确信自己跟上了这番讨论，你应该算算 \(SU(3)\) 的 \(\beta^3(a)\) 和 \(\beta^8(a)\) 是什么。）</p>
+<h2 id="sec8">换一套好些的记号</h2>
+<p>盯着式 (11) 看一会儿，想想从式 (4) 我们还知道，这些矩阵由结构常数决定，\((T^i)^a{}_b=-if^{ia}{}_b\)。于是，在这组基下，\(if^{ia}{}_b=\beta^i(a)\delta^a_b\)。多难看的式子啊！可你清楚得很，它说的是什么。</p>
+<p>你应该记得，我们已经从原来那组生成元 \(X^a\)，\(a=1,\ldots,n\) 中分出了生成元 \(H^1,H^2,\ldots,H^l\)。余下的 \(n-l\) 个生成元先前叫作 \(E\)。现在来算一算 \(H^i\) 与余下这 \(n-l\) 个生成元之一的对易子。在选定的基下，有</p>
+\[[H^i,X^a]=if^{ia}{}_bX^b=\beta^i(a)\delta^a_bX^b=\beta^i(a)X^a\tag{14}\]
+<aside>∗ 否则 \(T^i\) 就与单位矩阵成正比了，我们知道事实并非如此。</aside>
+<span class="pageanchor" id="p369"></span>
+<p>注意，右边并不暗含对 \(a\) 求和。这可了不得！它说在这组基下，拿 \(H^i\) 和 \(X^a\) 作对易子，得到的又是 \(X^a\)，只不过乘了个比例常数 \(\beta^i(a)\)。（在 \(SU(2)\) 的例子中，拿 \(J^3\) 和 \(J_\pm\) 作对易子就得到 \(\pm J_\pm\)。）</p>
+<p>实数 \(\beta^i(a)\) 最初在式 (11) 里冒出来时，我们把它们看成 \(l\) 个矩阵 \(T^i\) 中每一个的对角线上排着的那些数。现在让咱们脑筋转个弯，对每个 \(a\)，把</p>
+\[\vec\beta(a)\equiv(\beta^1(a),\beta^2(a),\ldots,\beta^l(a))\tag{15}\]
+<p>看成一个 \(l\) 维矢量，称为根矢量<sup>∗</sup>（简称根）。</p>
+<p>于是，每个 \(a\) 都可以配上一个矢量 \(\vec\beta(a)\)。为方便起见，把与根 \(\vec\beta(a)\) 相配的生成元 \(X^a\) 改名为 \(E_{\vec\beta}\)，或者为书写简便，干脆记为 \(E_\beta\)。换句话说，给嘉当子代数以外的生成元按各自的行当取名字。<sup>4</sup>这很有道理。在 \(SU(3)\) 里，我们给不同的生成元起了 \(I\)、\(U\)、\(V\) 这样的名字，到了更大的代数，照这么起名显然就应付不过来了。</p>
+<h2 id="sec9">根登场了</h2>
+<p>换了这套记号，式 (14) 就读作</p>
+\[[H^i,E_\beta]=\beta^iE_\beta\tag{16}\]
+<p>把记号交代清楚一点。先前，我们指定一个生成元 \(X^a\)（\(a=l+1,\ldots,n\)），把与它相配的根矢量叫作 \(\vec\beta(a)\)。现在，我们宁可先指定一个根矢量 \(\vec\beta\)，再把相应的生成元标作 \(E_\beta\)。这样做纯粹是图方便，也有历史先例。</p>
+<p>要看清这是怎么回事，还是想想 \(SU(2)\) 或 \(SU(3)\) 吧。那里对应于 \(E_\beta\) 的分别是 \(J_\pm\)，或 \(I_\pm\)、\(U_\pm\) 和 \(V_\pm\)。</p>
+<p>的确，正如已经提过的，对 \(SU(2)\) 或 \(SO(3)\)，式 (16) 对应于 \([J^3,J_\pm]=\pm J_\pm\)。因为 \(l=1\)，根矢量 \(\vec\beta(\pm)=\pm1\) 是一维的，也就是说，它就是一个数。\(E_+\) 就是 \(J_+\)，\(E_-\) 就是 \(J_-\)。注意，在这组基下，\(\beta^3(+)=+1\) 和 \(\beta^3(-)=-1\) 果然都是实数。</p>
+<p>对式 (16) 取厄米共轭，得到 \([H^i,E_\beta^\dagger]=-\beta^iE_\beta^\dagger\)，这里用到了 \(\beta^i\) 是实数。换句话说，</p>
+\[E_{-\beta}\equiv E_\beta^\dagger\tag{17}\]
+<p>与根 \((-\vec\beta)\) 相配。（注意，\(X^a\) 是厄米的，\(E_\beta\) 却不是。这只是选基的问题。比如在 \(SU(2)\) 里，一边是厄米的 \(J_x\) 和 \(J_y\)，另一边是非厄米的 \(J_\pm\)。）</p>
+<p>总之，原来那组生成元 \(X^a\)，\(a=1,2,\ldots,n\)，现在分成了两组。一组是 \(H^i\)，\(i=1,2,\ldots,l\)，另一组是 \(E_\beta\)，\(n-l\) 个根矢量各对应一个。（再提醒你一次，在 \(SU(3)\) 里，\(H^i\) 是 \(I_3\) 和 \(Y\)，而 \(E_\beta\) 是 \(I_\pm\)、\(U_\pm\) 和 \(V_\pm\)。）</p>
+<aside>∗ 看得出来，我们正一步一步稳稳当当地向<a href="vi-2.html">第 VI.2 章</a>的内容靠拢。</aside>
+<span class="pageanchor" id="p370"></span>
+<h2 id="sec10">关于秩和生成元个数的一条定理</h2>
+<p>我们刚刚知道，一个根取负以后还是根。由此可见，根的个数<sup>5</sup>是偶数，所以 \(n-l\) 必为偶整数。（对 \(SU(2)\)，\(n=3\)，\(l=1\)，\(n-l=2\)。对 \(SU(3)\)，\(n=8\)，\(l=2\)，\(n-l=6\)。）</p>
+<p>有趣的是，生成元个数为奇数时，秩必为奇数，生成元个数为偶数时，秩必为偶数。</p>
+<p>拿正交代数来试试这条定理。\(SO(4)\) 的生成元个数是偶数（\(4\cdot3/2=6\)），秩为 2。注意，\(SO(5)\) 的生成元个数仍是偶数（\(5\cdot4/2=10\)），所以秩必须是偶数。果然，它的秩和 \(SO(4)\) 的一样，也是 2。更一般地，\(SO(4k)\) 和 \(SO(4k+1)\) 分别有 \(4k\cdot(4k-1)/2\) 和 \((4k+1)\cdot4k/2\) 个生成元，都是偶数。相比之下，\(SO(4k+2)\) 和 \(SO(4k+3)\) 分别有 \((4k+2)\cdot(4k+1)/2\) 和 \((4k+3)\cdot(4k+2)/2\) 个生成元，都是奇数。到了第 VII.1 章，我们还会看到更多证据，说明不同的正交代数表现大不相同。</p>
+<aside>译注：原书把 \(SO(4k+3)\) 的生成元个数误印成了与 \(SO(4k+2)\) 相同的式子，这里已按 \(N(N-1)/2\) 改正。</aside>
+<h2 id="sec11">用根造根</h2>
+<p>给定两个根 \(\vec\alpha\) 和 \(\vec\beta\)，\([E_\alpha,E_\beta]\) 是什么？要回答这个问题，先问另一个问题，\([E_\alpha,E_\beta]\) 对 \(H^i\) 会起什么作用？从式 (16) 我们知道 \(E_\alpha\) 和 \(E_\beta\) 各自对 \(H^i\) 起什么作用。</p>
+<p>再用一次雅可比恒等式，并利用式 (16)，</p>
+\[\begin{aligned}{}[H^i,[E_\alpha,E_\beta]]&=-[E_\alpha,[E_\beta,H^i]]-[E_\beta,[H^i,E_\alpha]]\\
+&=[E_\alpha,\beta^i E_\beta]-[E_\beta,\alpha^iE_\alpha]\\
+&=(\vec\alpha+\vec\beta)^i[E_\alpha,E_\beta].
+\end{aligned}\tag{18}\]
+<p>于是，\([E_\alpha,E_\beta]\) 与根 \(\vec\alpha+\vec\beta\) 相配。我们可以把两个根矢量加起来，得到另一个根矢量。</p>
+<p>且慢，就目前所知，\([E_\alpha,E_\beta]\) 完全可能为零，这时 \(\vec\alpha+\vec\beta\) 就不是根。说得更确切些，矢量你当然尽管相加，可是没有生成元与所得的矢量相配。</p>
+<p>一条“平凡的”推论告诉我们，\(2\vec\alpha\) 不是根，因为 \([E_\alpha,E_\alpha]=0\)。换句话说，给定一个根 \(\vec\alpha\)，如果 \(k\vec\alpha\) 也是根，那么 \(k\) 只能等于 \(0\) 或 \(\pm1\)。</p>
+<p>假设 \([E_\alpha,E_\beta]\) 不为零，那么 \(\vec\alpha+\vec\beta\) 是根，\([E_\alpha,E_\beta]\) 与 \(E_{\alpha+\beta}\) 成正比。给比例常数起个名字，就写成</p>
+\[[E_\alpha,E_\beta]=N_{\alpha,\beta}E_{\alpha+\beta}\tag{19}\]
+<p>只要约定 \(\vec\alpha+\vec\beta\) 不是根时 \(N_{\alpha,\beta}=0\)，两种情形就都照顾到了。换句话说，若 \(\vec\alpha+\vec\beta\) 不是根，\(E_\alpha\) 和 \(E_\beta\) 就对易。比如在 \(SU(3)\) 中，\([I_+,U_+]=V_+\)，而 \([U_+,V_+]=0\)。</p>
+<span class="pageanchor" id="p371"></span>
+<p>由式 (19) 可见，这些（尚未知晓的）归一化因子满足 \(N_{\alpha,\beta}=-N_{\beta,\alpha}\)。对式 (19) 取厄米共轭，并利用式 (17)，得到 \([E_{-\beta},E_{-\alpha}]=N_{\alpha,\beta}^*E_{-\alpha-\beta}\)。可是按照式 (19)，这也等于 \(N_{-\beta,-\alpha}E_{-\alpha-\beta}\)。所以</p>
+\[N_{\alpha,\beta}=-N^*_{-\beta,-\alpha}=-N_{-\beta,-\alpha}\tag{20}\]
+<p>最后一步用到了结构常数为实数这一事实。</p>
+<aside>译注：式 (20) 照原书排印。按紧前的推导，应有 \(N_{\alpha,\beta}=N^*_{-\beta,-\alpha}=-N^*_{-\alpha,-\beta}\)。</aside>
+<p>式 (18) 里的汁水还没榨干呢。令 \(\vec\beta=-\vec\alpha\)。我们就知道对一切 \(i\)，\([E_\alpha,E_{-\alpha}]\) 都与 \(H^i\) 对易。根据定义，集合 \(\{H^1,\ldots,H^l\}\) 是彼此对易的生成元的极大集，所以 \([E_\alpha,E_{-\alpha}]\) 必定是各个 \(H^i\) 的线性组合。姑且闹着玩，把线性组合里的系数叫作 \(\alpha_i\)，于是</p>
+\[[E_\alpha,E_{-\alpha}]=\alpha_i H^i\tag{21}\]
+<p>在这个阶段，\(\alpha_i\)（注意是下标）只是一堆系数。我们的任务是弄清楚它们跟 \(\alpha^i\) 究竟有没有关系。（正如记号所暗示的，也正如马上就会看到的，\(\alpha_i\) 和 \(\alpha^i\) 确实有关系。）</p>
+<h2 id="sec12">各个 \(H^i\) 张成的空间与根之间的标量积</h2>
+<p>给式 (21) 乘上 \(H^j\) 再取迹，</p>
+\[\begin{aligned}
+\alpha_i\operatorname{tr}H^iH^j&=\operatorname{tr}(E_\alpha E_{-\alpha}H^j-E_{-\alpha}E_\alpha H^j)=\operatorname{tr}E_{-\alpha}[H^j,E_\alpha]\\
+&=\alpha^j\operatorname{tr}E_\alpha E_{-\alpha}
+\end{aligned}\tag{22}\]
+<p>这里用到了迹的循环性。迄今为止，\(E_\alpha\) 还没有归一化。现在把 \(E_\alpha\) 归一化，使得</p>
+\[\operatorname{tr}E_\alpha E_{-\alpha}=\operatorname{tr}E_\alpha(E_\alpha)^\dagger=1\tag{23}\]
+<p>回头看式 (7)，可见</p>
+\[\operatorname{tr}H^iH^j=g^{ij}\tag{24}\]
+<p>所以式 (22) 说的是</p>
+\[\alpha_i g^{ij}=\alpha^j\tag{25}\]
+<p>前面说过，可以选得 \(\operatorname{tr}H^iE_\alpha=0\)，这样度量就是分块对角的。在各个 \(H^i\) 张成的空间里（比如 \(SU(3)\) 中以 \(I_3\) 和 \(Y\) 为坐标的平面），度量便是 \(g_{ij}\)，也就是 \(g^{ij}\) 的逆，由 \(g_{ij}g^{jk}=\delta_i^k\) 定义。于是得到 \(\alpha_i=g_{ij}\alpha^j\)，我们当初未卜先知地选用那套记号，现在也就有了根据。</p>
+<p>同样，物理学家通常干脆把 \(g^{ij}\) 取作欧几里得度量 \(\delta^{ij}\)。例如，对 \(SU(3)\)，凡是通情达理的物理学家，都会把 \(T^3\) 和 \(T^8\) 归一化到 \(\operatorname{tr}T^3T^3=\operatorname{tr}T^8T^8\) 且 \(\operatorname{tr}T^3T^8=0\)。正如<a href="v-3.html">第 V.3 章</a>所说，除了容许把坐标轴拉伸一下，物理学家还是最喜欢欧几里得空间。</p>
+<span class="pageanchor" id="p372"></span>
+<p>于是，两个根之间的标量积定义为</p>
+\[(\vec\alpha,\vec\beta)=g_{ij}\alpha^i\beta^j=g^{ij}\alpha_i\beta_j\tag{26}\]
+<p>下面你就会看到，我们只在定义这些标量积时才需要度量。</p>
+<h2 id="sec13">嘉当基下的李代数</h2>
+<p>总结一下，一般说来，李代数按式 (4) 来定义。首先，把各个 \(X\) 分为 \(H\) 和 \(E\) 两组，合称嘉当基。<sup>6</sup>这时，对易子有如下规律。\(H\) 和 \(H\) 给出 0，\(H\) 和 \(E\) 就给出乘了个数的 \(E\)，\(E\) 和另一个 \(E\) 给出 0 或者又一个 \(E\)。不过，\(E\) 和 \(E^\dagger\)（它也是一个 \(E\)）给出的却是各个 \(H\) 的线性组合。</p>
+<p>更确切地说，一般李代数由下列各式定义</p>
+\[[H^i,H^j]=0,\tag{27}\]
+\[[H^i,E_\alpha]=\alpha^iE_\alpha,\tag{28}\]
+\[[E_\alpha,E_\beta]=N_{\alpha,\beta}E_{\alpha+\beta},\tag{29}\]
+\[[E_\alpha,E_{-\alpha}]=\alpha_iH^i\tag{30}\]
+<h2 id="sec14">总不能没完没了地爬下去</h2>
+<p>下一步怎么办？让我们从已经仔细算过的两个例子 \(SU(2)\simeq SO(3)\) 和 \(SU(3)\) 中找点灵感。</p>
+<p>在 \(SU(2)\) 中，从 \([J_+,J_-]\propto J_3\) 出发。接着反复和 \(J_+\) 作对易子，得到 \([J_+,[J_+,J_-]]\propto[J_+,J_3]\propto J_+\)，最后 \([J_+,[J_+,[J_+,J_-]]]=[J_+,J_+]=0\)。同样，把 \([J_+,J_-]\) 反复和 \(J_-\) 作对易子，最终也得到 0。基本想法是，不管往上还是往下，总不能朝着同一个方向永远爬下去。梯子总有最上面一级和最下面一级。</p>
+<p>\(SU(3)\) 还多了一个特点，不同的根矢量指向不同的方向。例如，考虑 \([U_-,V_+]\propto I_+\)，再来一次就有 \([U_-,[U_-,V_+]]\propto[U_-,I_+]=0\)。</p>
+<p>受此启发，给定一般李代数，我们取两个根 \(\vec\alpha\ne\vec\beta\)，考虑一串嵌套的对易子 \([E_\alpha,[E_\alpha,[E_\alpha,\ldots[E_\alpha,E_\beta]\ldots]]]\)。</p>
+<p>按照式 (29)，我们会依次碰到 \(E_{\alpha+\beta}\)、\(E_{2\alpha+\beta}\) 等等。由于代数只有有限个生成元，最终一定会碰到 0。把这条链在变成零以前最多能容纳的 \(E_\alpha\) 的个数记为 \(p\)。换句话说，\(p\) 由 \(\vec\beta+(p+1)\vec\alpha\) 不是根这一要求确定。见图 1。</p>
+<p>同样，可以考虑序列 \([E_{-\alpha},[E_{-\alpha},[E_{-\alpha},\ldots[E_{-\alpha},E_\beta]\ldots]]]\)，这就依次给出 \(E_{-\alpha+\beta}\)、\(E_{-2\alpha+\beta}\) 等等。把 \(E_{-\alpha}\) 的最大个数记为 \(q\)。换句话说，\(q\) 由 \(\vec\beta-(q+1)\vec\alpha\) 不是根这一要求确定。</p>
+<span class="pageanchor" id="p373"></span>
+<figure><a href="assets/c45-10-119-320.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c45-10-119-320.png" alt="原书第 373 页图表或公式" width="740" style="aspect-ratio:612.0/159.192"></a></figure>
+<p>图 1　由于代数只有有限个生成元，根链 \(\vec\beta+k\vec\alpha\) 的两头都必须有个尽头。按图中所示，正文中说的整数 \(p\) 和 \(q\) 取值为 \(p=3\)、\(q=2\)。以后我们会看到，图中画的情形其实不可能出现。</p>
+<p>“沿 \(\alpha\) 方向的 \(\beta\) 链”始于 \(\vec\beta+p\vec\alpha\)，终于 \(\vec\beta-q\vec\alpha\)，因而总共包含 \(p+q+1\) 个根。</p>
+<p>例如，在 \(SU(3)\) 中，沿 \(U_-\) 方向的 \(V_+\) 链包含两个根，即 \(V_+\) 和 \(V_++U_-=I_+\)。换句话说，\(p=1\)，\(q=0\)。</p>
+<h2 id="sec15">雅可比恒等式给出递推关系</h2>
+<p>接下来考虑雅可比恒等式</p>
+\[[E_{k\alpha+\beta},[E_\alpha,E_{-\alpha}]]+[E_\alpha,[E_{-\alpha},E_{k\alpha+\beta}]]+[E_{-\alpha},[E_{k\alpha+\beta},E_\alpha]]=0.\tag{31}\]
+<p>利用式 (28)、(29) 和 (30)，发现第一项等于</p>
+\[[E_{k\alpha+\beta},\alpha_iH^i]=-\alpha_i(k\alpha^i+\beta^i)E_{k\alpha+\beta}\tag{32}\]
+<p>而第二项和第三项之和等于</p>
+\[(N_{\alpha,(k-1)\alpha+\beta}N_{-\alpha,k\alpha+\beta}+N_{-\alpha,(k+1)\alpha+\beta}N_{k\alpha+\beta,\alpha})E_{k\alpha+\beta}\tag{33}\]
+<p>于是得到</p>
+\[k(\vec\alpha,\vec\alpha)+(\vec\alpha,\vec\beta)=N_{k\alpha+\beta,\alpha}N_{-\alpha,(k+1)\alpha+\beta}+N_{-\alpha,k\alpha+\beta}N_{\alpha,(k-1)\alpha+\beta}.\tag{34}\]
+<p>回想一下，由式 (19) 可知 \(N_{\alpha,\beta}=-N_{\beta,\alpha}\)。式 (34) 右边第一项可以写成</p>
+\[-N_{\alpha,k\alpha+\beta}N_{-\alpha,(k+1)\alpha+\beta}\equiv-M(k,\vec\alpha,\vec\beta)\tag{35}\]
+<p>为少写几个字，我们定义了符号 \(M\)。现在看出式 (34) 右边第二项恰好是 \(+M(k-1,\vec\alpha,\vec\beta)\)。因此，式 (34) 就是一条由两个标量积 \((\vec\alpha,\vec\alpha)\) 和 \((\vec\alpha,\vec\beta)\) 决定的递推关系</p>
+\[M(k-1,\vec\alpha,\vec\beta)=M(k,\vec\alpha,\vec\beta)+k(\vec\alpha,\vec\alpha)+(\vec\alpha,\vec\beta)\tag{36}\]
+<span class="pageanchor" id="p374"></span>
+<p>如上所述，起始条件和终止条件分别是</p>
+\[[E_\alpha,E_{p\alpha+\beta}]=0\Longrightarrow N_{\alpha,p\alpha+\beta}=0\Longrightarrow M(p,\vec\alpha,\vec\beta)=0\tag{37}\]
+<p>和</p>
+\[[E_{-\alpha},E_{-q\alpha+\beta}]=0\Longrightarrow N_{-\alpha,-q\alpha+\beta}=0\Longrightarrow M(-q-1,\vec\alpha,\vec\beta)=0\tag{38}\]
+<p>现在可以用式 (36) 和起始条件 (37) 开始递推了，</p>
+\[M(p-1,\vec\alpha,\vec\beta)=M(p,\vec\alpha,\vec\beta)+p(\vec\alpha,\vec\alpha)+(\vec\alpha,\vec\beta)=cp+d\tag{39}\]
+<p>为了少写几个字，我们定义了 \(c\equiv(\vec\alpha,\vec\alpha)\) 和 \(d\equiv(\vec\alpha,\vec\beta)\)。接下来，由式 (36)，\(M(p-2,\vec\alpha,\vec\beta)=c(p+p-1)+d+d\)，\(M(p-3,\vec\alpha,\vec\beta)=c(p+p-1+p-2)+d+d+d\)，依此类推，就有</p>
+\[M(p-s,\vec\alpha,\vec\beta)=c\left(sp-\sum_{j=1}^{s-1}j\right)+sd=s\left(c\left\{p-\frac12(s-1)\right\}+d\right)\tag{40}\]
+<p>到头来应该得到 0。的确，终止条件 (38) 告诉我们，\(M(-q-1,\vec\alpha,\vec\beta)=M(p-(p+q+1),\vec\alpha,\vec\beta)=0\)。在式 (40) 中令 \(s=p+q+1\)，再令所得表达式等于 0<sup>∗</sup>，就得到 \(2d/c=2(\vec\alpha,\vec\beta)/(\vec\alpha,\vec\alpha)=q-p\)。</p>
+<p>我们得出结论</p>
+\[2\frac{(\vec\alpha,\vec\beta)}{(\vec\alpha,\vec\alpha)}=q-p\equiv n\tag{41}\]
+<p>其中 \(n\) 是某个整数，<sup>†</sup>可正可负，因为我们只知道 \(p\) 和 \(q\) 是非负整数。</p>
+<p>接下来，交换 \(\vec\alpha\) 和 \(\vec\beta\) 的角色，把同样的论证再来一遍。换句话说，考虑沿 \(\beta\) 方向的 \(\alpha\) 链，始于 \(\vec\alpha+p'\vec\beta\)，终于 \(\vec\alpha-q'\vec\beta\)。我们会得到</p>
+\[2\frac{(\vec\alpha,\vec\beta)}{(\vec\beta,\vec\beta)}=q'-p'\equiv m\tag{42}\]
+<p>其中 \(m\) 是另一个整数（也可正可负，可以等于 \(n\)，也可以不等于 \(n\)）。注意，\(p'\) 和 \(q'\) 一般与 \(p\) 和 \(q\) 不同。</p>
+<p>把这两个等式相乘，就发现根之间的夹角不能任意取值（讨论 \(SU(3)\) 时我们就有此猜想），</p>
+\[\cos^2\theta_{\alpha\beta}=\frac{(\vec\alpha,\vec\beta)^2}{(\vec\alpha,\vec\alpha)(\vec\beta,\vec\beta)}=\frac{mn}{4}\tag{43}\]
+<aside>∗ 回想前面的讨论，\(p+q+1\) 等于这条链所包含的根的个数。由于 \(p\) 和 \(q\) 是非负整数，它是个 \(\ge 1\) 的整数。</aside>
+<aside>† 当然，可别跟生成元的个数混淆。适合表示整数的字母就那么几个，在这里用 \(n\) 是惯例。</aside>
+<span class="pageanchor" id="p375"></span>
+<p>妙的是，这就把未知整数 \(m\) 和 \(n\) 限定在寥寥几种可能性之内。由于 \(\cos^2\theta_{\alpha\beta}\le 1\)，我们有</p>
+\[mn\le 4\tag{44}\]
+<p>另一方面，用式 (42) 除以式 (41)，就发现两个不同的根的长度平方之比必须是有理数，</p>
+\[\frac{(\vec\alpha,\vec\alpha)}{(\vec\beta,\vec\beta)}=\frac mn\tag{45}\]
+<aside>译注：这里的除法要求 \(n\ne 0\)。若两根正交，则 \(m=n=0\)，不能由这两式推出长度平方之比。</aside>
+<p>正是靠着式 (43)、(44) 和 (45) 这三条限制，嘉当才得以把所有可能的李代数分门别类。</p>
+<p>我们的朋友穷人猜对了！根矢量的长度和夹角受到相当严格的几何限制，根图因而只剩下屈指可数的几种可能的图案。<a href="vi-4.html">第 VI.4 章</a>将详细说明这套策略是怎样奏效的。</p>
+<p>给自己出道难题吧，看看在读下一章之前，你能不能把分析再往前推一步。想让自己轻松点，就先试着给秩 \(l=2\) 的代数分类。这时根矢量都在一个平面里，容易想象得多。</p>
+<h2 id="sec16">注释</h2>
+<ol>
+<li>在物理学家所用的数学味道较浓的文献里，比如弦论的文献里，伴随表示定义为李代数张成的矢量空间上的一个线性映射。任给两个元素 \(X\) 和 \(Y\)，考虑映射 \(Y\to\operatorname{adj}(X)Y\equiv[X,Y]\)。然后证明 \(\operatorname{adj}([X,Y])=[\operatorname{adj}(X),\operatorname{adj}(Y)]\)。</li>
+<li>在微分几何里，给定一个像样的 \(D\) 维流形，坐标为 \(x^\mu\)（其中 \(\mu\) 取 \(D\) 个值，想想球面，那里 \(D=2\)），坐标分别为 \(x^\mu\) 和 \(x^\mu+dx^\mu\) 的两个无限接近的点之间的距离平方由 \(ds^2=g_{\mu\nu}dx^\mu dx^\nu\) 给出，当然要对 \(\mu\) 和 \(\nu\) 求和。说到底，这事毕达哥拉斯就告诉过我们了！（比如对熟悉的球面，\(ds^2=d\theta^2+\sin^2\theta\,d\phi^2\)。）黎曼注意到，给定度量 \(g_{\mu\nu}\)，就能通过积分求出流形上任意两点间的距离，再找出使这两点间距离最短的曲线，就能定义这两点间的直线。这样一来，我们就能弄清楚流形的几何性质。度量 \(g_{\mu\nu}(x)\) 会依赖于 \(x\)（再想想以通常的 \(\theta\) 和 \(\phi\) 为坐标的球面），黎曼几何研究的就是 \(g_{\mu\nu}(x)\) 如何随地点而变。可这里这些我们全都用不着。这里的讨论难免过于简略。想了解详情，可参阅任一本广义相对论或爱因斯坦引力论教科书。特别是，要找与本书旨趣和风格相投的讨论，可参阅 G Nut。尤其请看第 71 和 183 页，那里详细论证了为什么必须同时引入上标和下标。</li>
+<li>例如<a href="vi-2.html">第 VI.2 章</a>附录中提到的谢瓦莱基。</li>
+<li>和欧洲有些人得名的方式差不多。</li>
+<li>严格说来，是非零根。</li>
+<li>又称外尔基。</li>
+</ol>
+<div class="pager"><a href="vi-2.html">← VI.2</a><a href="./">全书目录</a><a href="vi-4.html">VI.4 →</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>VI.3 Lie Algebras in General</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>

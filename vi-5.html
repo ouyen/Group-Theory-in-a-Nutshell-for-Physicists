@@ -1,0 +1,378 @@
+<!doctype html><html lang="zh-CN"><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>邓肯图 · I.1 ｜ A. Zee</title>
+<style>
+@import url("assets/katex.min.css");
+*{box-sizing:border-box}html{scroll-padding-top:72px;--ink:#202d37;--muted:#526471;--paper:#faf9f5;--red:#a43d24;--rule:#d8d8ce}
+body{margin:0;color:var(--ink);background:var(--paper);font:18px/1.95 "Noto Serif CJK SC","Songti SC",serif}
+header,nav,figcaption,aside,footer,.meta,button{font:15px/1.8 system-ui,sans-serif;color:var(--muted)}
+header{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--rule)}
+.bar{max-width:1100px;margin:auto;display:flex;align-items:center;gap:18px;padding:11px 22px}
+.bar b{margin-right:auto;color:var(--ink)}a{color:var(--red);text-decoration:none}a:hover{text-decoration:underline}
+button{border:0;background:none;cursor:pointer;color:var(--red);padding:0}
+#read{position:absolute;height:2px;background:var(--red);bottom:-1px}
+main{display:grid;grid-template-columns:230px minmax(0,740px);gap:64px;max-width:1100px;padding:0 22px;margin:42px auto}
+nav{position:sticky;top:80px;overflow:auto;max-height:calc(100vh - 105px);align-self:start}
+nav a{display:block;color:var(--muted);padding:4px 10px;border-left:2px solid var(--rule);font-size:14px}
+nav a.active{border-color:var(--red);color:var(--red);font-weight:bold}
+article{min-width:0;overflow-wrap:anywhere}h1{font-size:clamp(38px,6vw,60px);line-height:1.3;margin:16px 0;letter-spacing:.06em}
+.hero{position:relative;padding:6px 0 32px;border-bottom:1px solid var(--rule)}
+svg.mark{position:absolute;right:5px;top:0;width:23%;color:var(--red)}
+.meta b{color:var(--red);letter-spacing:.1em}
+h2{font-size:1.45em;line-height:1.5;margin:2em 0 .7em}p{margin:.8em 0}
+aside{border-left:3px solid var(--rule);padding:3px 16px;margin:18px 0}
+ol{padding-left:1.7em}li{margin:.6em 0}li::marker{color:var(--red)}li:target{background:#f7e9d2}
+figure{text-align:center;margin:28px 0}img{max-width:100%;mix-blend-mode:multiply}
+article .katex{font-size:1.08em}article .katex-display, .wide{overflow-x:auto;overflow-y:hidden;padding:8px 0}
+article .katex-display>.katex{width:max-content;min-width:100%}
+table{border-collapse:collapse;margin:1em auto}td,th{padding:3px 12px;text-align:center;border:1px solid var(--rule)}
+footer{margin:48px 0;border-top:1px solid var(--rule);padding:20px 0}
+#menu{display:none}sup{line-height:0;font-size:.73em}
+@media(max-width:920px){main{display:block;margin:28px auto;max-width:780px}nav{display:none;position:fixed;background:var(--paper);inset:52px 0 auto;z-index:3;padding:15px 24px;box-shadow:0 14px 18px #0001}nav.open,#menu{display:block}body{font-size:17px}.bar{gap:14px}.meta{font-size:13px}}
+@media print{nav,header{display:none}main{display:block;margin:0}body{background:white;font-size:11pt}h2{break-after:avoid}figure,table{break-inside:avoid}}
+
+#jump{font:16px/2 system-ui;margin-top:24px}#jump input,#jump button{border:1px solid var(--rule);background:white;padding:4px 10px;font:inherit;border-radius:4px}#jump input{width:6em}#jump output{display:block;color:var(--red);font-size:14px}
+figure a{cursor:zoom-in}
+.pageanchor{display:inline;scroll-margin-top:98px}
+h1{font-size:clamp(27px,4vw,42px);max-width:76%;line-height:1.48}
+nav{scrollbar-width:thin}nav a{font-size:14px}
+.bar b a{color:var(--ink)}
+article .katex-display{max-width:100%}
+article .katex-display>.katex:has(.tag){padding-right:3em}
+article .katex-display>.katex>.tag{right:0}
+article .katex-display>.katex>.base{margin:auto}
+article .katex:not(.katex-display>.katex){overflow-wrap:normal}
+figure{margin:16px auto}figure img{display:block;margin:auto}
+aside p{margin:.4em 0}
+.wide{max-width:100%}
+.wide table{width:max-content;max-width:none}
+.pager{display:flex;justify-content:space-between;margin-top:44px;font:16px/1.7 system-ui;gap:16px}
+details{margin:16px 0;font-size:.94em}
+summary{cursor:pointer;font:15px/2 system-ui;color:var(--red)}
+.entry{display:grid;grid-template-columns:4em 1fr auto;align-items:baseline;gap:6px;border-bottom:1px solid var(--rule);padding:12px 0;font:17px/1.6 system-ui}
+.entry small{font-size:13px;color:var(--muted)}
+.entry span{color:var(--ink)}.entry:hover span{color:var(--red)}
+div.entry span{color:var(--muted)}
+:target{scroll-margin-top:12px}
+@media(max-width:560px){.entry{grid-template-columns:3.5em 1fr auto;font-size:15px}.entry small{font-size:12px}.hero .meta{max-width:80%}td,th{padding:3px 6px}}
+</style>
+<header><div class="bar"><b><a href="./">全书目录</a>　/　VI.5</b><button id="menu" aria-expanded="false">目录</button><button id="size">字号 ＋</button><a href="#top">回页首 ↑</a></div><div id="read"></div></header>
+<main id="top"><nav aria-label="章节目录"><a href="#sec1">单根的长度及其夹角</a><a href="#sec2">四大家族</a><a href="#sec3">长短不一的根</a><a href="#sec4">画邓肯图的规则</a><a href="#sec5">辛群与黑白对称性</a><a href="#sec6">\(SO(2l)\) 比 \(SO(2l+1)\) “更好”吗？</a><a href="#sec7">低秩代数的邓肯图</a><a href="#sec8">剪开邓肯图</a><a href="#sec9">关于邓肯图的几个定理</a><a href="#sec10">发现 \(F_4\)</a><a href="#sec11">寻找更多的邓肯图</a><a href="#sec12">几个柏拉图立体意外现身</a><a href="#sec13">例外代数</a><a href="#sec14">朋友们，全都在这儿了！</a><a href="#sec15">例外代数的根</a><a href="#sec16">嘉当矩阵</a><a href="#sec17">附录 1　舍瓦莱基与嘉当矩阵</a><a href="#sec18">附录 2　表示论</a><a href="#sec19">习题</a><a href="#sec20">注释</a></nav><article>
+<div class="hero"><svg class="mark" viewBox="-105 -105 210 210" fill="none" stroke="currentColor" aria-hidden="true"><circle r="98" stroke-dasharray="2 5"/><path transform="rotate(0)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(15)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(30)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(45)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(60)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(75)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(90)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/><path transform="rotate(105)" d="M0 -98 85 49 -85 49Z" stroke-width=".8"/></svg>
+<div class="meta"><b>VI.5</b>　 原书 384–401 页</div><h1>邓肯图</h1>
+<div class="meta">A. Zee（徐一鸿）　著　 /　 AI 中译<br><i>Group Theory in a Nutshell for Physicists</i></div></div>
+
+<span class="pageanchor" id="p384"></span>
+<h2 id="sec1">单根的长度及其夹角</h2>
+<p>对于秩 \(l\) 远大于 2 的李代数，根图是 \(l\) 维的，画起来很不切实际。人们想出邓肯图，就是为了用图形把有关信息表现出来。<sup>1</sup></p>
+<p>至少事后看来，该怎么办似乎显而易见。第一，画了正根就没必要再画负根。第二，用单根的线性组合就能构造出正根。可我们在<a href="vi-4.html">第 VI.4 章</a>已经推出，两条单根的夹角只可能是 \(90^\circ\)、\(120^\circ\)、\(135^\circ\) 或 \(150^\circ\)。因此，图上只需标明单根之间的夹角和相对长度。</p>
+<p>每条单根画一个小圆圈。两条单根的夹角若为 \(120^\circ\)、\(135^\circ\) 或 \(150^\circ\)，就在相应的两个圆圈<sup>∗</sup>之间分别连一条、两条或三条线。夹角若为 \(90^\circ\)，两个圆圈就不连线。</p>
+<p>回想<a href="vi-4.html">第 VI.4 章</a>，对于两条单根 \(\alpha\) 和 \(\beta\)，有</p>
+\[
+2\frac{(\vec\alpha,\vec\beta)}{(\vec\alpha,\vec\alpha)}=p,\qquad
+2\frac{(\vec\alpha,\vec\beta)}{(\vec\beta,\vec\beta)}=p',\qquad
+\frac{(\vec\alpha,\vec\alpha)}{(\vec\beta,\vec\beta)}=\frac{p'}p \tag{1}
+\]
+<p>（注意，由于这两条根都是单根，式 (VI.4.1) 和 (VI.4.2) 中的整数 \(q\) 和 \(q'\) 都等于零。）</p>
+<p>因此，按上述画法，两条单根 \(\alpha\) 和 \(\beta\) 所对应的两个圆圈之间的连线数为</p>
+\[
+\begin{aligned}
+\mathcal N_L(\alpha,\beta)&=4\cos^2\theta_{\alpha\beta}=4\frac{(\vec\alpha,\vec\beta)^2}{(\vec\alpha,\vec\alpha)(\vec\beta,\vec\beta)}\\
+&=\left(2\frac{(\vec\alpha,\vec\beta)}{(\vec\alpha,\vec\alpha)}\right)\left(2\frac{(\vec\alpha,\vec\beta)}{(\vec\beta,\vec\beta)}\right)=pp'
+\end{aligned}\tag{2}
+\]
+<aside>∗ 形容词“小”我就省了。</aside>
+<span class="pageanchor" id="p385"></span>
+<figure><a href="assets/c47-2-116-170.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c47-2-116-170.png" alt="原书第 385 页图表或公式" width="740" style="aspect-ratio:612.0/42.768"></a></figure>
+<p>图 1</p>
+<figure><a href="assets/c47-2-199-255.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c47-2-199-255.png" alt="原书第 385 页图表或公式" width="740" style="aspect-ratio:612.0/44.352"></a></figure>
+<p>图 2</p>
+<p>把这个结果写成下面这样很有用。<sup>2</sup></p>
+\[\cos\theta_{\alpha\beta}=-\frac{\sqrt{pp'}}2=-\frac12,-\frac1{\sqrt2},-\frac{\sqrt3}2\tag{3}\]
+<h2 id="sec2">四大家族</h2>
+<p>回想<a href="vi-2.html">第 VI.2 章</a>，我们熟悉又喜爱的那些李代数的单根如下。</p>
+<table>
+<tr><th></th><th>数学家的记号</th><th>单根</th></tr>
+<tr><td>\(SU(l+1)\)</td><td>\(A_l\)</td><td>\(e^i-e^{i+1},\ i=1,\ldots,l\)</td></tr>
+<tr><td>\(SO(2l+1)\)</td><td>\(B_l\)</td><td>\(e^{i-1}-e^i,\ e^l,\quad i=2,\ldots,l\)</td></tr>
+<tr><td>\(Sp(2l)\)</td><td>\(C_l\)</td><td>\(e^{i-1}-e^i,\ 2e^l,\quad i=2,\ldots,l\)</td></tr>
+<tr><td>\(SO(2l)\)</td><td>\(D_l\)</td><td>\(e^{i-1}-e^i,\ e^{l-1}+e^l,\quad i=2,\ldots,l\)</td></tr>
+</table>
+<p>来看邓肯的构造法如何用在 \(SU(l+1)\) 上。这里有 \(l\) 条单根 \(e^i-e^{i+1},\ i=1,\ldots,l\)。（例如，\(SU(3)\) 的两条单根是 \(e^1-e^2\) 和 \(e^2-e^3\)。）我们有 \((e^i-e^{i+1})^2=1+1=2\)，而对于两条不同的单根，除非 \(j=i\pm1\)，否则 \((e^i-e^{i+1})(e^j-e^{j+1})=0\)，若 \(j=i\pm1\)，这个积就等于 \(-1\)。所以，相邻两条单根 \(e^{i-1}-e^i\) 和 \(e^i-e^{i+1}\) 的夹角 \(\theta\) 满足 \(\cos^2\theta=(-1)^2/(2\cdot2)=1/4\)，也就是 \(\theta=180^\circ-60^\circ=120^\circ\)。不相邻的单根夹角则为 \(90^\circ\)。圆圈数等于代数的秩。</p>
+<p>照刚才的规则，我们得到图 1 所示的 \(SU(l+1)\) 的邓肯图，共有 \(l\) 个圆圈，相邻圆圈间连一条线。记忆诀窍是，我们心爱的 \(SU(2)\) 的图只有一个小圆圈，\(SU(3)\) 的图则是两个圆圈中间连一条线，见图 2。</p>
+<h2 id="sec3">长短不一的根</h2>
+<p>接着考虑 \(SO(2l+1)\) 家族。现在有两类长度不同的单根，即 \(e^{i-1}-e^i,\ i=2,\ldots,l\) 和 \(e^l\)。我们得把这个信息也放进图里。</p>
+<span class="pageanchor" id="p386"></span>
+<figure><a href="assets/c47-3-115-170.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c47-3-115-170.png" alt="原书第 386 页图表或公式" width="740" style="aspect-ratio:612.0/43.56"></a></figure>
+<p>图 3</p>
+<figure><a href="assets/c47-3-196-262.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c47-3-196-262.png" alt="原书第 386 页图表或公式" width="740" style="aspect-ratio:612.0/52.272"></a></figure>
+<p>图 4</p>
+<p>我们再加一条规则<sup>∗</sup>，把短根的圆圈填实（也就是用墨水涂黑）。注意，这里有一点至关重要，根图中根的长度至多有两种，这在<a href="vi-4.html">第 VI.4 章</a>的一道习题里已经证明过了。记忆诀窍是，短的就涂黑（short = shaded）。</p>
+<p>这里有 \(l-1\) 条长根和一条短根。相邻两条长根的夹角和 \(SU(l+1)\) 的情形一样，等于 \(120^\circ\)，相应的两个空心圆圈之间连一条线。长根 \(e^{l-1}-e^l\) 和短根 \(e^l\) 的夹角则满足 \(\cos^2\theta=(-1)^2/(2\cdot1)=1/2\)。因此 \(\theta=135^\circ\)，于是这两条根对应的两个圆圈，一个空心，一个涂黑，中间连两条线。见图 3。</p>
+<p>看两个简单例子很有启发。\(SO(5)\) 对应一个空心圆圈和一个实心圆圈，中间连两条线。\(SO(3)\) 却只有一个圆圈，涂黑它毫无意义，因为只有一条单根，谈不上长短之分。这样一来，\(SU(2)\) 和 \(SO(3)\) 两个代数的邓肯图相同，印证了我们早就知道的两者之间的同构。见图 4。</p>
+<h2 id="sec4">画邓肯图的规则</h2>
+<p>游戏规则简单得出奇。</p>
+<ol><li>每幅图有 \(l\) 个圆圈，\(l\) 为李代数的秩。空心的白圈对应长根，实心的黑圈对应短根。</li>
+<li>两个圆圈之间可以连零条、一条、两条或三条线。</li></ol>
+<p>掌握了这些规则，本章剩下的部分你甚至可以试着自己写了！其实你还需要几个定理，我们稍后就会证明，比如从一个圆圈引出的线至多有三条。</p>
+<aside>∗ 当心，有些作者用的黑白约定和这里正好相反。甚至还有些作者把所有圆圈都留白，在两条根的连线上加个箭头，按某种约定来表示哪条根较短，比如从短的指向长的。还有人把根的长度写在圆圈里。各人有各人的画法。</aside>
+<span class="pageanchor" id="p387"></span>
+<figure><a href="assets/c47-4-115-170.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c47-4-115-170.png" alt="原书第 387 页图表或公式" width="740" style="aspect-ratio:612.0/43.56"></a></figure>
+<p>图 5</p>
+<h2 id="sec5">辛群与黑白对称性</h2>
+<p>对 \(Sp(2l)\)，单根 \(2e^l\) 比其余所有单根 \(e^{i-1}-e^i,\ i=2,\ldots,l\) 都长。现在 \(2e^l\) 和 \(e^{l-1}-e^l\) 的夹角满足 \(\cos^2\theta=(-2)^2/(2\cdot4)=1/2\)。又是 \(\theta=135^\circ\)，于是这两条根对应的圆圈之间连两条线。相邻短根的夹角为 \(120^\circ\)（和 \(SU(l+1)\) 一样），相应的圆圈之间连一条线。</p>
+<p>这样就得到了图 5 所示的 \(Sp(2l)\) 的邓肯图。有趣的是，把 \(SO(2l+1)\) 的邓肯图黑白互换就能得到它。</p>
+<p>值得注意的是，\(Sp(4)\) 和 \(SO(5)\) 的邓肯图相同，说明两个代数同构。</p>
+<h2 id="sec6">\(SO(2l)\) 比 \(SO(2l+1)\) “更好”吗？</h2>
+<p>最后轮到 \(SO(2l)\)，这也许是最有意思的一个。现在 \(l\) 条单根 \(e^{i-1}-e^i,\ i=2,\ldots,l\) 和 \(e^{l-1}+e^l\) 一样长，所以不必像 \(SO(2l+1)\) 那样区分空心圈和实心圈。</p>
+<p>相邻单根 \(e^{i-1}-e^i\) 和 \(e^i-e^{i+1}\) 的夹角是 \(120^\circ\)，相应的圆圈之间连一条线，不相邻单根的点积则为零。（到这里为止，很容易让人想起我们对 \(SU(l+1)\) 的讨论。）有意思的是，那条特殊的单根 \(e^{l-1}+e^l\) 和这串单根中的最后一条 \(e^{l-1}-e^l\) 的点积也为零，相应的圆圈之间就不连线。另一方面，\((e^{l-1}+e^l)\cdot(e^{l-2}-e^{l-1})=-1\)，根 \(e^{l-1}+e^l\) 和 \(e^{l-2}-e^{l-1}\) 的夹角为 \(120^\circ\)。相应的圆圈之间就连一条线。</p>
+<aside>译注：原文两处说“夹角为零”，据内积和连线规则应为“点积为零”，即夹角为 \(90^\circ\)。</aside>
+<p>这样就得到图 6 所示的 \(SO(2l)\) 的邓肯图，末端分了个叉。单根 \(e^{l-2}-e^{l-1}\) 的圆圈既连着 \(e^{l-1}-e^l\)，也连着 \(e^{l-1}+e^l\)。</p>
+<figure><a href="assets/c47-4-751-845.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c47-4-751-845.png" alt="原书第 387 页图表或公式" width="740" style="aspect-ratio:612.0/74.448"></a></figure>
+<p>图 6</p>
+<span class="pageanchor" id="p388"></span>
+<figure><a href="assets/c47-5-115-222.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c47-5-115-222.png" alt="原书第 388 页图表或公式" width="740" style="aspect-ratio:612.0/84.744"></a></figure>
+<p>图 7</p>
+<figure><a href="assets/c47-5-242-339.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c47-5-242-339.png" alt="原书第 388 页图表或公式" width="740" style="aspect-ratio:612.0/76.824"></a></figure>
+<p>图 8</p>
+<p>再来看看 \(l\) 取几个小数值时会怎样，颇有启发。\(l=2\) 时，邓肯图分裂成两个互不相连的圆圈，印证了我们已知的事实，\(SO(4)\) 的代数分解成两个相互独立的 \(SU(2)\) 代数。\(l=3\) 时，邓肯图由三个圆圈组成，一眼就能看出 \(SO(6)\) 和 \(SU(4)\) 的代数同构。见图 7a、b。第 VII.1 章还要讨论这个同构。</p>
+<p>最有意思的是 \(l=4\) 时，\(SO(8)\) 的邓肯图（见图 8）呈现出一种奇妙的三重对称性，物理学家有时称它为三重性（triality）。人们常把 \(SO(8)\) 的李代数视为所有李代数中最优雅的一个。第 VII.1 和 IX.3 章还会进一步讨论。</p>
+<h2 id="sec7">低秩代数的邓肯图</h2>
+<p>把低秩代数的邓肯图统统画出来，兴许挺好玩。秩为 1 的只有一种图，就一个圆圈。秩为 2 的代数 \(SO(4)\)、\(SO(5)\)、\(SU(3)\)、\(Sp(4)\) 和 \(G_2\) 全列在图 9 里了。</p>
+<p>代数 \(G_2\) 我们已经遇见过。只要看一眼图 VI.4.2e，就能看出单根是 \((1,0)\) 和 \((-3,\sqrt3)/2\)，夹角是 \(180^\circ-30^\circ=150^\circ\)。因此在一个空心圈和一个实心圈之间画三条线，就得到图 9 所示的 \(G_2\) 的邓肯图。它不属于四大家族中的任何一家，因而归入例外类。</p>
+<figure><a href="assets/c47-5-778-862.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c47-5-778-862.png" alt="原书第 388 页图表或公式" width="740" style="aspect-ratio:612.0/66.528"></a></figure>
+<p>图 9</p>
+<span class="pageanchor" id="p389"></span>
+<figure><a href="assets/c47-6-115-175.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c47-6-115-175.png" alt="原书第 389 页图表或公式" width="740" style="aspect-ratio:612.0/47.52"></a></figure>
+<p>图 10</p>
+<h2 id="sec8">剪开邓肯图</h2>
+<p>试着把邓肯图中两个圆圈之间的连线剪断。按构造方法，得到的两块各自都符合邓肯图的规则，因而各自对应一个李代数。我们举例看看是怎么回事。</p>
+<p>\(SU(l+1)\) 的邓肯图由 \(l\) 个圆圈连成一条直链。在第 \(m\) 个和第 \(m+1\) 个圆圈之间剪断（当然 \(m< l\)）。见图 10。含有 \(m\) 个圆圈的那块就对应 \(SU(m+1)\)，另一块有 \(l-m\) 个圆圈，对应 \(SU(l-m+1)\)。注意，\(SU(l+1)\) 分别包含子代数 \(SU(m+1)\) 和 \(SU(l-m+1)\)，当然不能同时把两者作为独立的因子包含在内。（所以 \(SU(3)\) 包含两个相互重叠的 \(SU(2)\)，却不包含 \(SU(2)\otimes SU(2)\)。）</p>
+<p>接着，在第 \(l-2\) 个和第 \(l-1\) 个圆圈之间剪开 \(SO(2l+1)\) 的邓肯图。见图 11。我选在这里下剪子，只因为这样会得到最大的单幺正子代数，即 \(SU(l-1)\)。第 VII.1 章我们会看到，\(SU(l-1)\) 可以自然地嵌入 \(SO(2l-2)\)，后者的确是 \(SO(2l+1)\) 的子代数。剩下那块有一个空心圈和一个黑圈，对应 \(SO(5)\)。</p>
+<aside>译注：若允许剪断末端的双线，还可得到更大的 \(SU(l)\) 子代数。原文的“最大”须限定在保留双线的剪法中。</aside>
+<p>对 \(SO(2l)\)，在第 \(l-3\) 个和第 \(l-2\) 个圆圈之间剪开。见图 12a。两块分别对应 \(SU(l-2)\) 和 \(SU(4)\simeq SO(6)\)。也可以从 \(SO(2l)\) 的邓肯图上把第 \(l\) 个圆圈剪下来，得到 \(SU(l)\) 和 \(SU(2)\) 两个子代数。见图 12b。</p>
+<p>最后，对 \(Sp(2l)\)，可以在第 \(l-2\) 个和第 \(l-1\) 个圆圈之间剪开。见图 13a。两块分别对应 \(SU(l-1)\) 和 \(SO(5)\)。</p>
+<figure><a href="assets/c47-6-646-712.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c47-6-646-712.png" alt="原书第 389 页图表或公式" width="740" style="aspect-ratio:612.0/52.272"></a></figure>
+<p>图 11</p>
+<figure><a href="assets/c47-6-745-862.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c47-6-745-862.png" alt="原书第 389 页图表或公式" width="740" style="aspect-ratio:612.0/92.664"></a></figure>
+<p>图 12</p>
+<span class="pageanchor" id="p390"></span>
+<figure><a href="assets/c47-7-115-198.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c47-7-115-198.png" alt="原书第 390 页图表或公式" width="740" style="aspect-ratio:612.0/65.736"></a></figure>
+<p>图 13</p>
+<p>也可以剪断那条双线，得到 \(SU(l)\) 和 \(SU(2)\) 两个子代数。见图 13b。有趣的是，<a href="iv-8.html">第 IV.8 章</a>我们已明确证明 \(Sp(2l)\) 包含 \(SU(l)\)。</p>
+<h2 id="sec9">关于邓肯图的几个定理</h2>
+<p>从一个层面看，邓肯图“无非”是李代数根图的一种简洁记法。当然，邓肯图的内涵远比这丰富，有各式各样的定理可证。这里我提几个。<sup>3</sup></p>
+<p>先把记号简化，去掉根上面的箭头，用标准的点积记号表示标量积，即 \(\alpha\cdot\beta=(\alpha,\beta)\)，\(\alpha^2=\alpha\cdot\alpha=(\alpha,\alpha)=|\alpha|^2\)。另外，今后用 \(\alpha_i,\ i=1,\ldots,l\) 表示那 \(l\) 条单根。<sup>∗</sup> 定义 \(u_i\equiv\alpha_i/|\alpha_i|\)，用单位矢量来计算，事实证明很方便。这样就不必老拖着分母了。</p>
+<p>只需把式 (1) 和 (3) 改写一下，就有</p>
+\[2u_i\cdot u_j=-\sqrt{\zeta_{ij}}\tag{4}\]
+<p>这里整数 \(\zeta_{ij}\) 只能取 \(0,1,2,3\)，分别对应邓肯图中两条单根不相连、连一条线、连两条线或连三条线。显然，若 \(\alpha_i\) 和 \(\alpha_j\) 相连，则</p>
+\[2u_i\cdot u_j\le -1\tag{5}\]
+<table><tr><th>\(2u_i\cdot u_j\)</th><th>\(i\) 与 \(j\) 之间的连线数</th></tr>
+<tr><td>\(-1\)</td><td>1</td></tr><tr><td>\(-\sqrt2\)</td><td>2</td></tr><tr><td>\(-\sqrt3\)</td><td>3</td></tr></table>
+<p>现在可以来证几个定理了。</p>
+<p><strong>无环定理。</strong>邓肯图中不允许有环。（比如图 14 画了一个由六条根组成的环，每条根还可能与环外的其他一些根相连，如图中虚线所示。）</p>
+<aside>∗ 本节除非另有说明，所有根都是单根。别忘了，按定义，邓肯图中出现的根都是单根。</aside>
+<span class="pageanchor" id="p391"></span>
+<figure><a href="assets/c47-8-114-284.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c47-8-114-284.png" alt="原书第 391 页图表或公式" width="740" style="aspect-ratio:612.0/134.64"></a></figure>
+<p>图 14</p>
+<figure><a href="assets/c47-8-309-435.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c47-8-309-435.png" alt="原书第 391 页图表或公式" width="740" style="aspect-ratio:612.0/99.792"></a></figure>
+<p>图 15</p>
+<p><strong>证明。</strong>考虑一个包含 \(k\) 条根的环。于是 \(\alpha_i\) 和 \(\alpha_{i+1}\) 相连，\(i=1,2,\ldots,k-1\)，而 \(\alpha_k\) 又和 \(\alpha_1\) 相连。<sup>∗</sup> 因此</p>
+\[\left(\sum_{i=1}^k u_i\right)^2=k+\sum_{i\ne j}u_i\cdot u_j=k+2\sum_{i=1}^{k-1}u_i\cdot u_{i+1}+2u_k\cdot u_1\tag{6}\]
+<aside>译注：式 (6) 最后的等号假定环没有弦。若有额外连接，右端还应加上相应的负项，不影响反证。</aside>
+<p>左边严格为正（即 \(>0\)），而据式 (5)，右边 \(\le k-k\)（即 \(\le0\)）。反证法，证毕。</p>
+<p>注意，如果没有环，最后一项 \(2u_k\cdot u_1\) 就没了，于是右边 \(\le k-(k-1)\)，即 \(\le1\)，和左边 \(>0\) 完全相容。<sup>†</sup> 换句话说，开弦可以有，闭弦可不行。</p>
+<p><strong>至多三线定理。</strong>在邓肯图中，从一个小圆圈引出的线不能超过三条。</p>
+<p>由此立即断定，图 15 所示的各种情形都不允许出现。的确，我们从没见过这样的图。</p>
+<p><strong>证明。</strong>用 \(w_1,\ldots,w_k\) 表示与给定的根 \(u\) 相连的 \(k\) 条单根（记住，我们用的都是单位矢量）。（例如图 15b 中，从根 \(u\) 引出四条线，连到 \(k=2\) 条根上。别忘了，邓肯图中的根都是单根。）</p>
+<aside>∗ 注意，连线数一定 \(\ge k\)。逻辑上要区分连接的数目和连线的条数。如果两条根长度不同，连接它们的线可以不止一条。另外，两条不相邻的根也可能相连。（比如在图 14 中再把 \(\alpha_2\) 和 \(\alpha_4\) 连起来。这时我们实际上要对付的就不止一个环了。）</aside>
+<aside>† 特别地，\(A_k=SU(k+1)\) 就是允许的。</aside>
+<span class="pageanchor" id="p392"></span>
+<figure><a href="assets/c47-9-116-285.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c47-9-116-285.png" alt="原书第 392 页图表或公式" width="740" style="aspect-ratio:612.0/133.848"></a></figure>
+<p>图 16</p>
+<p>由于没有环，各个 \(w\) 彼此不相连，故 \(w_i\cdot w_j=0\)（\(i\ne j\)）。于是这 \(k\) 个单位矢量 \(w\) 构成一个标准正交组。注意，\(k\) 不可能 \(\ge l\)，因为邓肯图总共只有 \(l\) 个圆圈。所以 \(k< l\)，矢量组 \(w_i,\ i=1,\ldots,k\) 不可能构成完备的标准正交基，因而 \(\sum_{i=1}^k(u\cdot w_i)^2< 1\)。据式 (2)，\(u\) 和 \(w_i\) 之间的连线数等于 \(4(u\cdot w_i)^2\)，所以从 \(u\) 引出的线的总数满足 \(4\sum_i(u\cdot w_i)^2< 4\)。证毕。</p>
+<p>对一幅只有两个圆圈的邓肯图，这个定理告诉我们，可以不连线，或连一条、两条、三条线，至多三条。这四种情况分别对应 \(SO(4)\)、\(SU(3)\)、\(SO(5)\simeq Sp(4)\) 和 \(G_2\)。见图 9。</p>
+<p><strong>收缩定理。</strong>把由单线逐个相连的圆圈组成的一条直链收缩成一个圆圈，得到的仍是一幅合乎规则的邓肯图。</p>
+<p>要弄懂这长长一串话是啥意思，请看图 16 和下面的证明。图中我用两个灰色团块表示邓肯图的其余部分，用两条波浪线把它们和所考察的链连起来。我还画了一条根 \(w\)，连在这条链的一条根上（证明时你就会明白它的用处）。</p>
+<p><strong>证明。</strong>按假设，\(u_1,\ldots,u_k\) 是一条单根链，满足 \(u_i\cdot u_{i+1}=-\tfrac12,\ i=1,\ldots,k-1\)。考虑矢量 \(u\equiv\sum_i^k u_i\)。由于 \(u^2=\sum_{i=1}^k u_i^2+2\sum_{i=1}^{k-1}u_i\cdot u_{i+1}=k-2\cdot\tfrac12(k-1)=1\)，它是单位矢量。</p>
+<p>用 \(u\) 所描述的一条单根代替这条链。换句话说，我们已把 \(u_1,\ldots,u_k\) 组成的链收缩了。</p>
+<p>设单位矢量 \(w\) 描述原邓肯图中的一条根，且不在那些 \(u_i\) 之列。（换句话说，它不属于我们要收缩的链。）它至多能与一个 \(u_i\) 相连（否则就会有一个或多个环），把这条根叫作 \(u_j\)。于是</p>
+\[w\cdot u=w\cdot\sum_i^k u_i=w\cdot u_j\tag{7}\]
+<p>单位矢量 \(w\) 在新邓肯图中与 \(u\) 的标量积，和它在原邓肯图中与 \(u_j\) 的标量积相同。邓肯的规则全都满足。定理得证。</p>
+<span class="pageanchor" id="p393"></span>
+<figure><a href="assets/c47-10-115-191.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c47-10-115-191.png" alt="原书第 393 页图表或公式" width="740" style="aspect-ratio:612.0/60.192"></a></figure>
+<p>图 17</p>
+<p>比如看图 3，\(l>2\) 时我们可以把 \(SO(2l+1)\) 一直收缩到 \(SO(5)\)。注意，图 16 中我在 \(w\) 和 \(u_j\) 之间画一条线，只是为了画个具体样子。正如 \(SO(2l+1)\to SO(5)\)（\(l>2\)）这个例子所示，连线可以不止一条。</p>
+<p>由此得到一个重要推论。图 16 里那两条波浪线和两个团块，我有意说得含含糊糊。根据这个定理，两条波浪线不能都是双线，否则收缩之后可能会有一个圆圈引出四条线，和前面的一个定理矛盾。因此，既然 \(SO(2l+1)\) 的邓肯图一端已有一个由双线和黑圈组成的结构，另一端就不能再有这样的结构。\(Sp(2l)\) 也一样。</p>
+<p>这个定理还排除了图 17 所示的图。虽说 \(SO(2l)\) 的邓肯图一端分叉（图 6），可邓肯图不能两头都分叉。</p>
+<h2 id="sec10">发现 \(F_4\)</h2>
+<p>接下来看看 \(SO(2l+1)\) 或 \(Sp(2l)\) 末端的双线结构。把它想成小孩子搭积木时用的一块积木。这块积木上还能接些什么呢？把空心圈叫作 \(u_n\)，黑圈叫作 \(v_m\)，分别从它们接出一条共有 \(n\) 个空心圈的链和一条共有 \(m\) 个黑圈的链，如图 18 所示。</p>
+<p>因为 \(u_n\) 和 \(v_m\) 之间连着两条线，据式 (5) 后面的表，\(u_n\cdot v_m=-1/\sqrt2\)。按构造，\(u_i\cdot u_{i+1}=-\tfrac12,\ i=1,2,\ldots,n-1\)，而 \(v_j\cdot v_{j-1}=-\tfrac12,\ j=m,m-1,\ldots,2\)。现在定义 \(u=\sum_{i=1}^n i u_i\) 和 \(v=\sum_{j=1}^m jv_j\)。</p>
+<p>于是</p>
+\[\begin{aligned}u^2&=\left(\sum_{i=1}^n i u_i\right)^2=\sum_{i=1}^n i^2+\left(-\tfrac12\right)2\sum_{i=1}^{n-1}i(i+1)\\&=n^2-\tfrac12(n-1)n=\tfrac12 n(n+1)\end{aligned}\tag{8}\]
+<p>同理，\(v^2=\tfrac12m(m+1)\)。还有</p>
+\[u\cdot v=(nu_n)\cdot(mv_m)=-\frac{nm}{\sqrt2}\tag{9}\]
+<figure><a href="assets/c47-10-796-861.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c47-10-796-861.png" alt="原书第 393 页图表或公式" width="740" style="aspect-ratio:612.0/51.48"></a></figure>
+<p>图 18</p>
+<span class="pageanchor" id="p394"></span>
+<figure><a href="assets/c47-11-115-154.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c47-11-115-154.png" alt="原书第 394 页图表或公式" width="740" style="aspect-ratio:612.0/30.888"></a></figure>
+<p>图 19</p>
+<p>施瓦茨不等式硬性规定 \((u\cdot v)^2\le u^2v^2\)，做一点代数运算（中学意义上的代数），就得到</p>
+\[(m-1)(n-1)\le2\tag{10}\]
+<p>满足严格不等式的有三种情形。（i）\(m=1\)，\(n\) 为任意正整数。（ii）\(n=1\)，\(m\) 为任意正整数。（iii）\(m=2,\ n=2\)。（另外，\(m=3,\ n=2\) 或两者互换时，式 (10) 取等号。但等号情形马上就可以排除，因为只有矢量 \(u\) 和 \(v\) 相等时等号才成立，这就意味着 \(m(m+1)=n(n+1)\)，即 \(m=n\)，可是 \(3\ne2\)。）</p>
+<aside>译注：这里原文的等号判据有误。施瓦茨不等式取等当且仅当两矢量线性相关。这里 \(u,v\) 分别由两组互不重叠的单根线性组合而成，全部单根线性无关，故确实可以排除等号。</aside>
+<p>情形（i）给出我们已经认识的代数 \(SO(2l+1)\)，情形（ii）给出 \(Sp(2l)\)。见图 3 和图 5。</p>
+<p>老友重逢固然可喜，最有趣的还是情形（iii），因为它带来了一个从前没见过的秩为 4 的例外代数，名叫 \(F_4\)，邓肯图见图 19。</p>
+<h2 id="sec11">寻找更多的邓肯图</h2>
+<p>我们来玩和上一节差不多的游戏，不过这回拿 \(SO(8)\) 的邓肯图当积木（见图 8）。在它的三个末端各接一串空心圈，如图 20a 所示。注意，整数 \(n,m,p\) 的定义使得 \(SO(8)\) 对应于 \(n=m=p=1\)。</p>
+<aside>译注：按图 20a 和下文的求和上限，此处应为 \(n=m=p=2\)。</aside>
+<figure><a href="assets/c47-11-635-845.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c47-11-635-845.png" alt="原书第 394 页图表或公式" width="740" style="aspect-ratio:612.0/166.32"></a></figure>
+<p>图 20</p>
+<p>根 \(u_i,v_j,w_k\)（其中 \(i=1,\ldots,n-1,\ j=1,\ldots,m-1,\ k=1,\ldots,p-1\)）满足 \(u_i\cdot u_{i+1}=-\tfrac12,\ i=1,\ldots,n-2\)，\(v_j\cdot v_{j+1}=-\tfrac12,\ j=1,\ldots,m-2\)，以及
+<span class="pageanchor" id="p395"></span>
+\(w_k\cdot w_{k+1}=-\tfrac12,\ k=1,\ldots,p-2\)。现在定义 \(u=\sum_{i=1}^{n-1}iu_i,\ v=\sum_{j=1}^{m-1}jv_j,\ w=\sum_{k=1}^{p-1}kw_k\)。注意这里各个求和的上限。把式 (8) 稍作调整，就得到</p>
+<aside>译注：原书 \(w\) 的求和式把 \(kw_k\) 误排成了 \(ku_k\)。</aside>
+\[u^2=\frac12n(n-1),\quad v^2=\frac12m(m-1),\quad w^2=\frac12p(p-1)\tag{11}\]
+<p>此外，不同链上的 \(u_i,v_j,w_k\)（\(i=1,\ldots,n-1,\ j=1,\ldots,m-1,\ k=1,\ldots,p-1\)）互不相连，所以</p>
+\[u\cdot v=0,\qquad v\cdot w=0,\qquad w\cdot u=0\tag{12}\]
+<p>用 \(x\) 表示邓肯图中央连着三条链的那条根。由于 \(x\) 与 \(u_{n-1},v_{m-1},w_{p-1}\) 各以一条线相连，\(x\cdot u_{n-1}=-\tfrac12,\ x\cdot v_{m-1}=-\tfrac12,\ x\cdot w_{p-1}=-\tfrac12\)，因而</p>
+\[x\cdot u=-\frac12(n-1),\quad x\cdot v=-\frac12(m-1),\quad x\cdot w=-\frac12(p-1)\tag{13}\]
+<p>按定义，\(x\) 是单位矢量，\(u,v,w\) 却未必是。相应的单位矢量分别记作 \(\hat u,\hat v,\hat w\)。于是单位矢量 \(x\) 和 \(\hat u\) 的夹角满足（见式 (11) 和 (13)）</p>
+\[\cos^2\theta_{xu}=(x\cdot\hat u)^2=\frac{(x\cdot u)^2}{u\cdot u}=\frac12\left(1-\frac1n\right)\tag{14}\]
+<p>同理，\(\cos^2\theta_{xv}=\tfrac12(1-\tfrac1m)\)，\(\cos^2\theta_{xw}=\tfrac12(1-\tfrac1p)\)。注意，余弦的取值范围没有带来任何限制，因为要使这个构造有意义，本来就得有 \(n\ge2,m\ge2,p\ge2\)。</p>
+<p>从式 (12) 可见，\(\hat u,\hat v,\hat w\) 构成一个三维子空间的标准正交基。减去 \(x\) 在这个子空间里的分量，定义</p>
+\[s\equiv x-(x\cdot\hat u)\hat u-(x\cdot\hat v)\hat v-(x\cdot\hat w)\hat w\tag{15}\]
+<p>按构造，\(s\cdot\hat u=0,\ s\cdot\hat v=0,\ s\cdot\hat w=0\)。因此 \(s^2=1-\big((x\cdot\hat u)^2+(x\cdot\hat v)^2+(x\cdot\hat w)^2\big)\)。由于 \(s^2\) 严格为正（假定代数的秩大于 3），有</p>
+\[1>(x\cdot\hat u)^2+(x\cdot\hat v)^2+(x\cdot\hat w)^2\tag{16}\]
+<p>代入式 (14)，就得到了这个优美的不等式</p>
+\[\frac1n+\frac1m+\frac1p>1\tag{17}\]
+<p>往下读之前，你何不自己分析一下这个不等式？</p>
+<p>注意，三个整数 \(n,m,p\) 要是全都 \(\ge3\)，就已经违反不等式了。游戏结束。所以这三个整数中至少有一个得 \(< 3\)。</p>
+<p>如前所述，它们每一个都得 \(\ge2\)，否则压根儿没得讨论。令 \(p=2\)。（换句话说，不失一般性，把那个 \(< 3\) 又 \(\ge2\) 的整数
+<span class="pageanchor" id="p396"></span>
+叫作 \(p\)。）这样图 20a 就简化为图 20b，式 (17) 变为</p>
+\[\frac1n+\frac1m>\frac12\tag{18}\]
+<h2 id="sec12">几个柏拉图立体意外现身</h2>
+<p>现在分 \(m=2\) 和 \(m>2\) 两种情形来讨论。</p>
+<p>\(m=2\) 时，任何整数 \(n\) 都满足式 (18)。因此 \((n,m,p)=(n,2,2)\) 是允许的。对照图 20 和图 6，我们高兴地见到了老朋友，从大名鼎鼎的 \(SO(8)\) 开始的偶数维正交群 \(SO(2n+4)\)。（别忘了，得有 \(n\ge2\)，这个讨论才有意义。）</p>
+<p>接下来，\(m>2\) 时，用中学代数把式 (18) 写成</p>
+\[n\left(1-\frac2m\right)< 2\tag{19}\]
+<p>你认得<sup>4</sup> \((1-\tfrac2m)\) 这个量吗？</p>
+<p>回想中学几何，\((1-\tfrac2m)\pi\) 是正 \(m\) 边形的顶角（例如正三角形，\(m=3\)，顶角为 \(\pi/3\)；正方形，\(m=4\)，顶角为 \(\pi/2\)；正五边形，\(m=5\)，顶角为 \(3\pi/5\)；正六边形，\(m=6\)，顶角为 \(2\pi/3\)）。考虑一个正多面体，每个顶点都有 \(n\) 个正 \(m\) 边形相交。于是，式 (19) 两边乘以 \(\pi\) 后，说的“无非”就是每个顶点处各面所张的角之和必须小于 \(2\pi\)。</p>
+<p>好，现在来研究 \(m>2\) 时的式 (18)。可能的情况是 \((n,m)=(3,3),(3,4),(3,5)\)。（注意图 20b 在 \(n\) 与 \(m\) 互换下的对称性。因此无需操心 \(n>3\) 的情况。）</p>
+<p>依次来看这三种情形。</p>
+<ol><li>\((n,m)=(3,3)\) 描述正四面体，邓肯图见图 21。相应的例外代数叫作 \(E_6\)。</li>
+<li>\((n,m)=(3,4)\) 描述立方体，邓肯图见图 22。相应的例外代数叫作 \(E_7\)。</li></ol>
+<figure><a href="assets/c47-13-686-759.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c47-13-686-759.png" alt="原书第 396 页图表或公式" width="740" style="aspect-ratio:612.0/57.816"></a></figure>
+<p>图 21</p>
+<figure><a href="assets/c47-13-786-862.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c47-13-786-862.png" alt="原书第 396 页图表或公式" width="740" style="aspect-ratio:612.0/60.192"></a></figure>
+<p>图 22</p>
+<span class="pageanchor" id="p397"></span>
+<figure><a href="assets/c47-14-114-184.png" target="_blank" rel="noopener"><img loading="lazy" src="assets/c47-14-114-184.png" alt="原书第 397 页图表或公式" width="740" style="aspect-ratio:612.0/55.44"></a></figure>
+<p>图 23</p>
+<ol start="3"><li>\((n,m)=(3,5)\) 描述正二十面体，邓肯图见图 23。相应的例外代数叫作 \(E_8\)。</li></ol>
+<aside>译注：按上文 \(n\) 为每个顶点相交的面数、\(m\) 为每面的边数，\((3,5)\) 对应正十二面体，互换为 \((5,3)\) 才对应其对偶正二十面体。二者给出同一幅邓肯图。</aside>
+<p>讨论有限群时会碰到柏拉图立体（比如 \(A_4\) 对应正四面体），我们或许早有预料。可谁能想到，泛论李代数时也会冒出几个柏拉图立体来？在我看来，这就是纯数学的奇迹。</p>
+<h2 id="sec13">例外代数</h2>
+<p>除了四大家族 \(A_l=SU(l+1)\)、\(B_l=SO(2l+1)\)、\(C_l=Sp(2l)\) 和 \(D_l=SO(2l)\)，我们还遇到了例外代数 \(G_2,F_4,E_6,E_7,E_8\)。妙就妙在，所有这类李代数都到齐了！</p>
+<p>有个土办法，干脆试着再构造几个看看。结果总会违反这个或那个定理。例如在 \(B_l=SO(2l+1)\) 的邓肯图（图 3）里，假设把任意一个不在端点的空心圈再连上一个空心圈。收缩一下，就会碰到一个引出四条线的空心圈。类似地，\(E\) 系列中任一代数的邓肯图里，哪个空心圈都没法再多连一个空心圈。多连一个黑圈也一样行不通。</p>
+<h2 id="sec14">朋友们，全都在这儿了！</h2>
+<p>总之，从<a href="vi-3.html">第 VI.3 章</a>紧李代数的基本定义出发，数学家巧妙地把代数和几何结合起来，做出了完整的分类。正如我在本书前面引用过的哈代的那句话，这就是数学的最高境界。一个完整的分类，就像古希腊人列出的柏拉图立体名录，永远是人类智慧的丰碑。</p>
+<p>对于致力于建立强、弱、电磁相互作用大统一规范理论的粒子物理学家（其群论方面的问题将在第 IX 部分讨论），嘉当分类是一盏明灯。如果规范理论要以紧李群为基础，可供选择的就只有有限种（实际上很少几种）。<sup>∗</sup></p>
+<aside>∗ 你大概听说过，最主要的几种大统一理论建立在 \(SU(5)\)、\(SO(10)\) 和 \(E_6\) 上。此外，有好几种候选弦理论包含 \(E_8\)。</aside>
+<span class="pageanchor" id="p398"></span>
+<h2 id="sec15">例外代数的根</h2>
+<p>如何实现例外代数，这里就不深究了。<sup>5</sup> 原则上，步骤很清楚。给定根矢量，就能构造各种不可约表示的权图，特别是定义表示，即基本表示的权图。</p>
+<p>怎样确定根矢量呢？只要看看每个例外代数的邓肯图。图告诉我们单根之间的长度比和夹角，这些信息应当足够确定各条根。毕竟，我们正是借助邓肯图找到这些例外代数的。</p>
+<p>和<a href="vi-2.html">第 VI.2 章</a>一样，我们用一组标准正交矢量 \(e^i\) 来写出例外代数的根。</p>
+<p><strong>\(G_2\)。</strong>有两条单根，一条的长度是另一条的 \(\sqrt3\) 倍。取一条单根为 \(e^1-e^2\)，另一条就得是 \(-2e^1+e^2+e^3\)，由两单根的长度比和夹角这两个条件确定。（来具体看看怎么算。把第二条根写成 \(ae^1+be^2+ce^3\)。由 \(a^2+b^2+c^2=3\cdot2=6\) 和 \(a-b=-3\) 得 \(c^2=-2b^2+6b-3\)。允许的解<sup>6</sup>为 \(b=1\) 和 \(b=2\)，两者给出的解本质上相同。）\(G_2\) 的两条单根就是</p>
+\[e^1-e^2,\ -2e^1+e^2+e^3\tag{20}\]
+<p>这个代数的秩是 2，所以根应当住在一个二维空间里。果然如此，因为它们都与 \(e^1+e^2+e^3\) 正交。</p>
+<p><strong>\(F_4\)。</strong>我们大可像上例一样埋头硬算，求出四条单根。不过有个更省事的办法。注意到在 \(B_3=SO(7)\) 的邓肯图上添一条与 \(B_3\) 的短根一样长的短根，就能构造出 \(F_4\) 的邓肯图（见图 3 和图 19）。查<a href="vi-2.html">第 VI.2 章</a>的表，\(B_3\) 的单根是 \(e^1-e^2,\ e^2-e^3\) 和 \(e^3\)。要加的单根长度为 1，与 \(e^3\) 的点积为 \(-\tfrac12\)，与 \(e^1-e^2\) 和 \(e^2-e^3\) 的点积都为 0。唯一的解为 \(\tfrac12\big(e^4-(e^1+e^2+e^3)\big)\)。因此 \(F_4\) 的四条单根为</p>
+\[e^1-e^2,\ e^2-e^3,\ e^3,\ \frac12\left(e^4-(e^1+e^2+e^3)\right)\tag{21}\]
+<p><strong>\(E_8\)。</strong>先构造 \(E_8\) 的邓肯图，再剪掉单根，得到 \(E_7\) 和 \(E_6\) 的图。只需在 \(D_7=SO(14)\) 分叉那一端的一个圆圈上接一个空心圈，就轻松得到了 \(E_8\) 的邓肯图。见图 6 和图 23。据<a href="vi-2.html">第 VI.2 章</a>的表，\(D_7\) 的单根为 \(e^1-e^2,\ldots,e^6-e^7\) 和 \(e^6+e^7\)。往下读之前，看看你知不知道该怎么办。</p>
+<p>嗯，第一个念头是添上 \(e^8+e^7\)，但为了和 \(D_7\) 七条单根中的六条正交，添上的根必须是 \(\tfrac12\big(e^8+e^7-\sum_{i=1}^6 e^i\big)\)。它与 \(e^1-e^2,\ldots,e^5-e^6\) 以及 \(e^6+e^7\) 正交。因子 \(\tfrac12\) 是为了让长度的平方
+<span class="pageanchor" id="p399"></span>
+等于 2。于是 \(E_8\) 的八条单根为<sup>∗</sup></p>
+\[e^1-e^2,\ldots,e^5-e^6,e^6-e^7,e^6+e^7,\frac12\left(e^8+e^7-\sum_{i=1}^6 e^i\right)\tag{22}\]
+<p>一点儿也不难嘛！</p>
+<p><strong>\(E_7\)。</strong>现在从 \(E_8\) 邓肯图不分叉的那一端剪掉一条单根就行了。\(E_7\) 的七条单根是</p>
+\[e^2-e^3,\ldots,e^5-e^6,e^6-e^7,e^6+e^7,\frac12\left(e^8+e^7-\sum_{i=1}^6 e^i\right)\tag{23}\]
+<p><strong>\(E_6\)。</strong>再剪掉一条单根。\(E_6\) 的六条单根是</p>
+\[e^3-e^4,e^4-e^5,e^5-e^6,e^6-e^7,e^6+e^7,\frac12\left(e^8+e^7-\sum_{i=1}^6 e^i\right)\tag{24}\]
+<p>当然，不管在哪个代数里，\(E_6,E_7,E_8\) 共有的那条根 \(\tfrac12\big(e^8+e^7-\sum_{i=1}^6 e^i\big)\) 的长度平方都等于 2。</p>
+<p>注意，和 \(A_l=SU(l+1)\) 的情况一样，\(G_2,E_7,E_6\) 的单根都写在一个维数高于代数的秩的矢量空间里。</p>
+<h2 id="sec16">嘉当矩阵</h2>
+<p>给定秩为 \(l\)、单根为 \(\alpha_1,\alpha_2,\ldots,\alpha_l\) 的李代数，嘉当矩阵 \(A\) 定义为</p>
+\[A_{ij}\equiv2\frac{(\alpha_i,\alpha_j)}{(\alpha_i,\alpha_i)}\tag{25}\]
+<p>注意，\(A\) 未必对称，因为 \(\alpha_i\) 和 \(\alpha_j\) 的长度可能不同。按定义，对角元等于 2，而根据我们证明过的种种定理，非对角元只能取 \(0,-1,-2,-3\)。利用代数的邓肯图就能轻松写出 \(A\)。</p>
+<p>知道邓肯图的画法，就能从图上直接读出嘉当矩阵 \(A\)。例如，对 \(SU(3)\)，由图 2b 得 \((\alpha_1,\alpha_1)=(\alpha_2,\alpha_2)=1\)，\((\alpha_1,\alpha_2)=-\tfrac12\)，因而</p>
+\[A(SU(3))=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}\tag{26}\]
+<aside>译注：原书在此误将 \((\alpha_2,\alpha_2)\) 排成 \((\alpha_2,\alpha_3)\)。</aside>
+<p>很容易继续下去。从图 1 看出，到了 \(SU(4)\)，就要添上一条和 \(\alpha_1\) 正交的 \(\alpha_3\)，依此类推。于是</p>
+\[A(SU(4))=\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix}\tag{27}\]
+<p>我相信你能写出 \(A(SU(l+1))\)。</p>
+<aside>∗ 物理学里处处有惊喜！真是奇妙，伊辛自旋链的实验研究中竟然冒出了 \(E_8\)。<sup>7</sup></aside>
+<span class="pageanchor" id="p400"></span>
+<p>再举一例。由例外代数 \(G_2\) 的图 9e，推出 \((\alpha_1,\alpha_1)=3,\ (\alpha_2,\alpha_2)=1\)，以及 \((\alpha_1,\alpha_2)=\sqrt3\cos\theta_{12}=-\sqrt3(\sqrt3/2)=-3/2\)（第二个等号用到了式 (3)），因而</p>
+\[A(G_2)=\begin{pmatrix}2&-1\\-3&2\end{pmatrix}\tag{28}\]
+<p>由于把邓肯图中的黑白圆圈互换就使 \(B_l\) 和 \(C_l\) 互换，嘉当矩阵并不区分 \(B\) 和 \(C\)。</p>
+<aside>译注：按式 (25)，交换长短根会使嘉当矩阵转置。\(l\ge3\) 时，\(B_l\) 和 \(C_l\) 的嘉当矩阵实际可以区分两者。</aside>
+<p>我们对李代数的巡礼到此结束。物理学家还感兴趣的其他代数远远超出了本书的范围。<sup>8</sup></p>
+<h2 id="sec17">附录 1　舍瓦莱基与嘉当矩阵</h2>
+<p>我们简略谈谈，怎样把<a href="v-2.html">第 V.2 章</a>提到的 \(SU(3)\) 的舍瓦莱基推广到一般李代数。把单根记为 \(\alpha^{(i)},\ i=1,\ldots,l\)。大家马上会看到，讨论中要用到 \(\alpha_j^{(i)}\)（\(\alpha^{(i)}\) 的第 \(j\) 个分量），因此为求清楚，只好牺牲一点简洁，添一对括号，强调 \(i\) 指明我们说的是哪一条单根。（另外，为了避免下标太多，我们一反先前的惯例，把 \((i)\) 写成上标。）</p>
+<p>把与单根 \(\alpha^{(i)}\) 相联的升算符 \(E_{\alpha^{(i)}}\) 重新归一化，令 \(e_i=f_iE_{\alpha^{(i)}}\)（对 \(i\) 不求和）。数值因子 \(f_i\) 怎么方便就怎么选。把 \((e_i)^\dagger\) 记为 \(e_{-i}\)。参照<a href="vi-3.html">第 VI.3 章</a>给出的嘉当–外尔基，有 \([e_i,e_{-i}]=f_i^2[E_{\alpha^{(i)}},(E_{\alpha^{(i)}})^\dagger]=f_i^2\alpha_j^{(i)}H^j\equiv h_i\)（对 \(j\) 求和，对 \(i\) 不求和）。于是 \([h_i,e_i]=f_i^2\alpha_j^{(i)}[H^j,E_{\alpha^{(i)}}]f_i=f_i^2\alpha_j^{(i)}(\alpha^{(i)})^j e_i=f_i^2(\alpha^{(i)},\alpha^{(i)})e_i\)。所以取 \(f_i^2=2/(\alpha^{(i)},\alpha^{(i)})\)。</p>
+<p>这样就得到</p>
+\[[h_i,e_i]=2e_i,\quad [e_i,e_{-i}]=h_i,\qquad i=1,\ldots,l\tag{29}\]
+<p>这里有 \(l\) 个 \(SU(2)\) 代数，每个 \(i\) 对应一个，可它们显然不可能全都彼此对易，否则这个李代数就散成一堆 \(SU(2)\) 代数了。</p>
+<p>当 \(i\ne j\) 时，下面的式子给出了衡量这种不对易性的一种尺度。</p>
+\[\begin{aligned}
+[h_i,e_j]&=f_i^2\alpha_k^{(i)}[H^k,E_{\alpha^{(j)}}]f_j=f_i^2\alpha_k^{(i)}(\alpha^{(j)})^k E_{\alpha^{(j)}}f_j\\
+&=2\frac{(\alpha^{(i)},\alpha^{(j)})}{(\alpha^{(i)},\alpha^{(i)})}e_j=A_{ij}e_j
+\end{aligned}\tag{30}\]
+<p>真叫人开心！嘉当矩阵 \(A\) 自己就蹦出来了。可见，它的非对角元衡量着这 \(l\) 个“本可各自独立”的 \(SU(2)\) 子代数之间的联系。</p>
+<h2 id="sec18">附录 2　表示论</h2>
+<p>一般李代数的不可约表示，我就忍住不去算了。<sup>9</sup> 不过，凭我们在 \(SU(2)\) 和 \(SU(3)\) 上积累的丰富经验，该怎么做已经相当清楚。给定一个不可约表示，找到最高权态，然后用类似于 \(SU(2)\) 和 \(SU(3)\) 中的降算符作用在这个态上，就能把权图填满。</p>
+<p>同理，要把两个不可约表示 \(R_1\) 和 \(R_2\) 乘起来，可以先找出 \(R_1\otimes R_2\) 中的最高权态，再施以降算符。</p>
+<span class="pageanchor" id="p401"></span>
+<h2 id="sec19">习题</h2>
+<ol><li>由 \(F_4\) 的邓肯图确定它的嘉当矩阵。</li>
+<li>对 \(SU(3)\)，显式算出 \(h_i\)。</li></ol>
+<h2 id="sec20">注释</h2>
+<ol><li>1944 年，尤金·邓肯还在当学生，教授要他准备一份李代数分类的综述，他就在那时发明了这些图。</li>
+<li>式 (3) 中的三种可能对应于 \(pp'=1,2,3\)，即 \(\theta_{\alpha\beta}=120^\circ,135^\circ,150^\circ\)。</li>
+<li>还有一个这里没证的定理，任何根都可以写成单根的整系数线性组合。见 Z.-Q. Ma，《物理学家的群论》（<em>Group Theory for Physicists</em>），第 291 页，7.33，第 293 页“层次”（level）。</li>
+<li>特别是读过 <em>G Nut</em> 的读者也许认得。该书第 727 页讨论笛卡尔角亏定理时出现过这个量。</li>
+<li>例如参见 R. Slansky 的文章，载于 A. Zee，《宇宙中力的统一》（<em>Unity of Forces in the Universe</em>），第 1 卷，第 338 页。</li>
+<li>令 \(e^3\to-e^3\)，就可以选取 \(c>0\)。</li>
+<li>R. Coldea 等，《伊辛链中的量子临界性：涌现 \(E_8\) 对称性的实验证据》（“Quantum Criticality in an Ising Chain: Experimental Evidence for Emergent \(E_8\) Symmetry”），<em>Science</em> 327（2010），第 177–180 页。</li>
+<li>本书只讨论李代数。近几十年来，其他一些代数也进入了物理学，尤其是弦论，例如卡茨–穆迪代数，等等。概述见 P. West，《弦与膜导论》（<em>Introduction to Strings and Branes</em>），剑桥大学出版社，2012 年。</li>
+<li>详细讨论可见更专门的著作，例如 <em>Unity</em> 中重印的 R. Slansky 的综述文章。</li></ol>
+<div class="pager"><a href="vi-4.html">← VI.4</a><a href="./">全书目录</a></div>
+<footer>原著 © 2016 Princeton University Press · <i>VI.5 Dynkin Diagrams</i>。本页为非官方中文译稿，图及编号沿用原书。标有“译注”的说明由译者补充。<br><a href="https://press.princeton.edu/books/hardcover/9780691162690/group-theory-in-a-nutshell-for-physicists">出版社书目 ↗</a></footer>
+</article></main>
+<script src="assets/katex.min.js"></script><script src="assets/auto-render.min.js"></script>
+<script>
+renderMathInElement(document.querySelector('main'),{strict:'ignore'});
+for(const x of document.querySelectorAll('article table,article .katex:not(.katex-display>.katex)')){
+if(x.tagName==='TABLE'||x.offsetWidth>x.parentElement.clientWidth&&x.offsetWidth>document.querySelector('article').clientWidth*.74){
+const w=document.createElement('div');w.className='wide';x.before(w);w.append(x)}}
+for(const h of document.querySelectorAll('article h2')){
+ if(!/^(尾注|注释|本章注释|章末注释|注)$/.test(h.textContent.trim()))continue;
+ let list=h.nextElementSibling;while(list?.classList.contains('pageanchor'))list=list.nextElementSibling;if(!list||list.tagName!=='OL')continue;
+ [...list.children].forEach((li,i)=>{if(!li.id)li.id='note'+(i+1);
+ for(const sup of document.querySelectorAll('article sup:not(.katex sup)')){
+ if(!sup.children.length&&sup.textContent.trim()===String(i+1)&&!list.contains(sup)){
+ const a=document.createElement('a');a.href='#'+li.id;a.textContent=sup.textContent;sup.replaceChildren(a)}
+ }});
+}
+for(const t of document.querySelectorAll('article .katex-display .tag')){
+const n=t.querySelector('.mord')?.textContent.match(/\d+/);if(n)t.closest('.katex-display').id='eq-'+n[0]}
+if(location.hash)requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView());
+const q=s=>document.querySelector(s), nav=q('nav'),menu=q('#menu'),size=q('#size'),hs=[...document.querySelectorAll('article h2')];
+function toggle(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',open)}
+menu.onclick=()=>toggle(!nav.classList.contains('open'));nav.onclick=()=>toggle(false);
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)};
+size.onclick=()=>{let a=q('article');a.style.fontSize=a.style.fontSize?'':'1.2em';size.textContent=a.style.fontSize?'字号 －':'字号 ＋';update()};
+function update(){q('#read').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%';let n=Math.max(0,hs.filter(h=>h.getBoundingClientRect().top<140).length-1);[...nav.children].forEach((a,i)=>a.classList.toggle('active',i===n))}
+addEventListener('scroll',update,{passive:true});update()
+</script></html>
